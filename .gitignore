@@ -78,6 +78,9 @@ temp/
 # Raw data (large CSV — not committed)
 data/raw/
 
+# Local source-data archive; not required by the web app
+/data.zip
+
 # Processed data (large CSV — regeneratable via pipeline)
 data/processed/*.csv
 
