@@ -1,0 +1,39 @@
+# CM-02 — Findings
+
+**Verified** = tested in a cloud session on 2026-12-13 (Linux container, Node, Next.js
+14.2.35, the repository's own `site/public/data/`). **Reported** = not checkable from
+GitHub alone. Nothing here was tested on MASTER or Swell.
+
+## F1 — Static export is feasible (verified)
+
+Tested on the login-removal branch (PR #1) with `output: "export"` added to
+`site/next.config.js` in a scratch build (not committed).
+
+| Check | Result |
+|---|---|
+| Dynamic routes, route handlers, middleware | None left after PR #1 (the only ones were the login). With the login still present, export would fail. |
+| `next build` with `output: "export"` | **Passes.** `/`, `/about`, `/404` prerendered as static HTML into `site/out/`. |
+| Served by a plain static file server (`python -m http.server`) | **Works.** Map, 6,789 tracks, filters and track details (clicked `19790001`: genesis, CPS, peak vorticity and wind) load with no page errors. |
+| `/about` route | Exported as `about.html`. A plain server returns 404 for `/about`; needs either a server rule (`try_files $uri $uri.html` in Nginx, or a rewrite in Apache) or `trailingSlash: true` (which writes `about/index.html`). Small config choice, to make once the server is known. |
+| `next/image`, redirects, rewrites, headers in config | None used. |
+| Fonts | `next/font/google` (Inter) is downloaded **at build time** and self-hosted in `_next/static`; the browser does not call Google at runtime. The build machine needs internet access to Google Fonts. |
+| Data fetches | Seven fetches with **absolute paths** `/data/...` in `site/src/lib/dataLoader.ts`. Fine on a subdomain or at the server root. Under a **subfolder** (e.g. `/ciclones/`) they need `basePath` plus a prefix in the loader (small code change). |
+| `site/public/data/` in the build | Copied in full into `out/`: **583 MB** (`details/` 279 MB in 43 yearly files, `wind/` 291 MB, `summary.json` 11 MB). The JavaScript and HTML themselves are a few MB. To update data without a rebuild, `/data/` should be served from a separate folder (e.g. a Swell publishable-products folder) instead of from the build. |
+
+## F2 — External dependencies (verified in code; runtime check in the browser)
+
+| Dependency | Where | When | Notes / options (basemap choice is Danilo's) |
+|---|---|---|---|
+| Map tiles `tile.openstreetmap.org` | `CycloneMap.tsx` | Every map view | OSM's usage policy is restrictive for production sites. Options: an institutional tile server if MASTER has one; a commercial/free-tier provider with a key; self-hosted tiles for the South Atlantic at low zoom. |
+| Leaflet marker icons from `cdnjs.cloudflare.com` | `CycloneMap.tsx` (default icon setup) | Only if a default Leaflet marker is drawn; not requested in the tested session | Can be self-hosted from the `leaflet` npm package (small code change). |
+| Google Fonts (Inter) | `layout.tsx` | Build time only | No runtime call. |
+| Links to `doi.org`, GitHub, OpenStreetMap | About page, attribution | Only when clicked | Normal links, not dependencies. |
+
+Runtime check: the only external host the browser contacted while loading the map and a
+track was `tile.openstreetmap.org`.
+
+## F3 — Reported, not verified
+
+- Vercel production and preview behaviour (not checked from this session).
+- Anything about MASTER (server, URL, Swell access): see the questions in
+  [MASTER_QUESTIONS.md](MASTER_QUESTIONS.md).

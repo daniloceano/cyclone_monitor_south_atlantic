@@ -14,14 +14,15 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Started | Notes |
 |---|---|---|
-| T1 — Remove the site login (code: branch + PR) | 2026-12-13 | Decided by Danilo 2026-12-13. Middleware, login page, `/api/auth` routes, logout buttons, `SITE_PASSWORD` in examples and docs. Removing the variable from the Vercel dashboard only after merge and with Danilo's ok. |
-| T2 — Static-export feasibility audit (GitHub only) | 2026-12-13 | Can the site become a Next.js static export? Routes, handlers, images, absolute `/data/` fetches, subdomain vs subfolder, the ~581 MB of JSON. |
-| T3 — External dependencies inventory | 2026-12-13 | Map tiles, Leaflet assets via cdnjs, anything else. Basemap choices are Danilo's. |
-| T4 — Message to the MASTER administrator | 2026-12-13 | Short text in Portuguese for Danilo to send (agents send nothing). |
+| T1 — Remove the site login (code: branch + PR) | 2026-12-13 | [PR #1](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/1) open: build and local checks pass. Waiting for Danilo's visual check on the Vercel preview and merge approval. Removing `SITE_PASSWORD` from the Vercel dashboard only after merge and with Danilo's ok. |
+| T4 — Message to the MASTER administrator | 2026-12-13 | Draft in [MASTER_QUESTIONS.md](MASTER_QUESTIONS.md), for Danilo to review and send. |
 
 ## Done
 
-_None yet._
+| Task | Date | Result |
+|---|---|---|
+| T2 — Static-export feasibility audit | 2026-12-13 | Feasible once the login is gone: export build passes and works on a plain file server. Details and caveats (`/about`, subfolder, 583 MB of data) in [FINDINGS.md](FINDINGS.md) F1. |
+| T3 — External dependencies inventory | 2026-12-13 | Runtime: only OSM map tiles; cdnjs marker icons possible; Google Fonts at build only. [FINDINGS.md](FINDINGS.md) F2. |
 
 ## Paused
 
