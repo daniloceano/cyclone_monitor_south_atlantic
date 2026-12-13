@@ -49,7 +49,15 @@ exact paths are deliberately **not** recorded in this public repository.
 - Unknown until inspected: full host name, SSH port/VPN/jump host, `sudo` rights, web
   server (Apache/Nginx) and its user, deploy mechanism, whether Node runs permanently.
 
-## F4 — Reported, not verified (Vercel)
+## F4 — Stage 0 inspection of the MASTER web machine (2026-12-13)
+
+Done by Danilo with read-only commands. Because this repository is public and the
+machine was compromised before, the results (software, configuration, network) are kept
+only in the CM-02 conversation, not here. Outcome relevant to the plan: IT must add one
+web-server entry before anything we publish reaches a browser; architecture choice
+pending with Danilo.
+
+## F5 — Reported, not verified (Vercel)
 
 - Vercel production and preview behaviour (not checked from this session).
 - Anything about MASTER (server, URL, Swell access): see the questions in
