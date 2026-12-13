@@ -169,7 +169,7 @@ script, loader or merger.
 | Charts | Recharts 3 |
 | Styling | Tailwind CSS 3 |
 | Deployment | Vercel (root directory: `site/`) |
-| Auth | httpOnly cookie + Next.js middleware (`SITE_PASSWORD`) |
+| Access | Public, no login (removed 2026-12-13; see `docs/live/DECISIONS.md`) |
 
 ---
 
@@ -200,7 +200,7 @@ Large scientific products stay on swell and out of git:
 | [docs/architecture.md](docs/architecture.md) | Component tree, state, performance rationale |
 | [docs/basin-filter.md](docs/basin-filter.md) | Sedimentary-basin filter |
 | [docs/deployment.md](docs/deployment.md) | Vercel deploy steps |
-| Site `/about` | Sources, coverage, methodology, references (after login) |
+| Site `/about` | Sources, coverage, methodology, references |
 
 ---
 

@@ -1,17 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { loadSources } from "@/lib/dataLoader";
 import type { SourceEntry, SourcesRegistry } from "@/types/cyclone";
 
 export default function AboutPage() {
-  const handleLogout = useCallback(async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    window.location.href = "/login";
-  }, []);
-
   // Provenance is rendered from data/metadata/sources.json rather than written
   // out here, so a DOI cannot be corrected in the registry and stay wrong on
   // this page.
@@ -54,13 +49,6 @@ export default function AboutPage() {
           </Link>
           <span className="text-blue-600 font-medium">About</span>
         </nav>
-
-        <button
-          onClick={handleLogout}
-          className="text-xs text-gray-400 hover:text-gray-600 transition px-2 py-1 rounded hover:bg-gray-100 ml-2"
-        >
-          Log out
-        </button>
       </header>
 
       {/* Main content */}

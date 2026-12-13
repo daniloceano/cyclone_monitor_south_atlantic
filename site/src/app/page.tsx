@@ -184,12 +184,6 @@ export default function HomePage() {
     setWindYearData(null);
   }, []);
 
-  // ── Logout ─────────────────────────────────────────────────────────────────
-  const handleLogout = useCallback(async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    window.location.href = "/login";
-  }, []);
-
   // ── Render ─────────────────────────────────────────────────────────────────
   if (initialLoading) {
     return (
@@ -225,7 +219,6 @@ export default function HomePage() {
         availableVariables={availableVariables}
         displayVariables={summaryData!.display_variables}
         onDisplayVariableChange={handleDisplayVariableChange}
-        onLogout={handleLogout}
       />
 
       <div className="flex flex-1 overflow-hidden">

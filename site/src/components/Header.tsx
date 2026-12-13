@@ -9,7 +9,6 @@ interface HeaderProps {
   availableVariables: DisplayVariable[];
   displayVariables: Record<DisplayVariable, DisplayVariableInfo>;
   onDisplayVariableChange: (v: DisplayVariable) => void;
-  onLogout: () => void;
 }
 
 /**
@@ -23,7 +22,6 @@ export default function Header({
   availableVariables,
   displayVariables,
   onDisplayVariableChange,
-  onLogout,
 }: HeaderProps) {
   return (
     <header className="flex-shrink-0 h-12 bg-white border-b border-gray-200 flex items-center px-4 gap-4 z-10 shadow-sm">
@@ -96,14 +94,6 @@ export default function Header({
       >
         About
       </Link>
-
-      {/* Logout */}
-      <button
-        onClick={onLogout}
-        className="text-xs text-gray-400 hover:text-gray-600 transition px-2 py-1 rounded hover:bg-gray-100"
-      >
-        Log out
-      </button>
     </header>
   );
 }
