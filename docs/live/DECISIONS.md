@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **MASTER: start with Next.js running on Node** (option A); move to a **static export** (option B) later. | Danilo's choice after the stage 0 inspection: start closer to what IT prepared; static export remains the target. |
 | **Login removal merged** (CM-02 T1, PR #1). | Danilo checked the Vercel preview and approved the merge. |
 | **Keep contact with MASTER IT to a minimum.** Learn the environment by non-destructive inspection first; ask IT only what inspection cannot settle. | IT has many tasks and this one is not their priority. |
 | **Migrate to MASTER in small stages**, each explained (what changes, which component, what it is for, how it connects), executed alone, tested and shown before the next: 0 inspect the environment → 1 minimal page → 2 minimal Next.js → 3 minimal Leaflet map → 4 minimal JSON fetched by the frontend → 5 small product published from Swell through MASTER → 6 the real frontend, reproduced without refactoring. Next.js on Node vs static export is **not decided yet**. | Danilo wants to understand each component rather than receive a finished solution. |
