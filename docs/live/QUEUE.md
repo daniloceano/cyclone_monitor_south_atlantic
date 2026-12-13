@@ -6,7 +6,7 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-13 (CM-01 closed)._
+_Last updated: 2026-12-13 (CM-01 closed; login removal decided)._
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
@@ -24,6 +24,5 @@ Infrastructure is a means, not an end.
 - Migration has not started; the questions to the MASTER administrator have no answers
   yet (server, URL, Swell access, `/data/` serving, authentication, staging). The draft
   list is in the December 2026 migration package (historical, outside this repository).
-- Pending decision carried over from CM-01: keep or remove the site login (see
-  [DECISIONS.md](DECISIONS.md), "Open decisions").
+- Decided 2026-12-13: remove the site login for now (see [DECISIONS.md](DECISIONS.md)); proposed as the first task of CM-02, through a branch and a PR.
 - Vercel stays active as fallback until MASTER is accepted.

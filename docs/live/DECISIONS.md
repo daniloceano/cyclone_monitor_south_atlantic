@@ -8,12 +8,13 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Topic | Where it will be decided | Notes |
 |---|---|---|
-| Keep or remove the site login (password middleware) | CM-02 | Today the login is a soft barrier: the JSON files under `/data/` are reachable without it. The password was in plain text in this public repository until CM-01 replaced it with a placeholder; it remains in Git history. Changing the password on Vercel is Danilo's action, if wanted. |
+| _(none at the moment)_ | | |
 
 ## 2026-12-13
 
 | Decision | Rationale |
 |---|---|
+| **Remove the site login for now** (password middleware, login page, auth API routes and the `SITE_PASSWORD` setting). Access protection will be implemented again, properly, when the future sensitive-data section exists. Execution is code, so it goes through a branch and a PR in a front (proposed as the first task of CM-02). | Current data are public and the JSON files were already reachable without the login, so it protected nothing; the old password is also visible in Git history. Removing it also unblocks a static build for MASTER. Decided by Danilo in the mother conversation. |
 | **CM-01 validated and closed**: `AGENTS.md`, `QUEUE.md` and `DECISIONS.md` reflect Danilo's decisions. | Explicit validation in the CM-01 conversation. |
 | Open front **CM-01 — Organise the house** (documentation only). | Authorised by Danilo on the mother's proposal. Missing `AGENTS.md`, live folder and Atlas file; password in plain text in the docs. |
 | **GitHub `main` is the only project memory.** Queue, decisions, handoffs and findings live in `docs/live/`; conversation memories keep only fixed rules and pointers. | Cloud conversations cannot see Swell or each other's history; one shared place avoids drift. |
