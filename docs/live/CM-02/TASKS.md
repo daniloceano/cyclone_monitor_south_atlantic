@@ -14,12 +14,13 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Started | Notes |
 |---|---|---|
-| T5 — Staged migration on MASTER, stage 0: read-only inspection of the web machine | 2026-12-13 | Mandate 01 for Claude Code on Danilo's Mac (given in the conversation; host details kept out of this public repository). Nothing is changed on the server. |
+| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stage 0 (read-only inspection) and stage 1 (minimal Next.js page) done. Next: SSH key + shared connection so Claude Code on the Mac can work on the server without handling passwords; then stage 2. |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T5.1 — Stage 1: minimal page | 2026-12-13 | IT's Next.js skeleton replaced by a one-line test page, built and served by `next start` bound to the loopback interface only; Danilo saw it in his browser through an SSH tunnel. No port opened, no web-server change, no IT involvement. Run in the foreground (no pm2 yet). |
 | T1 — Remove the site login | 2026-12-13 | Merged into `main` ([PR #1](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/1)) after Danilo checked the Vercel preview. Pending: removing the unused `SITE_PASSWORD` from the Vercel dashboard (administrative, needs Danilo's ok). |
 | T2 — Static-export feasibility audit | 2026-12-13 | Feasible once the login is gone: export build passes and works on a plain file server. Details and caveats (`/about`, subfolder, 583 MB of data) in [FINDINGS.md](FINDINGS.md) F1. |
 | T3 — External dependencies inventory | 2026-12-13 | Runtime: only OSM map tiles; cdnjs marker icons possible; Google Fonts at build only. [FINDINGS.md](FINDINGS.md) F2. |
