@@ -1,7 +1,7 @@
 # CM-01 — Handoff
 
-**Status: delivered, awaiting Danilo's validation (2026-12-13).** The front closes only
-after his explicit validation; then this file and the Atlas item are updated to `done`.
+**Status: closed. Validated by Danilo on 2026-12-13** (AGENTS.md, QUEUE.md and
+DECISIONS.md approved). Atlas item `cyclone-monitor/CM-01` is `done`.
 
 ## What was delivered (documentation only, committed to `main`)
 
@@ -19,15 +19,14 @@ after his explicit validation; then this file and the Atlas item are updated to 
 
 ## What is still open (for the mother)
 
-1. **Danilo's validation** of `AGENTS.md`, `QUEUE.md` and `DECISIONS.md`.
-2. **Atlas source registration:** the file exists, but Atlas reads it only after a
+1. **Atlas source registration:** the file exists, but Atlas reads it only after a
    source is registered on the Atlas side (Fontes → new source, entry
    `docs/atlas-project.json`, parser `structured-project`, project `monitor-ciclones`).
    Not done by CM-01. Whether to link Atlas's own three `monitor-ciclones` tasks is also
    open.
-3. **Password:** still in Git history (not rewritten, by rule). Changing it on Vercel is
+2. **Password:** still in Git history (not rewritten, by rule). Changing it on Vercel is
    Danilo's action, if wanted. Keep/remove login → CM-02.
-4. **CM-02 — Migration to MASTER** proposed in the queue; needs authorisation to open.
+3. **CM-02 — Migration to MASTER** proposed in the queue; needs authorisation to open.
 
 ## Notes
 

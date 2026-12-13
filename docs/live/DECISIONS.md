@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **CM-01 validated and closed**: `AGENTS.md`, `QUEUE.md` and `DECISIONS.md` reflect Danilo's decisions. | Explicit validation in the CM-01 conversation. |
 | Open front **CM-01 — Organise the house** (documentation only). | Authorised by Danilo on the mother's proposal. Missing `AGENTS.md`, live folder and Atlas file; password in plain text in the docs. |
 | **GitHub `main` is the only project memory.** Queue, decisions, handoffs and findings live in `docs/live/`; conversation memories keep only fixed rules and pointers. | Cloud conversations cannot see Swell or each other's history; one shared place avoids drift. |
 | Heavy work and data stay on **Swell**; cloud conversations do everything that needs only GitHub; anything that needs Swell runs through Claude Code on Danilo's Mac (ssh). The essentials of every Swell task are summarised on GitHub with the Swell path. | Cloud sessions have no access to Swell. |

@@ -9,8 +9,8 @@
       "title": "CM-01 — Organizar a casa",
       "front": "Macroetapa 1 — Organizar e sair da Vercel",
       "mission": "CM-01",
-      "summary": "Só documentação: AGENTS.md, pasta viva (docs/live), este arquivo do Atlas e senha retirada da documentação. Aberta com autorização do responsável em 13/12/2026; fecha só com a validação explícita dele.",
-      "state": "active",
+      "summary": "Só documentação: AGENTS.md, pasta viva (docs/live), este arquivo do Atlas e senha retirada da documentação. Aberta com autorização do responsável e validada por ele em 13/12/2026.",
+      "state": "done",
       "since": "2026-12-13",
       "authorization": {
         "status": "granted",
@@ -20,17 +20,28 @@
         "scope": "Abertura da frente CM-01 (só documentação)"
       },
       "validation": {
-        "status": "none"
+        "status": "validated",
+        "by": "Danilo",
+        "on": "2026-12-13",
+        "ref": "docs/live/CM-01/HANDOFF.md"
       },
       "evidence": [
         {
+          "kind": "commit",
+          "ref": "55115af",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/commit/55115af",
+          "summary": "Entrega da CM-01 (documentação)",
+          "at": "2026-12-13"
+        },
+        {
           "kind": "file",
-          "ref": "docs/live/CM-01/TASKS.md",
-          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-01/TASKS.md",
-          "summary": "Tarefas e estado da frente",
+          "ref": "docs/live/CM-01/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-01/HANDOFF.md",
+          "summary": "Handoff final",
           "at": "2026-12-13"
         }
-      ]
+      ],
+      "closedOn": "2026-12-13"
     },
     {
       "id": "cyclone-monitor/CM-02",
