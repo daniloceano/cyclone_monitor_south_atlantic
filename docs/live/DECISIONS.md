@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| Open front **CM-02 — Migration to MASTER**, with the login removal as its first delivery. | Authorised by Danilo on the mother's proposal; migration is the current priority. |
 | **Remove the site login for now** (password middleware, login page, auth API routes and the `SITE_PASSWORD` setting). Access protection will be implemented again, properly, when the future sensitive-data section exists. Execution is code, so it goes through a branch and a PR in a front (proposed as the first task of CM-02). | Current data are public and the JSON files were already reachable without the login, so it protected nothing; the old password is also visible in Git history. Removing it also unblocks a static build for MASTER. Decided by Danilo in the mother conversation. |
 | **CM-01 validated and closed**: `AGENTS.md`, `QUEUE.md` and `DECISIONS.md` reflect Danilo's decisions. | Explicit validation in the CM-01 conversation. |
 | Open front **CM-01 — Organise the house** (documentation only). | Authorised by Danilo on the mother's proposal. Missing `AGENTS.md`, live folder and Atlas file; password in plain text in the docs. |
