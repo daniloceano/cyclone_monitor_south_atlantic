@@ -65,6 +65,13 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-02/TASKS.md",
           "summary": "Tarefas da frente",
           "at": "2026-12-13"
+        },
+        {
+          "kind": "pr",
+          "ref": "#1",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/1",
+          "summary": "Login retirado (merge aprovado pelo Danilo)",
+          "at": "2026-12-13"
         }
       ]
     }

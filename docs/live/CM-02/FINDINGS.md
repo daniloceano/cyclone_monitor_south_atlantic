@@ -32,7 +32,24 @@ Tested on the login-removal branch (PR #1) with `output: "export"` added to
 Runtime check: the only external host the browser contacted while loading the map and a
 track was `tile.openstreetmap.org`.
 
-## F3 — Reported, not verified
+## F3 — MASTER environment as relayed by Danilo (reported, not verified)
+
+Relayed on 2026-12-13 from an earlier agent's notes and IT's messages. Host name, user and
+exact paths are deliberately **not** recorded in this public repository.
+
+- IT prepared an account for Danilo and a target folder on the lab's web machine; IT
+  asked for the initial password to be changed (the machine was compromised before).
+- IT's instructions suggest they ran `create-next-app@14` in that folder (with `sudo`)
+  to prepare a runtime test; this does not touch this repository.
+- IT says the lab site "is on GitLab" in an institutional repository. Its role
+  (backend? whole site? deploy source?) is unknown. Checked 2026-12-13 from the cloud:
+  the GitLab API returns *404 Project Not Found* without login, so it is private or the
+  path differs. Do not modify it before understanding it.
+- IT says MASTER can reach Swell directly. How (mount, path, user) is unknown.
+- Unknown until inspected: full host name, SSH port/VPN/jump host, `sudo` rights, web
+  server (Apache/Nginx) and its user, deploy mechanism, whether Node runs permanently.
+
+## F4 — Reported, not verified (Vercel)
 
 - Vercel production and preview behaviour (not checked from this session).
 - Anything about MASTER (server, URL, Swell access): see the questions in

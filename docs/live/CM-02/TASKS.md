@@ -14,19 +14,21 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Started | Notes |
 |---|---|---|
-| T1 — Remove the site login (code: branch + PR) | 2026-12-13 | [PR #1](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/1) open: build and local checks pass. Waiting for Danilo's visual check on the Vercel preview and merge approval. Removing `SITE_PASSWORD` from the Vercel dashboard only after merge and with Danilo's ok. |
-| T4 — Message to the MASTER administrator | 2026-12-13 | Draft in [MASTER_QUESTIONS.md](MASTER_QUESTIONS.md), for Danilo to review and send. |
+| T5 — Staged migration on MASTER, stage 0: read-only inspection of the web machine | 2026-12-13 | Mandate 01 for Claude Code on Danilo's Mac (given in the conversation; host details kept out of this public repository). Nothing is changed on the server. |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T1 — Remove the site login | 2026-12-13 | Merged into `main` ([PR #1](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/1)) after Danilo checked the Vercel preview. Pending: removing the unused `SITE_PASSWORD` from the Vercel dashboard (administrative, needs Danilo's ok). |
 | T2 — Static-export feasibility audit | 2026-12-13 | Feasible once the login is gone: export build passes and works on a plain file server. Details and caveats (`/about`, subfolder, 583 MB of data) in [FINDINGS.md](FINDINGS.md) F1. |
 | T3 — External dependencies inventory | 2026-12-13 | Runtime: only OSM map tiles; cdnjs marker icons possible; Google Fonts at build only. [FINDINGS.md](FINDINGS.md) F2. |
 
 ## Paused
 
-_None._
+| Task | Since | Why |
+|---|---|---|
+| T4 — Message to the MASTER administrator ([draft](MASTER_QUESTIONS.md)) | 2026-12-13 | Danilo prefers to keep contact with IT to a minimum: questions are answered by inspecting the environment first; only what inspection cannot settle goes to IT. |
 
 ## Abandoned
 
