@@ -19,7 +19,6 @@ cyclone_monitor_south_atlantic/
 │   │   ├── components/
 │   │   ├── lib/
 │   │   └── types/
-│   ├── middleware.ts
 │   ├── package.json
 │   └── next.config.js
 ├── docs/
@@ -163,20 +162,14 @@ Leaflet accesses `window` and `document` at import time, which crashes Next.js S
 The map component is imported with `dynamic(() => import('@/components/CycloneMap'), { ssr: false })`.
 All Leaflet-specific code lives inside `CycloneMap.tsx` and never executes on the server.
 
-## Authentication
+## Access
 
-```
-Request to /  →  middleware.ts checks cookie "cyclone-auth"
-                         │
-             cookie absent ──→  redirect to /login
-                         │
-             cookie present ──→  pass through to page
-```
-
-- Cookie is httpOnly (not accessible to JavaScript)
-- Cookie is set by `POST /api/auth` which compares against `SITE_PASSWORD` env var
-- `POST /api/auth/logout` sets the cookie to empty string with `maxAge: 0`
-- Static files under `/data/` bypass middleware (Vercel CDN serves them directly)
+The site is public and has no login. The password middleware, the `/login` page and
+the `/api/auth` routes were removed on 2026-12-13 (see
+[`live/DECISIONS.md`](live/DECISIONS.md)): current data are public and the static JSON
+under `/data/` was never behind the login anyway. When a sensitive-data section is
+added, its protection must be designed so that the protected data are never served as
+public static files.
 
 ## Vercel deployment root
 

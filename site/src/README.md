@@ -10,15 +10,8 @@ src/
 │   ├── page.tsx            # Main map view
 │   ├── layout.tsx          # Root layout
 │   ├── globals.css         # Global styles
-│   ├── login/              # Login page
-│   │   └── page.tsx
-│   ├── about/              # Data & Methodology page
-│   │   └── page.tsx
-│   └── api/
-│       └── auth/           # Authentication endpoints
-│           ├── route.ts
-│           └── logout/
-│               └── route.ts
+│   └── about/              # Data & Methodology page
+│       └── page.tsx
 ├── components/             # React components
 │   ├── CycloneMap.tsx      # Leaflet map with tracks
 │   ├── FilterPanel.tsx     # Year/month/region filters
@@ -38,7 +31,6 @@ src/
 | Route | Description |
 |-------|-------------|
 | `/` | Main map view with track visualization and filters |
-| `/login` | Password authentication |
 | `/about` | Data sources, methodology, and references |
 
 ## Key Components
@@ -46,7 +38,7 @@ src/
 - **CycloneMap**: Leaflet map rendering 6,789 tracks with canvas renderer for performance
 - **FilterPanel**: Multi-select filters for year, month, and genesis region
 - **TrackDetailPanel**: Shows track metadata, timestep list, and LEC diagnostics
-- **Header**: Navigation links, track count, logout button
+- **Header**: Navigation links and display-variable selector
 
 ## Intensity-Based Track Coloring
 
@@ -74,11 +66,9 @@ When a track is **selected**, only that track is highlighted (orange) and all ot
 3. Track click triggers lazy load of `details/{year}.json` (2 MB per year)
 4. Timestep details rendered from cached year data
 
-## Authentication
+## Access
 
-- Cookie-based authentication via `middleware.ts`
-- `POST /api/auth` validates password and sets `cyclone-auth` cookie
-- All routes except `/login` and `/api/auth/*` require authentication
+Public, no login (removed on 2026-12-13; see `docs/live/DECISIONS.md`).
 
 ## Development
 

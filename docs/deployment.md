@@ -37,17 +37,16 @@ Vercel will then auto-detect Next.js. Build settings should be left as defaults:
 - Output directory: `.next`
 - Install command: `npm install`
 
-## Step 4 — Set environment variables
+## Step 4 — Environment variables
 
-In **Project Settings → Environment Variables**, add:
+None are required. The site has no login since 2026-12-13 (decision in
+[`docs/live/DECISIONS.md`](live/DECISIONS.md)): all current data are public. Access
+protection will be designed again when a sensitive-data section exists.
 
-| Name | Value | Environments |
-|------|-------|-------------|
-| `SITE_PASSWORD` | `<your-password>` (never write the real value in this repository) | Production, Preview |
-
-> Never commit `.env` or `.env.local` to git, and never write the real password in any
-> tracked file: this repository is public. Whether the login stays is an open decision
-> (see [`docs/live/DECISIONS.md`](live/DECISIONS.md)).
+> Never commit `.env` or `.env.local` to git, and never write secrets in any tracked
+> file: this repository is public. A leftover `SITE_PASSWORD` variable in the Vercel
+> dashboard is no longer read by the code; removing it is an administrative change
+> that needs Danilo's ok.
 
 ## Step 5 — Deploy
 
@@ -68,14 +67,12 @@ Vercel redeploys automatically on push.
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `SITE_PASSWORD` | Yes | Password required by the login screen. If unset, the login API returns HTTP 500. The real value lives only in the Vercel dashboard (and in your untracked `.env.local`); never commit it. |
-| `NODE_ENV` | Auto | Set by Vercel to `production`; controls cookie `secure` flag. |
+| `NODE_ENV` | Auto | Set by Next.js/Vercel; rarely needs a manual override. |
 
 ## Local production build test
 
 ```bash
 cd site
-cp .env.example .env.local   # set SITE_PASSWORD
 npm run build
 npm start
 # Open http://localhost:3000
