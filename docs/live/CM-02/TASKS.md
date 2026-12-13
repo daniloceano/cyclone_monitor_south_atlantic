@@ -14,12 +14,14 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Started | Notes |
 |---|---|---|
-| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stage 0 (read-only inspection) and stage 1 (minimal Next.js page) done. Next: SSH key + shared connection so Claude Code on the Mac can work on the server without handling passwords; then stage 2. |
+| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stages 0–2 done. Next: stage 3 (minimal Leaflet map). |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T5.3 — Stage 2: minimal Next.js lifecycle | 2026-12-13 | Executed by Claude Code on the Mac (mandate given in the conversation). Change → local commit on the server → build → `pm2 restart` → visible in the browser through the SSH tunnel. The app runs under pm2, loopback only; `pm2 startup`/`save` deliberately not run (restart on reboot is a later decision). |
+| T5.2 — Agent access without passwords | 2026-12-13 | Danilo added an SSH key to his own account and a shared bastion connection on his Mac; Claude Code reuses it and never handles passwords or one-time codes. |
 | T5.1 — Stage 1: minimal page | 2026-12-13 | IT's Next.js skeleton replaced by a one-line test page, built and served by `next start` bound to the loopback interface only; Danilo saw it in his browser through an SSH tunnel. No port opened, no web-server change, no IT involvement. Run in the foreground (no pm2 yet). |
 | T1 — Remove the site login | 2026-12-13 | Merged into `main` ([PR #1](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/1)) after Danilo checked the Vercel preview. Pending: removing the unused `SITE_PASSWORD` from the Vercel dashboard (administrative, needs Danilo's ok). |
 | T2 — Static-export feasibility audit | 2026-12-13 | Feasible once the login is gone: export build passes and works on a plain file server. Details and caveats (`/about`, subfolder, 583 MB of data) in [FINDINGS.md](FINDINGS.md) F1. |
