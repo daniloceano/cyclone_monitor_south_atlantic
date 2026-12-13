@@ -6,6 +6,10 @@ wind extrema at 10 m and 100 m.
 
 Built as a private scientific demonstration for the IAG-USP / Petrobras–CENPES cooperation.
 
+> **Working on this repository (people or agents):** start with [AGENTS.md](AGENTS.md)
+> (permanent rules) and [docs/live/](docs/live/) (queue, decisions, ideas and one folder
+> per front). Project state lives there, not in this README.
+
 ---
 
 ## Overview
@@ -186,6 +190,9 @@ Large scientific products stay on swell and out of git:
 
 | File | Contents |
 |---|---|
+| [AGENTS.md](AGENTS.md) | Permanent rules for agents: roles, workflow, Git, scientific and provenance rules |
+| [docs/live/](docs/live/) | Live project state: queue, decisions, ideas, one folder per front (`CM-xx`) |
+| [docs/atlas-project.json](docs/atlas-project.json) | Front states read by Atlas Vivo (`atlas-project/1`) |
 | [data/SOURCES.md](data/SOURCES.md) | Provenance of every dataset, generated from the registry |
 | [data/README.md](data/README.md) | Dataset-by-dataset detail, validation reports |
 | [docs/data-documentation.md](docs/data-documentation.md) | Column reference, region and phase definitions |

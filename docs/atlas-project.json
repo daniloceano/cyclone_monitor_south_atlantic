@@ -1,0 +1,44 @@
+{
+  "format": "atlas-project/1",
+  "initiative": "cyclone-monitor",
+  "objective": "monitor-ciclones",
+  "updated": "2026-12-13",
+  "items": [
+    {
+      "id": "cyclone-monitor/CM-01",
+      "title": "CM-01 — Organizar a casa",
+      "front": "Macroetapa 1 — Organizar e sair da Vercel",
+      "mission": "CM-01",
+      "summary": "Só documentação: AGENTS.md, pasta viva (docs/live), este arquivo do Atlas e senha retirada da documentação. Aberta com autorização do responsável em 13/12/2026; fecha só com a validação explícita dele.",
+      "state": "active",
+      "since": "2026-12-13",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-13",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Abertura da frente CM-01 (só documentação)"
+      },
+      "validation": {
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-01/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-01/TASKS.md",
+          "summary": "Tarefas e estado da frente",
+          "at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "cyclone-monitor/CM-02",
+      "title": "CM-02 — Migração para o MASTER",
+      "front": "Macroetapa 1 — Organizar e sair da Vercel",
+      "mission": "CM-02",
+      "summary": "Proposta, ainda não aberta. Abrir exige autorização do responsável.",
+      "state": "not-opened"
+    }
+  ]
+}

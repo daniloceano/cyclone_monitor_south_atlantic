@@ -43,9 +43,11 @@ In **Project Settings → Environment Variables**, add:
 
 | Name | Value | Environments |
 |------|-------|-------------|
-| `SITE_PASSWORD` | `tc_petrobras` (or your chosen password) | Production, Preview |
+| `SITE_PASSWORD` | `<your-password>` (never write the real value in this repository) | Production, Preview |
 
-> Never commit `.env` or `.env.local` to git.
+> Never commit `.env` or `.env.local` to git, and never write the real password in any
+> tracked file: this repository is public. Whether the login stays is an open decision
+> (see [`docs/live/DECISIONS.md`](live/DECISIONS.md)).
 
 ## Step 5 — Deploy
 
@@ -66,7 +68,7 @@ Vercel redeploys automatically on push.
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `SITE_PASSWORD` | Yes | Password shown on the login screen. If unset, the login API returns HTTP 500. |
+| `SITE_PASSWORD` | Yes | Password required by the login screen. If unset, the login API returns HTTP 500. The real value lives only in the Vercel dashboard (and in your untracked `.env.local`); never commit it. |
 | `NODE_ENV` | Auto | Set by Vercel to `production`; controls cookie `secure` flag. |
 
 ## Local production build test

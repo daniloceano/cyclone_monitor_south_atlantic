@@ -1,0 +1,51 @@
+# Decisions
+
+Danilo's decisions, newest first, with date and rationale. Only Danilo makes
+decisions; agents record them. Entries marked **(recorded from history)** were
+reconstructed from commit messages and docs, not confirmed again in conversation.
+
+## Open decisions (not yet taken)
+
+| Topic | Where it will be decided | Notes |
+|---|---|---|
+| Keep or remove the site login (password middleware) | CM-02 | Today the login is a soft barrier: the JSON files under `/data/` are reachable without it. The password was in plain text in this public repository until CM-01 replaced it with a placeholder; it remains in Git history. Changing the password on Vercel is Danilo's action, if wanted. |
+
+## 2026-12-13
+
+| Decision | Rationale |
+|---|---|
+| Open front **CM-01 — Organise the house** (documentation only). | Authorised by Danilo on the mother's proposal. Missing `AGENTS.md`, live folder and Atlas file; password in plain text in the docs. |
+| **GitHub `main` is the only project memory.** Queue, decisions, handoffs and findings live in `docs/live/`; conversation memories keep only fixed rules and pointers. | Cloud conversations cannot see Swell or each other's history; one shared place avoids drift. |
+| Heavy work and data stay on **Swell**; cloud conversations do everything that needs only GitHub; anything that needs Swell runs through Claude Code on Danilo's Mac (ssh). The essentials of every Swell task are summarised on GitHub with the Swell path. | Cloud sessions have no access to Swell. |
+| **Code changes go through a branch and a PR**; the child checks it and Danilo approves the merge after seeing the result. Only docs and the live folder may go straight to `main`. No force-push or history rewrite. | Danilo validates results, not code. |
+| Work is organised as **fronts `CM-xx`**, orchestrated by a separate mother conversation; one child conversation per front. | Same model as the Atlas Vivo project. |
+| The Monitor joins the **Atlas Vivo** panel through `docs/atlas-project.json` (`atlas-project/1`), one item per front. | Single view of fronts across projects. |
+| **All current site data are public** (the repository is public). A future password-protected section with sensitive data will exist; that data never goes into the public repository nor into unprotected JSON. | Clarifies what the current login is (not) protecting. |
+| **Mandatory provenance:** no new data enters the pipeline or the site without a source record (origin, authors, DOI/URL, version, access date, licence, variables, Swell path, transformations). | Scientific traceability. |
+| **Priority: move hosting from Vercel to MASTER/IAG-USP.** Vercel stays as fallback until MASTER is accepted; no DNS, cutover, Vercel deletion or administrative change without authorisation. | Institutional hosting; reversible transition. |
+| Science is not changed to ease deployment (CPS rules, max/p99, vorticity units and sign, LEC interpolation, IDs); scientific decisions are Danilo's. | Scientific rigour. |
+
+## 2026-09-11 (recorded from history)
+
+| Decision | Rationale |
+|---|---|
+| Map tiles switched to a keyless provider (`tile.openstreetmap.org`). | Commit "use keyless map tiles". Usage policy of that server is restrictive: see [IDEAS.md](IDEAS.md). |
+
+## 2026-08-20 (recorded from history)
+
+| Decision | Rationale |
+|---|---|
+| Integrate Wind 10 m alongside Wind 100 m; a wind level is a registry entry. Circle = 10 m, square = 100 m. | Generalises the wind path instead of duplicating scripts. |
+| Consolidate the per-cyclone base: `tracks_by_id` + `cyclones.parquet` + `cyclone_categories.json`; per-timestep CPS state kept separate from the per-cyclone category. | One analysis product; two grains kept apart. |
+| Remove the "track-only" population end to end. | Feature dropped; Gramcianinov tracking references remain as provenance. |
+| `data/metadata/sources.json` is the single provenance registry; Wind 100 m authorship corrected to Paredes Quispe. | One place for provenance; fixes a wrong attribution. |
+| Header variable selector (vorticity / Wind 10 m / Wind 100 m); basin filter by height (10 m / 100 m / Any = OR); `vor42` removed from the UI; About reorganised. | One choice drives colours, filter, markers and sidebar. |
+| Wind intensity classifies a cyclone by the **maximum** only; p99 stays per quadrant in the track panel. | p99 describes a wind field better but does not classify a cyclone. |
+| Execute the cleanup inventory (~880 MB removed) with explicit authorisation. | Record in [`docs/cleanup_inventory.md`](../cleanup_inventory.md). |
+
+## 2026-08-12 (recorded from history)
+
+| Decision | Rationale |
+|---|---|
+| Integrate Cyclone Phase Space (Hart 2003) diagnostics; `cps_class` is not interpolated, only interpolated rows are labelled by re-applying the published thresholds. | Preserve the upstream classification. |
+| Pin pandas `>=2.0,<3`. | pandas 3 breaks `groupby.apply` in the preprocessing. |
