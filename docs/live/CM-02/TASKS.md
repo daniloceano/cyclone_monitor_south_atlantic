@@ -14,12 +14,13 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Started | Notes |
 |---|---|---|
-| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stages 0–6 done. Stage 7: static export built and checked on the web machine through the tunnel ([PR #3](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/3)); then one Apache entry requested from IT. |
+| T5 — Staged migration on MASTER (stages 0–7, see DECISIONS) | 2026-12-13 | Stages 0–7 done. Next: IT adds one Apache `Alias /monitor/` to a publish folder (message drafted with Danilo, not in this repo); then publish and check the public address. |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T7, T8 — Reproducible builds (lockfile, lint skipped) and static export under `/monitor/` | 2026-12-14 | Merged after Danilo's approval ([PR #2](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/2), [PR #3](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/3)). Guide: [`docs/deployment-master.md`](../../deployment-master.md). |
 | T5.9 — Stage 7: static export on the web machine | 2026-12-14 | PR #3 branch built with `STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/monitor` on the server (out/ 583 MB, ~100 s with install), previewed under `/monitor/` by a loopback-only static server through the tunnel; Danilo: "apparently all fine" (item-by-item not confirmed). |
 | T5.8 — Stage 6: real site on the web machine | 2026-12-14 | Commit `fd2533a` cloned from GitHub, `npm install` + build (lint skipped), served by pm2 on loopback next to the test app. Danilo's overall check through the tunnel: fast and "behaves like Vercel" after an initial reload (first-minute problems attributed by him to his connection; not verified). Item-by-item comparison not done. Findings: no lockfile, parent-folder ESLint config breaks the build → [PR #2](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/2); Next 14.2.35 has open security advisories fixed only in newer majors. |
 | T5.7 — Stage 5b: first product Swell → Mac → web machine | 2026-12-14 | Synthetic JSON generated on Swell, copied by Claude Code with rsync through the Mac, shown on the map. **Verified:** a file *created* in `public/` after the build is served only after `pm2 restart` (no rebuild needed); replacing an existing file needs neither. Not yet tested: transfer time for the full ~580 MB, and serving data from a folder outside the app. |
@@ -37,8 +38,7 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Since | Notes |
 |---|---|---|
-| T8 — Static export under `/monitor/` + `docs/deployment-master.md` | 2026-12-14 | [PR #3](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/3); Vercel build unchanged; verified locally under `/monitor/`. |
-| T7 — Reproducible builds: commit `site/package-lock.json`, skip lint during builds | 2026-12-14 | [PR #2](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/2); waiting for Danilo's preview check and merge approval. |
+| T9 — MASTER and project logos in the top bar | 2026-12-14 | [PR #4](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/4), requested by Danilo. |
 
 ## Pending (not started)
 
