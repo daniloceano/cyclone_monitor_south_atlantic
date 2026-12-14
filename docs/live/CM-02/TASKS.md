@@ -14,7 +14,7 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Started | Notes |
 |---|---|---|
-| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stages 0–6 done (the real site runs on the web machine, loopback only). Next: how to open a public address — decision pending with Danilo. |
+| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stages 0–6 done. Stage 7: static export built and checked on the web machine through the tunnel ([PR #3](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/3)); then one Apache entry requested from IT. |
 
 ## Done
 
@@ -36,6 +36,7 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Since | Notes |
 |---|---|---|
+| T8 — Static export under `/monitor/` + `docs/deployment-master.md` | 2026-12-14 | [PR #3](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/3); Vercel build unchanged; verified locally under `/monitor/`. |
 | T7 — Reproducible builds: commit `site/package-lock.json`, skip lint during builds | 2026-12-14 | [PR #2](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/2); waiting for Danilo's preview check and merge approval. |
 
 ## Pending (not started)
