@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **Publish on MASTER as a static export served by Apache under `/monitor/` before opening any public address** (brings forward option B). | Next.js 14.2.x has open security advisories against its server; the web machine was compromised before; a static export removes the server and needs only one Apache `Alias` from IT, as for the lab's other static projects. Decided by Danilo after stage 6. |
 | **Data route Swell → MASTER web machine goes through Danilo's Mac for now** (Claude Code copies the publishable JSON on request); the web products live on the web machine, so the site does not depend on the Mac. Asking IT for a direct Swell → web-machine route is left for when automation is wanted. | No direct network path between the two machines (stage 5a); keeps IT out and the most protected machine closed; data updates are occasional. |
 | **MASTER: start with Next.js running on Node** (option A); move to a **static export** (option B) later. | Danilo's choice after the stage 0 inspection: start closer to what IT prepared; static export remains the target. |
 | **Login removal merged** (CM-02 T1, PR #1). | Danilo checked the Vercel preview and approved the merge. |
