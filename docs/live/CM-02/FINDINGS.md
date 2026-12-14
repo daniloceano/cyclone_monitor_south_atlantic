@@ -57,7 +57,19 @@ only in the CM-02 conversation, not here. Outcome relevant to the plan: IT must 
 web-server entry before anything we publish reaches a browser; architecture choice
 pending with Danilo.
 
-## F5 — Reported, not verified (Vercel)
+## F5 — Publication on MASTER (2026-12-14)
+
+- The static site works under `/monitor/` on the lab's domain, served by Apache from a
+  publish folder separate from the build folder (see `docs/deployment-master.md`).
+- The lab's Apache sends a site-wide `Content-Security-Policy`. Its `img-src` does not
+  list the OpenStreetMap tile host, so browsers block the basemap tiles (grey map).
+  Inline scripts and same-origin fetches are allowed, so the rest of the site works.
+  Options: IT adds the tile host to `img-src` for `/monitor/` only; or tiles are served
+  from MASTER itself (code change). The OSM usage-policy question (IDEAS I-02) stands.
+- The first rollback copy is empty (first publication); rollback works from the second
+  publication on.
+
+## F6 — Reported, not verified (Vercel)
 
 - Vercel production and preview behaviour (not checked from this session).
 - Anything about MASTER (server, URL, Swell access): see the questions in

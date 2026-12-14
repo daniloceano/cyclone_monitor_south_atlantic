@@ -2,7 +2,7 @@
   "format": "atlas-project/1",
   "initiative": "cyclone-monitor",
   "objective": "monitor-ciclones",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "items": [
     {
       "id": "cyclone-monitor/CM-01",
@@ -48,7 +48,7 @@
       "title": "CM-02 — Migração para o MASTER",
       "front": "Macroetapa 1 — Organizar e sair da Vercel",
       "mission": "CM-02",
-      "summary": "Tirar a hospedagem da Vercel e levar para o MASTER/IAG-USP (dados na Swell, código no GitHub), sem mudar a ciência. Entrega 1: retirar o login. Entrega 2: viabilidade do site estático e perguntas ao administrador do MASTER.",
+      "summary": "Site estático publicado em https://master.iag.usp.br/monitor/ (14/12/2026), servido pelo Apache do MASTER; Vercel continua como reserva. Pendências: fundo do mapa (ajuste de segurança do Apache pela TI), limpeza dos processos de teste e aceite item a item do responsável.",
       "state": "active",
       "since": "2026-12-13",
       "authorization": {
@@ -72,6 +72,13 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/1",
           "summary": "Login retirado (merge aprovado pelo Danilo)",
           "at": "2026-12-13"
+        },
+        {
+          "kind": "pr",
+          "ref": "#3",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/3",
+          "summary": "Export estático sob /monitor/ (merge aprovado pelo Danilo)",
+          "at": "2026-12-14"
         }
       ]
     }
