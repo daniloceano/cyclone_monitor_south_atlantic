@@ -7,7 +7,8 @@
  *     first clicked and kept in module-level Maps, so subsequent clicks on
  *     tracks from the same year are instant.
  *
- * All files are static assets in public/data/ served by Vercel's CDN.
+ * All files are static assets in public/data/, served by Vercel's CDN or, on
+ *   MASTER, by the web server (see docs/deployment-master.md).
  */
 
 import {
@@ -21,6 +22,12 @@ import {
   YearDetails,
 } from "@/types/cyclone";
 
+// Where the data files are served from. Empty base path on Vercel (`/data`);
+// on a server where the site lives under a sub-path (e.g. `/monitor`), the build
+// sets NEXT_PUBLIC_BASE_PATH so fetches go to `/monitor/data`. next/link adds
+// the base path to page links by itself, but fetch() does not.
+const DATA_BASE = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/data`;
+
 // Module-level caches (persist across React re-renders within a session)
 let summaryCache: SummaryData | null = null;
 const detailsCache = new Map<number, YearDetails>();
@@ -28,7 +35,7 @@ const detailsCache = new Map<number, YearDetails>();
 /** Load summary.json. Subsequent calls return the in-memory cache. */
 export async function loadSummary(): Promise<SummaryData> {
   if (summaryCache) return summaryCache;
-  const res = await fetch("/data/summary.json");
+  const res = await fetch(`${DATA_BASE}/summary.json`);
   if (!res.ok) throw new Error(`Failed to load summary.json (HTTP ${res.status})`);
   summaryCache = (await res.json()) as SummaryData;
   return summaryCache;
@@ -37,7 +44,7 @@ export async function loadSummary(): Promise<SummaryData> {
 /** Load details/{year}.json for a given year. Cached after first load. */
 export async function loadYearDetails(year: number): Promise<YearDetails> {
   if (detailsCache.has(year)) return detailsCache.get(year)!;
-  const res = await fetch(`/data/details/${year}.json`);
+  const res = await fetch(`${DATA_BASE}/details/${year}.json`);
   if (!res.ok)
     throw new Error(`Failed to load details/${year}.json (HTTP ${res.status})`);
   const data = (await res.json()) as YearDetails;
@@ -68,7 +75,7 @@ const windYearCache = new Map<number, WindYearData>();
 export async function loadWindMeta(): Promise<WindMeta | null> {
   if (windMetaCache) return windMetaCache;
   try {
-    const res = await fetch("/data/wind/meta.json");
+    const res = await fetch(`${DATA_BASE}/wind/meta.json`);
     if (!res.ok) return null;
     windMetaCache = (await res.json()) as WindMeta;
     return windMetaCache;
@@ -89,7 +96,7 @@ export async function loadWindMeta(): Promise<WindMeta | null> {
 export async function loadWindYear(year: number): Promise<WindYearData | null> {
   if (windYearCache.has(year)) return windYearCache.get(year)!;
   try {
-    const res = await fetch(`/data/wind/${year}.json`);
+    const res = await fetch(`${DATA_BASE}/wind/${year}.json`);
     if (!res.ok) return null;
     const data = (await res.json()) as WindYearData;
     windYearCache.set(year, data);
@@ -113,7 +120,7 @@ let sourcesCache: SourcesRegistry | null = null;
 export async function loadSources(): Promise<SourcesRegistry | null> {
   if (sourcesCache) return sourcesCache;
   try {
-    const res = await fetch("/data/sources.json");
+    const res = await fetch(`${DATA_BASE}/sources.json`);
     if (!res.ok) return null;
     sourcesCache = (await res.json()) as SourcesRegistry;
     return sourcesCache;
@@ -135,7 +142,7 @@ let basinIntersectionsCache: BasinIntersections | null = null;
 export async function loadBasins(): Promise<BasinCollection | null> {
   if (basinCollectionCache) return basinCollectionCache;
   try {
-    const res = await fetch("/data/basins.geojson");
+    const res = await fetch(`${DATA_BASE}/basins.geojson`);
     if (!res.ok) return null;
     basinCollectionCache = (await res.json()) as BasinCollection;
     return basinCollectionCache;
@@ -152,7 +159,7 @@ export async function loadBasins(): Promise<BasinCollection | null> {
 export async function loadBasinIntersections(): Promise<BasinIntersections | null> {
   if (basinIntersectionsCache) return basinIntersectionsCache;
   try {
-    const res = await fetch("/data/basin_intersections.json");
+    const res = await fetch(`${DATA_BASE}/basin_intersections.json`);
     if (!res.ok) return null;
     basinIntersectionsCache = (await res.json()) as BasinIntersections;
     return basinIntersectionsCache;
