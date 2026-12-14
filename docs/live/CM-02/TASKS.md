@@ -14,12 +14,13 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Started | Notes |
 |---|---|---|
-| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stages 0–4 and 5a done. Next: stage 5b, first transfer Swell → Mac → web machine (route decided 2026-12-14); Claude Code on the Mac now reaches both machines without passwords. |
+| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stages 0–5 done. Next: stage 6, the real frontend from GitHub on the web machine, reproduced without refactoring, compared with Vercel. |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T5.7 — Stage 5b: first product Swell → Mac → web machine | 2026-12-14 | Synthetic JSON generated on Swell, copied by Claude Code with rsync through the Mac, shown on the map. **Verified:** a file *created* in `public/` after the build is served only after `pm2 restart` (no rebuild needed); replacing an existing file needs neither. Not yet tested: transfer time for the full ~580 MB, and serving data from a folder outside the app. |
 | T5.6 — Stage 5a: how the web machine and Swell talk (read-only) | 2026-12-14 | No shared folder or automount on the web machine, and **no network path found in either direction** between it and Swell in short connection tests (IT reports stricter access rules for the web machine). IT's statement that MASTER reaches Swell directly is **not confirmed** from this machine. rsync exists on both sides; disk space on the web machine is ample. |
 | T5.5 — Stage 4: frontend reads a JSON | 2026-12-14 | Synthetic test track (marked as such) fetched at runtime from `public/` and drawn on the map. **Verified:** replacing the content of an existing JSON, with no build and no restart, shows the new data on reload. **Not tested yet:** files created after the build (Next.js docs say they may not be served), and data served from a folder outside the app. |
 | T5.4 — Stage 3: minimal Leaflet map | 2026-12-14 | Leaflet 1.9.4 + React-Leaflet 4.2.1 installed in the project folder only (same ranges as the real site), map loaded with `next/dynamic` and `ssr: false`, served by pm2 on loopback and checked by Danilo through the tunnel. `npm audit` warnings left untouched on purpose. |
