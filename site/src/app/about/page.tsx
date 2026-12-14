@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import InstitutionLogos from "@/components/InstitutionLogos";
 import { loadSources } from "@/lib/dataLoader";
 import type { SourceEntry, SourcesRegistry } from "@/types/cyclone";
 
@@ -49,6 +50,8 @@ export default function AboutPage() {
           </Link>
           <span className="text-blue-600 font-medium">About</span>
         </nav>
+
+        <InstitutionLogos />
       </header>
 
       {/* Main content */}

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 
+import InstitutionLogos from "@/components/InstitutionLogos";
+
 import type { DisplayVariable, DisplayVariableInfo } from "@/types/cyclone";
 
 interface HeaderProps {
@@ -94,6 +96,8 @@ export default function Header({
       >
         About
       </Link>
+
+      <InstitutionLogos />
     </header>
   );
 }
