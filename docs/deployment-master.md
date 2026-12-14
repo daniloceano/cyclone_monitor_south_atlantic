@@ -10,6 +10,10 @@ On MASTER the site is a **static export**: `next build` writes plain HTML, CSS, 
 to `site/out/`, and the lab's Apache web server serves that folder under a sub-path
 (`/monitor/`). No Node.js process is exposed to the internet.
 
+Apache does not point at the build folder (`site/out/`), which `next build` empties and
+rewrites. It points at a separate **publish folder** (`<PUBLISH_DIR>`), updated only after
+a build succeeded, so the live site never sees a half-written build.
+
 ```
 GitHub (code) ──build──▶ site/out/ ──Apache Alias /monitor/──▶ browser
 Swell (science) ──web products (JSON)──▶ data folder ──────────▶ browser (fetch)
@@ -37,16 +41,25 @@ One entry in the existing HTTPS virtual host, in the same style as the lab's oth
 projects:
 
 ```apache
-Alias /monitor/ <MONITOR_DIR>/site/out/
-<Directory <MONITOR_DIR>/site/out/>
+Alias /monitor/ <PUBLISH_DIR>/
+<Directory <PUBLISH_DIR>/>
     Options -Indexes
     AllowOverride None
     Require all granted
+    AddOutputFilterByType DEFLATE application/json
 </Directory>
 ```
 
-`mod_deflate` (already enabled) should compress `application/json`: the largest file,
-`summary.json`, is about 11 MB uncompressed.
+The `DEFLATE` line compresses the JSON data (the largest file, `summary.json`, is about
+11 MB uncompressed); `mod_deflate` is already enabled on the server.
+
+## Publish
+
+```bash
+# after a successful build
+rsync -a --delete <PUBLISH_DIR>/ <PUBLISH_DIR>.prev/   # keep the current version
+rsync -a --delete site/out/ <PUBLISH_DIR>/
+```
 
 ## Updating data
 
@@ -57,5 +70,4 @@ Alias /monitor/ <MONITOR_DIR>/site/out/
 
 ## Rollback
 
-Keep the previous `out/` (e.g. renamed `out.prev/`) before replacing it; to roll back, put
-it back. Vercel remains available as the fallback until cut-over is authorised.
+`rsync -a --delete <PUBLISH_DIR>.prev/ <PUBLISH_DIR>/` restores the previous version. Vercel remains available as the fallback until cut-over is authorised.
