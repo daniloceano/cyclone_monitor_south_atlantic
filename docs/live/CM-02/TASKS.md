@@ -14,7 +14,7 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Started | Notes |
 |---|---|---|
-| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stages 0–4 and 5a done. Stage 5b (first transfer Swell → web machine) waits for Danilo's choice of route. |
+| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stages 0–4 and 5a done. Next: stage 5b, first transfer Swell → Mac → web machine (route decided 2026-12-14); Claude Code on the Mac now reaches both machines without passwords. |
 
 ## Done
 

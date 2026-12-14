@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **Data route Swell → MASTER web machine goes through Danilo's Mac for now** (Claude Code copies the publishable JSON on request); the web products live on the web machine, so the site does not depend on the Mac. Asking IT for a direct Swell → web-machine route is left for when automation is wanted. | No direct network path between the two machines (stage 5a); keeps IT out and the most protected machine closed; data updates are occasional. |
 | **MASTER: start with Next.js running on Node** (option A); move to a **static export** (option B) later. | Danilo's choice after the stage 0 inspection: start closer to what IT prepared; static export remains the target. |
 | **Login removal merged** (CM-02 T1, PR #1). | Danilo checked the Vercel preview and approved the merge. |
 | **Keep contact with MASTER IT to a minimum.** Learn the environment by non-destructive inspection first; ask IT only what inspection cannot settle. | IT has many tasks and this one is not their priority. |
