@@ -20,6 +20,7 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Date | Result |
 |---|---|---|
+| T9 — MASTER and project logos in the top bar | 2026-12-14 | Merged ([PR #4](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/4)) after Danilo saw them on the MASTER address. |
 | T5.10 — Stage 8: first publication on MASTER | 2026-12-14 | PR #4 branch (`f0524f1`, with logos) built as a static export and copied to the publish folder served by Apache under `/monitor/`. From outside: pages, logos and data return 200; JSON is gzip-compressed. Danilo: logos, tracks, legend and filters OK. **Map background grey:** the server's `Content-Security-Policy` `img-src` does not allow the OSM tile host (diagnosed by Claude Code; Vercel has no such header). |
 | T7, T8 — Reproducible builds (lockfile, lint skipped) and static export under `/monitor/` | 2026-12-14 | Merged after Danilo's approval ([PR #2](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/2), [PR #3](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/3)). Guide: [`docs/deployment-master.md`](../../deployment-master.md). |
 | T5.9 — Stage 7: static export on the web machine | 2026-12-14 | PR #3 branch built with `STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/monitor` on the server (out/ 583 MB, ~100 s with install), previewed under `/monitor/` by a loopback-only static server through the tunnel; Danilo: "apparently all fine" (item-by-item not confirmed). |
@@ -34,12 +35,6 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 | T1 — Remove the site login | 2026-12-13 | Merged into `main` ([PR #1](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/1)) after Danilo checked the Vercel preview. Pending: removing the unused `SITE_PASSWORD` from the Vercel dashboard (administrative, needs Danilo's ok). |
 | T2 — Static-export feasibility audit | 2026-12-13 | Feasible once the login is gone: export build passes and works on a plain file server. Details and caveats (`/about`, subfolder, 583 MB of data) in [FINDINGS.md](FINDINGS.md) F1. |
 | T3 — External dependencies inventory | 2026-12-13 | Runtime: only OSM map tiles; cdnjs marker icons possible; Google Fonts at build only. [FINDINGS.md](FINDINGS.md) F2. |
-
-## In review
-
-| Task | Since | Notes |
-|---|---|---|
-| T9 — MASTER and project logos in the top bar | 2026-12-14 | [PR #4](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/4), requested by Danilo. |
 
 ## Pending (not started)
 
