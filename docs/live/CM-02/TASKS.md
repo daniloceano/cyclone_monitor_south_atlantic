@@ -14,12 +14,13 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Started | Notes |
 |---|---|---|
-| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stages 0–3 done. Next: stage 4 (minimal JSON fetched by the frontend). |
+| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stages 0–4 done. Next: stage 5 (how MASTER and Swell talk; read-only discovery first). |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T5.5 — Stage 4: frontend reads a JSON | 2026-12-14 | Synthetic test track (marked as such) fetched at runtime from `public/` and drawn on the map. **Verified:** replacing the content of an existing JSON, with no build and no restart, shows the new data on reload. **Not tested yet:** files created after the build (Next.js docs say they may not be served), and data served from a folder outside the app. |
 | T5.4 — Stage 3: minimal Leaflet map | 2026-12-14 | Leaflet 1.9.4 + React-Leaflet 4.2.1 installed in the project folder only (same ranges as the real site), map loaded with `next/dynamic` and `ssr: false`, served by pm2 on loopback and checked by Danilo through the tunnel. `npm audit` warnings left untouched on purpose. |
 | T5.3 — Stage 2: minimal Next.js lifecycle | 2026-12-13 | Executed by Claude Code on the Mac (mandate given in the conversation). Change → local commit on the server → build → `pm2 restart` → visible in the browser through the SSH tunnel. The app runs under pm2, loopback only; `pm2 startup`/`save` deliberately not run (restart on reboot is a later decision). |
 | T5.2 — Agent access without passwords | 2026-12-13 | Danilo added an SSH key to his own account and a shared bastion connection on his Mac; Claude Code reuses it and never handles passwords or one-time codes. |
