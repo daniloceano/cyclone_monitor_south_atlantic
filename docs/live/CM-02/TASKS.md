@@ -35,6 +35,7 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Noted | Notes |
 |---|---|---|
+| T7 — Commit a lockfile for `site/` (`package-lock.json` is git-ignored today, so every install takes the newest versions within the `package.json` ranges) | 2026-12-14 | Found in stage 6 (`npm ci` refused to run). Small PR; until then MASTER uses `npm install` and records the versions installed. |
 | T6 — Move the code to the MASTER GitLab and document it at least to the lab's existing standard (keep ours where it is more detailed) | 2026-12-14 (Danilo) | To scope once the lab's GitLab structure is known. Changes the rule "GitHub `main` is the only project memory": needs Danilo's decision on where state and docs live afterwards. |
 
 ## Paused
