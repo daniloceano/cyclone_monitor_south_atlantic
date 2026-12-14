@@ -14,12 +14,13 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Started | Notes |
 |---|---|---|
-| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stages 0–4 done. Next: stage 5 (how MASTER and Swell talk; read-only discovery first). |
+| T5 — Staged migration on MASTER (stages 0–6, see DECISIONS) | 2026-12-13 | Stages 0–4 and 5a done. Stage 5b (first transfer Swell → web machine) waits for Danilo's choice of route. |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T5.6 — Stage 5a: how the web machine and Swell talk (read-only) | 2026-12-14 | No shared folder or automount on the web machine, and **no network path found in either direction** between it and Swell in short connection tests (IT reports stricter access rules for the web machine). IT's statement that MASTER reaches Swell directly is **not confirmed** from this machine. rsync exists on both sides; disk space on the web machine is ample. |
 | T5.5 — Stage 4: frontend reads a JSON | 2026-12-14 | Synthetic test track (marked as such) fetched at runtime from `public/` and drawn on the map. **Verified:** replacing the content of an existing JSON, with no build and no restart, shows the new data on reload. **Not tested yet:** files created after the build (Next.js docs say they may not be served), and data served from a folder outside the app. |
 | T5.4 — Stage 3: minimal Leaflet map | 2026-12-14 | Leaflet 1.9.4 + React-Leaflet 4.2.1 installed in the project folder only (same ranges as the real site), map loaded with `next/dynamic` and `ssr: false`, served by pm2 on loopback and checked by Danilo through the tunnel. `npm audit` warnings left untouched on purpose. |
 | T5.3 — Stage 2: minimal Next.js lifecycle | 2026-12-13 | Executed by Claude Code on the Mac (mandate given in the conversation). Change → local commit on the server → build → `pm2 restart` → visible in the browser through the SSH tunnel. The app runs under pm2, loopback only; `pm2 startup`/`save` deliberately not run (restart on reboot is a later decision). |
