@@ -212,7 +212,7 @@ export default function IntensityFilter({
         <div className="flex gap-0.5 bg-gray-100 border border-gray-200 rounded-md p-0.5">
           <button
             onClick={() => setMode("range")}
-            className={`px-2 py-0.5 text-[10px] font-semibold rounded transition ${
+            className={`px-2 py-0.5 text-[12px] font-semibold rounded transition ${
               value.mode === "range"
                 ? "bg-blue-600 text-white"
                 : "text-gray-600 hover:bg-gray-200"
@@ -222,7 +222,7 @@ export default function IntensityFilter({
           </button>
           <button
             onClick={() => setMode("cutoff")}
-            className={`px-2 py-0.5 text-[10px] font-semibold rounded transition ${
+            className={`px-2 py-0.5 text-[12px] font-semibold rounded transition ${
               value.mode === "cutoff"
                 ? "bg-blue-600 text-white"
                 : "text-gray-600 hover:bg-gray-200"
@@ -234,7 +234,7 @@ export default function IntensityFilter({
         {isActive && (
           <button
             onClick={reset}
-            className="text-[10px] text-blue-600 hover:text-blue-700 transition"
+            className="text-[12px] text-blue-600 hover:text-blue-700 transition"
           >
             Reset
           </button>
@@ -316,7 +316,7 @@ export default function IntensityFilter({
       {/* ── Numeric entry ───────────────────────────────────────────────── */}
       <div className="flex items-center gap-1.5">
         <div className="flex-1">
-          <label className="block text-[9px] text-gray-400 mb-0.5">
+          <label className="block text-[11px] text-gray-400 mb-0.5">
             {value.mode === "cutoff" ? "Minimum" : "From"}
           </label>
           <input
@@ -325,20 +325,20 @@ export default function IntensityFilter({
             value={value.min ?? ""}
             placeholder={lo.toFixed(2)}
             onChange={(e) => onTypedMin(e.target.value)}
-            className="w-full px-1.5 py-1 text-[11px] border border-gray-300 rounded
+            className="w-full px-1.5 py-1 text-[13px] border border-gray-300 rounded
                        focus:outline-none focus:ring-1 focus:ring-blue-400"
           />
         </div>
         {value.mode === "range" && (
           <div className="flex-1">
-            <label className="block text-[9px] text-gray-400 mb-0.5">To</label>
+            <label className="block text-[11px] text-gray-400 mb-0.5">To</label>
             <input
               type="number"
               step="0.1"
               value={value.max ?? ""}
               placeholder={hi.toFixed(2)}
               onChange={(e) => onTypedMax(e.target.value)}
-              className="w-full px-1.5 py-1 text-[11px] border border-gray-300 rounded
+              className="w-full px-1.5 py-1 text-[13px] border border-gray-300 rounded
                          focus:outline-none focus:ring-1 focus:ring-blue-400"
             />
           </div>
@@ -353,7 +353,7 @@ export default function IntensityFilter({
             onClick={() =>
               onChange({ mode: "cutoff", min: pdf.quantiles[q], max: null })
             }
-            className="px-1.5 py-0.5 text-[9px] rounded border border-gray-200
+            className="px-1.5 py-0.5 text-[11px] rounded border border-gray-200
                        text-gray-600 hover:bg-blue-50 hover:border-blue-300 transition"
             title={`Keep cyclones above the ${q} threshold (${pdf.quantiles[q]?.toFixed(
               info.decimals
@@ -364,7 +364,7 @@ export default function IntensityFilter({
         ))}
       </div>
 
-      <p className="text-[9px] text-gray-400 leading-tight">
+      <p className="text-[11px] text-gray-400 leading-tight">
         Peak {info.label.toLowerCase()} ({info.unit}) per cyclone,{" "}
         {pdf.n.toLocaleString()} tracks.{" "}
         <span className="text-gray-500 font-medium">

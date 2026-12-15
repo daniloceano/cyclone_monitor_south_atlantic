@@ -29,7 +29,6 @@ import { quantileRank } from "@/lib/colors";
 import {
   GRID_KEYS,
   QUADRANT_DISPLAY,
-  QUADRANT_KEYS,
   globalQuadrant,
   quadrantDistance,
 } from "@/lib/windQuadrants";
@@ -144,7 +143,7 @@ export default function TrackDetailPanel({
             />
           )}
           {track.warm_seclusion && (
-            <p className="text-[10px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-1 leading-tight">
+            <p className="text-[12px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-1 leading-tight">
               A persistent hybrid run in this cyclone was rejected as a
               Shapiro–Keyser warm seclusion rather than counted as subtropical.
             </p>
@@ -290,7 +289,7 @@ export default function TrackDetailPanel({
                     onTimestepSelect={onTimestepSelect}
                   />
                 </div>
-                <p className="text-[10px] text-fuchsia-700 leading-tight">
+                <p className="text-[12px] text-fuchsia-700 leading-tight">
                   {cpsCount} timesteps with phase-space parameters
                   {cpsOriginalCount > 0 && (
                     <>
@@ -505,7 +504,7 @@ function TimestepNavigator({ timesteps, selectedTimestep, onSelect, lecCount }: 
                 {PHASE_LABELS[selectedTimestep.phase]}
               </span>
               <span className="text-gray-500 flex-shrink-0">·</span>
-              <span className="text-gray-600 font-mono text-[11px] flex-shrink-0">
+              <span className="text-gray-600 font-mono text-[13px] flex-shrink-0">
                 {selectedTimestep.date.replace("T", " ").slice(0, 16)} UTC
               </span>
             </div>
@@ -527,7 +526,7 @@ function TimestepNavigator({ timesteps, selectedTimestep, onSelect, lecCount }: 
           </div>
         </div>
       ) : (
-        <p className="text-[11px] text-gray-400 italic text-center">
+        <p className="text-[13px] text-gray-400 italic text-center">
           Drag the slider or press › to select a timestep
         </p>
       )}
@@ -609,7 +608,7 @@ function WindSection({
         <div className="flex gap-0.5 bg-white border border-emerald-200 rounded-md p-0.5">
           <button
             onClick={() => onMetricChange("max")}
-            className={`px-2 py-0.5 text-[10px] font-semibold rounded transition ${
+            className={`px-2 py-0.5 text-[12px] font-semibold rounded transition ${
               metric === "max"
                 ? "bg-emerald-600 text-white"
                 : "text-emerald-700 hover:bg-emerald-50"
@@ -619,7 +618,7 @@ function WindSection({
           </button>
           <button
             onClick={() => onMetricChange("p99")}
-            className={`px-2 py-0.5 text-[10px] font-semibold rounded transition ${
+            className={`px-2 py-0.5 text-[12px] font-semibold rounded transition ${
               metric === "p99"
                 ? "bg-emerald-600 text-white"
                 : "text-emerald-700 hover:bg-emerald-50"
@@ -632,7 +631,7 @@ function WindSection({
 
       <div className="px-3 py-2 space-y-2">
         {/* Metric description */}
-        <p className="text-[10px] text-emerald-700 leading-tight">
+        <p className="text-[12px] text-emerald-700 leading-tight">
           {metric === "max"
             ? `Absolute maximum ${levelLabel.toLowerCase()} speed per quadrant (ERA5, Lagrangian).`
             : `99th-percentile ${levelLabel.toLowerCase()} speed per quadrant (ERA5, Lagrangian).`}
@@ -664,9 +663,9 @@ function WindSection({
                   return (
                     <div key={qd} className="bg-white border border-gray-200 rounded-md px-2 py-1.5 opacity-50">
                       <div className="flex items-center gap-1 mb-0.5">
-                        <span className="text-[10px] font-bold text-gray-500">{geoLabel}</span>
+                        <span className="text-[12px] font-bold text-gray-500">{geoLabel}</span>
                       </div>
-                      <span className="text-[10px] text-gray-400">—</span>
+                      <span className="text-[12px] text-gray-400">—</span>
                     </div>
                   );
                 }
@@ -687,19 +686,19 @@ function WindSection({
                         className="w-2.5 h-2.5 rounded-full flex-shrink-0"
                         style={{ background: color, border: "1px solid #e5e7eb" }}
                       />
-                      <span className="text-[10px] font-bold text-gray-700">{geoLabel}</span>
+                      <span className="text-[12px] font-bold text-gray-700">{geoLabel}</span>
                       {isGlobal && (
-                        <span className="text-[9px] text-emerald-600 font-semibold">★</span>
+                        <span className="text-[11px] text-emerald-600 font-semibold">★</span>
                       )}
                     </div>
-                    <div className="text-[11px] font-semibold text-gray-900">
-                      {qVal.toFixed(2)} <span className="text-[9px] font-normal text-gray-500">m s⁻¹</span>
+                    <div className="text-[13px] font-semibold text-gray-900">
+                      {qVal.toFixed(2)} <span className="text-[11px] font-normal text-gray-500">m s⁻¹</span>
                     </div>
                     {qDist != null && (
-                      <div className="text-[9px] text-gray-500">dist: {qDist.toFixed(2)}°</div>
+                      <div className="text-[11px] text-gray-500">dist: {qDist.toFixed(2)}°</div>
                     )}
                     {dLon != null && dLat != null && (
-                      <div className="text-[9px] text-gray-400 leading-tight">
+                      <div className="text-[11px] text-gray-400 leading-tight">
                         Δ{dLon.toFixed(2)}°, Δ{dLat.toFixed(2)}°
                       </div>
                     )}
@@ -710,7 +709,7 @@ function WindSection({
 
             {/* Global quad note */}
             {gq && (
-              <p className="text-[10px] text-gray-500 leading-tight">
+              <p className="text-[12px] text-gray-500 leading-tight">
                 ★ Largest value in{" "}
                 <span className="font-semibold text-emerald-700">
                   {QUADRANT_DISPLAY[gq] ?? gq}
@@ -747,13 +746,13 @@ function MiniColorScale({ globalMax }: { globalMax: number }) {
         {Array.from({ length: steps }, (_, i) => {
           const v = (i / (steps - 1)) * globalMax;
           return (
-            <span key={i} className="text-[9px] text-gray-400 leading-none">
+            <span key={i} className="text-[11px] text-gray-400 leading-none">
               {v.toFixed(0)}
             </span>
           );
         })}
       </div>
-      <p className="text-[9px] text-gray-400 text-right mt-0.5">m s⁻¹</p>
+      <p className="text-[11px] text-gray-400 text-right mt-0.5">m s⁻¹</p>
     </div>
   );
 }

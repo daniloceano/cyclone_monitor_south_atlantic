@@ -16,7 +16,7 @@ usable without them; pass --wind to run them.
 The products
 ------------
     data/processed/tracks_south_atlantic_consolidated.csv
-        Flat, one row per timestep. Feeds scripts/preprocess_data.py.
+        Flat, one row per timestep. Feeds scripts/build_site_data.py.
 
     data/processed/tracks_by_id/{Y}/{M}/{id}.parquet
         THE consolidated analysis product: one file per cyclone, one row per
@@ -30,7 +30,7 @@ The products
         Per-cyclone taxonomies (currently CPS): category -> track_ids.
 
 The site's own artefacts are generated separately, from these:
-    python scripts/preprocess_data.py
+    python scripts/build_site_data.py
     python scripts/generate_wind_json.py
     python scripts/compute_basin_intersections.py
 
@@ -66,7 +66,7 @@ PIPELINE_STEPS = [
     },
     {
         "name": "Preprocess data",
-        "script": "preprocess_data.py",
+        "script": "build_consolidated_tracks.py",
         "description": "Standardize columns, validate, generate consolidated CSV",
         "skip_flag": None,
     },
@@ -213,7 +213,7 @@ def main() -> int:
         print()
         print("Next steps:")
         print("  1. Generate web app JSON:")
-        print("     python scripts/preprocess_data.py")
+        print("     python scripts/build_site_data.py")
         print()
         print("  2. Merge the wind levels (if not already done):")
         print("     python scripts/data/run_pipeline.py --skip-download --wind")

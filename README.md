@@ -68,7 +68,7 @@ data/raw/                                    gitignored, stays on swell
   wind10/{YYYY}_wind10/*.csv                 per-quadrant extrema (1-hourly)
   wind100/{YYYY}_wind100/*.csv               idem
         │
-        ▼  scripts/data/preprocess_data.py + merge_wind.py
+        ▼  scripts/data/build_consolidated_tracks.py + merge_wind.py
 data/processed/                              gitignored, stays on swell
   tracks_south_atlantic_consolidated.csv     flat, 41 cols, one row per timestep
   tracks_by_id/{Y}/{M}/{id}.parquet          ◄── THE consolidated product
@@ -76,8 +76,8 @@ data/processed/                              gitignored, stays on swell
   cyclones.parquet                           one row per cyclone (static attributes)
   cyclone_categories.json                    taxonomies → track_ids   (committed)
         │
-        ▼  scripts/preprocess_data.py, generate_wind_json.py, compute_basin_intersections.py
-site/public/data/                            committed, served by Vercel
+        ▼  scripts/build_site_data.py, generate_wind_json.py, compute_basin_intersections.py
+site/public/data/                            committed, published with the site
   summary.json          11 MB   per-cyclone metadata + per-variable distributions
   details/{year}.json  279 MB   per-timestep tracks, LEC, CPS
   wind/{year}.json     291 MB   per-quadrant wind, BOTH heights in one file
@@ -106,17 +106,22 @@ explicitly refuses to assert.
 python scripts/data/run_pipeline.py --wind
 
 # 2. Generate the site artefacts
-python scripts/preprocess_data.py             # summary.json, details/, sources.json
+python scripts/build_site_data.py             # summary.json, details/, sources.json
 python scripts/generate_wind_json.py          # wind/{year}.json + meta.json
 python scripts/compute_basin_intersections.py # basin_intersections.json
 
 # 3. Run the site
-cd site && npm install && cp .env.example .env.local && npm run dev
+cd site && npm ci && npm run dev
+
+# 4. Check the site (lint, static build under /monitor, smoke test)
+npm run lint
+STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/monitor npm run build
+BASE_PATH=/monitor npm run test:smoke
 ```
 
 **Environment:** pandas must be `>= 2.0, < 3` — pandas 3 changed how `groupby.apply` passes
 grouping columns and breaks the preprocessing. On swell, use the `paper_energy_patterns`
-conda env. Node 18+ for the site.
+conda env. Node 20+ for the site (Next.js 15).
 
 ---
 
@@ -125,13 +130,13 @@ conda env. Node 18+ for the site.
 | Script | Reads | Writes |
 |---|---|---|
 | `scripts/data/download_source_data.py` | Zenodo | `data/raw/tracks_SAt_source.csv` |
-| `scripts/data/preprocess_data.py` | raw tracks + CPS params | consolidated CSV |
+| `scripts/data/build_consolidated_tracks.py` | raw tracks + CPS params | consolidated CSV |
 | `scripts/data/wind_levels.py` | — | *registry: the one place a wind level is defined* |
 | `scripts/data/download_wind.py` | Zenodo | `data/raw/wind{10,100}/` |
 | `scripts/data/load_wind.py` | — | *loader module, parameterised by level* |
 | `scripts/data/merge_wind.py` | consolidated CSV + wind + CPS class | `tracks_by_id/`, `cyclones.parquet` |
 | `scripts/data/build_cyclone_categories.py` | `cyclones.parquet` | `cyclone_categories.json` |
-| `scripts/preprocess_data.py` | consolidated CSV + `cyclones.parquet` | `summary.json`, `details/`, `sources.json` |
+| `scripts/build_site_data.py` | consolidated CSV + `cyclones.parquet` | `summary.json`, `details/`, `sources.json` |
 | `scripts/generate_wind_json.py` | `tracks_by_id/` | `wind/{year}.json` |
 | `scripts/process_sedimentary_basins.py` | shapefiles | `basins.geojson` |
 | `scripts/compute_basin_intersections.py` | basins + wind + details | `basin_intersections.json` |
@@ -164,11 +169,12 @@ script, loader or merger.
 
 | Layer | Technology |
 |---|---|
-| Framework | Next.js 14 (App Router), TypeScript |
-| Map | Leaflet 1.9 + React-Leaflet 4 |
+| Framework | Next.js 15 (App Router, static export), React 19, TypeScript |
+| Map | Leaflet 1.9 + React-Leaflet 5; OpenStreetMap tiles; marker images self-hosted |
 | Charts | Recharts 3 |
 | Styling | Tailwind CSS 3 |
-| Deployment | Vercel (root directory: `site/`) |
+| Deployment | Static export served by Apache on MASTER/IAG-USP at https://master.iag.usp.br/monitor/ ([docs/deployment-master.md](docs/deployment-master.md)). Vercel was the host until December 2026 and is being switched off in front CM-03. |
+| Checks | ESLint (`npm run lint`), smoke test of the static export (`npm run test:smoke`), both in CI |
 | Access | Public, no login (removed 2026-12-13; see `docs/live/DECISIONS.md`) |
 
 ---
@@ -182,7 +188,7 @@ Large scientific products stay on swell and out of git:
 | Code, docs, provenance registry | yes |
 | `cyclone_categories.json` (~150 KB) | yes |
 | `data/raw/**`, `data/processed/*.csv`, `**/*.parquet` | **no** — regeneratable, large |
-| `site/public/data/**` (~583 MB) | yes — Vercel serves them as static assets |
+| `site/public/data/**` (~583 MB) | yes — published as static files with the site |
 
 ---
 
@@ -199,7 +205,9 @@ Large scientific products stay on swell and out of git:
 | [docs/wind-integration.md](docs/wind-integration.md) | The wind pipeline in detail |
 | [docs/architecture.md](docs/architecture.md) | Component tree, state, performance rationale |
 | [docs/basin-filter.md](docs/basin-filter.md) | Sedimentary-basin filter |
-| [docs/deployment.md](docs/deployment.md) | Vercel deploy steps |
+| [docs/deployment-master.md](docs/deployment-master.md) | Build and publish on MASTER |
+| [docs/deployment.md](docs/deployment.md) | Former Vercel hosting (being switched off) |
+| [scripts/README.md](scripts/README.md) | What each pipeline script does, in order |
 | Site `/about` | Sources, coverage, methodology, references |
 
 ---
@@ -207,8 +215,8 @@ Large scientific products stay on swell and out of git:
 ## Known limitations
 
 - `summary.json` (11 MB, ~2.5 MB gzipped) is fetched on every first page visit.
-- Static files under `site/public/data/` are publicly reachable by direct URL regardless of
-  the password cookie — a constraint of Vercel static hosting.
+- Every file under `site/public/data/` is public by direct URL. That is fine for the
+  current data (all public); a future protected section must not be served this way.
 - The Cyclone Phase Space dataset has no DOI yet; it is copied into `data/raw/` by hand and
   is not reproducible from a public download.
 - Subtropical counts are threshold-sensitive by a factor of 6–8 across the threshold sets

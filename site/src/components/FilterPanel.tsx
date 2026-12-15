@@ -264,7 +264,7 @@ export default function FilterPanel({
           maxHeightClass="max-h-72"
         >
           <div className="space-y-2">
-            <p className="text-[10px] text-gray-400 leading-tight">
+            <p className="text-[12px] text-gray-400 leading-tight">
               Thermal structure from the Cyclone Phase Space. A class is only
               assigned when it persists ≥ 36 h.
             </p>
@@ -289,7 +289,7 @@ export default function FilterPanel({
                       />
                       {group}
                     </span>
-                    <span className={`text-[10px] ${on ? "text-white/70" : "text-gray-400"}`}>
+                    <span className={`text-[12px] ${on ? "text-white/70" : "text-gray-400"}`}>
                       {count}
                     </span>
                   </button>
@@ -300,7 +300,7 @@ export default function FilterPanel({
             {/* Exact phase_class codes */}
             {summaryData.cps_classes && summaryData.cps_classes.length > 0 && (
               <details className="mt-1">
-                <summary className="text-[10px] text-gray-500 cursor-pointer hover:text-gray-700">
+                <summary className="text-[12px] text-gray-500 cursor-pointer hover:text-gray-700">
                   Exact class codes
                 </summary>
                 <div className="flex flex-wrap gap-1 mt-1.5">
@@ -311,7 +311,7 @@ export default function FilterPanel({
                         key={code}
                         onClick={() => toggleCpsClass(code)}
                         title={`${label} — ${count} cyclones`}
-                        className={`text-[10px] px-1.5 py-0.5 rounded transition ${
+                        className={`text-[12px] px-1.5 py-0.5 rounded transition ${
                           on
                             ? "bg-blue-600 text-white"
                             : "bg-gray-100 text-gray-600 hover:bg-gray-200"
@@ -336,12 +336,12 @@ export default function FilterPanel({
                   }
                   className="mt-0.5"
                 />
-                <span className="text-[11px] text-gray-600 leading-tight">
+                <span className="text-[13px] text-gray-600 leading-tight">
                   Warm seclusion only{" "}
                   <span className="text-gray-400">
                     ({summaryData.warm_seclusion_count})
                   </span>
-                  <span className="block text-[9px] text-gray-400">
+                  <span className="block text-[11px] text-gray-400">
                     Systems with a persistent run rejected as a Shapiro–Keyser
                     warm seclusion rather than a genuine hybrid core.
                   </span>
@@ -369,7 +369,7 @@ export default function FilterPanel({
                 <button
                   key={mode}
                   onClick={() => setBasinMode(mode)}
-                  className={`text-[10px] px-1.5 py-0.5 rounded transition ${
+                  className={`text-[12px] px-1.5 py-0.5 rounded transition ${
                     basinFilter.mode === mode
                       ? "bg-teal-600 text-white"
                       : "bg-gray-100 text-gray-600 hover:bg-gray-200"
@@ -406,7 +406,7 @@ export default function FilterPanel({
                     key={h}
                     disabled={disabled}
                     onClick={() => setBasinWindHeight(h)}
-                    className={`text-[10px] px-1.5 py-0.5 rounded transition ${
+                    className={`text-[12px] px-1.5 py-0.5 rounded transition ${
                       disabled
                         ? "bg-gray-50 text-gray-300 cursor-not-allowed"
                         : basinFilter.windHeight === h
@@ -429,7 +429,7 @@ export default function FilterPanel({
             {hasBasinFilter && (
               <button
                 onClick={clearBasinFilter}
-                className="text-[10px] text-teal-600 hover:text-teal-700 mb-1"
+                className="text-[12px] text-teal-600 hover:text-teal-700 mb-1"
               >
                 Clear basin filter
               </button>
@@ -461,7 +461,7 @@ export default function FilterPanel({
                       }`}
                     >
                       <span className="truncate mr-2">{basin.properties.display_name}</span>
-                      <span className={`text-[10px] ${isSelected ? "text-teal-200" : "text-gray-400"}`}>
+                      <span className={`text-[12px] ${isSelected ? "text-teal-200" : "text-gray-400"}`}>
                         {trackCount}
                       </span>
                     </button>
@@ -470,7 +470,7 @@ export default function FilterPanel({
             </div>
 
             {/* Info text */}
-            <p className="text-[10px] text-gray-400 mt-1">
+            <p className="text-[12px] text-gray-400 mt-1">
               {basinFilter.mode === "center" &&
                 "Tracks whose cyclone centre passes through the basin"}
               {basinFilter.mode === "wind_max" &&

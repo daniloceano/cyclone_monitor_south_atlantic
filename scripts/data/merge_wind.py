@@ -197,7 +197,7 @@ def load_main_data() -> pd.DataFrame:
     if SOURCE_CSV.exists():
         print(f"\n  Consolidated CSV not found. Running preprocessing from {SOURCE_CSV.name} ...")
         result = subprocess.run(
-            [sys.executable, str(SCRIPTS_DATA / "preprocess_data.py")], cwd=PROJECT_ROOT
+            [sys.executable, str(SCRIPTS_DATA / "build_consolidated_tracks.py")], cwd=PROJECT_ROOT
         )
         if result.returncode != 0:
             print("  x Preprocessing failed. Cannot continue.")

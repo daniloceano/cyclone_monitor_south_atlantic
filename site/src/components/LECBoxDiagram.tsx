@@ -418,14 +418,14 @@ function ExternalTerm({
           <span style={{ color }} className="text-sm font-bold">{arrow}</span>
         )}
         <span 
-          className="text-[10px] font-semibold"
+          className="text-[12px] font-semibold"
           style={{ color: isPlaceholder ? "#d1d5db" : color }}
         >
           {label}
         </span>
       </div>
       <span 
-        className="text-[10px]"
+        className="text-[12px]"
         style={{ color: isPlaceholder ? "#d1d5db" : color }}
       >
         {isPlaceholder ? "(n/a)" : fmt(value)}
@@ -471,9 +471,9 @@ function ConversionArrow({
   
   return (
     <div className="flex flex-col items-center">
-      <span className="text-[10px] font-semibold" style={{ color }}>{label}</span>
+      <span className="text-[12px] font-semibold" style={{ color }}>{label}</span>
       <span className="text-base font-bold" style={{ color }}>{getArrow()}</span>
-      <span className="text-[10px]" style={{ color }}>{fmt(Math.abs(value))}</span>
+      <span className="text-[12px]" style={{ color }}>{fmt(Math.abs(value))}</span>
     </div>
   );
 }
@@ -504,11 +504,11 @@ function TendencyBox({
       className="w-16 h-16 rounded-lg flex flex-col items-center justify-center border-2"
       style={{ borderColor: color, backgroundColor: `${color}15` }}
     >
-      <span className="text-[9px] text-gray-500 leading-tight">{subtext}</span>
+      <span className="text-[11px] text-gray-500 leading-tight">{subtext}</span>
       <span className="font-bold text-sm leading-tight" style={{ color }}>
         {label}
       </span>
-      <span className="text-[10px] font-medium leading-tight">{fmt(value)}</span>
+      <span className="text-[12px] font-medium leading-tight">{fmt(value)}</span>
     </div>
   );
 }

@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "South Atlantic Cyclone Monitor",
   description:
-    "Interactive visualization of extratropical cyclone tracks in the Southwestern Atlantic Ocean (1979–2020).",
+    "Interactive visualization of extratropical cyclone tracks in the Southwestern Atlantic Ocean (1 January 1979 to 7 January 2021).",
 };
 
 export default function RootLayout({

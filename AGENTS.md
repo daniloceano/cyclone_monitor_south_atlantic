@@ -121,6 +121,9 @@ Science is never changed to make deployment easier. Scientific decisions are Dan
 
 ## 8. Hosting and infrastructure
 
-- Vercel remains active as the fallback until MASTER is accepted.
+- The site is hosted on MASTER/IAG-USP (static export, accepted by Danilo on
+  2026-12-15; [`docs/deployment-master.md`](docs/deployment-master.md)). Vercel is
+  being switched off in front CM-03 (pause or disconnect authorised; deleting the
+  Vercel project is not).
 - **No DNS change, cutover, Vercel project deletion or administrative change without
   Danilo's explicit authorisation.**
