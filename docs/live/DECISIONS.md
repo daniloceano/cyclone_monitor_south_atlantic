@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **CM-04 region filter:** options SE-BR, LA-PLATA, ARG, plus "South Atlantic (ocean)" (track crosses the South Atlantic) and "South America (continent)" (genesis over the continent); the other four hotspot boxes of the old code are not shown. | Danilo, message in the CM-04 thread. The child reads the two criteria as non-exclusive (a cyclone can match both); recorded and told to Danilo. |
 | **CM-04 source:** the catalogue is built from the **updated** Gramcianinov track database that Carolina Gramcianinov sends Danilo (expected 2026-12-16), not from Mendeley V4; she will publish it on Zenodo later and its DOI is added to the provenance registry then. | Mandate 01 showed the old monitor catalogue came from a newer version than V4 (2020 cyclones, different numbering). Danilo, message in the CM-04 thread. |
 | **Catalogue repository licence:** code MIT, data CC BY 4.0. | Standard for citable scientific packages; the data inherit the licence of the Gramcianinov database (CC BY 4.0). Chosen by Danilo on a decision card (CM-04). |
 | **CM-04 site content:** the new population is shown with tracks for all cyclones; old wind (10 m, 100 m) and CPS appear only where the cyclone is proven to be the same as an old one (identical track); the old LEC is hidden until CM-06. | Keeps the wind (no front recomputes it), never shows the wrong LEC, and links old data only with evidence. Chosen by Danilo on a decision card (CM-04). |
