@@ -168,8 +168,8 @@
       "title": "CM-04 — Base completa da Gramcianinov",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-04",
-      "summary": "Em andamento: repositório próprio do catálogo, base completa da Gramcianinov filtrada (gênese no continente sul-americano ou passagem pelo Atlântico Sul), dados saindo da Swell e site com a nova população. Entrevista curta em curso.",
-      "state": "active",
+      "summary": "Catálogo importado na Swell (V4: 25.064 ciclones selecionados; 5.923 dos 6.789 antigos com par exato). Aguardando decisão científica do responsável: ficar com a V4 ou olhar a versão mais nova do FTP.",
+      "state": "waiting",
       "since": "2026-12-15",
       "authorization": {
         "status": "granted",
@@ -184,6 +184,13 @@
           "ref": "docs/live/CM-04/TASKS.md",
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-04/TASKS.md",
           "summary": "Tarefas da frente",
+          "at": "2026-12-15"
+        },
+        {
+          "kind": "pr",
+          "ref": "south-atlantic-cyclone-catalogue#1",
+          "url": "https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/1",
+          "summary": "Importação da V4 e catálogo construído",
           "at": "2026-12-15"
         }
       ]
