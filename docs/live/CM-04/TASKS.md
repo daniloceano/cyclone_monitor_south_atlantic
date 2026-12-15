@@ -22,12 +22,12 @@ the Vercel project. Anything new goes to [IDEAS.md](../IDEAS.md).
 
 | Task | Since | Notes |
 |---|---|---|
-| T3 — Mandate 01: import V4 on Swell, build the catalogue, match old IDs ([MANDATE-01.md](MANDATE-01.md)) | 2026-12-15 | Handed to Danilo for Claude Code on the Mac. |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T3 — Mandate 01: import V4 on Swell, build the catalogue, match old IDs ([MANDATE-01.md](MANDATE-01.md)) | 2026-12-15 | Claude Code: all 1,968 V4 files on Swell (sha256 checked against Mendeley; manifest); `sources.json` filled from measured values. ERA5 ExSAt: 29,967 tracks read, 0 dropped, **25,064 selected** (continent only 179, South Atlantic only 21,905, both 2,980), genesis 1979–2019; 8 samples identical to the source. `genesis_region` uses the old catalogue's own boxes (they reproduce 6,789/6,789 old labels). Old catalogue: **5,923 / 6,789 matched 1:1**, 866 unmatched, 0 ambiguous; old and new IDs use different numbering. PR [catalogue#1](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/1) open (CI green, not merged). Open questions: the old catalogue was not built from V4; which genesis regions the site shows. Details: [IMPORT_REPORT.md](IMPORT_REPORT.md). |
 | T1 — Short interview | 2026-12-15 | Five answers in the table above. |
 | T2 — Catalogue repository created | 2026-12-15 | [`daniloceano/south-atlantic-cyclone-catalogue`](https://github.com/daniloceano/south-atlantic-cyclone-catalogue) (created private: this session can only create private repositories). Name chosen by the child (reversible). Initial structure on `main`: selection rule (`config/selection.yaml`, `docs/selection.md`), masks and selection code with 20 passing tests on Natural Earth v5.1.2 (sha256 pinned), provenance registry, MIT + CC BY 4.0 licences, `CITATION.cff`, `AGENTS.md`, CI workflow. GitLab mirror: options written in `docs/mirror-gitlab.md`, pending a project in the lab GitLab (Danilo/IT). |
 | T0 — Open the front | 2026-12-15 | Atlas item `cyclone-monitor/CM-04` set to `active`; this folder created; queue line updated. |
