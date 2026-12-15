@@ -108,8 +108,25 @@
       "title": "CM-03 — Fechar a transição e arrumar a casa",
       "front": "Macroetapa 2 — Fechar a transição e refazer o catálogo",
       "mission": "CM-03",
-      "summary": "Proposta, ainda não aberta: cópia de segurança dos dados, desligar a Vercel e itens pequenos do site.",
-      "state": "not-opened"
+      "summary": "Em andamento: cópia de segurança dos dados na Swell, desligar a Vercel, melhorias pequenas do site (fontes, logos, mapa, testes) e uma publicação no MASTER no fim, com aceite visual do responsável.",
+      "state": "active",
+      "since": "2026-12-15",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-15",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Abertura da frente CM-03 com o escopo de QUEUE.md, incluindo pausar/desconectar a Vercel e remover SITE_PASSWORD (sem apagar o projeto)"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-03/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-03/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-15"
+        }
+      ]
     },
     {
       "id": "cyclone-monitor/CM-04",
