@@ -14,12 +14,12 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Started | Notes |
 |---|---|---|
-| T5 — Staged migration on MASTER (stages 0–8, see DECISIONS) | 2026-12-13 | **Published at https://master.iag.usp.br/monitor/ (2026-12-14), map background working since 2026-12-15** after IT allowed the OSM tile host in the `/monitor/` CSP. Test processes removed on 2026-12-15. Stage 9b dropped by Danilo's decision of 2026-12-15 (data stay from Git until the catalogue rebuild). Next: Danilo's item-by-item acceptance, then handoff. |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T5 — Staged migration on MASTER (stages 0–9a) | 2026-12-15 | Site live at https://master.iag.usp.br/monitor/ (static export via Apache). **Accepted by Danilo item by item on 2026-12-15.** Stage 9b (data from Swell) moved to the catalogue-rebuild front. |
 | T5.12 — Stage 9a.2: locate pipeline data on Danilo's Mac (read-only) | 2026-12-15 | Claude Code: the only clone on the Mac (main, clean) holds `data/raw` (654 MB: `tracks_SAt_source.csv`, `wind100/` 43 years; **no `wind10/`**) and `data/processed` (901 MB: consolidated CSV, `tracks_by_id/` 6,790 files, `cyclone_categories.json`), latest change 2026-09-11 15:58, same minute as the site JSON on disk. Conda env `data` (pandas 2.2.2, pyarrow 17.0.0). **Evidence** that the pipeline ran there; **not verified** by content/hash. Wind 10 m raw data not found on the Mac. Per Danilo, data are not regenerated (to be replaced, IDEAS I-13). |
 | T5.11 — Stage 9a: Swell inventory and data comparison (read-only) | 2026-12-15 | Claude Code: the three pm2 test processes on the web machine were deleted (pm2 list empty, no save/startup). **No clone of this repository and no processed-data folder found on Swell** (searched home and `/`); only the stage 5b test file. Python env `paper_energy_patterns` exists on Swell with pandas 2.3.3 (within `>=2.0,<3`). Published data vs Git `site/public/data`: 91 files each, **sha256 identical for all 91**. So the site serves exactly what is in Git, but Swell as the data origin is **not verified**: the repo does not record the Swell path of the data (gap against the source-traceability rule). Needs Danilo: where the pipeline runs and where its outputs live. |
 | T9 — MASTER and project logos in the top bar | 2026-12-14 | Merged ([PR #4](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/4)) after Danilo saw them on the MASTER address. |

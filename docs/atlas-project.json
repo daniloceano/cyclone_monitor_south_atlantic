@@ -2,7 +2,7 @@
   "format": "atlas-project/1",
   "initiative": "cyclone-monitor",
   "objective": "monitor-ciclones",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "items": [
     {
       "id": "cyclone-monitor/CM-01",
@@ -48,8 +48,8 @@
       "title": "CM-02 — Migração para o MASTER",
       "front": "Macroetapa 1 — Organizar e sair da Vercel",
       "mission": "CM-02",
-      "summary": "Site estático publicado em https://master.iag.usp.br/monitor/ (14/12/2026), servido pelo Apache do MASTER; Vercel continua como reserva. Pendências: fundo do mapa (ajuste de segurança do Apache pela TI), limpeza dos processos de teste e aceite item a item do responsável.",
-      "state": "active",
+      "summary": "Site estático publicado em https://master.iag.usp.br/monitor/, servido pelo Apache do MASTER, com mapa, gráficos e logos funcionando. Validado pelo responsável em 15/12/2026. Vercel continua como reserva até decisão.",
+      "state": "done",
       "since": "2026-12-13",
       "authorization": {
         "status": "granted",
@@ -79,8 +79,29 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/3",
           "summary": "Export estático sob /monitor/ (merge aprovado pelo Danilo)",
           "at": "2026-12-14"
+        },
+        {
+          "kind": "pr",
+          "ref": "#4",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/4",
+          "summary": "Logos do MASTER e do projeto (merge aprovado pelo Danilo)",
+          "at": "2026-12-14"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-02/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-02/HANDOFF.md",
+          "summary": "Handoff final",
+          "at": "2026-12-15"
         }
-      ]
+      ],
+      "validation": {
+        "status": "validated",
+        "by": "Danilo",
+        "on": "2026-12-15",
+        "ref": "docs/live/CM-02/HANDOFF.md"
+      },
+      "closedOn": "2026-12-15"
     }
   ]
 }
