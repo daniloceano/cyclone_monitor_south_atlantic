@@ -108,8 +108,8 @@
       "title": "CM-03 — Fechar a transição e arrumar a casa",
       "front": "Macroetapa 2 — Fechar a transição e refazer o catálogo",
       "mission": "CM-03",
-      "summary": "Entregue: site atualizado no MASTER e idêntico ao código; Vercel desligada (projeto não apagado); cópia de segurança dos dados na Swell conferida. Visual aceito pelo responsável em 15/12/2026; aguarda o aceite final para fechar.",
-      "state": "waiting",
+      "summary": "Site atualizado no MASTER e idêntico ao código (fontes maiores, logos no About, Next.js sem alertas, testes automáticos); Vercel desligada (projeto não apagado); cópia de segurança dos dados na Swell conferida. Validada pelo responsável em 15/12/2026.",
+      "state": "done",
       "since": "2026-12-15",
       "authorization": {
         "status": "granted",
@@ -154,7 +154,14 @@
           "summary": "Handoff",
           "at": "2026-12-15"
         }
-      ]
+      ],
+      "validation": {
+        "status": "validated",
+        "by": "Danilo",
+        "on": "2026-12-15",
+        "ref": "docs/live/CM-03/HANDOFF.md"
+      },
+      "closedOn": "2026-12-15"
     },
     {
       "id": "cyclone-monitor/CM-04",

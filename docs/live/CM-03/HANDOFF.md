@@ -1,8 +1,8 @@
 # CM-03 — Handoff
 
-**Status: delivered, awaiting Danilo's final acceptance.** Visual check of MASTER
-accepted by Danilo on 2026-12-15 ("Visual aceito"). Front opened and executed the same
-day.
+**Status: closed. Validated by Danilo on 2026-12-15** (visual check of MASTER accepted,
+then "Fechar a CM-03" on the closing question). Atlas item `cyclone-monitor/CM-03` is
+`done`.
 
 ## What was delivered
 
