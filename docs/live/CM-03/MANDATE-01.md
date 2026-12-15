@@ -12,8 +12,8 @@ regenerated (they will be replaced in CM-04).
 
 ## Do
 
-1. `git pull` is **not** needed; work read-only on the clone. Do not modify, move or
-   delete anything in it.
+1. A fast-forward `git pull` of `main` (to read this mandate) is fine. Otherwise treat
+   the clone as read-only: do not modify, move or delete anything in `data/`.
 2. On the Mac, build a checksum manifest of everything under the clone's `data/`
    (tracked and untracked files): `sha256  size  relative_path`, sorted by path.
    Save it as `MANIFEST.sha256.txt` next to the copy (step 3), not in the clone.
@@ -36,7 +36,7 @@ regenerated (they will be replaced in CM-04).
 ## Do not
 
 - Regenerate, convert or delete any data. Touch the MASTER web machine. Change the
-  clone's branch or files. Commit anything except the two documentation files above.
+  clone's branch or its data. Commit anything except the two documentation files above.
 
 ## Report back
 
