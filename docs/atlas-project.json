@@ -165,10 +165,42 @@
     },
     {
       "id": "cyclone-monitor/CM-04",
-      "title": "CM-04 — Refazer o catálogo com a base completa",
-      "front": "Macroetapa 2 — Fechar a transição e refazer o catálogo",
+      "title": "CM-04 — Base completa da Gramcianinov",
+      "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-04",
-      "summary": "Proposta, ainda não aberta: base completa da Gramcianinov, LEC corrigido, CPS, explosivos e satélite; dados passam para a Swell.",
+      "summary": "Proposta, ainda não aberta: Repositório do catálogo, base completa filtrada (gênese no continente ou passagem pelo Atlântico Sul) e dados saindo da Swell.",
+      "state": "not-opened"
+    },
+    {
+      "id": "cyclone-monitor/CM-05",
+      "title": "CM-05 — Ciclo de vida (CycloPhaser) e satélite",
+      "front": "Macroetapa 3 — Refazer o catálogo",
+      "mission": "CM-05",
+      "summary": "Proposta, ainda não aberta: CycloPhaser com a configuração do TRACK e imagens de satélite.",
+      "state": "not-opened"
+    },
+    {
+      "id": "cyclone-monitor/CM-06",
+      "title": "CM-06 — LEC com a fórmula corrigida",
+      "front": "Macroetapa 3 — Refazer o catálogo",
+      "mission": "CM-06",
+      "summary": "Proposta, ainda não aberta: Reaproveitar o LEC corrigido e conferir os resultados.",
+      "state": "not-opened"
+    },
+    {
+      "id": "cyclone-monitor/CM-07",
+      "title": "CM-07 — CPS para todos",
+      "front": "Macroetapa 3 — Refazer o catálogo",
+      "mission": "CM-07",
+      "summary": "Proposta, ainda não aberta: CPS para todos os ciclones, conferido em casos e no satélite.",
+      "state": "not-opened"
+    },
+    {
+      "id": "cyclone-monitor/CM-08",
+      "title": "CM-08 — Ciclones explosivos",
+      "front": "Macroetapa 3 — Refazer o catálogo",
+      "mission": "CM-08",
+      "summary": "Proposta, ainda não aberta: Classificação de ciclones explosivos.",
       "state": "not-opened"
     }
   ]

@@ -6,7 +6,7 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-15 (CM-03 closed)._
+_Last updated: 2026-12-15 (macro-stage 3 split into fronts CM-04 to CM-08)._
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
@@ -19,23 +19,39 @@ Infrastructure is a means, not an end.
 | CM-01 | Organise the house (AGENTS.md, live folder, Atlas file, password out of the docs) | `done` (validated by Danilo 2026-12-13) | 2026-12-13 | [CM-01/](CM-01/) |
 | CM-02 | Migration to MASTER | `done` (validated by Danilo 2026-12-15; [handoff](CM-02/HANDOFF.md)) | 2026-12-13 | [CM-02/](CM-02/) |
 
-## Macro-stage 2 — Close the transition, then rebuild the catalogue
-
-Proposed by the mother on 2026-12-15, after CM-02.
+## Macro-stage 2 — Close the transition
 
 | Front | Title | State | Opened | Folder |
 |---|---|---|---|---|
 | CM-03 | Close the transition and tidy up | `done` (validated by Danilo 2026-12-15; [handoff](CM-03/HANDOFF.md)) | 2026-12-15 | [CM-03/](CM-03/) |
-| CM-04 | Rebuild the catalogue from the full Gramcianinov database | `not-opened` (proposed, after CM-03) | — | — |
 
-### CM-04 — proposed scope (to be detailed at opening)
+Left open: Danilo deletes the Vercel project in its dashboard (decided 2026-12-15; not possible yet on his side, he does it later).
 
-IDEAS I-13: full Gramcianinov database filtered to South America / South Atlantic genesis; CycloPhaser life cycle; LEC reusing `lec-climatology-rerun_` (current site LEC uses an old, wrong formula); CPS for all; explosive cyclones; satellite imagery; data origin moved to Swell through the tested route Swell → Mac → MASTER. Needs a decision before opening: does the processing live in a dedicated folder of this repository or in a separate repository.
+## Macro-stage 3 — Rebuild the catalogue (IDEAS I-13)
 
-### Pending decisions before CM-04 (mother, 2026-12-15)
+Order and split decided by Danilo on 2026-12-15: one front per step that needs scientific
+checking of its results; CycloPhaser and satellite together because they need little
+validation. Each front ends with results Danilo can check on the site.
 
-1. ~~T6 — MASTER GitLab~~ **Decided 2026-12-15:** one-way mirror from GitHub to the lab GitLab plus documentation to the lab's standard (see DECISIONS.md). To be done as a small task inside CM-04.
-2. ~~Where the catalogue processing lives~~ **Decided 2026-12-15:** a separate repository with its own versions and DOI; the site reads a published version.
-3. ~~Delete the Vercel project~~ **Decided 2026-12-15:** delete; Danilo confirms it in the Vercel dashboard.
+| Front | Title | State | Opened | Folder |
+|---|---|---|---|---|
+| CM-04 | Full Gramcianinov database in the new catalogue repository | `not-opened` (proposed, next) | — | — |
+| CM-05 | Life cycle (CycloPhaser) and satellite imagery | `not-opened` (after CM-04) | — | — |
+| CM-06 | LEC with the corrected formula | `not-opened` (after CM-04) | — | — |
+| CM-07 | CPS for all cyclones, checked on cases and satellite | `not-opened` (after CM-05) | — | — |
+| CM-08 | Explosive cyclones | `not-opened` (after CM-04) | — | — |
 
-Also carried into CM-04: raw 10 m wind files missing (re-download from Zenodo when needed); `generated_by` strings follow at the next regeneration.
+Exact order after CM-05 is Danilo's call when each front is proposed.
+
+### CM-04 — proposed scope
+
+- Create the catalogue repository (own versions; DOI when a release is published) and its one-way mirror to the lab GitLab (T6), with docs to the lab's standard.
+- Import the full Gramcianinov tracking database (provenance record first) on Swell; the data origin moves to Swell through the tested route Swell → Mac → MASTER.
+- **Selection rule (Danilo's proposal, 2026-12-15):** every cyclone with genesis over the South American continent **plus** every cyclone with at least one timestep over the South Atlantic. Both criteria become site filters, alongside the existing genesis regions. Exact masks (continent, South Atlantic boundaries) are proposed by the child and decided by Danilo.
+- Site shows the new population with what is available for it; publication on MASTER with Danilo's acceptance.
+- Questions for the short interview: what the site shows for cyclones without LEC/CPS/wind yet (the current LEC is wrong; the two wind datasets cover only the old processed set); how old and new IDs relate (no association without evidence); whether the old processed set stays visible until CM-06/CM-07.
+- Carried over: raw 10 m wind files missing (re-download from Zenodo when needed); `generated_by` strings follow at the next regeneration.
+
+### CM-05 — proposed scope
+
+CycloPhaser with the existing configuration for TRACK, calibrated for the Gramcianinov database; satellite imagery (true colour, enhanced IR, water vapour; see IDEAS I-16 for coverage, volume and the 6-hour estimate).
