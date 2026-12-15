@@ -36,6 +36,6 @@ IDEAS I-13: full Gramcianinov database filtered to South America / South Atlanti
 
 1. ~~T6 — MASTER GitLab~~ **Decided 2026-12-15:** one-way mirror from GitHub to the lab GitLab plus documentation to the lab's standard (see DECISIONS.md). To be done as a small task inside CM-04.
 2. ~~Where the catalogue processing lives~~ **Decided 2026-12-15:** a separate repository with its own versions and DOI; the site reads a published version.
-3. **Delete the Vercel project:** irreversible, Danilo's separate ok; nothing depends on it.
+3. ~~Delete the Vercel project~~ **Decided 2026-12-15:** delete; Danilo confirms it in the Vercel dashboard.
 
 Also carried into CM-04: raw 10 m wind files missing (re-download from Zenodo when needed); `generated_by` strings follow at the next regeneration.

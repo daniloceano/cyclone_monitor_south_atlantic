@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **Delete the Vercel project** (`cyclone-monitor-south-atlantic`). Danilo confirms it himself in the Vercel dashboard. | Nothing depends on it; MASTER validated twice. Chosen by Danilo on a decision card. |
 | **The new catalogue gets its own repository** (processing, versions and its own DOI); the site repository keeps the web preprocessing and reads a published version of the catalogue. | The catalogue becomes a citable product reusable in papers, closes the CPS DOI gap (I-01) and keeps the site repository light. Chosen by Danilo on a decision card. |
 | **T6: GitHub stays the working repository and the project memory; the code is mirrored one-way to the MASTER GitLab**, with documentation to the lab's standard. | Cloud conversations reach only GitHub; the lab GitLab is private and behind a login. Chosen by Danilo on a decision card. |
 | **CM-03 validated and closed.** MASTER updated (CM-03 site changes, Next.js 15.5), Vercel switched off (Git disconnected, `SITE_PASSWORD` removed; project not deleted), pipeline data backed up on Swell. | Visual check of MASTER accepted by Danilo; closing confirmed by him. |
