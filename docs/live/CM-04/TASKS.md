@@ -16,21 +16,31 @@ the Vercel project. Anything new goes to [IDEAS.md](../IDEAS.md).
 | 2 | Version of the Gramcianinov database | Proposed: V4 (`10.17632/kwcvfr52hp.4`, 2020-10-26, CC BY 4.0) is still the latest on Mendeley Data (checked 2026-12-15) |
 | 3 | What the site shows in this stage (new cyclones, old processed set, outdated LEC, wind) | **Decided by Danilo (decision card, 2026-12-15):** new population with tracks for all; the old wind (10 m and 100 m) and CPS are shown only for cyclones proven to be the same as an old one (identical track); the old LEC is hidden until CM-06. |
 | 4 | Cyclone IDs in the new catalogue | **Child's decision (small, reversible; AGENTS.md § 5):** keep the source's own track identifiers unchanged. An old cyclone is linked to a new one only when the match is exact and verifiable (same timestamps and positions within a documented tolerance); method, counts and unmatched cases are recorded. No association otherwise. |
-| 5 | Licence of the catalogue repository | pending (card sent) |
+| 5 | Licence of the catalogue repository | **Decided by Danilo (decision card, 2026-12-15):** code MIT, data CC BY 4.0. |
 
 ## In progress
 
 | Task | Since | Notes |
 |---|---|---|
-| T1 — Short interview | 2026-12-15 | Q1, Q3 answered; Q4 decided by the child; Q5 (licence) sent. |
+| T3 — Mandate 01: import V4 on Swell, build the catalogue, match old IDs ([MANDATE-01.md](MANDATE-01.md)) | 2026-12-15 | Handed to Danilo for Claude Code on the Mac. |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T1 — Short interview | 2026-12-15 | Five answers in the table above. |
+| T2 — Catalogue repository created | 2026-12-15 | [`daniloceano/south-atlantic-cyclone-catalogue`](https://github.com/daniloceano/south-atlantic-cyclone-catalogue) (created private: this session can only create private repositories). Name chosen by the child (reversible). Initial structure on `main`: selection rule (`config/selection.yaml`, `docs/selection.md`), masks and selection code with 20 passing tests on Natural Earth v5.1.2 (sha256 pinned), provenance registry, MIT + CC BY 4.0 licences, `CITATION.cff`, `AGENTS.md`, CI workflow. GitLab mirror: options written in `docs/mirror-gitlab.md`, pending a project in the lab GitLab (Danilo/IT). |
 | T0 — Open the front | 2026-12-15 | Atlas item `cyclone-monitor/CM-04` set to `active`; this folder created; queue line updated. |
 
 ## Paused / abandoned
 
 | Task | Date | Reason |
 |---|---|---|
+
+## Small decisions taken by the child (reversible)
+
+- Repository name `south-atlantic-cyclone-catalogue`.
+- Cyclone identifiers: the source's own, unchanged (AGENTS.md § 5); old ↔ new link only on an exact match.
+- ERA5 tracks only (the monitor has always been ERA5-based); CFSR/CFSv2 files kept in the download for complete provenance.
+- Continent mask: Natural Earth 1:50m countries with `CONTINENT == "South America"` (includes coastal islands and the Falklands/Malvinas).
+- South Atlantic west of the Cape Horn meridian: the Argentine shelf (ocean with South American land to its west, north of 55.98°S, east of 70°W) counts as Atlantic, so "between the coast and 20°E" holds where the coast lies west of 67.27°W.
