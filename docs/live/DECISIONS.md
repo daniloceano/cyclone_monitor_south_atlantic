@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **The new catalogue gets its own repository** (processing, versions and its own DOI); the site repository keeps the web preprocessing and reads a published version of the catalogue. | The catalogue becomes a citable product reusable in papers, closes the CPS DOI gap (I-01) and keeps the site repository light. Chosen by Danilo on a decision card. |
 | **T6: GitHub stays the working repository and the project memory; the code is mirrored one-way to the MASTER GitLab**, with documentation to the lab's standard. | Cloud conversations reach only GitHub; the lab GitLab is private and behind a login. Chosen by Danilo on a decision card. |
 | **CM-03 validated and closed.** MASTER updated (CM-03 site changes, Next.js 15.5), Vercel switched off (Git disconnected, `SITE_PASSWORD` removed; project not deleted), pipeline data backed up on Swell. | Visual check of MASTER accepted by Danilo; closing confirmed by him. |
 | Open front **CM-03 — Close the transition and tidy up**, with the scope proposed in `QUEUE.md`. The authorisation includes switching Vercel off (pause or disconnect, reversible) and removing `SITE_PASSWORD` from its dashboard. Deleting the Vercel project is **not** included. | Authorised by Danilo on the mother's proposal. MASTER is validated, so the fallback is no longer needed. |
