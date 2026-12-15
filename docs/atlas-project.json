@@ -108,7 +108,7 @@
       "title": "CM-03 — Fechar a transição e arrumar a casa",
       "front": "Macroetapa 2 — Fechar a transição e refazer o catálogo",
       "mission": "CM-03",
-      "summary": "Site atualizado no MASTER (fontes maiores, logos no About, Next.js sem alertas, testes automáticos), idêntico ao código. Vercel desligada (Git desconectado, senha removida; projeto não apagado). Falta: cópia de segurança dos dados na Swell e o aceite final do responsável.",
+      "summary": "Entregue: site atualizado no MASTER e idêntico ao código; Vercel desligada (projeto não apagado); cópia de segurança dos dados na Swell conferida. Visual aceito pelo responsável em 15/12/2026; aguarda o aceite final para fechar.",
       "state": "waiting",
       "since": "2026-12-15",
       "authorization": {
@@ -138,6 +138,20 @@
           "ref": "docs/live/CM-03/PUBLISH_MASTER.md",
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-03/PUBLISH_MASTER.md",
           "summary": "Publicação no MASTER conferida (sha256)",
+          "at": "2026-12-15"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-03/BACKUP_I14.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-03/BACKUP_I14.md",
+          "summary": "Cópia de segurança dos dados na Swell (sha256)",
+          "at": "2026-12-15"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-03/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-03/HANDOFF.md",
+          "summary": "Handoff",
           "at": "2026-12-15"
         }
       ]
