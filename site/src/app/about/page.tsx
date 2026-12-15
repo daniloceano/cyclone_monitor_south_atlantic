@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { InstitutionLogosBanner } from "@/components/InstitutionLogos";
-import { loadSources } from "@/lib/dataLoader";
-import type { SourceEntry, SourcesRegistry } from "@/types/cyclone";
+import { loadCatalogueStats, loadSources } from "@/lib/dataLoader";
+import type { CatalogueStats, SourceEntry, SourcesRegistry } from "@/types/cyclone";
 
 export default function AboutPage() {
   // Provenance is rendered from data/metadata/sources.json rather than written
@@ -84,19 +84,22 @@ export default function AboutPage() {
                 title="Cyclone tracking"
                 lead={
                   <>
-                    Every cyclone shown here comes from one catalogue of
-                    Southwestern Atlantic tracks, distributed together with its
-                    energetics. Systems were identified by feature tracking of
-                    relative vorticity at 850&nbsp;hPa in ERA5, spectrally
+                    Every cyclone shown here comes from the South Atlantic
+                    Cyclone Catalogue, built from the ERA5 cyclone-track database
+                    of Gramcianinov et al. Systems were identified by feature
+                    tracking of relative vorticity at 850&nbsp;hPa, spectrally
                     filtered to T42 — which is what the interface calls{" "}
-                    <em>central relative vorticity</em>. Positions are 1-hourly.
-                    Column names are standardised on ingest; no track is
-                    subsetted, resampled or reprojected.
+                    <em>central relative vorticity</em>. Positions are 1-hourly
+                    and are not resampled; only longitudes are written in the
+                    −180..180 convention. A cyclone is in the catalogue when its
+                    genesis is over South America or when it crosses the South
+                    Atlantic (see <a href="#catalogue" className="text-blue-600 hover:underline">Catalogue</a>).
                   </>
                 }
                 entries={[
-                  { key: "tracks_lec", label: "Distributed dataset", entry: src("tracks_lec") },
+                  { key: "catalogue", label: "Catalogue", entry: src("catalogue") },
                   { key: "tracking_method", label: "Tracking dataset and method", entry: src("tracking_method") },
+                  { key: "natural_earth", label: "Land and continent masks", entry: src("natural_earth") },
                   { key: "genesis_regions", label: "Genesis regions", entry: src("genesis_regions") },
                 ]}
               />
@@ -105,19 +108,15 @@ export default function AboutPage() {
                 title="Lorenz Energy Cycle"
                 lead={
                   <>
-                    Semi-Lagrangian energetics computed in a box that follows
-                    each cyclone: the four reservoirs (A<sub>Z</sub>, A<sub>E</sub>,
-                    K<sub>Z</sub>, K<sub>E</sub>), the conversion, generation and
-                    boundary terms, and the residuals. They ship inside the same
-                    archive as the tracks, so the data and the method it
-                    implements are one origin, not two. Native resolution is
-                    3-hourly; values are linearly interpolated to 1-hourly within
-                    each track and every timestep carries a flag saying whether
-                    it was computed or interpolated.
+                    <strong>Not shown at present.</strong> The energetics
+                    previously shown were computed with a formula that had an
+                    error; they are hidden until they are recomputed with the
+                    corrected formula. The references below describe the method
+                    and the previous catalogue.
                   </>
                 }
                 entries={[
-                  { key: "tracks_lec", label: "Distributed dataset", entry: src("tracks_lec") },
+                  { key: "tracks_lec", label: "Previous catalogue", entry: src("tracks_lec") },
                   { key: "lec_method", label: "Method and climatology", entry: src("lec_method") },
                 ]}
               />
@@ -181,195 +180,8 @@ export default function AboutPage() {
             </div>
           </section>
 
-          {/* Data Coverage */}
-          <section>
-            <h2 className="text-xl font-semibold text-gray-900 border-b border-gray-200 pb-2 mb-4">
-              Data Coverage
-            </h2>
-            <p className="text-gray-600 text-sm mb-4 leading-relaxed">
-              Not every diagnostic covers every cyclone, and not every diagnostic
-              shares the same temporal resolution. This table is the honest
-              summary of what exists behind each panel of the interface.
-            </p>
-            <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead className="bg-gray-50 border-b border-gray-200">
-                    <tr>
-                      <th className="text-left font-medium text-gray-600 px-4 py-2">Layer</th>
-                      <th className="text-left font-medium text-gray-600 px-4 py-2">Cyclones</th>
-                      <th className="text-left font-medium text-gray-600 px-4 py-2">Native step</th>
-                      <th className="text-left font-medium text-gray-600 px-4 py-2">In this build</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100 text-gray-700">
-                    <tr>
-                      <td className="px-4 py-2">Track position &amp; central relative vorticity</td>
-                      <td className="px-4 py-2">6,789 (100 %)</td>
-                      <td className="px-4 py-2">1-hourly</td>
-                      <td className="px-4 py-2">as published</td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2">Lifecycle phases</td>
-                      <td className="px-4 py-2">6,789 (100 %)</td>
-                      <td className="px-4 py-2">1-hourly</td>
-                      <td className="px-4 py-2">~7.9 % of timesteps unlabelled at track edges</td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2">LEC energetics</td>
-                      <td className="px-4 py-2">6,789 (100 %)</td>
-                      <td className="px-4 py-2">3-hourly</td>
-                      <td className="px-4 py-2">interpolated to 1-hourly, 97.8 % coverage</td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2">Cyclone Phase Space</td>
-                      <td className="px-4 py-2">6,776 (99.8 %)</td>
-                      <td className="px-4 py-2">3-hourly</td>
-                      <td className="px-4 py-2">
-                        interpolated to 1-hourly, 87.3 % coverage; 6,761 carry at
-                        least one computed timestep
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2">10 m wind (quadrants)</td>
-                      <td className="px-4 py-2">6,789 (100 %)</td>
-                      <td className="px-4 py-2">1-hourly</td>
-                      <td className="px-4 py-2">as published, no interpolation</td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2">100 m wind (quadrants)</td>
-                      <td className="px-4 py-2">6,789 (100 %)</td>
-                      <td className="px-4 py-2">1-hourly</td>
-                      <td className="px-4 py-2">as published, no interpolation</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div className="mt-4 bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm">
-              <p className="font-medium text-amber-900 mb-1">
-                Why exactly 6,789 cyclones?
-              </p>
-              <p className="text-amber-800 leading-relaxed">
-                Because the LEC computation <em>is</em> the filter that produced this
-                catalogue — the source file is literally named{" "}
-                <code className="bg-amber-100 px-1 rounded text-xs">
-                  tracks_SAt_filtered_with_energetics
-                </code>
-                . The phase-space classification was then computed over that same
-                filtered set, which is why it never exceeds it. The two wind
-                datasets, computed over a broader tracking catalogue, each contain{" "}
-                <strong>1,198 additional cyclones</strong> that are not shown here:
-                they have no position, vorticity, phase or energetics in this build,
-                so they cannot be rendered as tracks.
-              </p>
-            </div>
-
-          </section>
-
-          {/* Preprocessing */}
-          <section>
-            <h2 className="text-xl font-semibold text-gray-900 border-b border-gray-200 pb-2 mb-4">
-              Processing Pipeline
-            </h2>
-            <div className="bg-white border border-gray-200 rounded-lg p-5 space-y-4">
-              <div>
-                <h3 className="font-medium text-gray-900 mb-2">Data Integration</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  The consolidated dataset merges cyclone tracks with LEC energetics by <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">track_id</code> and <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">date</code>. 
-                  Genesis regions and lifecycle phases are obtained directly from the source data, having been pre-computed using 
-                  established methodologies (see Data Sources above).
-                </p>
-              </div>
-
-              <div>
-                <h3 className="font-medium text-gray-900 mb-2">Temporal Resolution &amp; Interpolation</h3>
-                <div className="bg-blue-50 border border-blue-200 rounded p-3 text-sm space-y-2">
-                  <p className="text-blue-800 leading-relaxed">
-                    <strong>Track data (lon, lat, central relative vorticity):</strong>{" "}
-                    1-hourly resolution throughout.
-                  </p>
-                  <p className="text-blue-800 leading-relaxed">
-                    <strong>LEC energetics (Az, Ae, Kz, Ke, Ca, Ce, Ck, Cz, BAz, BAe, BKz, BKe, Gz, Ge):</strong>{" "}
-                    originally computed at <strong>3-hourly</strong> intervals (~33 % of track timesteps).
-                    To provide a continuous time series, the 3-hourly values are{" "}
-                    <strong>linearly interpolated</strong> to 1-hourly during preprocessing
-                    (per-track, no extrapolation beyond the first/last available LEC value).
-                    After interpolation, LEC coverage reaches ~97.8 % of all timesteps.
-                  </p>
-                  <p className="text-blue-800 leading-relaxed">
-                    <strong>The original 3-hourly values are preserved exactly.</strong>{" "}
-                    Interpolated values are physically reasonable estimates but carry additional uncertainty.
-                  </p>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="font-medium text-gray-900 mb-2">Identifying Original vs. Interpolated LEC Values</h3>
-                <p className="text-gray-600 text-sm leading-relaxed mb-2">
-                  The web interface distinguishes original and interpolated LEC values at each timestep:
-                </p>
-                <div className="bg-white border border-gray-200 rounded p-3 text-sm space-y-2">
-                  <div className="flex items-start gap-2">
-                    <span className="mt-0.5 w-2.5 h-2.5 rounded-full bg-blue-500 flex-shrink-0" />
-                    <span className="text-gray-700">
-                      <strong>Solid blue dot</strong> in the timestep list — LEC value from the original
-                      3-hourly computation. Highest confidence.
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="mt-0.5 w-2.5 h-2.5 rounded-full border-2 border-blue-400 flex-shrink-0" />
-                    <span className="text-gray-700">
-                      <strong>Open blue ring</strong> in the timestep list — LEC value was linearly
-                      interpolated from the adjacent 3-hourly points. Use with care for detailed analysis.
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="mt-0.5 w-2.5 h-2.5 flex-shrink-0" />
-                    <span className="text-gray-700">
-                      <strong>No dot</strong> — no LEC data available at this timestep (first/last
-                      timesteps of a track, where interpolation cannot be applied without extrapolating).
-                    </span>
-                  </div>
-                </div>
-                <p className="text-gray-500 text-xs mt-2 leading-relaxed">
-                  The phase-averaged LEC diagrams and tables (Box Diagram view) report both the total
-                  number of timesteps and the number of <em>original</em> timesteps used in each average,
-                  so you can assess how much of the average comes from directly-computed values.
-                </p>
-                <p className="text-gray-500 text-xs mt-1 leading-relaxed">
-                  For JSON files generated before the <code className="bg-gray-100 px-1 rounded">lec_original</code> flag
-                  was added, the interface approximates original timesteps using the
-                  heuristic <code className="bg-gray-100 px-1 rounded">UTC hour % 3 = 0</code>,
-                  which is accurate because LEC is computed at 00, 03, 06 … 21 UTC.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="font-medium text-gray-900 mb-2">Column Standardization</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  The raw data columns are standardized during preprocessing:
-                </p>
-                <ul className="text-sm text-gray-600 mt-2 space-y-1 list-disc list-inside">
-                  <li><code className="bg-gray-100 px-1 py-0.5 rounded text-xs">lon vor</code> → <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">lon</code></li>
-                  <li><code className="bg-gray-100 px-1 py-0.5 rounded text-xs">lat vor</code> → <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">lat</code></li>
-                  <li>Energetics derivative notation simplified (e.g., <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">∂Az/∂t</code> → <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">dAzdt</code>)</li>
-                  <li>The <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">geometry</code> column (WKT) is dropped as redundant with lon/lat</li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-medium text-gray-900 mb-2">Output Format</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  The final consolidated CSV (<code className="bg-gray-100 px-1 py-0.5 rounded text-xs">tracks_south_atlantic_consolidated.csv</code>) 
-                  contains 631,009 timesteps across 6,789 cyclone tracks. For the web application, this is 
-                  converted to static JSON files: a summary file (~10 MB) for map rendering and per-year detail 
-                  files (~2 MB each) loaded on demand when inspecting individual tracks.
-                </p>
-              </div>
-            </div>
-          </section>
+          {/* Catalogue and coverage (front CM-04) */}
+          <CatalogueCoverage />
 
           {/* Methodology */}
           <section>
@@ -407,14 +219,25 @@ export default function AboutPage() {
                 content={
                   <>
                     <p className="mb-3">
-                      Cyclone genesis regions follow the classification of Gramcianinov et al. (2019), which 
-                      identifies three main cyclogenesis hotspots in the Southwestern Atlantic:
+                      Cyclone genesis regions follow the cyclogenesis hotspots of
+                      Gramcianinov et al. (2019). A cyclone is labelled with the box
+                      that contains its first track point (bounds inclusive); the
+                      boxes are those used to build the previous catalogue. The site
+                      shows three of them:
                     </p>
                     <ul className="list-disc list-inside space-y-1">
-                      <li><strong>Argentina / Patagonia (ARG):</strong> South of 45°S, associated with lee cyclogenesis downstream of the Andes</li>
-                      <li><strong>SE South America (LA-PLATA):</strong> Over the La Plata basin and adjacent ocean (25–45°S)</li>
-                      <li><strong>SE Brazil Coast (SE-BR):</strong> Near the Brazil–Malvinas Confluence (20–35°S)</li>
+                      <li><strong>Southeast Brazil (SE-BR):</strong> 52°W–37°W, 38°S–23°S</li>
+                      <li><strong>La Plata River Discharge (LA-PLATA):</strong> 69°W–52°W, 38°S–23°S</li>
+                      <li><strong>Southeastern Argentina (ARG):</strong> 70°W–50°W, 55°S–39°S</li>
                     </ul>
+                    <p className="mt-3">
+                      The region filter also offers the catalogue&apos;s two
+                      selection criteria: <strong>South Atlantic (ocean)</strong>{" "}
+                      — the track crosses the South Atlantic — and{" "}
+                      <strong>South America (continent)</strong> — genesis over
+                      the continent. A cyclone can match several options; the
+                      filter shows cyclones matching any selected one.
+                    </p>
                   </>
                 }
               />
@@ -446,6 +269,10 @@ export default function AboutPage() {
                 title="Lorenz Energy Cycle (LEC)"
                 content={
                   <>
+                    <p className="mb-3 bg-amber-50 border border-amber-200 rounded p-2 text-amber-900">
+                      Not shown at present: the energetics are being recomputed with a
+                      corrected formula. This description is kept for reference.
+                    </p>
                     <p className="mb-3">
                       The Lorenz Energy Cycle diagnostics quantify the energetics of each cyclone following a 
                       semi-Lagrangian approach: the atmosphere is partitioned into a cyclone-centered domain 
@@ -688,15 +515,11 @@ export default function AboutPage() {
                 <li className="flex gap-2">
                   <span className="text-gray-400">•</span>
                   <span>
-                    <strong>LEC interpolation:</strong> Energetics are originally at 3-hourly resolution (~33 % of timesteps).
-                    The remaining ~65 % are linearly interpolated. The interface marks original timesteps
-                    with a solid blue dot and interpolated ones with an open ring. Phase-averaged diagrams
-                    report the split explicitly. Do not over-interpret individual interpolated values.
+                    <strong>Catalogue being rebuilt.</strong> Energetics are hidden until
+                    they are recomputed. Wind, phase-space and life-cycle data exist only
+                    for cyclones of the previous catalogue whose track is identical in the
+                    new one; the other cyclones show track and vorticity only.
                   </span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-gray-400">•</span>
-                  <span>Approximately 7.9% of timesteps have null lifecycle phase labels (edge cases at track boundaries).</span>
                 </li>
                 <li className="flex gap-2">
                   <span className="text-gray-400">•</span>
@@ -736,15 +559,6 @@ export default function AboutPage() {
                     <code className="bg-gray-100 px-1 rounded text-xs">TC</code>{" "}
                     cyclones are unverified candidates. The 500 km phase-space
                     radius may not represent small, shallow SE-BR systems well.
-                  </span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-gray-400">•</span>
-                  <span>
-                    1,198 cyclones present in the 100 m wind dataset are still absent
-                    from the map: they carry no centre position in any ingested
-                    source. Their centres are in principle recoverable from the wind
-                    quadrant geometry, but that has not been done.
                   </span>
                 </li>
               </ul>
@@ -1083,5 +897,93 @@ function Reference({
         https://doi.org/{doi}
       </a>
     </p>
+  );
+}
+
+/**
+ * What the catalogue contains and what each layer covers. Every number comes from
+ * catalogue_stats.json, written with the data, so nothing here goes stale.
+ */
+function CatalogueCoverage() {
+  const [stats, setStats] = useState<CatalogueStats | null>(null);
+  useEffect(() => {
+    loadCatalogueStats().then(setStats);
+  }, []);
+  const n = stats?.total_tracks ?? 0;
+  const fmt = (v: number | undefined) => (v ?? 0).toLocaleString("en-US");
+  const pct = (v: number | undefined) =>
+    n > 0 ? `${fmt(v)} (${(((v ?? 0) / n) * 100).toFixed(1)} %)` : "—";
+  const rows: [string, string, string, string][] = stats
+    ? [
+        ["Track position & central relative vorticity", pct(n), "1-hourly", "as in the catalogue"],
+        ["Life-cycle phases", pct(stats.with_phases), "1-hourly", "previous catalogue only (identical tracks)"],
+        ["Energetics (LEC)", "not shown", "3-hourly", "being recomputed"],
+        ["Cyclone Phase Space", pct(stats.with_cps), "3-hourly", "previous catalogue only (identical tracks)"],
+        ["10 m wind (quadrants)", pct(stats.with_wind10), "1-hourly", "previous catalogue only (identical tracks)"],
+        ["100 m wind (quadrants)", pct(stats.with_wind100), "1-hourly", "previous catalogue only (identical tracks)"],
+      ]
+    : [];
+  return (
+    <section id="catalogue">
+      <h2 className="text-xl font-semibold text-gray-900 border-b border-gray-200 pb-2 mb-4">
+        Catalogue and Coverage
+      </h2>
+      <div className="text-gray-600 text-sm mb-4 leading-relaxed space-y-2">
+        <p>
+          The cyclones come from the{" "}
+          <a
+            href="https://github.com/daniloceano/south-atlantic-cyclone-catalogue"
+            className="text-blue-600 hover:underline"
+          >
+            South Atlantic Cyclone Catalogue
+          </a>
+          , which selects from the ERA5 track database every cyclone that either
+          has its <strong>genesis over the South American continent</strong> or has
+          at least one position <strong>over the South Atlantic</strong> — the ocean
+          from the Equator to 60°S, between the South American coast and 20°E,
+          closed at the Cape Horn meridian (67.27°W). Land and continent outlines
+          are Natural Earth 1:50m polygons.
+        </p>
+        {stats && (
+          <p>
+            This build holds <strong>{fmt(n)}</strong> cyclones with genesis from{" "}
+            {stats.genesis_years[0]} to {stats.genesis_years[1]}:{" "}
+            {fmt(stats.touches_south_atlantic)} cross the South Atlantic,{" "}
+            {fmt(stats.genesis_on_continent)} have their genesis over South America
+            ({fmt(stats.both_criteria)} both). {fmt(stats.linked_old)} of them are
+            the same cyclones as in the previous catalogue (identical track, checked
+            point by point) and keep that catalogue&apos;s wind, phase-space and
+            life-cycle data. Map lines are drawn every {stats.map_line_step_hours}{" "}
+            hours; the track panel uses every hourly position.
+          </p>
+        )}
+      </div>
+      {stats && (
+        <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="bg-gray-50 border-b border-gray-200">
+                <tr>
+                  <th className="text-left font-medium text-gray-600 px-4 py-2">Layer</th>
+                  <th className="text-left font-medium text-gray-600 px-4 py-2">Cyclones</th>
+                  <th className="text-left font-medium text-gray-600 px-4 py-2">Native step</th>
+                  <th className="text-left font-medium text-gray-600 px-4 py-2">In this build</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 text-gray-700">
+                {rows.map(([a, b, c, d]) => (
+                  <tr key={a}>
+                    <td className="px-4 py-2">{a}</td>
+                    <td className="px-4 py-2">{b}</td>
+                    <td className="px-4 py-2">{c}</td>
+                    <td className="px-4 py-2">{d}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </section>
   );
 }

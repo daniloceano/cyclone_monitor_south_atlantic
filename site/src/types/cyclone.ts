@@ -24,8 +24,21 @@ export interface TrackSummary {
   lysis_lat: number;
   /** Longitude of lysis (last position). */
   lysis_lon: number;
-  /** Named genesis region derived from genesis lat/lon. */
-  genesis_region: string;
+  /**
+   * Named genesis hotspot (Gramcianinov et al. 2019) containing the genesis
+   * point; null when the genesis is outside the hotspots shown by the site.
+   */
+  genesis_region: string | null;
+  /** Catalogue selection criterion: genesis over the South American continent. */
+  genesis_on_continent?: boolean;
+  /** Catalogue selection criterion: at least one point over the South Atlantic. */
+  touches_south_atlantic?: boolean;
+  /**
+   * Identifier of the same cyclone in the previous monitor catalogue, present only
+   * for an exact, verified match (identical track). Wind and CPS are shown only
+   * for these.
+   */
+  old_id?: number;
   /**
    * Peak intensity over the life cycle, one field per display variable.
    *
@@ -151,8 +164,15 @@ export interface SummaryData {
   years: number[];
   /** Sorted list of all genesis months present (1–12). */
   months: number[];
-  /** Sorted list of all genesis region names. */
+  /**
+   * Options of the region filter: genesis hotspot names, followed by the two
+   * catalogue criteria (keys in `origin_filters`).
+   */
   regions: string[];
+  /** Filter keys standing for the two catalogue selection criteria. */
+  origin_filters?: { south_atlantic: string; south_america: string };
+  /** False while the Lorenz Energy Cycle is being recomputed (CM-06). */
+  lec_available?: boolean;
   /**
    * One entry per display variable. The colour scale and the intensity filter
    * both read the entry for the active variable, which is what keeps them from
@@ -183,7 +203,7 @@ export interface Timestep {
    * Lifecycle phase, following the Cyclophaser convention
    * (de Souza et al., JOSS 2025; IJC 2024).
    */
-  phase:
+  phase?:
     | "incipient"
     | "intensification"
     | "mature"
@@ -674,4 +694,25 @@ export interface SourcesRegistry {
   generated_by?: string;
   sources: Record<string, SourceEntry>;
   additional_references?: Record<string, SourceEntry>;
+}
+
+/** Counts of the current catalogue build (catalogue_stats.json). */
+export interface CatalogueStats {
+  generated: string;
+  total_tracks: number;
+  total_points: number;
+  date_range: { start: string; end: string };
+  genesis_years: [number, number];
+  genesis_on_continent: number;
+  touches_south_atlantic: number;
+  both_criteria: number;
+  by_region: Record<string, number>;
+  linked_old: number;
+  with_wind10: number;
+  with_wind100: number;
+  with_cps: number;
+  with_phases: number;
+  lec_available: boolean;
+  map_line_step_hours: number;
+  catalogue: { repository: string; code_commit: string | null; dataset: string | null };
 }

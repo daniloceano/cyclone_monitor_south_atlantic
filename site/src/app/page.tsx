@@ -136,7 +136,12 @@ export default function HomePage() {
   // ── Filtered track list ────────────────────────────────────────────────────
   const filteredTracks = useMemo(() => {
     if (!summaryData || !displayInfo) return [];
-    const tracks = filterTracks(summaryData.tracks, filters, displayInfo);
+    const tracks = filterTracks(
+      summaryData.tracks,
+      filters,
+      displayInfo,
+      summaryData.origin_filters
+    );
     return filterTracksByBasin(tracks, basinFilter, basinIntersections);
   }, [summaryData, displayInfo, filters, basinFilter, basinIntersections]);
 

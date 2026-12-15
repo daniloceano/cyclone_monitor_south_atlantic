@@ -86,6 +86,13 @@ export default function TrackDetailPanel({
   // Count timesteps carrying phase-space parameters, and how many were computed
   const cpsCount = timesteps?.filter((t) => t.cps_B !== undefined).length ?? 0;
   const cpsOriginalCount = timesteps?.filter((t) => t.cps_original === true).length ?? 0;
+  // Life-cycle phases exist only for cyclones carried over from the previous
+  // catalogue (identical track); CycloPhaser runs for all of them in a later front.
+  const phaseCount = timesteps?.filter((t) => t.phase !== undefined).length ?? 0;
+  const originParts = [
+    track.genesis_on_continent ? "genesis over South America" : null,
+    track.touches_south_atlantic ? "crosses the South Atlantic" : null,
+  ].filter(Boolean);
 
   // Wind at the ACTIVE height only. Every wind number in this panel comes from
   // here, so the panel can never show a height other than the one the display
@@ -127,7 +134,10 @@ export default function TrackDetailPanel({
             label="Genesis loc."
             value={`${formatLat(track.genesis_lat)}, ${formatLon(track.genesis_lon)}`}
           />
-          <InfoRow label="Region" value={track.genesis_region} highlight />
+          <InfoRow label="Region" value={track.genesis_region ?? "—"} highlight />
+          {originParts.length > 0 && (
+            <InfoRow label="Catalogue" value={originParts.join("; ")} />
+          )}
           <InfoRow label="Lysis" value={formatDatetime(track.end)} />
           <InfoRow
             label="Lysis loc."
@@ -196,7 +206,28 @@ export default function TrackDetailPanel({
           </p>
         </div>
 
+        {/* ── Data availability (catalogue rebuild, front CM-04) ───────── */}
+        {timesteps && (lecCount === 0 || phaseCount === 0 || track.old_id === undefined) && (
+          <div className="bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-xs text-amber-900 space-y-1">
+            <p className="font-semibold">Data being rebuilt</p>
+            {lecCount === 0 && (
+              <p>
+                Energetics (Lorenz Energy Cycle) are hidden while they are recomputed
+                with a corrected formula.
+              </p>
+            )}
+            {phaseCount === 0 && <p>Life-cycle phases are not computed yet for this cyclone.</p>}
+            {track.old_id === undefined && (
+              <p>
+                Wind and phase-space data exist only for cyclones of the previous
+                catalogue; this cyclone is new to the monitor.
+              </p>
+            )}
+          </div>
+        )}
+
         {/* ── Phase legend ──────────────────────────────────────────────── */}
+        {phaseCount > 0 && (
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-2.5">
           <p className="text-xs font-semibold text-gray-700 mb-1.5">Lifecycle phases</p>
           <div className="flex flex-wrap gap-x-3 gap-y-1">
@@ -211,6 +242,7 @@ export default function TrackDetailPanel({
             ))}
           </div>
         </div>
+        )}
 
         {/* ── Vorticity Time Series ───────────────────────────────────────── */}
         {timesteps && timesteps.length > 0 && !loading && (
@@ -404,11 +436,11 @@ function TimestepNavigator({ timesteps, selectedTimestep, onSelect, lecCount }: 
   // Build a CSS linear-gradient coloring each segment by lifecycle phase
   const trackGradient =
     n <= 1
-      ? (PHASE_COLORS[timesteps[0]?.phase] ?? "#94a3b8")
+      ? ((timesteps[0]?.phase && PHASE_COLORS[timesteps[0].phase]) || "#94a3b8")
       : `linear-gradient(to right, ${timesteps
           .map((ts, i) => {
             const pct = ((i / (n - 1)) * 100).toFixed(1);
-            return `${PHASE_COLORS[ts.phase] ?? "#94a3b8"} ${pct}%`;
+            return `${(ts.phase && PHASE_COLORS[ts.phase]) || "#94a3b8"} ${pct}%`;
           })
           .join(", ")})`;
 
@@ -418,7 +450,7 @@ function TimestepNavigator({ timesteps, selectedTimestep, onSelect, lecCount }: 
 
   // Thumb color follows the current phase (or neutral when nothing selected)
   const thumbColor =
-    idx >= 0 ? (PHASE_COLORS[timesteps[idx].phase] ?? "#94a3b8") : "#cbd5e1";
+    idx >= 0 ? ((timesteps[idx].phase && PHASE_COLORS[timesteps[idx].phase!]) || "#94a3b8") : "#cbd5e1";
 
   return (
     <div className="space-y-1.5">
@@ -498,10 +530,10 @@ function TimestepNavigator({ timesteps, selectedTimestep, onSelect, lecCount }: 
             <div className="flex items-center gap-2 text-xs min-w-0">
               <span
                 className="w-3 h-3 rounded-full flex-shrink-0"
-                style={{ background: PHASE_COLORS[selectedTimestep.phase] }}
+                style={{ background: selectedTimestep.phase ? PHASE_COLORS[selectedTimestep.phase] : "#94a3b8" }}
               />
               <span className="font-medium text-orange-800 truncate">
-                {PHASE_LABELS[selectedTimestep.phase]}
+                {selectedTimestep.phase ? PHASE_LABELS[selectedTimestep.phase] : "Phase not computed"}
               </span>
               <span className="text-gray-500 flex-shrink-0">·</span>
               <span className="text-gray-600 font-mono text-[13px] flex-shrink-0">
@@ -790,7 +822,7 @@ function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) 
       <p className="text-xs font-semibold text-orange-700 mb-1">Timestep detail</p>
       <InfoRow label="Date / time" value={formatDatetime(ts.date)} />
       <InfoRow label="Position" value={`${formatLat(ts.lat)}, ${formatLon(ts.lon)}`} />
-      <InfoRow label="Phase" value={PHASE_LABELS[ts.phase] ?? ts.phase} highlight />
+      <InfoRow label="Phase" value={ts.phase ? (PHASE_LABELS[ts.phase] ?? ts.phase) : "—"} highlight />
       <InfoRow label="Central relative vorticity" value={formatVorticity(ts.vor42)} />
 
       {/* ── Cyclone Phase Space at this timestep ───────────────────────── */}

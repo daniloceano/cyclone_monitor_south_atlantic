@@ -27,7 +27,7 @@ interface ChartDataPoint {
   date: string;
   dateLabel: string;
   vor42: number;
-  phase: string;
+  phase?: string;
 }
 
 /**
@@ -80,7 +80,7 @@ export default function VorticityTimeSeries({
   }));
 
   // Identify phase regions (contiguous segments of the same phase)
-  const phaseRegions: { phase: string; start: number; end: number }[] = [];
+  const phaseRegions: { phase: string | undefined; start: number; end: number }[] = [];
   let currentPhase = chartData[0]?.phase;
   let regionStart = 0;
   
@@ -131,14 +131,14 @@ export default function VorticityTimeSeries({
             }}
           >
             {/* Phase background regions */}
-            {phaseRegions.map((region, i) => (
+            {phaseRegions.filter((r) => r.phase !== undefined).map((region, i) => (
               <ReferenceArea
                 key={`phase-${i}`}
                 x1={region.start}
                 x2={region.end}
                 y1={yMin}
                 y2={yMax}
-                fill={PHASE_COLORS[region.phase] ?? "#e5e7eb"}
+                fill={PHASE_COLORS[region.phase as string] ?? "#e5e7eb"}
                 fillOpacity={0.4}
                 strokeOpacity={0}
               />
@@ -172,7 +172,9 @@ export default function VorticityTimeSeries({
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 const phase = (props.payload as any)?.phase;
                 return [
-                  `${numValue.toFixed(3)} ×10⁻⁵ s⁻¹ (${PHASE_LABELS[phase] ?? phase})`,
+                  phase
+                    ? `${numValue.toFixed(3)} ×10⁻⁵ s⁻¹ (${PHASE_LABELS[phase] ?? phase})`
+                    : `${numValue.toFixed(3)} ×10⁻⁵ s⁻¹`,
                   "Central relative vorticity",
                 ];
               }}

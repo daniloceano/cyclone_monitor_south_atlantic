@@ -45,7 +45,11 @@ from shapely.prepared import prep
 
 # Project paths
 PROJECT_ROOT = Path(__file__).parent.parent
-DATA_DIR = PROJECT_ROOT / "site" / "public" / "data"
+# --data-dir (or SITE_DATA_DIR) points at another output folder, e.g. one built by
+# scripts/build_site_data_from_catalogue.py; default is the site's data folder.
+DATA_DIR = Path(os.environ.get("SITE_DATA_DIR", PROJECT_ROOT / "site" / "public" / "data"))
+if "--data-dir" in sys.argv:
+    DATA_DIR = Path(sys.argv[sys.argv.index("--data-dir") + 1])
 BASINS_PATH = DATA_DIR / "basins.geojson"
 SUMMARY_PATH = DATA_DIR / "summary.json"
 WIND_DIR = DATA_DIR / "wind"

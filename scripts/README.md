@@ -26,11 +26,31 @@ scripts/
 │   ├── load_wind.py                   module: reads one wind CSV, standardises columns
 │   ├── merge_wind.py                  CSV + every wind level → per-cyclone Parquet
 │   └── build_cyclone_categories.py    per-cyclone CPS categories → track_ids
-├── build_site_data.py                 base → summary.json, details/, sources.json
+├── build_site_data.py                 base → summary.json, details/, sources.json (previous catalogue)
+├── build_site_data_from_catalogue.py  catalogue build → every site file (since CM-04)
 ├── generate_wind_json.py              base → wind/{year}.json, wind/meta.json
 ├── process_sedimentary_basins.py      basin shapefiles → basins.geojson
 └── compute_basin_intersections.py     tracks × basins → basin_intersections.json
 ```
+
+## Since CM-04 — site data from the catalogue
+
+The population now comes from the
+[South Atlantic Cyclone Catalogue](https://github.com/daniloceano/south-atlantic-cyclone-catalogue)
+(built on Swell). One command builds every site file from a catalogue build and the
+previous site files (which supply wind, CPS and life-cycle phases for cyclones whose
+track is identical, through the catalogue's `old_to_new_ids.csv`):
+
+```bash
+python scripts/build_site_data_from_catalogue.py \
+    --catalogue <catalogue>/data/processed --old-data site/public/data --out <OUT>
+python scripts/compute_basin_intersections.py --data-dir <OUT>
+```
+
+`<OUT>` is published to MASTER through the route Swell → Mac → MASTER; it is not
+committed to Git. The script writes `build_log.json` (input sha256, counts, problems)
+and `catalogue_stats.json` (numbers on the About page). It exits non-zero if an old
+cyclone does not agree timestep by timestep with its matched new one.
 
 `build_consolidated_tracks.py` and `build_site_data.py` were both called
 `preprocess_data.py` until December 2026 (renamed in front CM-03).

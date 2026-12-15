@@ -14,6 +14,7 @@
 import {
   BasinCollection,
   BasinIntersections,
+  CatalogueStats,
   SourcesRegistry,
   SummaryData,
   TrackDetail,
@@ -124,6 +125,20 @@ export async function loadSources(): Promise<SourcesRegistry | null> {
     if (!res.ok) return null;
     sourcesCache = (await res.json()) as SourcesRegistry;
     return sourcesCache;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Load catalogue_stats.json (counts behind the About page). Written by
+ * scripts/build_site_data_from_catalogue.py; null for builds without it.
+ */
+export async function loadCatalogueStats(): Promise<CatalogueStats | null> {
+  try {
+    const res = await fetch(`${DATA_BASE}/catalogue_stats.json`);
+    if (!res.ok) return null;
+    return (await res.json()) as CatalogueStats;
   } catch {
     return null;
   }
