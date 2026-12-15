@@ -34,7 +34,7 @@ IDEAS I-13: full Gramcianinov database filtered to South America / South Atlanti
 
 ### Pending decisions before CM-04 (mother, 2026-12-15)
 
-1. **T6 — MASTER GitLab.** Mother's recommendation: keep GitHub as the working repository and the project memory (cloud conversations reach only GitHub; the lab GitLab is private and behind a login) and add a one-way mirror to the lab GitLab plus documentation to the lab's standard, as a small task inside CM-04 or on its own.
+1. ~~T6 — MASTER GitLab~~ **Decided 2026-12-15:** one-way mirror from GitHub to the lab GitLab plus documentation to the lab's standard (see DECISIONS.md). To be done as a small task inside CM-04.
 2. **Where the catalogue processing lives:** a dedicated folder of this repository or a separate repository.
 3. **Delete the Vercel project:** irreversible, Danilo's separate ok; nothing depends on it.
 
