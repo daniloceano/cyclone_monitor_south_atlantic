@@ -25,7 +25,7 @@ Proposed by the mother on 2026-12-15, after CM-02.
 
 | Front | Title | State | Opened | Folder |
 |---|---|---|---|---|
-| CM-03 | Close the transition and tidy up | `not-opened` (proposed) | — | — |
+| CM-03 | Close the transition and tidy up | `active` | 2026-12-15 | [CM-03/](CM-03/) |
 | CM-04 | Rebuild the catalogue from the full Gramcianinov database | `not-opened` (proposed, after CM-03) | — | — |
 
 ### CM-03 — proposed scope
