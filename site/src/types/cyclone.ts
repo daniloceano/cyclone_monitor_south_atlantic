@@ -1,5 +1,5 @@
 // ─── Core data types ──────────────────────────────────────────────────────────
-// These types mirror the JSON artefacts produced by scripts/preprocess_data.py.
+// These types mirror the JSON artefacts produced by scripts/build_site_data.py.
 // Any schema change there must be reflected here.
 
 /** One entry in summary.json → tracks[]. Carries all filtering metadata and
@@ -123,7 +123,7 @@ export type DisplayVariable = "vor42" | "wind10" | "wind100";
  *  can ever disagree about which height they are showing. */
 export type WindHeight = 10 | 100;
 
-/** Per-variable distribution and labelling, emitted by preprocess_data.py. */
+/** Per-variable distribution and labelling, emitted by scripts/build_site_data.py. */
 export interface DisplayVariableInfo {
   /** User-facing name, e.g. "Central relative vorticity". */
   label: string;

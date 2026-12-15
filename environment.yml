@@ -27,9 +27,9 @@ dependencies:
 # This environment supports every script in scripts/:
 #   - scripts/data/download_source_data.py    (stdlib + requests/tqdm fallback)
 #   - scripts/data/download_wind100.py        (stdlib + requests/tqdm fallback)
-#   - scripts/data/preprocess_data.py         (pandas, numpy)
+#   - scripts/data/build_consolidated_tracks.py         (pandas, numpy)
 #   - scripts/data/merge_wind100.py           (pandas, numpy, pyarrow)
-#   - scripts/preprocess_data.py              (pandas, numpy)
+#   - scripts/build_site_data.py              (pandas, numpy)
 #   - scripts/generate_wind100_json.py        (pandas, numpy)
 #   - scripts/process_sedimentary_basins.py   (geopandas, shapely)
 #   - scripts/compute_basin_intersections.py  (shapely)

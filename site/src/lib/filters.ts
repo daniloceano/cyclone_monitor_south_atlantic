@@ -6,7 +6,6 @@ import {
   BasinTrackEntry,
   BasinFilterMode,
   BasinWindHeight,
-  DisplayVariable,
   DisplayVariableInfo,
   IntensityFilterState,
 } from "@/types/cyclone";

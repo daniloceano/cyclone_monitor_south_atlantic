@@ -1,0 +1,38 @@
+# Lint, static build and smoke test of the site (front CM-03, IDEAS I-06 and I-11).
+# Builds exactly what is published on MASTER (static export under /monitor) and
+# checks that pages, assets and data files load. Publishes nothing.
+name: site-checks
+
+on:
+  pull_request:
+    paths: ["site/**", ".github/workflows/site-checks.yml"]
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/site-checks.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+        env:
+          STATIC_EXPORT: "1"
+          NEXT_PUBLIC_BASE_PATH: /monitor
+      - run: npm run test:smoke
+        env:
+          BASE_PATH: /monitor

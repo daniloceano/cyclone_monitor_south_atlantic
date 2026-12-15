@@ -8,7 +8,7 @@ cyclone_monitor_south_atlantic/
 │   └── raw/
 │       └── tracks_SAt_filtered_with_energetics.csv
 ├── scripts/
-│   └── preprocess_data.py             # CSV → JSON pipeline (run from project root)
+│   └── build_site_data.py             # CSV → JSON pipeline (run from project root)
 ├── site/                              # Next.js web application
 │   ├── public/
 │   │   └── data/                      # Pre-processed static JSON (committed)
@@ -29,7 +29,8 @@ cyclone_monitor_south_atlantic/
 
 The source CSV is 172 MB / 631,009 rows. Loading it in the browser would cause
 unacceptable initial load times and memory usage. A Python preprocessing script
-converts it into two categories of static JSON artefacts served from Vercel's CDN:
+converts it into two categories of static JSON artefacts, published as plain files with
+the site (static export, see [deployment-master.md](deployment-master.md)):
 
 ```
 CSV (372 MB)  →  summary.json (~10 MB)  +  details/{year}.json (~6.5 MB × 43)
@@ -171,7 +172,8 @@ under `/data/` was never behind the login anyway. When a sensitive-data section 
 added, its protection must be designed so that the protected data are never served as
 public static files.
 
-## Vercel deployment root
+## Deployment
 
-Because the Next.js app lives in `site/`, the **Vercel root directory** must be
-set to `site/`. See [deployment.md](deployment.md) for details.
+The Next.js app lives in `site/` and is published as a static export on MASTER under
+`/monitor/`. See [deployment-master.md](deployment-master.md). The former Vercel
+hosting is described, for the record, in [deployment.md](deployment.md).

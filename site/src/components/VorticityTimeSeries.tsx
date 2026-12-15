@@ -148,20 +148,20 @@ export default function VorticityTimeSeries({
             
             <XAxis
               dataKey="hour"
-              tick={{ fontSize: 9 }}
+              tick={{ fontSize: 12 }}
               tickFormatter={(h: number) => `${h}h`}
               interval="preserveStartEnd"
             />
             
             <YAxis
-              tick={{ fontSize: 9 }}
+              tick={{ fontSize: 12 }}
               width={35}
               domain={[yMin, yMax]}
               tickFormatter={(v) => v.toFixed(1)}
             />
             
             <Tooltip
-              contentStyle={{ fontSize: 11, padding: "8px" }}
+              contentStyle={{ fontSize: 12, padding: "8px" }}
               labelFormatter={(h) => {
                 const idx = typeof h === "number" ? h : parseInt(String(h), 10) || 0;
                 const d = chartData[idx];
@@ -207,7 +207,7 @@ export default function VorticityTimeSeries({
       </div>
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-gray-600 px-1">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-gray-600 px-1">
         {Object.entries(PHASE_LABELS).map(([key, label]) => (
           <div key={key} className="flex items-center gap-1">
             <div
@@ -220,7 +220,7 @@ export default function VorticityTimeSeries({
       </div>
 
       {/* Info text */}
-      <p className="text-[9px] text-gray-400 px-1">
+      <p className="text-[11px] text-gray-400 px-1">
         Click on chart to select timestep · relative vorticity at 850 hPa,
         T42-filtered (×10⁻⁵ s⁻¹)
       </p>

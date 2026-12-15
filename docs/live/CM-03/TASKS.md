@@ -15,7 +15,6 @@ Out of scope: science, data or units; regenerating data; moving code to the MAST
 |---|---|---|
 | T1 — Safety copy of the pipeline data to Swell (I-14) | 2026-12-15 | Mandate [MANDATE-01.md](MANDATE-01.md) for Claude Code on the Mac. Copy only, checksums, inventory recorded here. |
 | T2 — Switch Vercel off (pause/disconnect, remove `SITE_PASSWORD`; project not deleted) | 2026-12-15 | Repository and docs first (no dependency on Vercel left). Dashboard step after Danilo's visual acceptance, see [DECISIONS_LOCAL.md](DECISIONS_LOCAL.md). |
-| T3 — Site and repository items (I-10, I-15, I-04, I-02, I-11, I-12, I-06, I-05, I-07, I-08) | 2026-12-15 | Branch + PR, merged by the child after build and checks. |
 | T4 — One publication on MASTER at the end | — | Needs Danilo's visual acceptance. Route: [deployment-master.md](../../deployment-master.md). |
 
 ## Done
@@ -23,6 +22,8 @@ Out of scope: science, data or units; regenerating data; moving code to the MAST
 | Task | Date | Result |
 |---|---|---|
 | T0 — Open the front | 2026-12-15 | Atlas item `cyclone-monitor/CM-03` set to `active`; this folder created; queue line updated. |
+| T3 — Site and repository items | 2026-12-15 | One PR (branch `claude/cm03-site-items`). **I-10** type about 1 px larger everywhere (Tailwind scale + fixed sizes + chart ticks). **I-15** logos with names at the top of About (removed from the About top bar to avoid showing them twice). **I-04** layout description now "1 January 1979 to 7 January 2021" (dataset titles on About untouched). **I-02** Leaflet marker images self-hosted (`site/public/leaflet/`), no CDN left; OSM tiles kept (only tile host in MASTER's CSP) with attribution and an explicit Referer policy, as the OSM tile policy asks. **I-12** Next.js 14.2.35 → 15.5.29 with React 19 and React-Leaflet 5, nested PostCSS forced to the patched version: `npm audit` 0 vulnerabilities. **I-11** ESLint 9 back (`npm run lint`, 0 problems; fixed one unescaped apostrophe, unused imports, one hook dependency). **I-06** smoke test `npm run test:smoke` (serves the static export under `/monitor/`, checks pages, scripts, styles, logos, marker images and data files load, no CDN) and CI workflow `site-checks` (lint + static build + smoke). **I-05** `scripts/preprocess_data.py` → `scripts/build_site_data.py`, `scripts/data/preprocess_data.py` → `scripts/data/build_consolidated_tracks.py`, all references updated (historical records left as written). **I-07** `scripts/README.md` rewritten from the scripts' docstrings. **I-08** `wget-log` removed and ignored. Verified here: lint, static and default builds, smoke test 5/5, headless-browser screenshots of map, track detail, wind layer and About (no console errors). |
+| T2a — Repository and docs no longer depend on Vercel | 2026-12-15 | Same PR: `vercel.json` (empty) removed; README, `docs/deployment.md` (now "former Vercel hosting"), `docs/deployment-master.md` (production, checks before publishing, sha256 check after), architecture, env examples, `.gitignore` comments, AGENTS.md § 8 updated. Obsolete About line about "password protection (Vercel CDN limitation)" removed (there is no login since 2026-12-13). |
 
 ## Paused / abandoned
 

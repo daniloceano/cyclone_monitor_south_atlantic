@@ -32,7 +32,7 @@ Energetics interpolation:
     Climate Dynamics, 63(11), 1-26. https://doi.org/10.1007/s00382-024-07555-z
 
 Run from project root:
-    python scripts/data/preprocess_data.py
+    python scripts/data/build_consolidated_tracks.py
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 """

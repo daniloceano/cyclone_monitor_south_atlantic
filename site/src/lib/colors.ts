@@ -16,7 +16,7 @@
  * variable is selected — central relative vorticity (×10⁻⁵ s⁻¹), 10 m wind, or
  * 100 m wind (m s⁻¹) — using that variable's own thresholds.
  *
- * Thresholds are pre-computed per variable in `scripts/preprocess_data.py` and
+ * Thresholds are pre-computed per variable in `scripts/build_site_data.py` and
  * stored in `summary.json` under `display_variables[v].quantile_thresholds`.
  * The intensity filter reads the same object, which is what guarantees the map
  * and the filter can never describe different quantities. The scale is global

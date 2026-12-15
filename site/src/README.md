@@ -55,7 +55,7 @@ When no cyclone is selected, track colors reflect intensity using `max_vor42`
 - **Variable**: `max_vor42` — maximum vor42 across all timesteps of the track
 - **Percentile calculation**: Track-level (one value per cyclone), not timestep-level
 - **Scale**: Global across entire dataset (6,789 tracks), not dynamically recalculated for filtered subsets
-- **Thresholds**: Pre-computed in `scripts/preprocess_data.py`, stored in `summary.json`
+- **Thresholds**: Pre-computed in `scripts/build_site_data.py`, stored in `summary.json`
 
 When a track is **selected**, only that track is highlighted (orange) and all others are dimmed (light blue).
 
@@ -73,7 +73,8 @@ Public, no login (removed on 2026-12-13; see `docs/live/DECISIONS.md`).
 ## Development
 
 ```bash
-npm run dev      # Start dev server (http://localhost:3000)
-npm run build    # Production build
-npm start        # Production server
+npm run dev        # Start dev server (http://localhost:3000)
+npm run lint       # ESLint
+npm run build      # Production build (add STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/monitor for MASTER)
+npm run test:smoke # Smoke test of the static export in out/ (BASE_PATH=/monitor)
 ```

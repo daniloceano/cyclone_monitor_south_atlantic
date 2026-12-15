@@ -7,8 +7,8 @@
  *     first clicked and kept in module-level Maps, so subsequent clicks on
  *     tracks from the same year are instant.
  *
- * All files are static assets in public/data/, served by Vercel's CDN or, on
- *   MASTER, by the web server (see docs/deployment-master.md).
+ * All files are static assets in public/data/, served as plain files by the web
+ *   server on MASTER (see docs/deployment-master.md).
  */
 
 import {
@@ -22,7 +22,7 @@ import {
   YearDetails,
 } from "@/types/cyclone";
 
-// Where the data files are served from. Empty base path on Vercel (`/data`);
+// Where the data files are served from. Empty base path in local development (`/data`);
 // on a server where the site lives under a sub-path (e.g. `/monitor`), the build
 // sets NEXT_PUBLIC_BASE_PATH so fetches go to `/monitor/data`. next/link adds
 // the base path to page links by itself, but fetch() does not.

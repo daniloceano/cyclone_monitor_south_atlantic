@@ -39,7 +39,7 @@
  *   - Computed at the **cyclone level** (the track's peak), not per timestep
  *   - Thresholds are **global** across the entire dataset (6,789 tracks),
  *     not recalculated dynamically for filtered subsets
- *   - Pre-computed in `scripts/preprocess_data.py` and stored in `summary.json`
+ *   - Pre-computed in `scripts/build_site_data.py` and stored in `summary.json`
  *
  * When a cyclone is selected:
  *   - Selected track: orange (#ea580c), full opacity
@@ -47,7 +47,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import React, { useEffect, useLayoutEffect, useRef, useCallback } from "react";
+import React, { useLayoutEffect, useRef, useCallback, useMemo } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -73,19 +73,23 @@ import {
   DisplayVariable,
   DisplayVariableInfo,
   BasinCollection,
-  BasinFeature,
 } from "@/types/cyclone";
 import { formatDatetime, formatLat, formatLon } from "@/lib/utils";
 import { getIntensityColor, quantileRank, INTENSITY_COLORS } from "@/lib/colors";
 import WindMapOverlay, { WindLegend } from "./WindMapOverlay";
 import { markerShapeFor } from "@/lib/windQuadrants";
 
-// Fix Leaflet's default icon paths broken by webpack
+// Fix Leaflet's default icon paths broken by webpack. The marker images are
+// self-hosted in public/leaflet/ (copied from leaflet/dist/images, same version),
+// so the site loads no third-party script or image besides the map tiles and works
+// under MASTER's Content Security Policy. The base path (/monitor on MASTER) is
+// added by hand because these URLs bypass Next.js routing.
+const LEAFLET_ASSETS = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/leaflet`;
 delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)._getIconUrl;
 L.Icon.Default.mergeOptions({
-  iconRetinaUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
-  iconUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
-  shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
+  iconRetinaUrl: `${LEAFLET_ASSETS}/marker-icon-2x.png`,
+  iconUrl: `${LEAFLET_ASSETS}/marker-icon.png`,
+  shadowUrl: `${LEAFLET_ASSETS}/marker-shadow.png`,
 });
 
 interface CycloneMapProps {
@@ -144,7 +148,6 @@ export default function CycloneMap({
   selectedBasins,
 }: CycloneMapProps) {
   const thresholds = displayInfo?.quantile_thresholds ?? null;
-  const decimals = displayInfo?.decimals ?? 3;
 
   // Resolve the wind entry for the selected timestep, at the active height only.
   const windEntry =
@@ -182,11 +185,17 @@ export default function CycloneMap({
         className="z-0"
         preferCanvas
       >
-        {/* OpenStreetMap Standard — no API key required. Keep attribution visible. */}
+        {/* OpenStreetMap Standard — no API key required, and the only tile host
+            allowed by MASTER's Content Security Policy. Its tile usage policy
+            (https://operations.osmfoundation.org/policies/tiles/) asks for visible
+            attribution, a valid Referer and no bulk or offline download: keep the
+            attribution, send the page origin as Referer and do not add prefetching.
+            Changing the tile host needs an IT change to the CSP (docs/live/IDEAS.md I-02). */}
         <TileLayer
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           maxZoom={19}
+          referrerPolicy="strict-origin-when-cross-origin"
         />
 
         {/* ── Sedimentary Basin polygons (rendered below tracks) ────────────── */}
@@ -290,7 +299,7 @@ export default function CycloneMap({
                         <div className="capitalize" style={{ color }}>
                           {ts.phase} · ζ = {ts.vor42.toFixed(3)}
                         </div>
-                        <div className="text-gray-500 text-[10px]">Click to select</div>
+                        <div className="text-gray-500 text-[12px]">Click to select</div>
                       </div>
                     </Tooltip>
                   </CircleMarker>
@@ -429,7 +438,7 @@ function IntensityLegend({
               className="w-4 h-3 rounded-sm border border-gray-300"
               style={{ backgroundColor: INTENSITY_COLORS.gray }}
             />
-            <span className="text-[10px] text-gray-500 mt-0.5">&lt;p10</span>
+            <span className="text-[12px] text-gray-500 mt-0.5">&lt;p10</span>
           </div>
           {/* Gradient bar from yellow to red */}
           <div className="flex flex-col items-center mx-1">
@@ -439,13 +448,13 @@ function IntensityLegend({
                 background: `linear-gradient(to right, ${INTENSITY_COLORS.yellow}, ${INTENSITY_COLORS.orange}, ${INTENSITY_COLORS.red})`,
               }}
             />
-            <div className="flex justify-between w-20 text-[10px] text-gray-500 mt-0.5">
+            <div className="flex justify-between w-20 text-[12px] text-gray-500 mt-0.5">
               <span>{thresholds.p10.toFixed(nd)}</span>
               <span>{thresholds.max.toFixed(nd)}</span>
             </div>
           </div>
         </div>
-        <div className="text-[9px] text-gray-400 mt-1.5">{info.unit}</div>
+        <div className="text-[11px] text-gray-400 mt-1.5">{info.unit}</div>
       </div>
     </div>
   );
@@ -584,22 +593,13 @@ const BASIN_STYLE_SELECTED: L.PathOptions = {
   interactive: false,
 };
 
-const BASIN_STYLE_HOVER: L.PathOptions = {
-  color: "#0d9488",      // teal-600
-  weight: 2,
-  opacity: 0.8,
-  fillColor: "#14b8a6",  // teal-500
-  fillOpacity: 0.15,
-  interactive: false,
-};
-
 interface BasinLayerProps {
   basins: BasinCollection;
   selectedBasins: string[];
 }
 
 function BasinLayer({ basins, selectedBasins }: BasinLayerProps) {
-  const selectedSet = new Set(selectedBasins);
+  const selectedSet = useMemo(() => new Set(selectedBasins), [selectedBasins]);
 
   // Style function for GeoJSON features
   // Note: interactive: false is set in the style constants, so basins don't capture

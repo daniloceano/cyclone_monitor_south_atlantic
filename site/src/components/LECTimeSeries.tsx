@@ -115,7 +115,7 @@ export default function LECTimeSeries({
   const commonXAxis = (
     <XAxis
       dataKey="hour"
-      tick={{ fontSize: 10 }}
+      tick={{ fontSize: 12 }}
       tickFormatter={(h: number) => `${h}h`}
       interval="preserveStartEnd"
     />
@@ -123,7 +123,7 @@ export default function LECTimeSeries({
 
   const commonTooltip = (
     <Tooltip
-      contentStyle={{ fontSize: 11 }}
+      contentStyle={{ fontSize: 12 }}
       labelFormatter={(h) => `Hour ${h}`}
       formatter={(value) =>
         typeof value === "number" ? value.toFixed(3) : "N/A"
@@ -144,9 +144,9 @@ export default function LECTimeSeries({
               <LineChart data={chartData} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
                 {commonXAxis}
-                <YAxis tick={{ fontSize: 10 }} width={40} />
+                <YAxis tick={{ fontSize: 12 }} width={40} />
                 {commonTooltip}
-                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Line type="monotone" dataKey="Az" stroke={C.Az} strokeWidth={2} dot={false} name="Az (Zonal APE)" connectNulls />
                 <Line type="monotone" dataKey="Ae" stroke={C.Ae} strokeWidth={2} dot={false} name="Ae (Eddy APE)"  connectNulls />
                 <Line type="monotone" dataKey="Kz" stroke={C.Kz} strokeWidth={2} dot={false} name="Kz (Zonal KE)"  connectNulls />
@@ -168,10 +168,10 @@ export default function LECTimeSeries({
               <LineChart data={chartData} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
                 {commonXAxis}
-                <YAxis tick={{ fontSize: 10 }} width={40} />
+                <YAxis tick={{ fontSize: 12 }} width={40} />
                 <ReferenceLine y={0} stroke="#666" strokeDasharray="3 3" />
                 {commonTooltip}
-                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Line type="monotone" dataKey="Ca" stroke={C.Ca} strokeWidth={2} dot={false} name="Ca (Az→Ae)"      connectNulls />
                 <Line type="monotone" dataKey="Ce" stroke={C.Ce} strokeWidth={2} dot={false} name="Ce (Ae→Ke)"      connectNulls />
                 <Line type="monotone" dataKey="Ck" stroke={C.Ck} strokeWidth={2} dot={false} name="Ck (Ke→Kz)"      connectNulls />
@@ -195,10 +195,10 @@ export default function LECTimeSeries({
               <LineChart data={chartData} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
                 {commonXAxis}
-                <YAxis tick={{ fontSize: 10 }} width={40} />
+                <YAxis tick={{ fontSize: 12 }} width={40} />
                 <ReferenceLine y={0} stroke="#666" strokeDasharray="3 3" />
                 {commonTooltip}
-                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Line type="monotone" dataKey="BAz" stroke={C.BAz} strokeWidth={2} dot={false} name="BAz (Az boundary)" connectNulls />
                 <Line type="monotone" dataKey="BAe" stroke={C.BAe} strokeWidth={2} dot={false} name="BAe (Ae boundary)" connectNulls />
                 <Line type="monotone" dataKey="BKz" stroke={C.BKz} strokeWidth={2} dot={false} name="BKz (Kz boundary)" connectNulls />
@@ -220,10 +220,10 @@ export default function LECTimeSeries({
               <LineChart data={chartData} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
                 {commonXAxis}
-                <YAxis tick={{ fontSize: 10 }} width={40} />
+                <YAxis tick={{ fontSize: 12 }} width={40} />
                 <ReferenceLine y={0} stroke="#666" strokeDasharray="3 3" />
                 {commonTooltip}
-                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Line type="monotone" dataKey="RGz" stroke={C.RGz} strokeWidth={2} dot={false} name="RGz (Zonal APE res.)" connectNulls />
                 <Line type="monotone" dataKey="RGe" stroke={C.RGe} strokeWidth={2} dot={false} name="RGe (Eddy APE res.)" connectNulls />
                 <Line type="monotone" dataKey="RKz" stroke={C.RKz} strokeWidth={2} dot={false} name="RKz (Zonal KE res.)" connectNulls />

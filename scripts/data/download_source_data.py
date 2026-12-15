@@ -201,7 +201,7 @@ def main() -> int:
     print("✓ Download successful")
     print("=" * 70)
     print(f"\nNext step: Run preprocessing")
-    print(f"  python scripts/data/preprocess_data.py")
+    print(f"  python scripts/data/build_consolidated_tracks.py")
     
     return 0
 

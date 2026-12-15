@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import InstitutionLogos from "@/components/InstitutionLogos";
+import { InstitutionLogosBanner } from "@/components/InstitutionLogos";
 import { loadSources } from "@/lib/dataLoader";
 import type { SourceEntry, SourcesRegistry } from "@/types/cyclone";
 
@@ -50,13 +50,14 @@ export default function AboutPage() {
           </Link>
           <span className="text-blue-600 font-medium">About</span>
         </nav>
-
-        <InstitutionLogos />
       </header>
 
       {/* Main content */}
       <main className="flex-1 overflow-y-auto">
         <div className="max-w-4xl mx-auto px-6 py-10 space-y-12">
+          {/* Institutions (logos at the top of the page, visible on every screen size) */}
+          <InstitutionLogosBanner />
+
           {/* Title section */}
           <section className="text-center">
             <h1 className="text-3xl font-bold text-gray-900 mb-3">
@@ -699,15 +700,11 @@ export default function AboutPage() {
                 </li>
                 <li className="flex gap-2">
                   <span className="text-gray-400">•</span>
-                  <span>Track detection depends on the tracking algorithm's sensitivity thresholds; very weak or short-lived systems may be excluded.</span>
+                  <span>Track detection depends on the tracking algorithm&apos;s sensitivity thresholds; very weak or short-lived systems may be excluded.</span>
                 </li>
                 <li className="flex gap-2">
                   <span className="text-gray-400">•</span>
                   <span>The reanalysis data (ERA5/CFSR) inherits limitations of the underlying assimilation systems, particularly in data-sparse oceanic regions.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-gray-400">•</span>
-                  <span>Static JSON files are publicly accessible by direct URL, bypassing password protection (Vercel CDN limitation).</span>
                 </li>
                 <li className="flex gap-2">
                   <span className="text-gray-400">•</span>
@@ -970,7 +967,7 @@ function DataSourceGroup({
       <div className="flex items-start justify-between gap-3 mb-2">
         <h3 className="font-semibold text-gray-900">{title}</h3>
         {anyPending && (
-          <span className="flex-shrink-0 text-[10px] font-semibold uppercase tracking-wide
+          <span className="flex-shrink-0 text-[12px] font-semibold uppercase tracking-wide
                            bg-amber-100 text-amber-800 border border-amber-300 rounded px-1.5 py-0.5">
             Includes unpublished data
           </span>

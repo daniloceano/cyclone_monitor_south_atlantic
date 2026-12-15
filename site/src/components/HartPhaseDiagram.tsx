@@ -146,7 +146,7 @@ export default function HartPhaseDiagram({
       />
 
       {/* ── Legend ───────────────────────────────────────────────────────── */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[9px] text-gray-600">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-600">
         {(["extratropical", "subtropical", "tropical", "unclassified"] as const).map((c) => (
           <span key={c} className="flex items-center gap-1">
             <span
@@ -157,13 +157,13 @@ export default function HartPhaseDiagram({
           </span>
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-x-3 text-[9px] text-gray-400">
+      <div className="flex flex-wrap items-center gap-x-3 text-[11px] text-gray-400">
         <span>● computed (3-hourly)</span>
         <span>○ interpolated</span>
         <span>▲ genesis</span>
         <span>■ lysis</span>
       </div>
-      <p className="text-[9px] text-gray-400 leading-tight">
+      <p className="text-[11px] text-gray-400 leading-tight">
         Shaded bands are the classification thresholds. Positive V<sub>T</sub> = warm
         core. Persistence (≥ 36 h) decides the per-cyclone class, so a brief
         excursion into a band does not reclassify the system.
@@ -235,7 +235,7 @@ function Panel({
   return (
     <div>
       <p
-        className="text-[10px] font-semibold text-gray-600 mb-0.5"
+        className="text-[12px] font-semibold text-gray-600 mb-0.5"
         dangerouslySetInnerHTML={{ __html: title }}
       />
       <svg viewBox={`0 0 ${W} ${PANEL_H}`} className="w-full" style={{ height: PANEL_H }}>

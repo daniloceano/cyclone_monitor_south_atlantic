@@ -260,7 +260,7 @@ export default function WindMapOverlay({
                 <div className="text-gray-600">
                   Δlon: {dLon.toFixed(3)}°&ensp;Δlat: {dLat.toFixed(3)}°
                 </div>
-                <div className="text-gray-500 font-mono text-[10px]">
+                <div className="text-gray-500 font-mono text-[12px]">
                   {Math.abs(qLat).toFixed(3)}°{qLat < 0 ? "S" : "N"},{" "}
                   {Math.abs(qLon).toFixed(3)}°{qLon < 0 ? "W" : "E"}
                 </div>
@@ -325,7 +325,7 @@ export function WindLegend({ globalMax, metric, shape, levelLabel }: WindLegendP
       className="absolute bottom-6 right-3 z-[1000] bg-white/90 border border-gray-200 rounded-lg px-3 py-2 shadow-md"
       style={{ minWidth: 130 }}
     >
-      <p className="text-[10px] font-semibold text-gray-700 mb-1 leading-tight flex items-center gap-1.5">
+      <p className="text-[12px] font-semibold text-gray-700 mb-1 leading-tight flex items-center gap-1.5">
         {/* The marker geometry, so the legend identifies which height is drawn */}
         <span
           className="inline-block border border-gray-400 bg-gray-300"
@@ -340,7 +340,7 @@ export function WindLegend({ globalMax, metric, shape, levelLabel }: WindLegendP
           {metric === "max" ? "MAX" : "P99"}
         </span>
       </p>
-      <p className="text-[9px] text-gray-400 mb-1.5 leading-tight">(m s⁻¹)</p>
+      <p className="text-[11px] text-gray-400 mb-1.5 leading-tight">(m s⁻¹)</p>
 
       {/* Colour gradient bar */}
       <div
@@ -354,7 +354,7 @@ export function WindLegend({ globalMax, metric, shape, levelLabel }: WindLegendP
       {/* Tick labels */}
       <div className="flex justify-between" style={{ width: 100 }}>
         {stops.map((s) => (
-          <span key={s.label} className="text-[9px] text-gray-500 leading-none">
+          <span key={s.label} className="text-[11px] text-gray-500 leading-none">
             {s.label}
           </span>
         ))}
