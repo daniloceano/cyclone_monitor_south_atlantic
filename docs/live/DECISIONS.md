@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| Open front **CM-04 — Full Gramcianinov database in the new catalogue repository**, with the scope proposed in `QUEUE.md`. | Authorised by Danilo on the mother's proposal. |
 | **Catalogue rebuild split into fronts:** CM-04 full Gramcianinov database → CM-05 CycloPhaser + satellite → CM-06 LEC, CM-07 CPS, CM-08 explosive cyclones. Selection proposal: genesis over the South American continent **or** at least one timestep over the South Atlantic, both available as site filters. CycloPhaser uses the existing TRACK configuration calibrated for the Gramcianinov database. | Steps whose results need scientific checking (e.g. CPS against cases and satellite) get their own front; CycloPhaser and satellite need little validation. Danilo, message to the mother. |
 | **Delete the Vercel project** (`cyclone-monitor-south-atlantic`). Danilo confirms it himself in the Vercel dashboard. | Nothing depends on it; MASTER validated twice. Chosen by Danilo on a decision card. |
 | **The new catalogue gets its own repository** (processing, versions and its own DOI); the site repository keeps the web preprocessing and reads a published version of the catalogue. | The catalogue becomes a citable product reusable in papers, closes the CPS DOI gap (I-01) and keeps the site repository light. Chosen by Danilo on a decision card. |
