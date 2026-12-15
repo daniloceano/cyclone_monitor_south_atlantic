@@ -264,7 +264,7 @@ export default function CycloneMap({
           {selectedTrack &&
             timesteps?.map((ts, i) => {
               const pos: [number, number] = [ts.lat, ts.lon];
-              const color = PHASE_COLORS[ts.phase] ?? "#94a3b8";
+              const color = (ts.phase && PHASE_COLORS[ts.phase]) || "#94a3b8";
               const isThisSelected =
                 selectedTimestep !== null &&
                 selectedTimestep.date === ts.date &&
@@ -532,7 +532,7 @@ function TrackPolyline({
         <Tooltip sticky direction="top" opacity={0.85}>
           <div className="text-xs">
             <div className="font-semibold">Track #{track.id}</div>
-            <div>{track.genesis_region}</div>
+            {track.genesis_region && <div>{track.genesis_region}</div>}
             <div>
               {track.start.slice(0, 10)} → {track.end.slice(0, 10)}
             </div>

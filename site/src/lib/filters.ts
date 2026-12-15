@@ -64,10 +64,29 @@ export function passesIntensity(
  * filter itself is inactive — an active type filter deliberately excludes
  * cyclones that carry no classification, since "unknown" is not a match.
  */
+/**
+ * Does a track match one option of the region filter?
+ *
+ * The options are the genesis hotspots plus the catalogue's two selection
+ * criteria; `originKeys` names the keys standing for the criteria.
+ */
+export function matchesRegion(
+  t: TrackSummary,
+  option: string,
+  originKeys?: { south_atlantic: string; south_america: string }
+): boolean {
+  if (originKeys) {
+    if (option === originKeys.south_atlantic) return t.touches_south_atlantic === true;
+    if (option === originKeys.south_america) return t.genesis_on_continent === true;
+  }
+  return t.genesis_region === option;
+}
+
 export function filterTracks(
   tracks: TrackSummary[],
   filters: FilterState,
-  displayInfo: DisplayVariableInfo
+  displayInfo: DisplayVariableInfo,
+  originKeys?: { south_atlantic: string; south_america: string }
 ): TrackSummary[] {
   const {
     years,
@@ -82,7 +101,9 @@ export function filterTracks(
   return tracks.filter((t) => {
     if (years.length > 0 && !years.includes(t.year)) return false;
     if (months.length > 0 && !months.includes(t.month)) return false;
-    if (regions.length > 0 && !regions.includes(t.genesis_region)) return false;
+    // Region options are OR-ed: a track passes when it matches any selected one.
+    if (regions.length > 0 && !regions.some((r) => matchesRegion(t, r, originKeys)))
+      return false;
 
     if (cpsGroups.length > 0 && (!t.cps_group || !cpsGroups.includes(t.cps_group)))
       return false;

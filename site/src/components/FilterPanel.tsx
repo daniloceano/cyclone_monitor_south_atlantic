@@ -206,7 +206,7 @@ export default function FilterPanel({
 
       {/* Region filter */}
       <FilterSection
-        title="Genesis Region"
+        title="Region"
         active={filters.regions.length > 0}
         expanded={expanded === "region"}
         onToggle={() => setExpanded(expanded === "region" ? null : "region")}
