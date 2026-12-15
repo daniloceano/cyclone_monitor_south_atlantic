@@ -19,13 +19,16 @@ This page records how the Vercel deployment worked, in case it is ever needed ag
 
 ## Switching off (front CM-03, authorised by Danilo on 2026-12-15)
 
-Pausing or disconnecting the Vercel project is reversible; **deleting it needs a
-separate authorisation**. The state of the switch-off is recorded in
-[`docs/live/CM-03/`](live/CM-03/).
+Done on 2026-12-15: the `SITE_PASSWORD` variable was removed and the Git repository
+disconnected, so Vercel no longer builds on push. Pausing was not available in the
+dashboard; the project's addresses already require a Vercel team login (Vercel
+Authentication), so the frozen last deployment is not publicly reachable. **The project
+was not deleted**; deleting it needs a separate authorisation. Record:
+[`docs/live/CM-03/TASKS.md`](live/CM-03/TASKS.md).
 
 ## Bringing it back (if ever needed)
 
-1. Resume the project in the Vercel dashboard (or reconnect it to this repository,
-   root directory `site/`).
+1. Reconnect the project to this repository in the Vercel dashboard (Settings → Git),
+   root directory `site/`; turn off Vercel Authentication if it must be public.
 2. Redeploy `main`. The default `next build` (without `STATIC_EXPORT`) works on Vercel
    as it does locally; no environment variable is needed.

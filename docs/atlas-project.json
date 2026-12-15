@@ -108,7 +108,7 @@
       "title": "CM-03 — Fechar a transição e arrumar a casa",
       "front": "Macroetapa 2 — Fechar a transição e refazer o catálogo",
       "mission": "CM-03",
-      "summary": "Site atualizado no MASTER (fontes maiores, logos no About, Next.js sem alertas, testes automáticos), idêntico ao código. Falta: desligar a Vercel no painel e a cópia de segurança dos dados na Swell; depois, aceite final do responsável.",
+      "summary": "Site atualizado no MASTER (fontes maiores, logos no About, Next.js sem alertas, testes automáticos), idêntico ao código. Vercel desligada (Git desconectado, senha removida; projeto não apagado). Falta: cópia de segurança dos dados na Swell e o aceite final do responsável.",
       "state": "waiting",
       "since": "2026-12-15",
       "authorization": {

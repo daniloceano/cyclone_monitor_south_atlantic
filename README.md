@@ -173,7 +173,7 @@ script, loader or merger.
 | Map | Leaflet 1.9 + React-Leaflet 5; OpenStreetMap tiles; marker images self-hosted |
 | Charts | Recharts 3 |
 | Styling | Tailwind CSS 3 |
-| Deployment | Static export served by Apache on MASTER/IAG-USP at https://master.iag.usp.br/monitor/ ([docs/deployment-master.md](docs/deployment-master.md)). Vercel was the host until December 2026 and is being switched off in front CM-03. |
+| Deployment | Static export served by Apache on MASTER/IAG-USP at https://master.iag.usp.br/monitor/ ([docs/deployment-master.md](docs/deployment-master.md)). Vercel was the host until December 2026; switched off in front CM-03. |
 | Checks | ESLint (`npm run lint`), smoke test of the static export (`npm run test:smoke`), both in CI |
 | Access | Public, no login (removed 2026-12-13; see `docs/live/DECISIONS.md`) |
 
@@ -206,7 +206,7 @@ Large scientific products stay on swell and out of git:
 | [docs/architecture.md](docs/architecture.md) | Component tree, state, performance rationale |
 | [docs/basin-filter.md](docs/basin-filter.md) | Sedimentary-basin filter |
 | [docs/deployment-master.md](docs/deployment-master.md) | Build and publish on MASTER |
-| [docs/deployment.md](docs/deployment.md) | Former Vercel hosting (being switched off) |
+| [docs/deployment.md](docs/deployment.md) | Former Vercel hosting (switched off) |
 | [scripts/README.md](scripts/README.md) | What each pipeline script does, in order |
 | Site `/about` | Sources, coverage, methodology, references |
 

@@ -122,8 +122,8 @@ Science is never changed to make deployment easier. Scientific decisions are Dan
 ## 8. Hosting and infrastructure
 
 - The site is hosted on MASTER/IAG-USP (static export, accepted by Danilo on
-  2026-12-15; [`docs/deployment-master.md`](docs/deployment-master.md)). Vercel is
-  being switched off in front CM-03 (pause or disconnect authorised; deleting the
-  Vercel project is not).
+  2026-12-15; [`docs/deployment-master.md`](docs/deployment-master.md)). Vercel was
+  switched off in front CM-03 (Git disconnected, `SITE_PASSWORD` removed; the
+  Vercel project was not deleted, and deleting it needs Danilo's authorisation).
 - **No DNS change, cutover, Vercel project deletion or administrative change without
   Danilo's explicit authorisation.**

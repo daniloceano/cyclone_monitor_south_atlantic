@@ -1,7 +1,7 @@
 # Deployment on MASTER/IAG-USP (static export)
 
 Status: **production** (since front CM-02, December 2026). This is the only hosting of the
-site; the former Vercel hosting is being switched off in front CM-03 ([deployment.md](deployment.md)). Host names,
+site; the former Vercel hosting was switched off in front CM-03 ([deployment.md](deployment.md)). Host names,
 accounts and server paths are deliberately not written here (public
 repository); placeholders in `<ANGLE_BRACKETS>` stand for them.
 

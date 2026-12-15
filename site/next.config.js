@@ -1,6 +1,6 @@
 // Two ways to build the same site, chosen by environment variables at build time:
 //   - default: `next build`, served by Next.js (`next start`); used for local
-//     development and, until it is switched off, the old Vercel deployment.
+//     development.
 //   - static export (MASTER): STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/monitor next build
 //     writes plain HTML/CSS/JS/JSON to out/, served by Apache under /monitor/.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
