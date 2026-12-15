@@ -168,8 +168,8 @@
       "title": "CM-04 — Base completa da Gramcianinov",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-04",
-      "summary": "Catálogo importado na Swell (V4: 25.064 ciclones selecionados; 5.923 dos 6.789 antigos com par exato). Aguardando decisão científica do responsável: ficar com a V4 ou olhar a versão mais nova do FTP.",
-      "state": "waiting",
+      "summary": "Catálogo pronto no repositório próprio (testado com a V4). Vai usar a base atualizada que a Carol envia em 16/12; enquanto isso, o site é adaptado à nova população e aos filtros novos.",
+      "state": "active",
       "since": "2026-12-15",
       "authorization": {
         "status": "granted",

@@ -35,7 +35,7 @@ validation. Each front ends with results Danilo can check on the site.
 
 | Front | Title | State | Opened | Folder |
 |---|---|---|---|---|
-| CM-04 | Full Gramcianinov database in the new catalogue repository | `waiting` (Danilo: source version decision) | 2026-12-15 | [CM-04/](CM-04/) |
+| CM-04 | Full Gramcianinov database in the new catalogue repository | `active` (catalogue built on V4; updated database from C. Gramcianinov expected 2026-12-16) | 2026-12-15 | [CM-04/](CM-04/) |
 | CM-05 | Life cycle (CycloPhaser) and satellite imagery | `not-opened` (after CM-04) | — | — |
 | CM-06 | LEC with the corrected formula | `not-opened` (after CM-04) | — | — |
 | CM-07 | CPS for all cyclones, checked on cases and satellite | `not-opened` (after CM-05) | — | — |
