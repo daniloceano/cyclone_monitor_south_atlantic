@@ -34,7 +34,7 @@ which is historical and unverified.
 
 | Role | Does | Does not |
 |---|---|---|
-| **Danilo** (owner) | Decides priorities and opens fronts; approves scope after the interview; approves merges into `main` and publication after visual acceptance; makes every scientific decision. | Read or review code, commits or PRs. |
+| **Danilo** (owner) | Decides priorities and opens fronts (approving each front's scope once, at opening); gives the final visual acceptance that closes a front and publishes it; makes every scientific decision and every irreversible or administrative one. | Read or review code, commits or PRs; approve intermediate steps. |
 | **Main project chat** | Configuration of the project and of these rules; reads the current state first. | Orchestrate fronts. |
 | **Mother conversation** | Orchestrates the queue in macro-stages and fronts; evaluates improvement plans (benefit, risk, dependency) and files unprioritised ones in `IDEAS.md`; writes the opening prompt of each authorised front; evaluates the final handoff. | Execute fronts, receive intermediate reports, open a front without authorisation. |
 | **Child conversation** (one per `CM-xx`) | Interview → scope → mandates → verification → handoff. Does directly on GitHub whatever does not need Swell (site code, docs, live folder). Writes mandates for Claude Code when Swell is needed. Explains results to Danilo. | Reorder the queue or open another front. |
@@ -52,6 +52,12 @@ Each conversation states its role at the start.
    waiting on a decision, the front is `waiting` in the Atlas file.
 4. Once scope is approved, the child works until there is a deliverable Danilo can see
    and validate. No confirmation of intermediate steps.
+   **Autonomy (Danilo, 2026-12-15):** fronts are broad and group everything that fits
+   together. Inside an authorised front the child and the coding agents decide small,
+   reversible matters themselves (choosing the safest option and recording it in the
+   front's folder), and go back to Danilo only for: a scientific decision, something
+   irreversible or administrative (deleting data, switching services off, DNS, messages
+   to IT, publishing on MASTER), a change of scope, or the final acceptance.
 5. End of front: the child updates documentation and the Atlas file, saves the final
    handoff in `docs/live/CM-xx/` and gives Danilo a short notice for the mother.
    **A front closes only with Danilo's explicit validation.**
@@ -60,9 +66,11 @@ Each conversation states its role at the start.
 
 ## 4. Git
 
-- **Code:** one branch per task and a pull request. The child checks the PR; Danilo
-  approves the merge after seeing the result (Vercel preview during the transition; a
-  test address on MASTER later, if the administrator allows).
+- **Code:** one branch per task and a pull request. Inside an authorised front the child
+  checks the PR (build, tests, its own look at the result) and **merges it into `main`
+  without asking Danilo** (Danilo, 2026-12-15); a merge can be reverted and does not
+  publish anything. **Publishing on MASTER** happens with Danilo's visual acceptance,
+  normally once, at the end of the front.
 - **Only documentation and the live folder** may be committed directly to `main`.
 - **Never** force-push, rewrite history or run destructive Git commands.
 - Heavy processing runs on Swell, through Claude Code on the Mac. If Swell is down,
