@@ -14,12 +14,13 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Started | Notes |
 |---|---|---|
-| T5 — Staged migration on MASTER (stages 0–8, see DECISIONS) | 2026-12-13 | **Published at https://master.iag.usp.br/monitor/ (2026-12-14), map background working since 2026-12-15** after IT allowed the OSM tile host in the `/monitor/` CSP. Next: stage 9 (web data from Swell instead of Git); clean-up of test processes; Danilo's item-by-item acceptance. |
+| T5 — Staged migration on MASTER (stages 0–8, see DECISIONS) | 2026-12-13 | **Published at https://master.iag.usp.br/monitor/ (2026-12-14), map background working since 2026-12-15** after IT allowed the OSM tile host in the `/monitor/` CSP. Test processes removed on 2026-12-15. Next: stage 9b (web data from Swell instead of Git), **blocked** until the Swell location of the processed data is known (T5.11); Danilo's item-by-item acceptance. |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T5.11 — Stage 9a: Swell inventory and data comparison (read-only) | 2026-12-15 | Claude Code: the three pm2 test processes on the web machine were deleted (pm2 list empty, no save/startup). **No clone of this repository and no processed-data folder found on Swell** (searched home and `/`); only the stage 5b test file. Python env `paper_energy_patterns` exists on Swell with pandas 2.3.3 (within `>=2.0,<3`). Published data vs Git `site/public/data`: 91 files each, **sha256 identical for all 91**. So the site serves exactly what is in Git, but Swell as the data origin is **not verified**: the repo does not record the Swell path of the data (gap against the source-traceability rule). Needs Danilo: where the pipeline runs and where its outputs live. |
 | T9 — MASTER and project logos in the top bar | 2026-12-14 | Merged ([PR #4](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/4)) after Danilo saw them on the MASTER address. |
 | T5.10 — Stage 8: first publication on MASTER | 2026-12-14 | PR #4 branch (`f0524f1`, with logos) built as a static export and copied to the publish folder served by Apache under `/monitor/`. From outside: pages, logos and data return 200; JSON is gzip-compressed. Danilo: logos, tracks, legend and filters OK. **Map background grey:** the server's `Content-Security-Policy` `img-src` does not allow the OSM tile host (diagnosed by Claude Code; Vercel has no such header). |
 | T7, T8 — Reproducible builds (lockfile, lint skipped) and static export under `/monitor/` | 2026-12-14 | Merged after Danilo's approval ([PR #2](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/2), [PR #3](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/3)). Guide: [`docs/deployment-master.md`](../../deployment-master.md). |
