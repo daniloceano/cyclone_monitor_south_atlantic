@@ -102,6 +102,22 @@
         "ref": "docs/live/CM-02/HANDOFF.md"
       },
       "closedOn": "2026-12-15"
+    },
+    {
+      "id": "cyclone-monitor/CM-03",
+      "title": "CM-03 — Fechar a transição e arrumar a casa",
+      "front": "Macroetapa 2 — Fechar a transição e refazer o catálogo",
+      "mission": "CM-03",
+      "summary": "Proposta, ainda não aberta: cópia de segurança dos dados, desligar a Vercel e itens pequenos do site.",
+      "state": "not-opened"
+    },
+    {
+      "id": "cyclone-monitor/CM-04",
+      "title": "CM-04 — Refazer o catálogo com a base completa",
+      "front": "Macroetapa 2 — Fechar a transição e refazer o catálogo",
+      "mission": "CM-04",
+      "summary": "Proposta, ainda não aberta: base completa da Gramcianinov, LEC corrigido, CPS, explosivos e satélite; dados passam para a Swell.",
+      "state": "not-opened"
     }
   ]
 }

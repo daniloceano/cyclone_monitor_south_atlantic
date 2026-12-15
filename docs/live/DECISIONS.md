@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **CM-02 validated and closed.** Site live as a static export at https://master.iag.usp.br/monitor/; Vercel kept as fallback. | Six-item acceptance check by Danilo. |
 | **Close CM-02 with the current site data coming from Git** (published copy identical to Git, sha256 checked); switching the data origin to Swell moves to the future front that rebuilds the catalogue (IDEAS I-13). The tested route Swell → Mac → MASTER is the path for that front. | The current data will be replaced (full Gramcianinov catalogue, corrected LEC); moving them to Swell now would be wasted work. |
 | **Do not regenerate the current site data** if their origin is not found. | Same reason: to be replaced. |
 
