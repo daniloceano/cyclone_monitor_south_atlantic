@@ -15,7 +15,7 @@ Out of scope: science, data or units; regenerating data; moving code to the MAST
 |---|---|---|
 | T1 — Safety copy of the pipeline data to Swell (I-14) | 2026-12-15 | Mandate [MANDATE-01.md](MANDATE-01.md) for Claude Code on the Mac. Copy only, checksums, inventory recorded here. |
 | T2 — Switch Vercel off (pause/disconnect, remove `SITE_PASSWORD`; project not deleted) | 2026-12-15 | Repository and docs first (no dependency on Vercel left). Dashboard step after Danilo's visual acceptance, see [DECISIONS_LOCAL.md](DECISIONS_LOCAL.md). |
-| T4 — One publication on MASTER at the end | — | Needs Danilo's visual acceptance. Route: [deployment-master.md](../../deployment-master.md). |
+| T4 — One publication on MASTER at the end | 2026-12-15 | PR #7 merged into `main` (CI `site-checks` green, Vercel preview built). Danilo checks the result on the Vercel production site (rebuilt from `main`), then hands over [MANDATE-02.md](MANDATE-02.md) (publish). |
 
 ## Done
 
