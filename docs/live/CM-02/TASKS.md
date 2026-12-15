@@ -14,7 +14,7 @@ fallback is defined; nothing runs locally in place of Swell; no history rewrite.
 
 | Task | Started | Notes |
 |---|---|---|
-| T5 — Staged migration on MASTER (stages 0–8, see DECISIONS) | 2026-12-13 | **Published at https://master.iag.usp.br/monitor/ (2026-12-14), map background working since 2026-12-15** after IT allowed the OSM tile host in the `/monitor/` CSP. Test processes removed on 2026-12-15. Next: stage 9b (web data from Swell instead of Git), **blocked** until the Swell location of the processed data is known (T5.11); Danilo's item-by-item acceptance. |
+| T5 — Staged migration on MASTER (stages 0–8, see DECISIONS) | 2026-12-13 | **Published at https://master.iag.usp.br/monitor/ (2026-12-14), map background working since 2026-12-15** after IT allowed the OSM tile host in the `/monitor/` CSP. Test processes removed on 2026-12-15. Stage 9b dropped by Danilo's decision of 2026-12-15 (data stay from Git until the catalogue rebuild). Next: Danilo's item-by-item acceptance, then handoff. |
 
 ## Done
 
