@@ -64,8 +64,8 @@ pending with Danilo.
 - The lab's Apache sends a site-wide `Content-Security-Policy`. Its `img-src` does not
   list the OpenStreetMap tile host, so browsers block the basemap tiles (grey map).
   Inline scripts and same-origin fetches are allowed, so the rest of the site works.
-  Options: IT adds the tile host to `img-src` for `/monitor/` only; or tiles are served
-  from MASTER itself (code change). The OSM usage-policy question (IDEAS I-02) stands.
+  **Fixed 2026-12-15:** IT added the tile host to `img-src` for `/monitor/` only;
+  Danilo confirmed the basemap shows. The OSM usage-policy question (IDEAS I-02) stands.
 - The first rollback copy is empty (first publication); rollback works from the second
   publication on.
 
