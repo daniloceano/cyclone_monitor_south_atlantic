@@ -108,8 +108,8 @@
       "title": "CM-03 — Fechar a transição e arrumar a casa",
       "front": "Macroetapa 2 — Fechar a transição e refazer o catálogo",
       "mission": "CM-03",
-      "summary": "Em andamento: cópia de segurança dos dados na Swell, desligar a Vercel, melhorias pequenas do site (fontes, logos, mapa, testes) e uma publicação no MASTER no fim, com aceite visual do responsável.",
-      "state": "active",
+      "summary": "Site atualizado no MASTER (fontes maiores, logos no About, Next.js sem alertas, testes automáticos), idêntico ao código. Falta: desligar a Vercel no painel e a cópia de segurança dos dados na Swell; depois, aceite final do responsável.",
+      "state": "waiting",
       "since": "2026-12-15",
       "authorization": {
         "status": "granted",
@@ -124,6 +124,20 @@
           "ref": "docs/live/CM-03/TASKS.md",
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-03/TASKS.md",
           "summary": "Tarefas da frente",
+          "at": "2026-12-15"
+        },
+        {
+          "kind": "pr",
+          "ref": "#7",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/7",
+          "summary": "Itens do site e do repositório",
+          "at": "2026-12-15"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-03/PUBLISH_MASTER.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-03/PUBLISH_MASTER.md",
+          "summary": "Publicação no MASTER conferida (sha256)",
           "at": "2026-12-15"
         }
       ]
