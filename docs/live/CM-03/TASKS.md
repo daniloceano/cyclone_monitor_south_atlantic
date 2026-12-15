@@ -13,7 +13,7 @@ Out of scope: science, data or units; regenerating data; moving code to the MAST
 
 | Task | Since | Notes |
 |---|---|---|
-| T1 — Safety copy of the pipeline data to Swell (I-14) | 2026-12-15 | Mandate [MANDATE-01.md](MANDATE-01.md) for Claude Code on the Mac. Not reported yet (no `BACKUP_I14.md` on `main` as of 2026-12-15 14:40 UTC). |
+| T5 — Final acceptance by Danilo | 2026-12-15 | Visual check of MASTER accepted by Danilo on 2026-12-15 ("Visual aceito"). Handoff: [HANDOFF.md](HANDOFF.md). |
 
 ## Done
 
