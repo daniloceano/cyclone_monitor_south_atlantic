@@ -168,8 +168,25 @@
       "title": "CM-04 — Base completa da Gramcianinov",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-04",
-      "summary": "Proposta, ainda não aberta: Repositório do catálogo, base completa filtrada (gênese no continente ou passagem pelo Atlântico Sul) e dados saindo da Swell.",
-      "state": "not-opened"
+      "summary": "Em andamento: repositório próprio do catálogo, base completa da Gramcianinov filtrada (gênese no continente sul-americano ou passagem pelo Atlântico Sul), dados saindo da Swell e site com a nova população. Entrevista curta em curso.",
+      "state": "active",
+      "since": "2026-12-15",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-15",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Abertura da frente CM-04 com o escopo de QUEUE.md (catálogo em repositório próprio, base completa filtrada, site e publicação no MASTER com aceite)"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-04/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-04/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-15"
+        }
+      ]
     },
     {
       "id": "cyclone-monitor/CM-05",
