@@ -74,7 +74,7 @@ import {
   DisplayVariableInfo,
   BasinCollection,
 } from "@/types/cyclone";
-import { formatDatetime, formatLat, formatLon } from "@/lib/utils";
+import { formatDatetime, formatLat, formatLon, toLeafletPath, unwrapLons } from "@/lib/utils";
 import { getIntensityColor, quantileRank, INTENSITY_COLORS } from "@/lib/colors";
 import WindMapOverlay, { WindLegend } from "./WindMapOverlay";
 import { markerShapeFor } from "@/lib/windQuadrants";
@@ -169,6 +169,21 @@ export default function CycloneMap({
 
   const markerShape = markerShapeFor(displayVariable);
 
+  // Drawing longitudes of the selected track, continuous across ±180° (see
+  // unwrapLons). Starts at the genesis longitude like the track line, so the
+  // markers sit on the line. Labels keep the stored longitudes.
+  const drawLons = useMemo(
+    () => (timesteps ? unwrapLons(timesteps.map((t) => t.lon)) : null),
+    [timesteps]
+  );
+  const selectedDrawLon = useMemo(() => {
+    if (!selectedTimestep || !timesteps || !drawLons) return selectedTimestep?.lon ?? 0;
+    const i = timesteps.findIndex(
+      (t) => t.date === selectedTimestep.date && t.lon === selectedTimestep.lon
+    );
+    return i >= 0 ? drawLons[i] : selectedTimestep.lon;
+  }, [selectedTimestep, timesteps, drawLons]);
+
   // Dim the polyline further when a specific timestep is focused
   const selectedTrackStyle = selectedTimestep ? STYLE_SELECTED_DIM : STYLE_SELECTED;
 
@@ -218,9 +233,7 @@ export default function CycloneMap({
             <TrackPolyline
               key={`sel-${selectedTrack.id}`}
               track={selectedTrack}
-              positions={selectedTrack.coords.map(
-                ([lon, lat]) => [lat, lon] as [number, number]
-              )}
+              positions={toLeafletPath(selectedTrack.coords)}
               style={selectedTrackStyle}
               isSelected={true}
               onSelect={onTrackSelect}
@@ -230,9 +243,7 @@ export default function CycloneMap({
           ) : (
             // All tracks mode - each track gets a stable key
             tracks.map((track) => {
-              const positions = track.coords.map(
-                ([lon, lat]) => [lat, lon] as [number, number]
-              );
+              const positions = toLeafletPath(track.coords);
               const trackPeak = displayInfo ? track[displayInfo.field] : undefined;
               const intensityColor = thresholds
                 ? getIntensityColor(trackPeak, thresholds)
@@ -263,7 +274,7 @@ export default function CycloneMap({
         <Pane name="timestep-markers" style={{ zIndex: 650 }}>
           {selectedTrack &&
             timesteps?.map((ts, i) => {
-              const pos: [number, number] = [ts.lat, ts.lon];
+              const pos: [number, number] = [ts.lat, drawLons ? drawLons[i] : ts.lon];
               const color = (ts.phase && PHASE_COLORS[ts.phase]) || "#94a3b8";
               const isThisSelected =
                 selectedTimestep !== null &&
@@ -377,7 +388,7 @@ export default function CycloneMap({
         {selectedTimestep && (
           <WindMapOverlay
             cycloneLat={selectedTimestep.lat}
-            cycloneLon={selectedTimestep.lon}
+            cycloneLon={selectedDrawLon}
             date={selectedTimestep.date}
             data={metricData}
             metric={windMetric}
