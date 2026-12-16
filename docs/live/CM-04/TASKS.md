@@ -27,6 +27,7 @@ the Vercel project. Anything new goes to [IDEAS.md](../IDEAS.md).
 
 | Task | Date | Result |
 |---|---|---|
+| T9v — Child's check of mandate 03 | 2026-12-16 | Read BUILD_03_REPORT. **Catalogue PR #2 merged** (after removing three `.DS_Store` files; 42 tests, CI green). Antimeridian drawing fixed in the site ([PR #15](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/15), merged; display only, data unchanged). [MANDATE-04.md](MANDATE-04.md): refresh the Mac preview for Danilo's visual check. |
 | T7 — Time offset decision | 2026-12-16 | **Danilo:** correct the 85 files by the offset measured against V4 (option recommended on the card, after a plain explanation); he told C. B. Gramcianinov; revisit if she brings new information. |
 | T6v — Child's check of mandate 02 | 2026-12-16 | Read the report; the 455 "problems" were the site builder comparing two rounded positions (my bug, not the data). Fixed: full-precision position vs old 2-decimal value, same tolerance; regression-checked on a synthetic catalogue with ±0.00499° shifts (6,789/6,789 linked, exit 0). |
 | T8 — Mandate 03: correct the 85 files by the V4 offset, rebuild, site data, preview on the Mac ([MANDATE-03.md](MANDATE-03.md)) | 2026-12-16 | Handed to Danilo. |
