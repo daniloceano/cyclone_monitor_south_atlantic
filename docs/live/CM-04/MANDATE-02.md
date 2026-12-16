@@ -4,9 +4,12 @@ For **Claude Code on Danilo's Mac** (Swell through ssh). Scope is only what is w
 here. Work until the acceptance criteria hold or you are truly blocked. Rules: this
 repository's `AGENTS.md` and the catalogue repository's `AGENTS.md`.
 
-**Input from Danilo, given in the prompt that hands you this mandate:** the Swell path
-where he put the updated track database sent by Carolina B. Gramcianinov, and the date
-he received it. Without that path, stop.
+**Input from Danilo, given in the prompt that hands you this mandate:** where he put the
+updated track database sent by Carolina B. Gramcianinov (on the Mac or on Swell), and the
+date he received it. Without that location, stop. If it is on the Mac (e.g. a zip in
+`~/Downloads`), first record its sha256 on the Mac, copy it to Swell with `rsync`,
+check the sha256 there, and unpack it on Swell (keep the zip); leave the Mac file as
+it is.
 
 ## Context
 
