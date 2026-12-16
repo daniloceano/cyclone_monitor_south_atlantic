@@ -10,6 +10,13 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 |---|---|---|
 | _(none at the moment)_ | | |
 
+## 2026-12-16
+
+| Decision | Rationale |
+|---|---|
+| **Correct the dates of the 85 files of the updated Gramcianinov database whose dates are early by a constant offset, using the offset measured against Mendeley V4**; the correction is flagged per point and reversible; C. B. Gramcianinov was told; revisit if she brings new information. | Positions and vorticity identical to V4; the update's own 10 m wind matches the old ERA5 winds at V4's times (0.43 vs 1.47 m s⁻¹ at the written times; control 0.46). Danilo, CM-04 thread, after the child's explanation. |
+| The month-wrap dates of the updated database (262 files) are read as the next month (reader repair, flagged). | Reading the files correctly, not a scientific change: repaired tracks are identical to V4. Done by Claude Code in mandate 02, reported to Danilo; he passed it on to the author. |
+
 ## 2026-12-15
 
 | Decision | Rationale |
