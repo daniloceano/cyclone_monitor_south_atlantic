@@ -93,7 +93,11 @@ OLD_TIMESTEP_FIELDS = ("phase", "cps_B", "cps_VTL", "cps_VTU", "cps_class", "cps
 # Per-cyclone fields copied from the old summary for matched cyclones.
 OLD_SUMMARY_FIELDS = ("max_wind10", "max_wind100", "cps_class", "cps_label", "cps_group",
                       "cps_identified", "cps_seq", "warm_seclusion")
-# Position agreement required between a new point and the old (2-decimal) one.
+# Position agreement required between a new point at FULL precision and the old
+# site value, which was rounded to 2 decimals: rounding alone moves it by up to
+# 0.005 deg, and the catalogue match allows 5e-6 deg more (5 vs 6 stored decimals).
+# Comparing two rounded values instead would flag pairs that differ only by the
+# rounding (0.01 deg); that was the false alarm of the first run on Swell (mandate 02).
 POSITION_TOLERANCE_DEG = 0.0051
 
 
@@ -258,9 +262,9 @@ def main() -> int:
             by_date = {t["date"]: t for t in old_ts}
             ok = len(old_ts) == len(timesteps) and all(
                 ts["date"] in by_date
-                and abs(by_date[ts["date"]]["lon"] - ts["lon"]) <= POSITION_TOLERANCE_DEG
-                and abs(by_date[ts["date"]]["lat"] - ts["lat"]) <= POSITION_TOLERANCE_DEG
-                for ts in timesteps
+                and abs(by_date[ts["date"]]["lon"] - float(x)) <= POSITION_TOLERANCE_DEG
+                and abs(by_date[ts["date"]]["lat"] - float(y)) <= POSITION_TOLERANCE_DEG
+                for ts, x, y in zip(timesteps, lons, lats)
             )
             if not ok:
                 problems.append(f"{tid}: old track {old_id} does not agree timestep by timestep; not linked")
