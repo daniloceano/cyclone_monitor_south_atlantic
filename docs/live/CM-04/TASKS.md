@@ -53,3 +53,4 @@ the Vercel project. Anything new goes to [IDEAS.md](../IDEAS.md).
 - ERA5 tracks only (the monitor has always been ERA5-based); CFSR/CFSv2 files kept in the download for complete provenance.
 - Continent mask: Natural Earth 1:50m countries with `CONTINENT == "South America"` (includes coastal islands and the Falklands/Malvinas).
 - South Atlantic west of the Cape Horn meridian: the Argentine shelf (ocean with South American land to its west, north of 55.98°S, east of 70°W) counts as Atlantic, so "between the coast and 20°E" holds where the coast lies west of 67.27°W.
+| CM-04/06 — Faster first load published | 2026-12-17 | `summary_south_america.json` (3,208 tracks, 2.4 MB) made, copied (web machine + Swell, with addendum manifest), site rebuilt at `33cddac`, published; identical to build; download 1.2 s vs 21.4 s for `summary.json`. Report: [PUBLISH_MASTER_2.md](PUBLISH_MASTER_2.md). |
