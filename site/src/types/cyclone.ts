@@ -211,15 +211,15 @@ export interface Timestep {
    *  Absolute value is used to keep positive values. */
   vor42: number;
   /**
-   * Lifecycle phase, following the Cyclophaser convention
-   * (de Souza et al., JOSS 2025; IJC 2024).
+   * Lifecycle phase from CycloPhaser (de Souza et al., JOSS 2025; IJC 2024),
+   * computed by the catalogue for every cyclone (front CM-05, params-track).
    */
   phase?:
     | "incipient"
     | "intensification"
     | "mature"
     | "decay"
-    | "dissipation";
+    | "residual";
   // Lorenz Energy Cycle diagnostics (de Souza et al., Climate Dynamics 2025).
   // Originally 3-hourly, interpolated to 1-hourly in preprocessing.
   /** Zonal available potential energy (J m⁻²). */
@@ -423,7 +423,7 @@ export const PHASE_COLORS: Record<string, string> = {
   intensification: "#fad99b",
   mature:          "#ea9393",
   decay:           "#ccd3bf",
-  dissipation:     "#9e9e9e",   // gray for residual/dissipation
+  residual:        "#9e9e9e",   // gray: CycloPhaser "residual"
 };
 
 export const PHASE_LABELS: Record<string, string> = {
@@ -431,7 +431,7 @@ export const PHASE_LABELS: Record<string, string> = {
   intensification: "Intensification",
   mature:          "Mature",
   decay:           "Decay",
-  dissipation:     "Dissipation",
+  residual:        "Residual",
 };
 
 // ─── Wind types ───────────────────────────────────────────────────────────────
@@ -723,7 +723,42 @@ export interface CatalogueStats {
   with_wind100: number;
   with_cps: number;
   with_phases: number;
+  /** Cyclones with at least one satellite image (front CM-05); absent in older builds. */
+  with_satellite?: number;
+  satellite_images?: number;
   lec_available: boolean;
   map_line_step_hours: number;
   catalogue: { repository: string; code_commit: string | null; dataset: string | null };
+}
+
+// ─── Satellite imagery (front CM-05) ──────────────────────────────────────────
+// Written by scripts/build_site_data_from_catalogue.py --satellite from the
+// catalogue's images: one 30°×30° crop centred on the cyclone, every 00 and 12 UTC.
+
+export type SatelliteProduct = "ir" | "wv" | "tc";
+
+export interface SatelliteEntry {
+  /** Image time, ISO (00 or 12 UTC); equals a timestep date of the track. */
+  t: string;
+  /** Data source of this time. */
+  src: "goes16" | "gridsat_b1";
+  /** Products available at this time. */
+  p: SatelliteProduct[];
+}
+
+export interface SatelliteYearIndex {
+  year: number;
+  tracks: Record<string, SatelliteEntry[]>;
+}
+
+export interface SatelliteLegendProduct {
+  label: string;
+  units?: string | null;
+  /** Colour stops [value, "#rrggbb"], in display order (e.g. warm to cold). */
+  stops?: [number, string][];
+  note?: string;
+}
+
+export interface SatelliteLegend {
+  products: Partial<Record<SatelliteProduct, SatelliteLegendProduct>>;
 }

@@ -168,11 +168,14 @@ export default function AboutPage() {
                     Lifecycle phases are assigned objectively from the vorticity
                     evolution of each track. Every dataset above is ultimately
                     derived from the same reanalysis; the monitor never reads it
-                    directly.
+                    directly. Satellite images come from NOAA&apos;s GOES-16
+                    (2018–2020) and GridSat-B1 (1980–2017) archives.
                   </>
                 }
                 entries={[
                   { key: "lifecycle_phases", label: "Lifecycle phases", entry: src("lifecycle_phases") },
+                  { key: "goes16_abi", label: "Satellite 2018–2020", entry: src("goes16_abi") },
+                  { key: "gridsat_b1", label: "Satellite 1980–2017", entry: src("gridsat_b1") },
                   { key: "era5", label: "Reanalysis", entry: src("era5") },
                   { key: "sedimentary_basins", label: "Sedimentary basins", entry: src("sedimentary_basins") },
                 ]}
@@ -258,8 +261,11 @@ export default function AboutPage() {
                       <li><strong>Decay:</strong> Weakening phase after the mature stage</li>
                     </ul>
                     <p className="mt-3 text-gray-500 text-sm">
-                      Note: The source data may also include additional phases (intensification 2, mature 2, decay 2, 
-                      residual) for systems with multiple intensification cycles.
+                      CycloPhaser runs on every catalogue cyclone, on the hourly T42 850 hPa
+                      vorticity of its track, with the package&apos;s calibration for TRACK
+                      (Gramcianinov) tracks (&ldquo;params-track&rdquo;). Systems that intensify
+                      without a mature stage, or weaken again after decaying, may show a
+                      <strong> residual</strong> phase. Labels are not edited by hand.
                     </p>
                   </>
                 }
@@ -516,9 +522,9 @@ export default function AboutPage() {
                   <span className="text-gray-400">•</span>
                   <span>
                     <strong>Catalogue being rebuilt.</strong> Energetics are hidden until
-                    they are recomputed. Wind, phase-space and life-cycle data exist only
-                    for cyclones of the previous catalogue whose track is identical in the
-                    new one; the other cyclones show track and vorticity only.
+                    they are recomputed. Life-cycle phases cover every cyclone; wind and
+                    phase-space data exist only for cyclones of the previous catalogue
+                    whose track is identical in the new one.
                   </span>
                 </li>
                 <li className="flex gap-2">
@@ -916,7 +922,11 @@ function CatalogueCoverage() {
   const rows: [string, string, string, string][] = stats
     ? [
         ["Track position & central relative vorticity", pct(n), "1-hourly", "as in the catalogue"],
-        ["Life-cycle phases", pct(stats.with_phases), "1-hourly", "previous catalogue only (identical tracks)"],
+        ["Life-cycle phases", pct(stats.with_phases), "1-hourly", "CycloPhaser (params-track), every cyclone"],
+        ...(stats.with_satellite
+          ? ([["Satellite images", pct(stats.with_satellite), "12-hourly (00, 12 UTC)",
+               "GOES-16 2018–2020 (IR, water vapour, true colour); GridSat-B1 1980–2017 (IR, water vapour)"]] as [string, string, string, string][])
+          : []),
         ["Energetics (LEC)", "not shown", "3-hourly", "being recomputed"],
         ["Cyclone Phase Space", pct(stats.with_cps), "3-hourly", "previous catalogue only (identical tracks)"],
         ["10 m wind (quadrants)", pct(stats.with_wind10), "1-hourly", "previous catalogue only (identical tracks)"],
@@ -952,8 +962,8 @@ function CatalogueCoverage() {
             {fmt(stats.genesis_on_continent)} have their genesis over South America
             ({fmt(stats.both_criteria)} both). {fmt(stats.linked_old)} of them are
             the same cyclones as in the previous catalogue (identical track, checked
-            point by point) and keep that catalogue&apos;s wind, phase-space and
-            life-cycle data. Map lines are drawn every {stats.map_line_step_hours}{" "}
+            point by point) and keep that catalogue&apos;s wind and phase-space
+            data. Map lines are drawn every {stats.map_line_step_hours}{" "}
             hours; the track panel uses every hourly position.
           </p>
         )}

@@ -39,6 +39,7 @@ const LECTimeSeries = dynamic(() => import("./LECTimeSeries"), { ssr: false });
 const LECBoxDiagram = dynamic(() => import("./LECBoxDiagram"), { ssr: false });
 const VorticityTimeSeries = dynamic(() => import("./VorticityTimeSeries"), { ssr: false });
 const HartPhaseDiagram = dynamic(() => import("./HartPhaseDiagram"), { ssr: false });
+const SatelliteViewer = dynamic(() => import("./SatelliteViewer"), { ssr: false });
 
 interface TrackDetailPanelProps {
   track: TrackSummary;
@@ -86,8 +87,7 @@ export default function TrackDetailPanel({
   // Count timesteps carrying phase-space parameters, and how many were computed
   const cpsCount = timesteps?.filter((t) => t.cps_B !== undefined).length ?? 0;
   const cpsOriginalCount = timesteps?.filter((t) => t.cps_original === true).length ?? 0;
-  // Life-cycle phases exist only for cyclones carried over from the previous
-  // catalogue (identical track); CycloPhaser runs for all of them in a later front.
+  // Life-cycle phases: CycloPhaser run by the catalogue for every cyclone (CM-05).
   const phaseCount = timesteps?.filter((t) => t.phase !== undefined).length ?? 0;
   const originParts = [
     track.genesis_on_continent ? "genesis over South America" : null,
@@ -216,10 +216,10 @@ export default function TrackDetailPanel({
                 with a corrected formula.
               </p>
             )}
-            {phaseCount === 0 && <p>Life-cycle phases are not computed yet for this cyclone.</p>}
+            {phaseCount === 0 && <p>CycloPhaser gave no life-cycle phases for this cyclone.</p>}
             {track.old_id === undefined && (
               <p>
-                Wind and phase-space data exist only for cyclones of the previous
+                Wind and phase-space (CPS) data exist only for cyclones of the previous
                 catalogue; this cyclone is new to the monitor.
               </p>
             )}
@@ -279,6 +279,17 @@ export default function TrackDetailPanel({
             selectedTimestep={selectedTimestep}
             onSelect={onTimestepSelect}
             lecCount={lecCount}
+          />
+        )}
+
+        {/* ── Satellite images (front CM-05) ──────────────────────────────── */}
+        {timesteps && timesteps.length > 0 && !loading && (
+          <SatelliteViewer
+            trackId={track.id}
+            year={track.year}
+            timesteps={timesteps}
+            selectedTimestep={selectedTimestep}
+            onTimestepSelect={onTimestepSelect}
           />
         )}
 
