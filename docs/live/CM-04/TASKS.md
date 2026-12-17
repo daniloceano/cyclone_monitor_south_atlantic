@@ -22,6 +22,7 @@ the Vercel project. Anything new goes to [IDEAS.md](../IDEAS.md).
 
 | Task | Since | Notes |
 |---|---|---|
+| T11 — Mandate 05: publish on MASTER ([MANDATE-05.md](MANDATE-05.md)) | 2026-12-17 | **Blocked before step 2 (Claude Code).** `origin/main` = `b45312d`. The first ssh to the web machine failed: the password-only entry hop had no open session (no ControlMaster socket), so the non-interactive connection was refused. Stopped at once as the mandate says; no retry, nothing copied or changed on the web machine, nothing published. Resumes once Danilo opens the entry hop session interactively on the Mac (it then stays open 4 h). |
 
 ## Done
 
