@@ -168,9 +168,9 @@
       "title": "CM-04 — Base completa da Gramcianinov",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-04",
-      "summary": "Catálogo pronto no repositório próprio (testado com a V4). Vai usar a base atualizada que a Carol envia em 16/12; enquanto isso, o site é adaptado à nova população e aos filtros novos.",
-      "state": "active",
-      "since": "2026-12-15",
+      "summary": "Concluída em 17/12/2026: catálogo próprio e público (25.508 ciclones, base atualizada da Carol com datas corrigidas pela V4), site no MASTER lendo o catálogo, com filtros de origem e abertura rápida. Aceite do Danilo. Pendências na fila: DOI da Carol, DOI do catálogo, espelho no GitLab.",
+      "state": "done",
+      "since": "2026-12-17",
       "authorization": {
         "status": "granted",
         "by": "Danilo",
@@ -192,6 +192,13 @@
           "url": "https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/1",
           "summary": "Importação da V4 e catálogo construído",
           "at": "2026-12-15"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-04/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-04/HANDOFF.md",
+          "summary": "Handoff final da frente",
+          "at": "2026-12-17"
         }
       ]
     },

@@ -1,7 +1,7 @@
 # CM-04 — Full Gramcianinov database: handoff
 
-Child conversation, 2026-12-17. Status: **delivered and accepted visually on MASTER by Danilo
-(2026-12-17)**; front closure pending his explicit decision.
+Child conversation, 2026-12-17. Status: **closed 2026-12-17**, delivered and accepted visually on MASTER by Danilo, who
+chose to close the front with the follow-ups below left for the queue.
 
 ## What the front delivered
 

@@ -22,12 +22,13 @@ the Vercel project. Anything new goes to [IDEAS.md](../IDEAS.md).
 
 | Task | Since | Notes |
 |---|---|---|
-| T12 — Danilo's request: open the map with the "South America (continent)" region filter on by default | 2026-12-17 | **For the child (not executed: outside mandate 05).** Danilo checked the live site after mandate 05 ("conferi, está tudo certo no ar") and asked for this default to make the page faster. Note from Claude Code: `summary.json` (15.8 MB, ~3.6 MB compressed) is loaded whole at start-up (`site/src/lib/dataLoader.ts`) whatever the filter, so the default would speed up drawing (3,208 instead of 25,508 tracks) but not the download, which took ~37 s from the Mac. A real download gain needs a smaller first file, e.g. the continent tracks first and the rest after. Filter logic: `site/src/lib/filters.ts` (`originKeys.south_america` → `genesis_on_continent`). |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T14 — Front closed | 2026-12-17 | Mandate 06 published (first view 1.2 s, full file 21 s). Danilo checked the live site and chose to close the front; follow-ups to the queue. [HANDOFF.md](HANDOFF.md). |
+| T13 — Faster first load (T12, Danilo's request) | 2026-12-17 | Opens with "South America (continent)" on, first downloads `summary_south_america.json` then the rest ([PR #16](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/16), merged). Published by [MANDATE-06.md](MANDATE-06.md), [PUBLISH_MASTER_2.md](PUBLISH_MASTER_2.md). |
 | T11 — Mandate 05 executed: new catalogue site published on MASTER (Claude Code) ([MANDATE-05.md](MANDATE-05.md)) | 2026-12-17 | First attempt refused (no entry-point session open), stopped; resumed after Danilo opened it. Commit `eacae23`; data `2026-12-16-b` copied from the Mac (16 × 8 MB parts over the open session, ~1.8 MB/s, 92/92 vs manifest); `npm ci`, lint clean, static build, `out/data` replaced (92/92), smoke 5/5; `.prev` = previous live (`95c7793`); `out` = publish (142 files, same sha256); live pages and data 200; live `summary.json` = manifest, 25,508 tracks = `build_log.json`. Transfer copies removed on the web machine and on Swell. [PUBLISH_MASTER.md](PUBLISH_MASTER.md). Awaiting Danilo's visual check. |
 | T9v — Child's check of mandate 03 | 2026-12-16 | Read BUILD_03_REPORT. **Catalogue PR #2 merged** (after removing three `.DS_Store` files; 42 tests, CI green). Antimeridian drawing fixed in the site ([PR #15](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/15), merged; display only, data unchanged). [MANDATE-04.md](MANDATE-04.md): refresh the Mac preview for Danilo's visual check. |
 | T7 — Time offset decision | 2026-12-16 | **Danilo:** correct the 85 files by the offset measured against V4 (option recommended on the card, after a plain explanation); he told C. B. Gramcianinov; revisit if she brings new information. |

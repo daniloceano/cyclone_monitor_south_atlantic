@@ -15,6 +15,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 | Decision | Rationale |
 |---|---|
 | **Make the catalogue repository (`south-atlantic-cyclone-catalogue`) public.** It holds code, documentation and small test excerpts (about 240 lines, mostly of the updated Gramcianinov database); the full data stay on Swell. Danilo changes the visibility himself (this session cannot). | The About page links to it; open code for a cited catalogue. Danilo, CM-04 thread. |
+| **Close front CM-04** after his check of the live site (mandate 06); Zenodo DOI, catalogue release and GitLab mirror go to the queue as follow-ups. | Danilo, decision card in the CM-04 thread. |
 | Visual acceptance of the CM-04 Mac preview (antimeridian fix included); publication on MASTER by mandate 05. | Danilo: "Conferi e tudo certo". |
 
 ## 2026-12-16
