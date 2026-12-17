@@ -22,6 +22,7 @@ the Vercel project. Anything new goes to [IDEAS.md](../IDEAS.md).
 
 | Task | Since | Notes |
 |---|---|---|
+| T12 — Danilo's request: open the map with the "South America (continent)" region filter on by default | 2026-12-17 | **For the child (not executed: outside mandate 05).** Danilo checked the live site after mandate 05 ("conferi, está tudo certo no ar") and asked for this default to make the page faster. Note from Claude Code: `summary.json` (15.8 MB, ~3.6 MB compressed) is loaded whole at start-up (`site/src/lib/dataLoader.ts`) whatever the filter, so the default would speed up drawing (3,208 instead of 25,508 tracks) but not the download, which took ~37 s from the Mac. A real download gain needs a smaller first file, e.g. the continent tracks first and the rest after. Filter logic: `site/src/lib/filters.ts` (`originKeys.south_america` → `genesis_on_continent`). |
 
 ## Done
 
