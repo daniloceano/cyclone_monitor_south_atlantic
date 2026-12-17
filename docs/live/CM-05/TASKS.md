@@ -22,7 +22,7 @@ Anything new goes to [IDEAS.md](../IDEAS.md).
 |---|---|---|
 | 1 | Satellite period: GOES-16 era only (2018–2020 in this catalogue) or also 1980–2017 with GridSat-B1 (IR + water vapour, no true colour)? | **Decided by Danilo (decision card, 2026-12-17): GOES + GridSat.** GOES-16 ABI (true colour, enhanced IR, water vapour) for 2018–2020; GridSat-B1 IR + water vapour for 1980–2017 (no true colour before 2018). |
 | 2 | Satellite quantity: every 6-hour step or key life-cycle moments only; true colour only at 12 and 18 UTC? | **Decided by Danilo (thread, 2026-12-17): one time every 12 h, at 00 and 12 UTC**, for every cyclone (GOES and GridSat). IR and water vapour at both times; true colour only at 12 UTC (00 UTC is night). Estimate ~22 GB of web images (~2 GB GOES 2018–2020, ~20 GB GridSat 1980–2017), to be measured. Extra image at the intensity peak: offered, not chosen; not done (can be added later). |
-| 3 | Life cycle where the new CycloPhaser run differs from the old phases of the 6,059 linked cyclones | _Asked 2026-12-17_ |
+| 3 | Life cycle where the new CycloPhaser run differs from the old phases of the 6,059 linked cyclones | **Decided by Danilo (thread, 2026-12-17): show only the new phases and set the old ones aside.** No comparison is made (this replaces the comparison foreseen in the opening prompt). |
 
 ## Findings
 
@@ -79,10 +79,13 @@ free space not yet verified.
 
 | Task | Since | Notes |
 |---|---|---|
-| T1 — Opening: Atlas `active`, front folder, queue line | 2026-12-17 | Atlas file checked with the Atlas Vivo reader (`parseStructuredProject`): valid, 8 items, no warnings. |
-| T2 — Interview | 2026-12-17 | Questions 1–2 answered; question 3 asked. |
+| T4 — Mandate 01 (Swell): CycloPhaser full run; satellite provenance, sample, measured projection, full run within limits | 2026-12-17 | [MANDATE-01.md](MANDATE-01.md). Waiting for Danilo to run it on the Mac. |
+| T5 — Site: new phases for every cyclone; satellite viewer in the cyclone panel | 2026-12-17 | Child, site PR. |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T1 — Opening | 2026-12-17 | Atlas `active` (checked with the Atlas Vivo reader: valid, no warnings), front folder, queue line. |
+| T2 — Interview | 2026-12-17 | Three answers above. |
+| T3 — CycloPhaser code in the catalogue | 2026-12-17 | Catalogue PR #3 merged (`ec29510`): `phases.py`, `run_cyclophaser.py`, tests, `docs/phases.md`, sources entry. Sign: `-vor42` with `hemisphere="southern"` (checked). |

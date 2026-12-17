@@ -14,6 +14,8 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| CM-05 satellite: **GOES-16 ABI for 2018–2020 and GridSat-B1 (IR + water vapour) for 1980–2017**; **one time every 12 h, at 00 and 12 UTC**, for every cyclone, true colour only at 12 UTC. Raw data are downloaded on a machine of the Swell network. | Without GridSat 93 % of the cyclones would have no image; 12-hourly keeps the volume near 22 GB (estimate). Danilo, decision card and thread. |
+| CM-05 life cycle: **the site shows only the new CycloPhaser phases**; the old phases are set aside, with no comparison. | Danilo, thread. |
 | Open front **CM-05 — Life cycle (CycloPhaser) and satellite imagery**, with the scope proposed in `QUEUE.md`. | Authorised by Danilo on the mother's proposal. |
 | **Make the catalogue repository (`south-atlantic-cyclone-catalogue`) public.** It holds code, documentation and small test excerpts (about 240 lines, mostly of the updated Gramcianinov database); the full data stay on Swell. Danilo changes the visibility himself (this session cannot). | The About page links to it; open code for a cited catalogue. Danilo, CM-04 thread. |
 | **Close front CM-04** after his check of the live site (mandate 06); Zenodo DOI, catalogue release and GitLab mirror go to the queue as follow-ups. | Danilo, decision card in the CM-04 thread. |
