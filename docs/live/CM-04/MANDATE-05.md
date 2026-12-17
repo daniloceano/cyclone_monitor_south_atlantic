@@ -8,6 +8,8 @@ authorisation to publish. Scope is only what is written here. Rules: `AGENTS.md`
 SSH keys or SSH config on any machine. Server details (host, user, paths) never go into
 this repository: use the same access and folders as CM-03 mandate 02. Stop at the first
 connection failure; do not retry in a loop.
+**Before starting, Danilo opens the session to the entry point with his password** (it
+only accepts a password); never try to log in without it.
 
 ## Context
 
@@ -26,8 +28,9 @@ connection failure; do not retry in a loop.
 1. Record `git rev-parse origin/main`.
 2. **Copy the data to the web machine**, from the Mac copy (fastest known route), into a
    new folder outside the clone and outside the publish folder (e.g. a dated
-   `site_data/2026-12-16-b/` beside the build folder). Use the mandate-03 method if a plain
-   copy is slow (one tarball in parts, in parallel), then check **all 92 files** against
+   `site_data/2026-12-16-b/` beside the build folder). Send one compressed tarball over
+   **one connection** (no parallel parts: the entry point may block the IP after many
+   connections or failed attempts; reuse Danilo's open session), then check **all 92 files** against
    `MANIFEST.sha256.txt` on the web machine. Any mismatch → stop.
 3. **Build on the web machine** as in CM-03 (same build folder, background with a log):
    clone to the recorded commit, `npm ci`, `npm run lint`,
