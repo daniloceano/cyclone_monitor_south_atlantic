@@ -22,6 +22,7 @@ import {
 } from "@/types/cyclone";
 import {
   loadSummary,
+  loadSummarySubset,
   loadYearDetails,
   getTrackDetail,
   loadWindMeta,
@@ -83,24 +84,52 @@ export default function HomePage() {
   const [basinFilter, setBasinFilter] = useState<BasinFilterState>(EMPTY_BASIN_FILTER);
 
   // ── Load summary + wind meta + basin data on mount ─────────────────────────
+  // The page opens on the cyclones with genesis over South America (Danilo,
+  // 2026-12-17). Their small file is drawn first; summary.json (all cyclones)
+  // follows in the background and then replaces it. Filters are kept.
+  const [partialData, setPartialData] = useState(false);
+
   useEffect(() => {
+    let cancelled = false;
+    const defaultRegion = (data: SummaryData) => {
+      const key = data.origin_filters?.south_america;
+      if (key && data.regions.includes(key)) {
+        setFilters((f) => (f === EMPTY_FILTERS ? { ...f, regions: [key] } : f));
+      }
+    };
     Promise.all([
-      loadSummary(),
+      loadSummarySubset(),
       loadWindMeta(),
       loadBasins(),
       loadBasinIntersections(),
     ])
-      .then(([data, meta, basins, intersections]) => {
-        setSummaryData(data);
+      .then(async ([subset, meta, basins, intersections]) => {
+        if (cancelled) return;
         setWindMeta(meta); // null-safe: meta is null if file absent
         setBasinCollection(basins); // null-safe
         setBasinIntersections(intersections); // null-safe
+        if (subset) {
+          defaultRegion(subset);
+          setSummaryData(subset);
+          setPartialData(true);
+          setInitialLoading(false);
+        }
+        // Started only now, so it does not share the connection with the first view.
+        const data = await loadSummary();
+        if (cancelled) return;
+        if (!subset) defaultRegion(data);
+        setSummaryData(data);
+        setPartialData(false);
         setInitialLoading(false);
       })
       .catch((err: Error) => {
+        if (cancelled) return;
         setLoadError(err.message);
         setInitialLoading(false);
       });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // ── The active variable's descriptor ───────────────────────────────────────
@@ -271,6 +300,15 @@ export default function HomePage() {
 
         {/* ── Map ────────────────────────────────────────────────────────── */}
         <main className="flex-1 relative overflow-hidden">
+          {partialData && (
+            <div
+              className="absolute top-2 left-1/2 -translate-x-1/2 z-[1000] bg-white/95 border border-gray-200 shadow-sm rounded px-3 py-1.5 text-xs text-gray-600 flex items-center gap-2"
+              role="status"
+            >
+              <span className="w-3 h-3 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+              Showing cyclones with genesis over South America; loading the full catalogue…
+            </div>
+          )}
           <CycloneMap
             tracks={filteredTracks}
             selectedTrack={selectedTrack}

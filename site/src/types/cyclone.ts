@@ -171,6 +171,17 @@ export interface SummaryData {
   regions: string[];
   /** Filter keys standing for the two catalogue selection criteria. */
   origin_filters?: { south_atlantic: string; south_america: string };
+  /**
+   * Present only in summary_south_america.json: the file holds the cyclones
+   * with genesis over South America; summary.json holds all of them.
+   */
+  subset?: {
+    criterion: string;
+    filter_key: string | null;
+    tracks: number;
+    of_total: number;
+    full_file: string;
+  };
   /** False while the Lorenz Energy Cycle is being recomputed (CM-06). */
   lec_available?: boolean;
   /**

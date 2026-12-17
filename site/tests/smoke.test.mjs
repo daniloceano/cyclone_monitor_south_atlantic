@@ -139,4 +139,15 @@ test("data files fetched by the pages exist and parse", async () => {
     assert.equal(res.status, 200, p);
     assert.doesNotThrow(() => JSON.parse(res.body), p);
   }
+
+  // Catalogue data (CM-04): the small first download must exist and be the
+  // South America part of summary.json.
+  if (summary.origin_filters?.south_america) {
+    const res = await get(`${BASE}/data/summary_south_america.json`);
+    assert.equal(res.status, 200, "summary_south_america.json missing");
+    const subset = JSON.parse(res.body);
+    const expected = summary.tracks.filter((t) => t.genesis_on_continent).length;
+    assert.equal(subset.tracks.length, expected, "subset size differs from summary.json");
+    assert.ok(subset.tracks.every((t) => t.genesis_on_continent), "subset has other cyclones");
+  }
 });

@@ -2,7 +2,8 @@
  * Data loading utilities for the cyclone monitor.
  *
  * Architecture:
- *   - summary.json  is loaded once on app startup (~10 MB, compressed ~2 MB).
+ *   - summary_south_america.json (small) is loaded first for the default view,
+ *     then summary.json (all cyclones, several MB) in the background.
  *   - details/{year}.json and wind/{year}.json are lazy-loaded when a track is
  *     first clicked and kept in module-level Maps, so subsequent clicks on
  *     tracks from the same year are instant.
@@ -40,6 +41,22 @@ export async function loadSummary(): Promise<SummaryData> {
   if (!res.ok) throw new Error(`Failed to load summary.json (HTTP ${res.status})`);
   summaryCache = (await res.json()) as SummaryData;
   return summaryCache;
+}
+
+/**
+ * Load summary_south_america.json, the small first download: summary.json with
+ * only the cyclones whose genesis is over South America (the default view).
+ * Returns null when the file is absent (older data); the caller then waits for
+ * summary.json.
+ */
+export async function loadSummarySubset(): Promise<SummaryData | null> {
+  try {
+    const res = await fetch(`${DATA_BASE}/summary_south_america.json`);
+    if (!res.ok) return null;
+    return (await res.json()) as SummaryData;
+  } catch {
+    return null;
+  }
 }
 
 /** Load details/{year}.json for a given year. Cached after first load. */

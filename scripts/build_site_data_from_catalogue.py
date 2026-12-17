@@ -30,7 +30,8 @@ Inputs
 
 Outputs (in --out)
 ------------------
-  summary.json, details/{year}.json, wind/{year}.json, wind/meta.json,
+  summary.json, summary_south_america.json (first download, see
+  make_summary_subset.py), details/{year}.json, wind/{year}.json, wind/meta.json,
   sources.json, basins.geojson (copied), build_log.json.
   Run scripts/compute_basin_intersections.py --data-dir OUT afterwards.
 
@@ -351,6 +352,9 @@ def main() -> int:
     }
     with open(out / "summary.json", "w") as f:
         json.dump(summary_obj, f, separators=(",", ":"))
+    # Small first download: the cyclones with genesis over South America (default view).
+    from make_summary_subset import SUBSET_FILE, write_subset
+    print(f"{SUBSET_FILE}: {write_subset(summary_obj, out)} tracks")
 
     for year, tracks in sorted(details_by_year.items()):
         with open(out / "details" / f"{year}.json", "w") as f:
