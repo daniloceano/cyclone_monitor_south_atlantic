@@ -20,8 +20,8 @@ Anything new goes to [IDEAS.md](../IDEAS.md).
 
 | # | Question | Answer |
 |---|---|---|
-| 1 | Satellite period: GOES-16 era only (2018–2020 in this catalogue) or also 1980–2017 with GridSat-B1 (IR + water vapour, no true colour)? | _Asked 2026-12-17_ |
-| 2 | Satellite quantity: every 6-hour step or key life-cycle moments only; true colour only at 12 and 18 UTC? | — |
+| 1 | Satellite period: GOES-16 era only (2018–2020 in this catalogue) or also 1980–2017 with GridSat-B1 (IR + water vapour, no true colour)? | **Decided by Danilo (decision card, 2026-12-17): GOES + GridSat.** GOES-16 ABI (true colour, enhanced IR, water vapour) for 2018–2020; GridSat-B1 IR + water vapour for 1980–2017 (no true colour before 2018). |
+| 2 | Satellite quantity: every 6-hour step or key life-cycle moments only; true colour only at 12 and 18 UTC? | _Asked 2026-12-17_ |
 | 3 | Life cycle where the new CycloPhaser run differs from the old phases of the 6,059 linked cyclones | — |
 
 ## Findings
@@ -72,7 +72,7 @@ free space not yet verified.
 | Task | Since | Notes |
 |---|---|---|
 | T1 — Opening: Atlas `active`, front folder, queue line | 2026-12-17 | Atlas file checked with the Atlas Vivo reader (`parseStructuredProject`): valid, 8 items, no warnings. |
-| T2 — Interview | 2026-12-17 | Question 1 asked. |
+| T2 — Interview | 2026-12-17 | Question 1 answered; question 2 asked. |
 
 ## Done
 
