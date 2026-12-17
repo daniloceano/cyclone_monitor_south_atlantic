@@ -6,7 +6,7 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-17 (CM-04 closed; CM-05 proposed next)._
+_Last updated: 2026-12-17 (CM-04 closed; CM-05 opened)._
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
@@ -36,7 +36,7 @@ validation. Each front ends with results Danilo can check on the site.
 | Front | Title | State | Opened | Folder |
 |---|---|---|---|---|
 | CM-04 | Full Gramcianinov database in the new catalogue repository | `done` 2026-12-17 (accepted by Danilo; [handoff](CM-04/HANDOFF.md)). Follow-ups: Zenodo DOI of the updated database, first catalogue release + DOI, GitLab mirror | 2026-12-15 | [CM-04/](CM-04/) |
-| CM-05 | Life cycle (CycloPhaser) and satellite imagery | `not-opened` (proposed, next) | — | — |
+| CM-05 | Life cycle (CycloPhaser) and satellite imagery | `active` (interview) | 2026-12-17 | [CM-05/](CM-05/) |
 | CM-06 | LEC with the corrected formula | `not-opened` (after CM-04) | — | — |
 | CM-07 | CPS for all cyclones, checked on cases and satellite | `not-opened` (after CM-05) | — | — |
 | CM-08 | Explosive cyclones | `not-opened` (after CM-04) | — | — |

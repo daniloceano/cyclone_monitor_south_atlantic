@@ -2,7 +2,7 @@
   "format": "atlas-project/1",
   "initiative": "cyclone-monitor",
   "objective": "monitor-ciclones",
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "items": [
     {
       "id": "cyclone-monitor/CM-01",
@@ -207,8 +207,25 @@
       "title": "CM-05 — Ciclo de vida (CycloPhaser) e satélite",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-05",
-      "summary": "Proposta, ainda não aberta: CycloPhaser com a configuração do TRACK e imagens de satélite.",
-      "state": "not-opened"
+      "summary": "Aberta em 17/12/2026: CycloPhaser com a configuração do TRACK para os 25.508 ciclones e imagens de satélite (true color, infravermelho realçado, vapor d'água). Em entrevista: período e quantidade de imagens.",
+      "state": "active",
+      "since": "2026-12-17",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-17",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Abertura da frente CM-05 com o escopo de QUEUE.md (CycloPhaser para todo o catálogo, imagens de satélite, site e publicação no MASTER com aceite)"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-05/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-05/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-17"
+        }
+      ]
     },
     {
       "id": "cyclone-monitor/CM-06",

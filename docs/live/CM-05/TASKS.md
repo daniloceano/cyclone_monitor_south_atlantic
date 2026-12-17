@@ -1,0 +1,80 @@
+# CM-05 — Life cycle (CycloPhaser) and satellite imagery
+
+Opened 2026-12-17 with Danilo's authorisation (see [DECISIONS.md](../DECISIONS.md)).
+Scope: [QUEUE.md](../QUEUE.md) § "CM-05 — proposed scope". Rules: [AGENTS.md](../../../AGENTS.md)
+(autonomy rule of 2026-12-15).
+
+Out of scope: LEC (CM-06), CPS (CM-07), explosive cyclones (CM-08), recomputing wind,
+deleting old data or the Swell safety copy, moving the site to GitLab (IDEAS I-17).
+Anything new goes to [IDEAS.md](../IDEAS.md).
+
+## Decisions already taken (not reopened)
+
+- CycloPhaser with the existing configuration for TRACK, calibrated for the Gramcianinov database.
+- Satellite products: true colour, enhanced infrared, water vapour, at 6-hour steps.
+  Candidate code: [`Victorrani/sat_goes`](https://github.com/Victorrani/sat_goes) (MIT; credit due).
+- Processing lives in the catalogue repository; the site reads the catalogue build
+  (route Swell → Mac → MASTER).
+
+## Interview (one question at a time; scientific or product questions only)
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | Satellite period: GOES-16 era only (2018–2020 in this catalogue) or also 1980–2017 with GridSat-B1 (IR + water vapour, no true colour)? | _Asked 2026-12-17_ |
+| 2 | Satellite quantity: every 6-hour step or key life-cycle moments only; true colour only at 12 and 18 UTC? | — |
+| 3 | Life cycle where the new CycloPhaser run differs from the old phases of the 6,059 linked cyclones | — |
+
+## Findings
+
+### F1 — The CycloPhaser TRACK configuration (2026-12-17)
+
+Found by reading the published package, not yet the file itself. CycloPhaser **2.1.3**
+(latest on PyPI, checked 2026-12-17; Python ≥ 3.12) documents in
+`cyclophaser/determine_periods.py` that its defaults are the calibration preset
+**`params-track`**, stored in the CycloPhaser repository at
+`research/labels/configs/cyclophaser_params-track.yaml`, with one exception: the package
+default `boundary_padding="reflect"`, while `params-track` sets `"edge"`. Only
+`params-track` has measured scores, calibrated on **hourly 850 hPa relative vorticity
+along South Atlantic TRACK (Gramcianinov) tracks** (51-track calibration set). The
+catalogue's `vor42` is hourly T42 850 hPa vorticity from the same tracking, so it matches
+the calibration input. The mandate must load that YAML verbatim (not re-type it), record
+its sha256 and the package version, and pass it explicitly.
+
+### F2 — Satellite: coverage and size estimate for the 25,508-cyclone catalogue (2026-12-17)
+
+Facts checked:
+- The catalogue covers genesis years **1979–2020** (last point 2021-01-07), so the
+  GOES-16 ABI era (operational from late 2017) covers only **2018–2020: 1,852 cyclones
+  (7 % of the catalogue)**.
+- **GridSat-B1** (NOAA CDR, v02r01): January 1980 to present, 0.07° grid, IR window
+  (CDR quality), water vapour (usable, with gaps and calibration issues), visible (low
+  quality). No true colour. About 3 TB for the whole record; THREDDS allows subsetting by
+  time and area. Use governed by the NOAA CDR use agreement; cite Knapp et al. (2011).
+  Source: [NCEI product page](https://www.ncei.noaa.gov/products/gridded-geostationary-brightness-temperature).
+  1979 cyclones (575) would have no images either way.
+
+Estimate (from the build report: 2,468,485 hourly points for 25,508 tracks ≈ 97 h per
+cyclone ≈ 17 six-hourly steps; image size **assumed** ~50–60 kB for a ~30°×30° WebP crop,
+to be measured on Swell):
+
+| Option | Six-hourly steps | Images | Web images | Raw to download and discard |
+|---|---|---|---|---|
+| A. GOES only, 2018–2020, 3 products | ~31,000 | ~93,000 (~78,000 useful: true colour is night at 00/06 UTC) | ~5 GB | ~4,400 times × channels; hundreds of GB unless subset |
+| B. A + GridSat IR + WV for 1980–2017 | + ~395,000 | + ~790,000 | + ~40 GB (total ~45 GB) | GridSat subset per time; ~57,000 times |
+| C. Key moments only (e.g. one per phase, ~4–5 per cyclone), A + B | ~115,000 | ~230,000 | ~12 GB | same downloads as A + B for those times |
+
+Transfer: Swell → Mac measured at ~30 kB/s per connection (CM-04): 5 GB ≈ 2 days on one
+connection; 45 GB ≈ 17 days (fewer with parallel connections, to be measured). MASTER
+free space not yet verified.
+
+## In progress
+
+| Task | Since | Notes |
+|---|---|---|
+| T1 — Opening: Atlas `active`, front folder, queue line | 2026-12-17 | Atlas file checked with the Atlas Vivo reader (`parseStructuredProject`): valid, 8 items, no warnings. |
+| T2 — Interview | 2026-12-17 | Question 1 asked. |
+
+## Done
+
+| Task | Date | Result |
+|---|---|---|
