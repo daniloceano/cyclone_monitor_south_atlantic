@@ -80,7 +80,6 @@ free space not yet verified.
 | Task | Since | Notes |
 |---|---|---|
 | T4 — Mandate 01 (Swell): CycloPhaser full run; satellite provenance, sample, measured projection, full run within limits | 2026-12-17 | [MANDATE-01.md](MANDATE-01.md). Waiting for Danilo to run it on the Mac. |
-| T5 — Site: new phases for every cyclone; satellite viewer in the cyclone panel | 2026-12-17 | Child, site PR. |
 
 ## Done
 
@@ -88,4 +87,5 @@ free space not yet verified.
 |---|---|---|
 | T1 — Opening | 2026-12-17 | Atlas `active` (checked with the Atlas Vivo reader: valid, no warnings), front folder, queue line. |
 | T2 — Interview | 2026-12-17 | Three answers above. |
+| T5 — Site: new phases for every cyclone; satellite viewer | 2026-12-17 | Site PR #17 merged. Build script reads `catalogue_phases.parquet` (old phases dropped) and `--satellite`; `SatelliteViewer` (IR / WV / true colour, synced with the timeline). Checked on a synthetic catalogue (headless Chromium). Child's small decision: water vapour = GOES ch09 (6.9 µm), closest to GridSat's 6.7 µm, so both eras read alike. |
 | T3 — CycloPhaser code in the catalogue | 2026-12-17 | Catalogue PR #3 merged (`ec29510`): `phases.py`, `run_cyclophaser.py`, tests, `docs/phases.md`, sources entry. Sign: `-vor42` with `hemisphere="southern"` (checked). |
