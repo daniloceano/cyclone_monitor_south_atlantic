@@ -9,7 +9,7 @@ interface LECBoxDiagramProps {
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-type PhaseKey = "all" | "incipient" | "intensification" | "mature" | "decay" | "dissipation";
+type PhaseKey = "all" | "incipient" | "intensification" | "mature" | "decay" | "residual";
 type LecTermKey =
   | "Az" | "Ae" | "Kz" | "Ke"
   | "Ca" | "Ce" | "Ck" | "Cz"
@@ -24,7 +24,7 @@ interface PhaseAverages extends Record<LecTermKey, number> {
 }
 
 const ORDERED_PHASES: Exclude<PhaseKey, "all">[] = [
-  "incipient", "intensification", "mature", "decay", "dissipation",
+  "incipient", "intensification", "mature", "decay", "residual",
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -131,7 +131,7 @@ export default function LECBoxDiagram({ timesteps }: LECBoxDiagramProps) {
       intensification: computeAverages(timesteps.filter((t) => t.phase === "intensification")),
       mature:          computeAverages(timesteps.filter((t) => t.phase === "mature")),
       decay:           computeAverages(timesteps.filter((t) => t.phase === "decay")),
-      dissipation:     computeAverages(timesteps.filter((t) => t.phase === "dissipation")),
+      residual:        computeAverages(timesteps.filter((t) => t.phase === "residual")),
     };
     return result;
   }, [timesteps]);
@@ -567,7 +567,7 @@ const PHASE_COL_LABELS: Record<PhaseKey, string> = {
   intensification: "Intens.",
   mature:          "Mature",
   decay:           "Decay",
-  dissipation:     "Dissip.",
+  residual:        "Resid.",
 };
 
 function TableView({

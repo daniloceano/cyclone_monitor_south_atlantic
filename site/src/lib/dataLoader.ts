@@ -16,6 +16,9 @@ import {
   BasinCollection,
   BasinIntersections,
   CatalogueStats,
+  SatelliteLegend,
+  SatelliteProduct,
+  SatelliteYearIndex,
   SourcesRegistry,
   SummaryData,
   TrackDetail,
@@ -198,4 +201,44 @@ export async function loadBasinIntersections(): Promise<BasinIntersections | nul
   } catch {
     return null;
   }
+}
+
+// ─── Satellite imagery (front CM-05) ──────────────────────────────────────────
+
+const satelliteIndexCache = new Map<number, SatelliteYearIndex | null>();
+let satelliteLegendCache: SatelliteLegend | null | undefined;
+
+/**
+ * Load satellite/index/{year}.json (genesis year). Returns null when the file is
+ * absent: no images for that year, or a build without satellite data.
+ */
+export async function loadSatelliteIndex(year: number): Promise<SatelliteYearIndex | null> {
+  if (satelliteIndexCache.has(year)) return satelliteIndexCache.get(year)!;
+  let data: SatelliteYearIndex | null = null;
+  try {
+    const res = await fetch(`${DATA_BASE}/satellite/index/${year}.json`);
+    if (res.ok) data = (await res.json()) as SatelliteYearIndex;
+  } catch {
+    data = null;
+  }
+  satelliteIndexCache.set(year, data);
+  return data;
+}
+
+/** Load satellite/legend.json (colour tables of the products). Null when absent. */
+export async function loadSatelliteLegend(): Promise<SatelliteLegend | null> {
+  if (satelliteLegendCache !== undefined) return satelliteLegendCache;
+  try {
+    const res = await fetch(`${DATA_BASE}/satellite/legend.json`);
+    satelliteLegendCache = res.ok ? ((await res.json()) as SatelliteLegend) : null;
+  } catch {
+    satelliteLegendCache = null;
+  }
+  return satelliteLegendCache;
+}
+
+/** URL of one image: satellite/{product}/{year}/{trackId}_{YYYYMMDDHH}.webp */
+export function satelliteImageUrl(product: SatelliteProduct, trackId: number, isoTime: string): string {
+  const stamp = isoTime.slice(0, 13).replace(/[-T]/g, "");
+  return `${DATA_BASE}/satellite/${product}/${isoTime.slice(0, 4)}/${trackId}_${stamp}.webp`;
 }

@@ -9,8 +9,12 @@ scripts/build_site_data.py so the frontend needs only small changes.
 
 What is shown (Danilo, 2026-12-15, CM-04):
   * every catalogue cyclone, with its track and T42 vorticity;
-  * the old wind (10 m, 100 m) and Cyclone Phase Space data, and the old
-    CycloPhaser life-cycle phases, ONLY for cyclones linked to an old one by the
+  * the life-cycle phases computed by the catalogue (CycloPhaser, params-track;
+    catalogue_phases.parquet) for EVERY cyclone (front CM-05; Danilo, 2026-12-17:
+    only the new phases are shown, the old ones are set aside);
+  * satellite images made by the catalogue (front CM-05), when --satellite is given;
+  * the old wind (10 m, 100 m) and Cyclone Phase Space data ONLY for cyclones
+    linked to an old one by the
     catalogue's exact match (old_to_new_ids.csv, status == "matched": same
     timestamps, positions equal to the stored precision). They are copied from
     the old site files under the NEW identifier, timestep by timestep, after
@@ -21,7 +25,10 @@ What is shown (Danilo, 2026-12-15, CM-04):
 Inputs
 ------
   --catalogue DIR   catalogue build: catalogue_points.parquet,
-                    catalogue_cyclones.parquet, old_to_new_ids.csv
+                    catalogue_cyclones.parquet, old_to_new_ids.csv,
+                    catalogue_phases.parquet (+ phases_log.json)
+  --satellite DIR   optional: catalogue folder with satellite_index.parquet,
+                    satellite_legend.json and satellite/{product}/{year}/*.webp
   --old-data DIR    the old site data (default: site/public/data, i.e. the files
                     currently in Git and on MASTER): summary.json, details/,
                     wind/ (read only)
@@ -32,7 +39,9 @@ Outputs (in --out)
 ------------------
   summary.json, summary_south_america.json (first download, see
   make_summary_subset.py), details/{year}.json, wind/{year}.json, wind/meta.json,
-  sources.json, basins.geojson (copied), build_log.json.
+  sources.json, basins.geojson (copied), build_log.json; with --satellite also
+  satellite/legend.json, satellite/index/{year}.json and the images (hard links
+  when on the same filesystem, else copies) under satellite/{product}/{year}/.
   Run scripts/compute_basin_intersections.py --data-dir OUT afterwards.
 
 Nothing here changes a value: vorticity, positions, wind and CPS numbers are
@@ -89,7 +98,7 @@ MAP_STEP_HOURS = 6
 MAX_MAP_POINTS = 120
 
 # Per-timestep fields copied from the old details for matched cyclones.
-OLD_TIMESTEP_FIELDS = ("phase", "cps_B", "cps_VTL", "cps_VTU", "cps_class", "cps_state",
+OLD_TIMESTEP_FIELDS = ("cps_B", "cps_VTL", "cps_VTU", "cps_class", "cps_state",
                        "cps_size_km", "cps_dir", "cps_original")
 # Per-cyclone fields copied from the old summary for matched cyclones.
 OLD_SUMMARY_FIELDS = ("max_wind10", "max_wind100", "cps_class", "cps_label", "cps_group",
@@ -162,12 +171,70 @@ class OldData:
         return self._wind[year].get(str(old_id))
 
 
+SATELLITE_PRODUCTS = ("ir", "wv", "tc")
+
+
+def write_satellite(sat_dir: Path, out: Path, genesis_year: dict[int, int]) -> dict:
+    """Copy the catalogue's satellite images and write the per-year index the site reads.
+
+    Index file satellite/index/{year}.json (year = genesis year, as details/):
+      {"year": Y, "tracks": {"<track_id>": [{"t": "YYYY-MM-DDTHH:MM:SS",
+                                              "src": "goes16"|"gridsat_b1",
+                                              "p": ["ir", "wv", "tc"]}, ...]}}
+    Image path: satellite/{product}/{year of the image time}/{track_id}_{YYYYMMDDHH}.webp,
+    exactly as in the catalogue. Only rows with status == "ok" are listed.
+    """
+    import os
+
+    idx = pd.read_parquet(sat_dir / "satellite_index.parquet")
+    idx = idx[idx["status"] == "ok"]
+    unknown = sorted(set(idx["product"]) - set(SATELLITE_PRODUCTS))
+    if unknown:
+        raise SystemExit(f"satellite_index.parquet: unknown products {unknown}")
+    idx = idx[idx["track_id"].isin(set(genesis_year))]
+    sat_out = out / "satellite"
+    (sat_out / "index").mkdir(parents=True, exist_ok=True)
+    legend = sat_dir / "satellite_legend.json"
+    if legend.exists():
+        shutil.copy2(legend, sat_out / "legend.json")
+    n_files, n_bytes, linked = 0, 0, 0
+    for row in idx.itertuples(index=False):
+        # `file` is relative to the catalogue folder: satellite/{product}/{year}/{name}.webp
+        if not str(row.file).startswith("satellite/"):
+            raise SystemExit(f"satellite_index.parquet: unexpected path {row.file}")
+        src = sat_dir / row.file
+        dst = out / row.file
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if not dst.exists():
+            try:
+                os.link(src, dst)
+                linked += 1
+            except OSError:
+                shutil.copy2(src, dst)
+        n_files += 1
+        n_bytes += dst.stat().st_size
+    by_year: dict[int, dict] = {}
+    for (tid, t), g in idx.groupby(["track_id", "time"], sort=True):
+        year = genesis_year[int(tid)]
+        entry = {"t": iso(t), "src": str(g["source"].iloc[0]),
+                 "p": [p for p in SATELLITE_PRODUCTS if p in set(g["product"])]}
+        by_year.setdefault(year, {}).setdefault(str(int(tid)), []).append(entry)
+    for year, tracks in sorted(by_year.items()):
+        with open(sat_out / "index" / f"{year}.json", "w") as f:
+            json.dump({"year": year, "tracks": tracks}, f, separators=(",", ":"))
+    return {"images": n_files, "bytes": n_bytes, "hard_links": linked,
+            "tracks": int(idx["track_id"].nunique()),
+            "per_product": {k: int(v) for k, v in idx["product"].value_counts().items()},
+            "years": sorted(by_year)}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--catalogue", required=True, type=Path)
     ap.add_argument("--old-data", type=Path, default=PROJECT_ROOT / "site" / "public" / "data")
     ap.add_argument("--sources", type=Path, default=PROJECT_ROOT / "data" / "metadata" / "sources.json")
     ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--satellite", type=Path, default=None)
     args = ap.parse_args()
 
     t0 = datetime.now(timezone.utc)
@@ -179,7 +246,8 @@ def main() -> int:
     points_path = cat / "catalogue_points.parquet"
     cyclones_path = cat / "catalogue_cyclones.parquet"
     match_path = cat / "old_to_new_ids.csv"
-    for p in (points_path, cyclones_path, match_path, args.old_data / "summary.json"):
+    phases_path = cat / "catalogue_phases.parquet"
+    for p in (points_path, cyclones_path, match_path, phases_path, args.old_data / "summary.json"):
         if not p.exists():
             print(f"missing input: {p}")
             return 2
@@ -188,6 +256,14 @@ def main() -> int:
     pts = pd.read_parquet(points_path, columns=["track_id", "time", "lon", "lat", "vor42"])
     pts = pts.sort_values(["track_id", "time"], kind="stable").reset_index(drop=True)
     cyc = pd.read_parquet(cyclones_path).set_index("track_id")
+    phases = pd.read_parquet(phases_path, columns=["track_id", "time", "phase"])
+    phases = phases.sort_values(["track_id", "time"], kind="stable").reset_index(drop=True)
+    if len(phases) != len(pts) or not (
+            (phases["track_id"].to_numpy() == pts["track_id"].to_numpy()).all()
+            and (phases["time"].to_numpy() == pts["time"].to_numpy()).all()):
+        print("catalogue_phases.parquet does not have exactly the points of catalogue_points.parquet")
+        return 1
+    phase_arr = phases["phase"].to_numpy(dtype=object)
     match = pd.read_csv(match_path)
     matched = match[match["status"] == "matched"].copy()
     matched["new_track_id"] = matched["new_track_id"].astype("int64")
@@ -256,6 +332,9 @@ def main() -> int:
              "lat": round(float(y), COORD_DECIMALS), "vor42": round(float(v), VOR42_DECIMALS)}
             for t, x, y, v in zip(times, lons, lats, vors)
         ]
+        for ts, ph in zip(timesteps, phase_arr[a:b]):
+            if isinstance(ph, str):
+                ts["phase"] = ph
 
         old_id = new_to_old.get(tid)
         if old_id is not None and old_id in old.summary:
@@ -371,6 +450,12 @@ def main() -> int:
         meta["generated"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
         json.dump(meta, open(out / "wind" / "meta.json", "w"), indent=2)
 
+    satellite_counts = None
+    if args.satellite:
+        satellite_counts = write_satellite(args.satellite, out, {s["id"]: s["year"] for s in summaries})
+        print(f"satellite: {satellite_counts['images']:,} images, "
+              f"{satellite_counts['bytes'] / 1e9:.2f} GB, {satellite_counts['tracks']:,} cyclones")
+
     # ── Small statistics file for the About page (no hard-coded counts there) ──
     cat_log_path = cat / "build_log.json"
     cat_log = json.load(open(cat_log_path)) if cat_log_path.exists() else {}
@@ -392,6 +477,9 @@ def main() -> int:
         "with_phases": sum(
             any("phase" in ts for ts in details_by_year[s["year"]][str(s["id"])]["timesteps"])
             for s in summaries),
+        "phases_source": "catalogue (CycloPhaser, params-track)",
+        "with_satellite": satellite_counts["tracks"] if satellite_counts else 0,
+        "satellite_images": satellite_counts["images"] if satellite_counts else 0,
         "lec_available": False,
         "map_line_step_hours": MAP_STEP_HOURS,
         "catalogue": {
@@ -407,8 +495,9 @@ def main() -> int:
         "code_commit": git_commit(),
         "started_utc": t0.isoformat(timespec="seconds"),
         "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "inputs": {str(p): sha256(p) for p in (points_path, cyclones_path, match_path,
+        "inputs": {str(p): sha256(p) for p in (points_path, cyclones_path, match_path, phases_path,
                                                  args.old_data / "summary.json", args.sources)},
+        "satellite": satellite_counts,
         "counts": {
             "tracks": len(summaries),
             "points": int(len(pts)),
