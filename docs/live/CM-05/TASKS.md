@@ -21,8 +21,8 @@ Anything new goes to [IDEAS.md](../IDEAS.md).
 | # | Question | Answer |
 |---|---|---|
 | 1 | Satellite period: GOES-16 era only (2018–2020 in this catalogue) or also 1980–2017 with GridSat-B1 (IR + water vapour, no true colour)? | **Decided by Danilo (decision card, 2026-12-17): GOES + GridSat.** GOES-16 ABI (true colour, enhanced IR, water vapour) for 2018–2020; GridSat-B1 IR + water vapour for 1980–2017 (no true colour before 2018). |
-| 2 | Satellite quantity: every 6-hour step or key life-cycle moments only; true colour only at 12 and 18 UTC? | _Asked 2026-12-17_ |
-| 3 | Life cycle where the new CycloPhaser run differs from the old phases of the 6,059 linked cyclones | — |
+| 2 | Satellite quantity: every 6-hour step or key life-cycle moments only; true colour only at 12 and 18 UTC? | **Decided by Danilo (thread, 2026-12-17): one time every 12 h, at 00 and 12 UTC**, for every cyclone (GOES and GridSat). IR and water vapour at both times; true colour only at 12 UTC (00 UTC is night). Estimate ~22 GB of web images (~2 GB GOES 2018–2020, ~20 GB GridSat 1980–2017), to be measured. Extra image at the intensity peak: offered, not chosen; not done (can be added later). |
+| 3 | Life cycle where the new CycloPhaser run differs from the old phases of the 6,059 linked cyclones | _Asked 2026-12-17_ |
 
 ## Findings
 
@@ -63,6 +63,14 @@ to be measured on Swell):
 | B. A + GridSat IR + WV for 1980–2017 | + ~395,000 | + ~790,000 | + ~40 GB (total ~45 GB) | GridSat subset per time; ~57,000 times |
 | C. Key moments only (e.g. one per phase, ~4–5 per cyclone), A + B | ~115,000 | ~230,000 | ~12 GB | same downloads as A + B for those times |
 
+**Download route (Danilo, 2026-12-17):** raw satellite data are downloaded on a
+download machine on the Swell network (faster than through the Mac) and passed to Swell
+there. Access needs the authenticator (two-factor), as for the MASTER web machine, so the
+mandate starts after Danilo opens the session. Host details stay out of this public
+repository. Still open: the copy of the finished web images from Swell to MASTER
+(today through the Mac, ~30 kB/s per connection); the mandate checks, by inspection only,
+whether that machine is a faster way out.
+
 Transfer: Swell → Mac measured at ~30 kB/s per connection (CM-04): 5 GB ≈ 2 days on one
 connection; 45 GB ≈ 17 days (fewer with parallel connections, to be measured). MASTER
 free space not yet verified.
@@ -72,7 +80,7 @@ free space not yet verified.
 | Task | Since | Notes |
 |---|---|---|
 | T1 — Opening: Atlas `active`, front folder, queue line | 2026-12-17 | Atlas file checked with the Atlas Vivo reader (`parseStructuredProject`): valid, 8 items, no warnings. |
-| T2 — Interview | 2026-12-17 | Question 1 answered; question 2 asked. |
+| T2 — Interview | 2026-12-17 | Questions 1–2 answered; question 3 asked. |
 
 ## Done
 
