@@ -22,12 +22,12 @@ the Vercel project. Anything new goes to [IDEAS.md](../IDEAS.md).
 
 | Task | Since | Notes |
 |---|---|---|
-| T11 — Mandate 05: publish on MASTER ([MANDATE-05.md](MANDATE-05.md)) | 2026-12-17 | **Blocked before step 2 (Claude Code).** `origin/main` = `b45312d`. The first ssh to the web machine failed: the password-only entry hop had no open session (no ControlMaster socket), so the non-interactive connection was refused. Stopped at once as the mandate says; no retry, nothing copied or changed on the web machine, nothing published. Resumes once Danilo opens the entry hop session interactively on the Mac (it then stays open 4 h). |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T11 — Mandate 05 executed: new catalogue site published on MASTER (Claude Code) ([MANDATE-05.md](MANDATE-05.md)) | 2026-12-17 | First attempt refused (no entry-point session open), stopped; resumed after Danilo opened it. Commit `eacae23`; data `2026-12-16-b` copied from the Mac (16 × 8 MB parts over the open session, ~1.8 MB/s, 92/92 vs manifest); `npm ci`, lint clean, static build, `out/data` replaced (92/92), smoke 5/5; `.prev` = previous live (`95c7793`); `out` = publish (142 files, same sha256); live pages and data 200; live `summary.json` = manifest, 25,508 tracks = `build_log.json`. Transfer copies removed on the web machine and on Swell. [PUBLISH_MASTER.md](PUBLISH_MASTER.md). Awaiting Danilo's visual check. |
 | T9v — Child's check of mandate 03 | 2026-12-16 | Read BUILD_03_REPORT. **Catalogue PR #2 merged** (after removing three `.DS_Store` files; 42 tests, CI green). Antimeridian drawing fixed in the site ([PR #15](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/15), merged; display only, data unchanged). [MANDATE-04.md](MANDATE-04.md): refresh the Mac preview for Danilo's visual check. |
 | T7 — Time offset decision | 2026-12-16 | **Danilo:** correct the 85 files by the offset measured against V4 (option recommended on the card, after a plain explanation); he told C. B. Gramcianinov; revisit if she brings new information. |
 | T6v — Child's check of mandate 02 | 2026-12-16 | Read the report; the 455 "problems" were the site builder comparing two rounded positions (my bug, not the data). Fixed: full-precision position vs old 2-decimal value, same tolerance; regression-checked on a synthetic catalogue with ±0.00499° shifts (6,789/6,789 linked, exit 0). |
