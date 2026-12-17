@@ -77,9 +77,12 @@ B2. **Products** (same look for both eras, so a 1995 and a 2019 image read alike
       table for both (moist = white/blue, dry = dark/brown).
     - `tc` — true colour, GOES only, 12 UTC only (channels 1–3 with the synthetic green,
       as `sat_goes`; 2 km resolution is enough).
-    Fixed colour tables and value ranges, written in `docs/satellite.md` and as a small
-    JSON legend (`satellite_legend.json`: product, label, units, ranges, colours) that the
-    site will show; **no colour bar inside the images**.
+    Fixed colour tables and value ranges, written in `docs/satellite.md` and as
+    `data/processed/satellite_legend.json`, which the site shows as the colour bar
+    (**no colour bar inside the images**). Schema the site reads (site PR #17):
+    `{"products": {"ir": {"label": "...", "units": "°C", "stops": [[value, "#rrggbb"], ...]},
+    "wv": {...}, "tc": {"label": "True colour", "units": null}}}`, stops in display order
+    (warm to cold), enough of them to draw the table as a CSS gradient.
 B3. **Images.** For every catalogue track, at every **00 and 12 UTC** time that is a point
     of the track (hourly points, so these times exist exactly), and only where the
     product exists for that date (GOES 2018-01-01 onwards for 2018–2020 cyclones;
@@ -92,8 +95,10 @@ B3. **Images.** For every catalogue track, at every **00 and 12 UTC** time that 
     Process **time by time** on the download machine: download the time's files once,
     make every cyclone's crops for that time, delete the raw files, move on. Images go
     to Swell under the catalogue clone,
-    `data/processed/satellite/{product}/{year}/{track_id}_{YYYYMMDDHH}.webp`, and an
-    index `data/processed/satellite_index.parquet`: `track_id, time, product, file,
+    `data/processed/satellite/{product}/{year}/{track_id}_{YYYYMMDDHH}.webp` (`year` =
+    year of the image time; products named exactly `ir`, `wv`, `tc`), and an index
+    `data/processed/satellite_index.parquet` (`file` relative to `data/processed`, i.e.
+    starting with `satellite/`): `track_id, time, product, file,
     source (goes16|gridsat_b1), source_file, lon_c, lat_c, west, east, south, north,
     bytes, status` (`ok` or the reason it is missing). Restartable (skip what exists).
 B4. **Sample first**: 20 cyclones of 2018–2020 and 20 of 1980–2017 spread over the
@@ -108,7 +113,10 @@ B5. **Full run only if** the projection is ≤ 30 GB of images, Swell has ≥ 3�
     (`tmux`/`nohup`) with a log; the report may be written while it runs, with the
     command to check progress.
 B6. Catalogue PR from branch `cm05/satellite` (code, tests, docs, sources, sample
-    figures). Do not merge.
+    figures). Do not merge. Also mirror the final `goes16_abi` and `gridsat_b1` entries
+    (DOI, licence, access date, `pending` removed) into this repository's
+    `data/metadata/sources.json` (entries already there as `pending`), in a small PR from
+    branch `cm05/sources`.
 
 ## Do not
 
