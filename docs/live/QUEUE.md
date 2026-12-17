@@ -6,7 +6,7 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-17 (CM-04 closed)._
+_Last updated: 2026-12-17 (CM-04 closed; CM-05 proposed next)._
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
@@ -36,22 +36,20 @@ validation. Each front ends with results Danilo can check on the site.
 | Front | Title | State | Opened | Folder |
 |---|---|---|---|---|
 | CM-04 | Full Gramcianinov database in the new catalogue repository | `done` 2026-12-17 (accepted by Danilo; [handoff](CM-04/HANDOFF.md)). Follow-ups: Zenodo DOI of the updated database, first catalogue release + DOI, GitLab mirror | 2026-12-15 | [CM-04/](CM-04/) |
-| CM-05 | Life cycle (CycloPhaser) and satellite imagery | `not-opened` (after CM-04) | — | — |
+| CM-05 | Life cycle (CycloPhaser) and satellite imagery | `not-opened` (proposed, next) | — | — |
 | CM-06 | LEC with the corrected formula | `not-opened` (after CM-04) | — | — |
 | CM-07 | CPS for all cyclones, checked on cases and satellite | `not-opened` (after CM-05) | — | — |
 | CM-08 | Explosive cyclones | `not-opened` (after CM-04) | — | — |
 
 Exact order after CM-05 is Danilo's call when each front is proposed.
 
-### CM-04 — proposed scope
+### Follow-ups from CM-04 (not fronts)
 
-- Create the catalogue repository (own versions; DOI when a release is published) and its one-way mirror to the lab GitLab (T6), with docs to the lab's standard.
-- Import the full Gramcianinov tracking database (provenance record first) on Swell; the data origin moves to Swell through the tested route Swell → Mac → MASTER.
-- **Selection rule (Danilo's proposal, 2026-12-15):** every cyclone with genesis over the South American continent **plus** every cyclone with at least one timestep over the South Atlantic. Both criteria become site filters, alongside the existing genesis regions. Exact masks (continent, South Atlantic boundaries) are proposed by the child and decided by Danilo.
-- Site shows the new population with what is available for it; publication on MASTER with Danilo's acceptance.
-- Questions for the short interview: what the site shows for cyclones without LEC/CPS/wind yet (the current LEC is wrong; the two wind datasets cover only the old processed set); how old and new IDs relate (no association without evidence); whether the old processed set stays visible until CM-06/CM-07.
-- Carried over: raw 10 m wind files missing (re-download from Zenodo when needed); `generated_by` strings follow at the next regeneration.
+- **Zenodo DOI of the updated Gramcianinov database:** waiting for C. B. Gramcianinov's publication; Danilo sends the link, then both provenance registries and the About are updated (small task for the next open front).
+- **First catalogue release + DOI** (Zenodo from GitHub): after the item above.
+- **GitLab mirror of the catalogue:** needs a project in the lab GitLab (Danilo/IT); options in the catalogue's `docs/mirror-gitlab.md`.
+- Idea, no rush: move the site repository to the lab GitLab (IDEAS I-17).
 
 ### CM-05 — proposed scope
 
-CycloPhaser with the existing configuration for TRACK, calibrated for the Gramcianinov database; satellite imagery (true colour, enhanced IR, water vapour; see IDEAS I-16 for coverage, volume and the 6-hour estimate).
+CycloPhaser with the existing configuration for TRACK, calibrated for the Gramcianinov database; satellite imagery (true colour, enhanced IR, water vapour; see IDEAS I-16 for coverage, volume and the 6-hour estimate, which must be redone for the 25,508-cyclone catalogue). Processing lives in the catalogue repository; the site reads its build.
