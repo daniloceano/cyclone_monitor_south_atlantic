@@ -79,6 +79,7 @@ free space not yet verified.
 
 | Task | Since | Notes |
 |---|---|---|
+| T7 — Mandate 03: site data, transfer in two steps, Mac preview | 2026-12-18 | [MANDATE-03.md](MANDATE-03.md); starts when the satellite run ends. |
 | T4 — Mandate 01 (Swell): CycloPhaser full run; satellite provenance, sample, measured projection, full run within limits | 2026-12-17 | [MANDATE-01.md](MANDATE-01.md). Run 01 stopped at the mandate's stop conditions (see Done); waiting for the child's decisions. |
 
 ## Done
@@ -90,7 +91,6 @@ free space not yet verified.
 | T5 — Site: new phases for every cyclone; satellite viewer | 2026-12-17 | Site PR #17 merged. Build script reads `catalogue_phases.parquet` (old phases dropped) and `--satellite`; `SatelliteViewer` (IR / WV / true colour, synced with the timeline). Checked on a synthetic catalogue (headless Chromium). Child's small decision: water vapour = GOES ch09 (6.9 µm), closest to GridSat's 6.7 µm, so both eras read alike. |
 | T4 — Mandate 01 | 2026-12-18 | Stopped at its own conditions ([RUN_01_REPORT.md](RUN_01_REPORT.md)): loader refused the preset's layout; the download machine needs a new login. B1 (satellite provenance) done in catalogue PR #5 (draft). Child's decisions: loader fixed (catalogue PR #4 merged, `4056021`; also `--use-filter preset|false`); **satellite downloads move to Swell** (measured 1.6–1.7 MB/s per connection, no login needed), download machine not used. `use_filter`: answered (see T6). |
 | T6 — Mandate 02 reviewed | 2026-12-18 | Phases for all 25,508 tracks (0 failures); satellite code, sample (584 images, 12–25 kB) and full run started on Swell (`tmux cm05sat`). Child checked the 6 sample images (good), fixed the catalogue CI (satellite extra not installed), merged catalogue PRs #5, #7 and site PR #18; site PR #19 (colour bar by value) merged. |
-| T7 — Mandate 03: site data, transfer in two steps, Mac preview | 2026-12-18 | [MANDATE-03.md](MANDATE-03.md); starts when the satellite run ends. |
 | T3 — CycloPhaser code in the catalogue | 2026-12-17 | Catalogue PR #3 merged (`ec29510`): `phases.py`, `run_cyclophaser.py`, tests, `docs/phases.md`, sources entry. Sign: `-vor42` with `hemisphere="southern"` (checked). |
 | T4a — Mandate 01, run 01 | 2026-12-18 | [RUN_01_REPORT.md](RUN_01_REPORT.md). Part A stopped at A1: `load_params` refuses the verbatim `params-track` layout (`metadata`/`filter_params`/`phase_params`); loader fix proposed. Part B stopped after B1 (provenance done): the download machine needs a new login; Swell can download directly (~1.6–1.7 MB/s). Draft catalogue PRs #4, #5. |
 | T4b — Mandate 02, run 02 | 2026-12-18 | [RUN_02_REPORT.md](RUN_02_REPORT.md). Part A: phases for all 25,508 tracks (preset as 2.1.3 reads it), 0 failures, 5-track check ok; catalogue PR #7. Part B: satellite code, tests, legend, sample of 40 cyclones (584 images); projection 388,304 images, 6.8 GB, ≈ 1 day → full run started on Swell (tmux `cm05sat`); catalogue PR #5, monitor PR #18. |
