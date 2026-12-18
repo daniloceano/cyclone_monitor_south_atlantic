@@ -2,7 +2,7 @@
   "format": "atlas-project/1",
   "initiative": "cyclone-monitor",
   "objective": "monitor-ciclones",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "items": [
     {
       "id": "cyclone-monitor/CM-01",
@@ -256,6 +256,14 @@
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-08",
       "summary": "Proposta, ainda não aberta: Classificação de ciclones explosivos.",
+      "state": "not-opened"
+    },
+    {
+      "id": "cyclone-monitor/CM-09",
+      "title": "CM-09 — Ajustes visuais",
+      "front": "Macroetapa 3 — Refazer o catálogo",
+      "mission": "CM-09",
+      "summary": "Autorizada, ainda não aberta: escalas de cor discretas, legenda, mapas de cor do vento e da vorticidade, fontes do About em menus. Em paralelo com a CM-05.",
       "state": "not-opened"
     }
   ]

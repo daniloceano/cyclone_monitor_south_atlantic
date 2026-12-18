@@ -6,7 +6,7 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-17 (CM-04 closed; CM-05 opened)._
+_Last updated: 2026-12-18 (CM-09 authorised in parallel with CM-05)._
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
@@ -40,6 +40,7 @@ validation. Each front ends with results Danilo can check on the site.
 | CM-06 | LEC with the corrected formula | `not-opened` (after CM-04) | — | — |
 | CM-07 | CPS for all cyclones, checked on cases and satellite | `not-opened` (after CM-05) | — | — |
 | CM-08 | Explosive cyclones | `not-opened` (after CM-04) | — | — |
+| CM-09 | Visual adjustments (discrete colour scales, legend, wind and vorticity colour maps, About sources as drop-downs) | `not-opened` (authorised 2026-12-18; runs in parallel with CM-05, published with it) | — | — |
 
 Exact order after CM-05 is Danilo's call when each front is proposed.
 
