@@ -80,7 +80,6 @@ free space not yet verified.
 | Task | Since | Notes |
 |---|---|---|
 | T7 — Mandate 03: site data, transfer in two steps, Mac preview | 2026-12-18 | [MANDATE-03.md](MANDATE-03.md); starts when the satellite run ends. |
-| T4 — Mandate 01 (Swell): CycloPhaser full run; satellite provenance, sample, measured projection, full run within limits | 2026-12-17 | [MANDATE-01.md](MANDATE-01.md). Run 01 stopped at the mandate's stop conditions (see Done); waiting for the child's decisions. |
 
 ## Done
 
