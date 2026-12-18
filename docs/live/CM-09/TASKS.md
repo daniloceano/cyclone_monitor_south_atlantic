@@ -33,3 +33,9 @@ goes to [IDEAS.md](../IDEAS.md). Site data format and
 | Task | Date | Result |
 |---|---|---|
 | T1 — Opening | 2026-12-18 | Atlas `active` (checked with the Atlas Vivo reader: valid, no warnings), front folder, queue line. |
+| T2 — Colour scales, legends, About drop-downs | 2026-12-18 | PR [#20](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/20) merged (`a975722`). Tracks in 7 bands (D1); wind palette from the cyclone report (D2, D3); vorticity lapaz reversed (D4); legends with the unit next to the title, rendered as Leaflet controls so they stack above the Leaflet / OpenStreetMap attribution; About source groups as native `<details>` drop-downs (all text and citations kept), Crameri (2018, 2020) in References. Checks: `tsc`, lint, static build with `/monitor`, smoke 5/5, CI `site` green; screenshots in headless Chromium (map with vorticity and 10 m wind, wind quadrant overlay, track panel scale, About). No data, `scripts/` or loaders touched. Not published (CM-05 publishes both together). |
+
+## Waiting on Danilo
+
+- Confirm that "capaz" = **lapaz** (decision card, 2026-12-18).
+- Visual acceptance of the preview (screenshots in the project files, `frentes/CM-09/previa/`).

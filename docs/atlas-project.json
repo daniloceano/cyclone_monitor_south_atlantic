@@ -263,8 +263,8 @@
       "title": "CM-09 — Ajustes visuais",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-09",
-      "summary": "Aberta: escalas de cor em faixas, legenda com unidade no título e sem cobrir a atribuição do mapa, cores do vento do relatório de ciclones, vorticidade com lapaz invertido (Crameri), fontes do About em menus. Em paralelo com a CM-05; publicada junto com ela.",
-      "state": "active",
+      "summary": "Ajustes prontos e integrados na main (sem publicar): cores em faixas, legendas, vento com as cores do relatório, vorticidade em lapaz invertido, fontes do About em menus. Aguardando o Danilo confirmar o mapa \"lapaz\" e aceitar a prévia; a publicação sai junto com a CM-05.",
+      "state": "waiting",
       "since": "2026-12-18",
       "authorization": {
         "status": "granted",
@@ -279,6 +279,13 @@
           "ref": "docs/live/CM-09/TASKS.md",
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-09/TASKS.md",
           "summary": "Tarefas da frente",
+          "at": "2026-12-18"
+        },
+        {
+          "kind": "pr",
+          "ref": "#20",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/20",
+          "summary": "Ajustes visuais (integrado)",
           "at": "2026-12-18"
         }
       ]
