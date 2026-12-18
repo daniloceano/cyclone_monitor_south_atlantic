@@ -79,7 +79,7 @@ free space not yet verified.
 
 | Task | Since | Notes |
 |---|---|---|
-| T7 — Mandate 03: site data, transfer in two steps, Mac preview | 2026-12-18 | [MANDATE-03.md](MANDATE-03.md); starts when the satellite run ends. |
+| T7 — Mandate 03: site data, transfer in two steps, Mac preview | 2026-12-18 | [MANDATE-03.md](MANDATE-03.md); first attempt stopped correctly (run at 1.6 %, 14:23 UTC); restart after the run ends (~2026-12-19 13–16 UTC). Provisional handoff for the mother: [HANDOFF_PROVISIONAL.md](HANDOFF_PROVISIONAL.md). |
 
 ## Done
 
