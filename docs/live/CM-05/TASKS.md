@@ -75,6 +75,10 @@ Transfer: Swell → Mac measured at ~30 kB/s per connection (CM-04): 5 GB ≈ 2 
 connection; 45 GB ≈ 17 days (fewer with parallel connections, to be measured). MASTER
 free space not yet verified.
 
+## Coordination
+
+- **CM-09 (visual adjustments) opened in parallel (2026-12-18).** The MASTER publication of CM-05 includes CM-09's site changes: **one publication only**. Mandate 03's preview and the publishing mandate take site `main` at that time; check with CM-09 that its PRs are merged (or explicitly left out) before publishing.
+
 ## In progress
 
 | Task | Since | Notes |
