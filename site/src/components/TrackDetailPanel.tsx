@@ -22,10 +22,8 @@ import {
   formatDisplayValue,
   formatDuration,
   monthName,
-  getWindColor,
-  STORM_ALERT_PALETTE,
 } from "@/lib/utils";
-import { quantileRank } from "@/lib/colors";
+import { quantileRank, getWindColor, windBands } from "@/lib/colors";
 import {
   GRID_KEYS,
   QUADRANT_DISPLAY,
@@ -774,26 +772,28 @@ function WindSection({
 // ── Mini color scale for the panel ────────────────────────────────────────────
 
 function MiniColorScale({ globalMax }: { globalMax: number }) {
-  const steps = 5;
-  const gradientStops = STORM_ALERT_PALETTE.map(
-    (c, i) => `${c} ${((i / (STORM_ALERT_PALETTE.length - 1)) * 100).toFixed(0)}%`
-  ).join(", ");
-
+  // Same nine bands as the map legend (see windBands in lib/colors).
+  const bands = windBands(globalMax);
   return (
     <div className="mt-1">
-      <div
-        className="h-2 rounded-sm"
-        style={{ background: `linear-gradient(to right, ${gradientStops})` }}
-      />
-      <div className="flex justify-between mt-0.5">
-        {Array.from({ length: steps }, (_, i) => {
-          const v = (i / (steps - 1)) * globalMax;
-          return (
-            <span key={i} className="text-[11px] text-gray-400 leading-none">
-              {v.toFixed(0)}
-            </span>
-          );
-        })}
+      <div className="flex h-2 rounded-sm overflow-hidden border border-gray-200">
+        {bands.map((b) => (
+          <div key={b.name} className="flex-1" style={{ backgroundColor: b.color }} />
+        ))}
+      </div>
+      <div className="relative h-3 mt-0.5">
+        {bands.map((b, i) => (
+          <span
+            key={b.name}
+            className="absolute text-[11px] text-gray-400 leading-none"
+            style={{
+              left: `${(i / bands.length) * 100}%`,
+              transform: i === 0 ? undefined : "translateX(-50%)",
+            }}
+          >
+            {i % 2 === 0 ? b.lower.toFixed(0) : ""}
+          </span>
+        ))}
       </div>
       <p className="text-[11px] text-gray-400 text-right mt-0.5">m s⁻¹</p>
     </div>

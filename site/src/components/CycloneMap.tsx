@@ -75,7 +75,9 @@ import {
   BasinCollection,
 } from "@/types/cyclone";
 import { formatDatetime, formatLat, formatLon, toLeafletPath, unwrapLons } from "@/lib/utils";
-import { getIntensityColor, quantileRank, INTENSITY_COLORS } from "@/lib/colors";
+import { getIntensityColor, quantileRank, intensityBands, COLOR_BELOW } from "@/lib/colors";
+import MapControl from "./MapControl";
+import BandLegend from "./BandLegend";
 import WindMapOverlay, { WindLegend } from "./WindMapOverlay";
 import { markerShapeFor } from "@/lib/windQuadrants";
 
@@ -245,9 +247,9 @@ export default function CycloneMap({
             tracks.map((track) => {
               const positions = toLeafletPath(track.coords);
               const trackPeak = displayInfo ? track[displayInfo.field] : undefined;
-              const intensityColor = thresholds
-                ? getIntensityColor(trackPeak, thresholds)
-                : INTENSITY_COLORS.gray;
+              const intensityColor = thresholds && displayInfo
+                ? getIntensityColor(trackPeak, thresholds, displayInfo.field)
+                : COLOR_BELOW;
               const style = { color: intensityColor, weight: effectiveWeight, opacity: DEFAULT_OPACITY };
 
               return (
@@ -403,29 +405,33 @@ export default function CycloneMap({
           <IntensityLegend thresholds={thresholds} info={displayInfo} />
         )}
 
+        {/* ── Wind legend (a Leaflet control, stacked above the attribution) ─ */}
+        {selectedTimestep && windMeta && (
+          <MapControl position="bottomright">
+            <WindLegend
+              globalMax={globalMax}
+              metric={windMetric}
+              shape={markerShape}
+              levelLabel={levelMeta?.label ?? (windLevel === "w100" ? "Wind 100 m" : "Wind 10 m")}
+            />
+          </MapControl>
+        )}
+
         {/* ── Map event handler (click on ocean clears selection) ─────────── */}
         <MapClickHandler onClear={onClearSelection} hasSelection={selectedTrack !== null} />
       </MapContainer>
-
-      {/* ── Wind legend (sits over the map, outside MapContainer) ──────────── */}
-      {selectedTimestep && windMeta && (
-        <WindLegend
-          globalMax={globalMax}
-          metric={windMetric}
-          shape={markerShape}
-          levelLabel={levelMeta?.label ?? (windLevel === "w100" ? "Wind 100 m" : "Wind 10 m")}
-        />
-      )}
     </div>
   );
 }
 
 // ── Intensity Legend ──────────────────────────────────────────────────────────
 /**
- * Colour-ramp legend for the active display variable.
+ * Banded legend for the active display variable.
  *
- * Labels and units come from the variable's own descriptor, so the legend can
- * never claim a unit the colours do not represent.
+ * Labels, unit and bands come from the variable's own descriptor and quantile
+ * thresholds — the same objects that colour the tracks — so the legend can
+ * never claim a unit or a band the colours do not represent. It is a Leaflet
+ * control, so it stacks above the map attribution instead of covering it.
  */
 function IntensityLegend({
   thresholds,
@@ -434,40 +440,19 @@ function IntensityLegend({
   thresholds: QuantileThresholds;
   info: DisplayVariableInfo;
 }) {
-  // Vorticity reads naturally at 1 dp here; winds at 0 dp keep the ends short.
+  // Vorticity reads naturally at 1 dp here; winds at 0 dp keep the labels short.
   const nd = info.field === "max_vor42" ? 1 : 0;
   return (
-    <div className="leaflet-bottom leaflet-right">
-      <div className="leaflet-control bg-white/95 backdrop-blur-sm rounded-lg shadow-md p-3 mr-3 mb-3">
-        <div className="text-xs font-semibold text-gray-700 mb-2">
-          Peak {info.label.toLowerCase()}
-        </div>
-        <div className="flex items-center gap-1">
-          {/* Gray: below p10, or no value for this variable */}
-          <div className="flex flex-col items-center">
-            <div
-              className="w-4 h-3 rounded-sm border border-gray-300"
-              style={{ backgroundColor: INTENSITY_COLORS.gray }}
-            />
-            <span className="text-[12px] text-gray-500 mt-0.5">&lt;p10</span>
-          </div>
-          {/* Gradient bar from yellow to red */}
-          <div className="flex flex-col items-center mx-1">
-            <div
-              className="w-20 h-3 rounded-sm border border-gray-300"
-              style={{
-                background: `linear-gradient(to right, ${INTENSITY_COLORS.yellow}, ${INTENSITY_COLORS.orange}, ${INTENSITY_COLORS.red})`,
-              }}
-            />
-            <div className="flex justify-between w-20 text-[12px] text-gray-500 mt-0.5">
-              <span>{thresholds.p10.toFixed(nd)}</span>
-              <span>{thresholds.max.toFixed(nd)}</span>
-            </div>
-          </div>
-        </div>
-        <div className="text-[11px] text-gray-400 mt-1.5">{info.unit}</div>
-      </div>
-    </div>
+    <MapControl position="bottomright">
+      <BandLegend
+        title={<>Peak {info.label.toLowerCase()}</>}
+        unit={info.unit}
+        bands={intensityBands(thresholds, info.field)}
+        below={{ color: COLOR_BELOW, label: "Below the 10th percentile, or no value" }}
+        decimals={nd}
+        caption="Bands: percentiles 10, 25, 50, 75, 90 and 95 of all cyclones. Gray: below p10 or no value."
+      />
+    </MapControl>
   );
 }
 
