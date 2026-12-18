@@ -1,114 +1,153 @@
 /**
- * Intensity-based colour utilities for cyclone track visualisation.
+ * Colour scales for the map: per-track intensity bands and wind quadrant bands.
  *
- * ## Colour scheme (unselected state only)
+ * Every scale is DISCRETE (banded), never a continuous ramp (Danilo, 2026-12-18,
+ * front CM-09). A value is drawn in the colour of the band it falls in, and the
+ * legend shows exactly those bands.
  *
- * - **Gray (#9ca3af)**: tracks below the 10th percentile of the active
- *   variable — the low-intensity tail.
- * - **Yellow → orange → red**: tracks at or above p10.
- *   - Yellow (#facc15): at p10
- *   - Orange (#f97316): mid-range
- *   - Red (#dc2626): at the maximum observed value
+ * ## Track intensity bands
  *
- * ## The active variable
- *
- * The ramp is not tied to any one quantity. It is applied to whichever display
- * variable is selected — central relative vorticity (×10⁻⁵ s⁻¹), 10 m wind, or
- * 100 m wind (m s⁻¹) — using that variable's own thresholds.
- *
- * Thresholds are pre-computed per variable in `scripts/build_site_data.py` and
+ * Tracks are coloured by their peak in the ACTIVE display variable — central
+ * relative vorticity (×10⁻⁵ s⁻¹), 10 m wind or 100 m wind (m s⁻¹) — using that
+ * variable's own quantile thresholds, pre-computed in the site data build and
  * stored in `summary.json` under `display_variables[v].quantile_thresholds`.
  * The intensity filter reads the same object, which is what guarantees the map
  * and the filter can never describe different quantities. The scale is global
  * across the dataset, not recomputed for the filtered subset.
  *
- * References:
- *   - Gramcianinov et al. (2019), Climate Dynamics: cyclone tracking methodology
- *   - de Souza et al. (2025), JOSS: CycloPhaser lifecycle classification
- *   - Paredes Quispe (2026), Zenodo: the 10 m and 100 m wind diagnostics
+ *   gray  : below p10, or no value for this variable
+ *   band 1: p10 ≤ v < p25      band 4: p75 ≤ v < p90
+ *   band 2: p25 ≤ v < p50      band 5: p90 ≤ v < p95
+ *   band 3: p50 ≤ v < p75      band 6: v ≥ p95
+ *
+ * ## Palettes
+ *
+ * - Wind (10 m and 100 m): `EXTREMES_COLORS` of the cyclone report
+ *   (github.com/daniloceano/relatorio_ciclones_irb,
+ *   `scripts/comum/figure_style.py`), the scale used there for every wind speed
+ *   and number-of-hits figure. Nine colours; the six track bands sample it
+ *   evenly (linear interpolation, as that repository does for its discrete maps).
+ * - Vorticity: *lapaz* from Crameri's Scientific Colour Maps v9.0
+ *   (Crameri 2018, doi:10.5281/zenodo.1243862, MIT licence), REVERSED so that
+ *   light = weak and dark blue = strong, sampled between 15 % and 100 % of the
+ *   reversed map so the weakest band is not almost white on the base map. Values
+ *   from `cmcrameri` 2.0.2, `cmaps/lapaz.txt`. Only the direction of the colour
+ *   map is reversed: the stored vorticity is a magnitude, positive for Southern
+ *   Hemisphere cyclones, and neither its sign nor its unit is changed.
  */
 
-import { QuantileThresholds } from "@/types/cyclone";
+import { DisplayVariableInfo, QuantileThresholds } from "@/types/cyclone";
 
-// Color constants
-const COLOR_GRAY = "#9ca3af";      // Below p10 — gray-400
-const COLOR_YELLOW = "#facc15";    // At p10 — yellow-400
-const COLOR_ORANGE = "#f97316";    // Mid-range — orange-500
-const COLOR_RED = "#dc2626";       // At max — red-600
+/** Below p10, or no value for the active variable (Tailwind gray-400). */
+export const COLOR_BELOW = "#9ca3af";
 
-/**
- * Linearly interpolate between two hex colors.
- * @param color1 Start color (hex)
- * @param color2 End color (hex)
- * @param t Interpolation factor [0, 1]
- */
-function lerpColor(color1: string, color2: string, t: number): string {
-  const r1 = parseInt(color1.slice(1, 3), 16);
-  const g1 = parseInt(color1.slice(3, 5), 16);
-  const b1 = parseInt(color1.slice(5, 7), 16);
-  const r2 = parseInt(color2.slice(1, 3), 16);
-  const g2 = parseInt(color2.slice(3, 5), 16);
-  const b2 = parseInt(color2.slice(5, 7), 16);
+/** The cyclone report's wind / hits palette, weakest to strongest (9 colours). */
+export const WIND_PALETTE: readonly string[] = [
+  "#ffeda0",
+  "#fed976",
+  "#feb24c",
+  "#fd8d3c",
+  "#fc4e2a",
+  "#e31a1c",
+  "#bd0026",
+  "#800026",
+  "#4a0066",
+];
 
-  const r = Math.round(r1 + (r2 - r1) * t);
-  const g = Math.round(g1 + (g2 - g1) * t);
-  const b = Math.round(b1 + (b2 - b1) * t);
+/** WIND_PALETTE sampled at 6 evenly spaced points (linear interpolation). */
+const WIND_TRACK_BANDS = ["#ffeda0", "#fec25d", "#fd8038", "#e8241f", "#a50026", "#4a0066"];
 
-  return `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`;
+/** Crameri lapaz reversed, 6 samples between 15 % and 100 %. */
+const VORTICITY_TRACK_BANDS = ["#e5cba2", "#9bae83", "#57a09c", "#307da1", "#264b8b", "#1f0b57"];
+
+/** One band of a discrete scale: lower ≤ v < upper (upper null = open-ended). */
+export interface ColourBand {
+  lower: number;
+  upper: number | null;
+  color: string;
+  /** Short name of the band's lower edge, e.g. "p25". */
+  name: string;
+}
+
+/** Track band colours for a display variable (by the field it reads). */
+export function trackPalette(field: DisplayVariableInfo["field"]): readonly string[] {
+  return field === "max_vor42" ? VORTICITY_TRACK_BANDS : WIND_TRACK_BANDS;
+}
+
+/** The six coloured track bands, from the variable's quantile thresholds. */
+export function intensityBands(
+  thresholds: QuantileThresholds,
+  field: DisplayVariableInfo["field"]
+): ColourBand[] {
+  const palette = trackPalette(field);
+  const edges: [string, number][] = [
+    ["p10", thresholds.p10],
+    ["p25", thresholds.p25],
+    ["p50", thresholds.p50],
+    ["p75", thresholds.p75],
+    ["p90", thresholds.p90],
+    ["p95", thresholds.p95],
+  ];
+  return edges.map(([name, lower], i) => ({
+    name,
+    lower,
+    upper: i + 1 < edges.length ? edges[i + 1][1] : null,
+    color: palette[i],
+  }));
 }
 
 /**
  * Colour for a track's peak value in the active display variable.
  *
- * @param value      the track's peak in the active variable
- * @param thresholds that variable's quantile thresholds from summary.json
- * @returns hex colour string
- *
- * Mapping:
- *   - no value (variable unavailable for this cyclone): gray
- *   - below p10: gray
- *   - p10 → midpoint: yellow → orange
- *   - midpoint → max: orange → red
+ * A cyclone with no value for the active variable is drawn in the same gray as
+ * the low tail rather than hidden: it is present, just not measured here.
  */
 export function getIntensityColor(
   value: number | undefined,
-  thresholds: QuantileThresholds
+  thresholds: QuantileThresholds,
+  field: DisplayVariableInfo["field"]
 ): string {
-  // A cyclone with no value for the active variable is drawn in the same gray
-  // as the low tail rather than hidden: it is present, just not measured here.
   if (value === undefined || value === null || !Number.isFinite(value)) {
-    return COLOR_GRAY;
+    return COLOR_BELOW;
   }
-
-  const { p10, max } = thresholds;
-
-  if (value < p10) {
-    return COLOR_GRAY;
+  if (value < thresholds.p10) return COLOR_BELOW;
+  const bands = intensityBands(thresholds, field);
+  for (let i = bands.length - 1; i >= 0; i--) {
+    if (value >= bands[i].lower) return bands[i].color;
   }
-
-  // Normalize intensity to [0, 1] range within [p10, max]
-  const range = max - p10;
-  if (range <= 0) {
-    return COLOR_YELLOW;
-  }
-
-  const normalized = Math.min(1, Math.max(0, (value - p10) / range));
-
-  // Two-stage gradient: yellow→orange (0–0.5), orange→red (0.5–1)
-  if (normalized <= 0.5) {
-    return lerpColor(COLOR_YELLOW, COLOR_ORANGE, normalized * 2);
-  } else {
-    return lerpColor(COLOR_ORANGE, COLOR_RED, (normalized - 0.5) * 2);
-  }
+  return COLOR_BELOW;
 }
 
-// Colour constants, for the legend component.
-export const INTENSITY_COLORS = {
-  gray: COLOR_GRAY,
-  yellow: COLOR_YELLOW,
-  orange: COLOR_ORANGE,
-  red: COLOR_RED,
-};
+// ── Wind quadrant bands ──────────────────────────────────────────────────────
+
+/**
+ * Nine equal wind bands starting at 0, one per WIND_PALETTE colour, with a
+ * whole-number step of ceil(scaleMax / 9) m s⁻¹, so the legend edges are round
+ * and the top band reaches the scale maximum.
+ *
+ * @param scaleMax dataset-wide maximum of the active level and statistic
+ *                 (never a local or per-timestep maximum).
+ */
+export function windBands(scaleMax: number): ColourBand[] {
+  const n = WIND_PALETTE.length;
+  const step = Number.isFinite(scaleMax) && scaleMax > 0 ? Math.max(1, Math.ceil(scaleMax / n)) : 6;
+  return WIND_PALETTE.map((color, i) => ({
+    lower: i * step,
+    upper: i + 1 < n ? (i + 1) * step : null,
+    color,
+    name: `${i * step}`,
+  }));
+}
+
+/** Colour of a wind speed (m s⁻¹) on the banded scale of `scaleMax`. */
+export function getWindColor(value: number, scaleMax: number): string {
+  const bands = windBands(scaleMax);
+  if (!Number.isFinite(value)) return bands[0].color;
+  for (let i = bands.length - 1; i >= 0; i--) {
+    if (value >= bands[i].lower) return bands[i].color;
+  }
+  return bands[0].color;
+}
 
 /** Rank labels, strongest first. */
 export type QuantileRank =
@@ -124,7 +163,7 @@ export type QuantileRank =
  * Derived here rather than baked into summary.json because the answer depends
  * on which variable is active: a cyclone in the top 5% by vorticity need not be
  * in the top 5% by 10 m wind. Computing it from the same thresholds the colour
- * ramp uses keeps the rank and the colour consistent by construction.
+ * bands use keeps the rank and the colour consistent by construction.
  */
 export function quantileRank(
   value: number | undefined,

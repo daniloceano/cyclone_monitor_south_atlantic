@@ -78,8 +78,9 @@ export default function AboutPage() {
               Grouped by what they contribute. Each group names its origin and
               what was done to it locally; the full citations are collected once
               in the <a href="#references" className="text-blue-600 hover:underline">References</a>.
+              Click a group to open it.
             </p>
-            <div className="space-y-6">
+            <div className="space-y-3">
               <DataSourceGroup
                 title="Cyclone tracking"
                 lead={
@@ -718,6 +719,25 @@ export default function AboutPage() {
                 pages="1999–2049"
                 doi="10.1002/qj.3803"
               />
+              <p className="text-xs font-medium uppercase tracking-wide text-gray-400 pt-2">
+                Colour scales
+              </p>
+              <Reference
+                authors="Crameri, F."
+                year="2018"
+                title="Scientific colour maps (Version 9.0) [Software]"
+                journal="Zenodo"
+                doi="10.5281/zenodo.1243862"
+              />
+              <Reference
+                authors="Crameri, F., Shephard, G. E., & Heron, P. J."
+                year="2020"
+                title="The misuse of colour in science communication"
+                journal="Nature Communications"
+                volume="11"
+                pages="5444"
+                doi="10.1038/s41467-020-19160-7"
+              />
             </div>
             <p className="text-xs text-gray-400 mt-3 leading-relaxed">
               The subtropical/tropical threshold set attributed here to Wood et al.
@@ -725,6 +745,13 @@ export default function AboutPage() {
               the <code className="bg-gray-100 px-1 rounded">paper_energy_patterns</code>{" "}
               project. Full bibliographic details for those two entries are pending
               alongside the CPS dataset deposit.
+            </p>
+            <p className="text-xs text-gray-400 mt-2 leading-relaxed">
+              Colour scales on the map are banded. Central relative vorticity uses
+              Crameri&apos;s <em>lapaz</em>, reversed (light = weak, dark blue =
+              strong; MIT licence); only the colour direction is reversed, the stored
+              values keep their unit and sign. Wind uses the palette of the IAG-USP
+              cyclone report figures for wind speed and number of hits.
             </p>
           </section>
 
@@ -779,21 +806,41 @@ function DataSourceGroup({
   const anyPending = present.some((e) => e.entry?.pending);
 
   return (
-    <div
-      className={`bg-white border rounded-lg p-5 ${
+    <details
+      className={`group bg-white border rounded-lg ${
         anyPending ? "border-amber-300" : "border-gray-200"
       }`}
     >
-      <div className="flex items-start justify-between gap-3 mb-2">
-        <h3 className="font-semibold text-gray-900">{title}</h3>
-        {anyPending && (
-          <span className="flex-shrink-0 text-[12px] font-semibold uppercase tracking-wide
-                           bg-amber-100 text-amber-800 border border-amber-300 rounded px-1.5 py-0.5">
-            Includes unpublished data
-          </span>
-        )}
-      </div>
+      {/* Collapsible (Danilo, 2026-12-18, front CM-09). A native <details>
+          keeps every citation in the page, for search, printing and readers
+          without JavaScript; only the visibility changes. */}
+      <summary className="flex items-center justify-between gap-3 px-5 py-3.5 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden hover:bg-gray-50 rounded-lg">
+        <span className="flex items-center gap-2">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            className="w-4 h-4 text-gray-400 transition-transform group-open:rotate-90"
+          >
+            <path d="M7 5l6 5-6 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <h3 className="font-semibold text-gray-900">{title}</h3>
+        </span>
+        <span className="flex items-center gap-2 flex-shrink-0">
+          {anyPending && (
+            <span className="text-[12px] font-semibold uppercase tracking-wide
+                             bg-amber-100 text-amber-800 border border-amber-300 rounded px-1.5 py-0.5">
+              Includes unpublished data
+            </span>
+          )}
+          {present.length > 0 && (
+            <span className="text-xs text-gray-400">
+              {present.length} {present.length === 1 ? "source" : "sources"}
+            </span>
+          )}
+        </span>
+      </summary>
 
+      <div className="px-5 pb-5">
       <div className="text-gray-600 text-sm mb-4 leading-relaxed">{lead}</div>
 
       {present.length === 0 ? (
@@ -853,7 +900,8 @@ function DataSourceGroup({
           ))}
         </dl>
       )}
-    </div>
+      </div>
+    </details>
   );
 }
 

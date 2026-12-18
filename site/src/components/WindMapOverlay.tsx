@@ -54,12 +54,9 @@ import {
   globalQuadrant,
   quadrantDistance,
 } from "@/lib/windQuadrants";
-import {
-  getWindColor,
-  windColorLegendStops,
-  STORM_ALERT_PALETTE,
-  formatDatetime,
-} from "@/lib/utils";
+import { formatDatetime } from "@/lib/utils";
+import { getWindColor, windBands } from "@/lib/colors";
+import BandLegend from "./BandLegend";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -305,7 +302,8 @@ export default function WindMapOverlay({
 }
 
 // ─── WindLegend ───────────────────────────────────────────────────────────────
-// Rendered as an absolutely-positioned div on top of the map.
+// Rendered inside a Leaflet control (see MapControl), stacked above the map
+// attribution.
 
 interface WindLegendProps {
   globalMax: number;
@@ -315,50 +313,24 @@ interface WindLegendProps {
 }
 
 export function WindLegend({ globalMax, metric, shape, levelLabel }: WindLegendProps) {
-  const stops = windColorLegendStops(globalMax, 5);
-  const gradientStops = STORM_ALERT_PALETTE.map(
-    (c, i) => `${c} ${((i / (STORM_ALERT_PALETTE.length - 1)) * 100).toFixed(0)}%`
-  ).join(", ");
-
   return (
-    <div
-      className="absolute bottom-6 right-3 z-[1000] bg-white/90 border border-gray-200 rounded-lg px-3 py-2 shadow-md"
-      style={{ minWidth: 130 }}
-    >
-      <p className="text-[12px] font-semibold text-gray-700 mb-1 leading-tight flex items-center gap-1.5">
-        {/* The marker geometry, so the legend identifies which height is drawn */}
-        <span
-          className="inline-block border border-gray-400 bg-gray-300"
-          style={{
-            width: 9,
-            height: 9,
-            borderRadius: shape === "circle" ? "50%" : 2,
-          }}
-        />
-        {levelLabel}&ensp;
-        <span className="text-blue-700 font-bold">
-          {metric === "max" ? "MAX" : "P99"}
-        </span>
-      </p>
-      <p className="text-[11px] text-gray-400 mb-1.5 leading-tight">(m s⁻¹)</p>
-
-      {/* Colour gradient bar */}
-      <div
-        className="h-3 rounded-sm mb-1"
-        style={{
-          background: `linear-gradient(to right, ${gradientStops})`,
-          width: 100,
-        }}
-      />
-
-      {/* Tick labels */}
-      <div className="flex justify-between" style={{ width: 100 }}>
-        {stops.map((s) => (
-          <span key={s.label} className="text-[11px] text-gray-500 leading-none">
-            {s.label}
-          </span>
-        ))}
-      </div>
-    </div>
+    <BandLegend
+      title={
+        <>
+          {/* The marker geometry, so the legend identifies which height is drawn */}
+          <span
+            className="inline-block border border-gray-400 bg-gray-300"
+            style={{ width: 9, height: 9, borderRadius: shape === "circle" ? "50%" : 2 }}
+          />
+          {levelLabel}
+          <span className="text-blue-700 font-bold">{metric === "max" ? "MAX" : "P99"}</span>
+        </>
+      }
+      unit="m s⁻¹"
+      bands={windBands(globalMax)}
+      decimals={0}
+      swatch={24}
+      caption={`Scale maximum: ${globalMax.toFixed(1)} m s⁻¹ (all cyclones).`}
+    />
   );
 }
