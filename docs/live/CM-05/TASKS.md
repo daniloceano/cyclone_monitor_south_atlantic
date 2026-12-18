@@ -77,7 +77,7 @@ free space not yet verified.
 
 ## Coordination
 
-- **CM-09 (visual adjustments) opened in parallel (2026-12-18).** The MASTER publication of CM-05 includes CM-09's site changes: **one publication only**. Mandate 03's preview and the publishing mandate take site `main` at that time; check with CM-09 that its PRs are merged (or explicitly left out) before publishing.
+- **CM-09 (visual adjustments) opened in parallel (2026-12-18).** The MASTER publication of CM-05 includes CM-09's site changes: **one publication only**. Mandate 03's preview and the publishing mandate take site `main` at that time; check with CM-09 that its PRs are merged (or explicitly left out) before publishing. **Update 2026-12-18:** CM-09 closed (Danilo accepted its preview); its changes are on `main` (PR #20). After publishing, also check the map legend above the attribution, the wind legend in the quadrants and the About source menus ([CM-09 handoff](../CM-09/HANDOFF.md)).
 
 ## In progress
 
