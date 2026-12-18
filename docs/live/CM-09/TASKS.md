@@ -16,7 +16,7 @@ goes to [IDEAS.md](../IDEAS.md). Site data format and
 3. Wind: the colour map of the cyclone report (`daniloceano/relatorio_ciclones_irb`), the
    same as the number-of-hits figure.
 4. Vorticity: Crameri's "capaz", reversed — no such map exists; most likely **lapaz**
-   (asked Danilo on 2026-12-18, working with lapaz meanwhile).
+   — **confirmed by Danilo (decision card, 2026-12-18): lapaz, reversed.**
 5. About: data sources become collapsible menus (drop-downs), keeping all content and citations.
 
 ## Decisions taken by the child (small and reversible)
@@ -37,5 +37,4 @@ goes to [IDEAS.md](../IDEAS.md). Site data format and
 
 ## Waiting on Danilo
 
-- Confirm that "capaz" = **lapaz** (decision card, 2026-12-18).
 - Visual acceptance of the preview (screenshots in the project files, `frentes/CM-09/previa/`).
