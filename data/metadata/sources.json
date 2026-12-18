@@ -217,48 +217,91 @@
     },
     "goes16_abi": {
       "kind": "data",
-      "name": "GOES-16 Advanced Baseline Imager (ABI) full-disk imagery",
+      "name": "GOES-16 Advanced Baseline Imager (ABI) Level 2 Cloud and Moisture Imagery, full disk, all bands (ABI-L2-MCMIPF)",
       "authors": [
-        "NOAA / NESDIS"
+        "NOAA / NESDIS GOES-R Program"
       ],
       "year": null,
       "doi": null,
+      "doi_note": "No DOI is listed for the AWS distribution; NOAA asks for attribution (see license).",
       "url": "https://registry.opendata.aws/noaa-goes/",
-      "repository": "NOAA Open Data Dissemination on AWS (bucket noaa-goes16)",
-      "pending": true,
+      "repository": "NOAA Open Data Dissemination (NODD) on AWS, bucket noaa-goes16 (anonymous HTTPS/S3 access)",
+      "license": "NOAA NODD terms (registry.opendata.aws/noaa-goes, read 2026-12-18): open to the public and can be used as desired; NOAA requests attribution for use or dissemination of unaltered NOAA data; no statement or implication of NOAA endorsement; modified data may not be presented as original, unaltered NOAA data.",
+      "coverage_checked": {
+        "date": "2026-12-18",
+        "first_day_in_bucket": "2017-02-28 (day 059; GOES-16 in its 89.5 W test position until it became GOES-East at 75.2 W on 2017-12-18)",
+        "used": "2018-01-01 to 2020-12-31 (catalogue cyclones of 2018-2020); 2018-01-01 00 UTC present",
+        "scan_modes": "mode 3 (15-min full disk) until 2019-04-02, mode 6 (10-min) after; the full-disk scan starting at the nominal hour is used",
+        "sizes_example": "2018-06-15 12 UTC full disk: CMIPF C01 56.7 MB, C02 363.0 MB (0.5 km), C03 67.9 MB, C09 18.4 MB, C13 27.3 MB; MCMIPF (16 bands at 2 km) 354.6 MB"
+      },
+      "product_choice": "ABI-L2-MCMIPF (16 bands at 2 km) at 00 and 12 UTC, read with HTTP range requests of only the 226x226 chunks the crops need (sample 2026-12-18: ~4.8 MB per time including the chunk index, against ~46 MB for CMIPF C09+C13 or ~355 MB for a whole MCMIPF). Scan used: the full-disk scan whose start time is the nominal hour (_sYYYYDDDHH00); none -> status missing_scan.",
+      "alternative_checked": "CPTEC/INPE 'retangular' archive (ftp.cptec.inpe.br/goes/goes16/retangular/chNN/, 2017-2025, ~13 MB per channel file) covers only CPTEC's South America rectangle; not used (AWS reachable from Swell).",
+      "access_date": "2026-12-18",
+      "pending": false,
       "role": "Satellite images (enhanced infrared, water vapour, true colour) of the cyclones of 2018-2020 in the cyclone panel.",
       "variables": [
-        "satellite ir (ch13)",
-        "satellite wv (ch09)",
-        "satellite tc (ch01-03, 12 UTC)"
+        "CMI_C13 (band 13, 10.3 um) -> ir",
+        "CMI_C09 (band 09, 6.9 um) -> wv",
+        "CMI_C01, CMI_C02, CMI_C03 (bands 1-3) + synthetic green, 12 UTC only -> tc"
       ],
       "transforms": [
-        "catalogue (CM-05 mandate 01): 30x30 deg crop centred on the cyclone at every 00 and 12 UTC track point, 512x512 px WebP; product, licence, DOI and access date recorded in the catalogue's metadata/sources.json -> goes16_abi and docs/satellite.md (to be mirrored here)",
-        "adapted from Victorrani/sat_goes (MIT, V. Ranieri)"
-      ]
+        "catalogue: Cyclones with genesis in 2018-2020; every 00 and 12 UTC track point",
+        "catalogue: brightness temperature K -> degC; nearest-neighbour sampling of the ABI fixed grid on a 1024x1024 plate carree grid, 30x30 deg centred on the track position, reduced 2x2 to 512x512",
+        "catalogue: pixels at view zenith angle > 87 deg, outside the disk or fill -> transparent",
+        "catalogue: fixed colour tables (ir, wv) and true colour R=B02, G=0.45 B02+0.1 B03+0.45 B01, B=B01, gamma 2 (docs/satellite.md); Natural Earth coastlines, 10 deg grid; WebP quality 75",
+        "catalogue: adapted from Victorrani/sat_goes (MIT, Copyright (c) 2026 Victor Ranieri; commit 0828382)",
+        "catalogue: code: src/sacatalogue/satellite/, scripts/satellite/make_satellite_images.py",
+        "site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17)"
+      ],
+      "swell_path": "data/processed/satellite/{ir,wv,tc}/{year}/ and data/processed/satellite_index.parquet of the catalogue clone on Swell",
+      "attribution": "Images derived from GOES-16 ABI data, courtesy of NOAA (modified: cropped and re-coloured).",
+      "mirrored_from": "daniloceano/south-atlantic-cyclone-catalogue metadata/sources.json -> goes16_abi (CM-05 mandate 02, 2026-12-18; catalogue PR #5)"
     },
     "gridsat_b1": {
       "kind": "data",
-      "name": "NOAA Climate Data Record (CDR) of Gridded Satellite Data from ISCCP B1 (GridSat-B1), v02r01",
+      "name": "NOAA Climate Data Record (CDR) of Gridded Satellite Data from ISCCP B1 (GridSat-B1) Infrared Channel Brightness Temperature, Version 2 (v02r01)",
       "authors": [
         "Knapp, Kenneth R.",
-        "and co-authors"
+        "NOAA CDR Program"
       ],
-      "year": 2011,
-      "journal": "Bulletin of the American Meteorological Society",
-      "doi": "10.1175/2011BAMS3039.1",
+      "year": 2014,
+      "version": "v02r01",
+      "doi": "10.7289/V59P2ZKR",
+      "doi_resolves_to": "NCEI metadata gov.noaa.ncdc:C00829 (checked 2026-12-18)",
       "url": "https://www.ncei.noaa.gov/products/gridded-geostationary-brightness-temperature",
-      "repository": "NOAA NCEI",
-      "license": "NOAA CDR use agreement",
-      "pending": true,
+      "citation": "Knapp, K. R., S. Ansari, C. L. Bain, M. A. Bourassa, M. J. Dickinson, C. Funk, C. N. Helms, C. C. Hennon, C. D. Holmes, G. J. Huffman, J. P. Kossin, H.-T. Lee, A. Loew, and G. Magnusdottir, 2011: Globally gridded satellite (GridSat) observations for climate studies. Bull. Amer. Meteor. Soc., 92, 893-907. doi:10.1175/2011BAMS3039.1",
+      "repository": "NOAA NCEI (HTTPS access folder); mirror on AWS bucket noaa-cdr-gridsat-b1-pds",
+      "license": "NOAA CDR Use Agreement (UseAgreement_01B-02.pdf, https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Geostationary_IR_Channel_Brightness_Temperature/UseAgreement_01B-02.pdf)",
+      "access": {
+        "https": "https://www.ncei.noaa.gov/data/geostationary-ir-channel-brightness-temperature-gridsat-b1/access/{YYYY}/GRIDSAT-B1.{YYYY}.{MM}.{DD}.{HH}.v02r01.nc",
+        "aws": "https://noaa-cdr-gridsat-b1-pds.s3.amazonaws.com/data/{YYYY}/GRIDSAT-B1.{YYYY}.{MM}.{DD}.{HH}.v02r01.nc",
+        "thredds": "https://www.ncei.noaa.gov/thredds/catalog/cdr/gridsat/catalog.html (listed by NCEI for subsetting; timed out on 2026-12-18)"
+      },
+      "coverage_checked": {
+        "date": "2026-12-18",
+        "period": "1980-01-01 00 UTC to 2026 (folders 1980-2026), 3-hourly; 1980 has 2,905 of 2,920 files, 1995 and 2017 complete (2,920)",
+        "used": "1980-01-01 to 2017-12-31 (catalogue cyclones of 1980-2017); 1979 cyclones get no image",
+        "file_size_example": "global file, 0.07 deg: 47.1 MB (1995-06-15 12 UTC), 57.9 MB (2017-06-15 12 UTC)"
+      },
+      "quality_note": "irwin_cdr is the only CDR-quality variable; irwvp has post-calibration but gaps and calibration issues remain (NCEI known issues); early data may have navigation errors.",
+      "access_date": "2026-12-18",
+      "pending": false,
       "role": "Satellite images (enhanced infrared, water vapour) of the cyclones of 1980-2017 in the cyclone panel. No true colour in this record.",
       "variables": [
-        "satellite ir (irwin_cdr, 11 um)",
-        "satellite wv (irwvp, 6.7 um)"
+        "irwin_cdr (11 um) -> ir",
+        "irwvp (6.7 um) -> wv (absent in some early files -> status not_in_file)"
       ],
       "transforms": [
-        "catalogue (CM-05 mandate 01): 30x30 deg crop centred on the cyclone at every 00 and 12 UTC track point, 512x512 px WebP, same colour tables as GOES-16; dataset DOI, access method and date recorded in the catalogue's metadata/sources.json -> gridsat_b1 (to be mirrored here)"
-      ]
+        "catalogue: Cyclones with genesis in 1980-2017; every 00 and 12 UTC track point",
+        "catalogue: brightness temperature K -> degC; nearest-neighbour sampling of the 0.07 deg grid on a 1024x1024 plate carree grid, 30x30 deg centred on the track position, reduced 2x2 to 512x512",
+        "catalogue: south of 70 S (grid edge) and fill -> transparent",
+        "catalogue: same colour tables as GOES-16 (docs/satellite.md); Natural Earth coastlines, 10 deg grid; WebP quality 75",
+        "catalogue: code: src/sacatalogue/satellite/, scripts/satellite/make_satellite_images.py",
+        "site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17)"
+      ],
+      "swell_path": "data/processed/satellite/{ir,wv}/{year}/ and data/processed/satellite_index.parquet of the catalogue clone on Swell",
+      "access_used": "AWS mirror (faster from Swell than NCEI HTTPS: 5.4 s against 19.7 s for one 1995 time), HTTP range reads of the irwin_cdr and irwvp chunks only (~12 MB per time against ~47-58 MB per file)",
+      "mirrored_from": "daniloceano/south-atlantic-cyclone-catalogue metadata/sources.json -> gridsat_b1 (CM-05 mandate 02, 2026-12-18; catalogue PR #5)"
     },
     "cyclone_phase_space": {
       "kind": "data",
