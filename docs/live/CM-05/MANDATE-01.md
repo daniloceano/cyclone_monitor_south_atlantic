@@ -6,8 +6,13 @@ blocked; do not stop to ask about intermediate steps. Rules: this repository's
 `AGENTS.md` and the catalogue repository's `AGENTS.md`.
 
 **Input from Danilo, given in the prompt that hands you this mandate:** the name of the
-**download machine on the Swell network** and that he has opened its session (it needs
-the authenticator, two-factor, like the MASTER web machine). Without it, do Part A only
+**download machine on the Swell network** and that he has opened its session. It is
+reached through the same MASTER entry point as in CM-04 (password + authenticator).
+**Never ask for, read or store his password or codes.** Danilo opens the connection
+himself in a terminal with SSH connection sharing (`ControlMaster`/`ControlPersist`, as
+in CM-04 mandate 05) and leaves it open; reuse **only** that shared connection. If a
+command would need a new login, stop and ask him to reopen the session: failed or
+repeated logins get the IP blocked at the entry point. Without it, do Part A only
 and stop Part B at step B1. **Never write that machine's name, address, user or paths in
 Git** (public repositories); call it "the download machine" there.
 
@@ -122,8 +127,9 @@ B6. Catalogue PR from branch `cm05/satellite` (code, tests, docs, sources, sampl
 
 - Change `vor42`, positions, times, identifiers, the selection or any existing table.
 - Edit CycloPhaser parameters or phase labels by hand.
-- Connect from the download machine (or Swell) to MASTER, or open MASTER sessions; nothing
-  is published in this mandate.
+- Touch the MASTER **web machine**, or open new sessions at the entry point (use only
+  Danilo's open shared connection, which leads to the download machine); nothing is
+  published in this mandate.
 - Write host names, users, addresses or private paths of the download machine into Git.
 - Commit data (other than the 6 sample images and small test arrays), secrets or tokens.
 - Delete anything outside the raw satellite files you downloaded yourself.
