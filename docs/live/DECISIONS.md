@@ -10,6 +10,12 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 |---|---|---|
 | _(none at the moment)_ | | |
 
+## 2026-12-18
+
+| Decision | Rationale |
+|---|---|
+| CM-05 CycloPhaser: **run the params-track preset as version 2.1.3 reads it** (`use_filter: true` = `'auto'`, Lanczos window half the series). | The 2.1.3 documentation describes params-track with this filtering as the configuration with measured scores. Danilo, decision card. |
+
 ## 2026-12-17
 
 | Decision | Rationale |
