@@ -50,6 +50,29 @@ function fmtTime(iso: string): string {
   return `${iso.slice(8, 10)}/${iso.slice(5, 7)} ${iso.slice(11, 13)} UTC`;
 }
 
+/** Position (0–100 %) of a value along the colour bar; stops run warm to cold. */
+function stopPercent(stops: [number, string][], v: number): number {
+  const first = stops[0][0];
+  const last = stops[stops.length - 1][0];
+  return first === last ? 0 : ((first - v) / (first - last)) * 100;
+}
+
+/** CSS gradient with each colour placed at its value (repeated values = sharp step). */
+function gradientFromStops(stops: [number, string][]): string {
+  const parts = stops.map(([v, c]) => `${c} ${stopPercent(stops, v).toFixed(2)}%`);
+  return `linear-gradient(to right, ${parts.join(", ")})`;
+}
+
+/** Tick labels at round values (every 20 or 10 units) between the ends of the bar. */
+function tickValues(stops: [number, string][]): number[] {
+  const hi = Math.max(stops[0][0], stops[stops.length - 1][0]);
+  const lo = Math.min(stops[0][0], stops[stops.length - 1][0]);
+  const step = hi - lo >= 80 ? 20 : 10;
+  const out: number[] = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) out.push(v);
+  return out;
+}
+
 export default function SatelliteViewer({
   trackId,
   year,
@@ -203,15 +226,29 @@ export default function SatelliteViewer({
                 <div className="mt-1.5">
                   <div
                     className="h-2 rounded"
-                    style={{
-                      background: `linear-gradient(to right, ${stops.map(([, c]) => c).join(", ")})`,
-                    }}
+                    style={{ background: gradientFromStops(stops) }}
                   />
-                  <div className="flex justify-between text-[10px] text-gray-500 mt-0.5">
-                    <span>{stops[0][0]}{legendItem?.units ? ` ${legendItem.units}` : ""}</span>
-                    <span>{legendItem?.label}</span>
-                    <span>{stops[stops.length - 1][0]}{legendItem?.units ? ` ${legendItem.units}` : ""}</span>
+                  <div className="relative h-3 text-[10px] text-gray-500 mt-0.5">
+                    {tickValues(stops).map((v) => (
+                      <span
+                        key={v}
+                        className={`absolute ${
+                          stopPercent(stops, v) < 5
+                            ? ""
+                            : stopPercent(stops, v) > 95
+                              ? "-translate-x-full"
+                              : "-translate-x-1/2"
+                        }`}
+                        style={{ left: `${stopPercent(stops, v)}%` }}
+                      >
+                        {v}
+                      </span>
+                    ))}
                   </div>
+                  <p className="text-[10px] text-gray-500 mt-0.5">
+                    {legendItem?.label}
+                    {legendItem?.units ? ` (${legendItem.units})` : ""}
+                  </p>
                 </div>
               )}
 
