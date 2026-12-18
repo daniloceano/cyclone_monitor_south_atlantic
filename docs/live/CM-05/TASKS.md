@@ -79,7 +79,7 @@ free space not yet verified.
 
 | Task | Since | Notes |
 |---|---|---|
-| T4 — Mandate 01 (Swell): CycloPhaser full run; satellite provenance, sample, measured projection, full run within limits | 2026-12-17 | [MANDATE-01.md](MANDATE-01.md). Waiting for Danilo to run it on the Mac. |
+| T4 — Mandate 01 (Swell): CycloPhaser full run; satellite provenance, sample, measured projection, full run within limits | 2026-12-17 | [MANDATE-01.md](MANDATE-01.md). Run 01 stopped at the mandate's stop conditions (see Done); waiting for the child's decisions. |
 
 ## Done
 
@@ -89,3 +89,4 @@ free space not yet verified.
 | T2 — Interview | 2026-12-17 | Three answers above. |
 | T5 — Site: new phases for every cyclone; satellite viewer | 2026-12-17 | Site PR #17 merged. Build script reads `catalogue_phases.parquet` (old phases dropped) and `--satellite`; `SatelliteViewer` (IR / WV / true colour, synced with the timeline). Checked on a synthetic catalogue (headless Chromium). Child's small decision: water vapour = GOES ch09 (6.9 µm), closest to GridSat's 6.7 µm, so both eras read alike. |
 | T3 — CycloPhaser code in the catalogue | 2026-12-17 | Catalogue PR #3 merged (`ec29510`): `phases.py`, `run_cyclophaser.py`, tests, `docs/phases.md`, sources entry. Sign: `-vor42` with `hemisphere="southern"` (checked). |
+| T4a — Mandate 01, run 01 | 2026-12-18 | [RUN_01_REPORT.md](RUN_01_REPORT.md). Part A stopped at A1: `load_params` refuses the verbatim `params-track` layout (`metadata`/`filter_params`/`phase_params`); loader fix proposed. Part B stopped after B1 (provenance done): the download machine needs a new login; Swell can download directly (~1.6–1.7 MB/s). Draft catalogue PRs #4, #5. |
