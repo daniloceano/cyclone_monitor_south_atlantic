@@ -1,6 +1,6 @@
 <!-- GENERATED FILE — do not edit by hand.
      Source: data/metadata/sources.json
-     Regenerate: python scripts/preprocess_data.py -->
+     Regenerate: python scripts/build_site_data.py -->
 
 # Data provenance
 
@@ -8,7 +8,34 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-08-20 18:46:17._
+_Generated 2026-12-18 10:28:35._
+
+## South Atlantic Cyclone Catalogue
+
+**Authors:** Couto de Souza, Danilo (2026)  
+**Repository:** GitHub  
+**Licence:** Code MIT; data CC-BY-4.0  
+**DOI:** _not minted yet._  
+> First release not published yet; the version and DOI are added when it is. Built from the updated track database sent by C. B. Gramcianinov (2026-12), to be published by her on Zenodo.  
+
+The monitor's population since front CM-04: every cyclone with genesis over the South American continent or at least one track point over the South Atlantic, with both criteria as flags and the genesis hotspot label.
+
+**Monitor variables from this source**
+
+- `track_id`
+- `time`
+- `lon`
+- `lat`
+- `vor42`
+- `genesis_on_continent`
+- `touches_south_atlantic`
+- `genesis_region`
+
+**Local transformations**
+
+- Read by scripts/build_site_data_from_catalogue.py; values are copied (positions rounded to 0.01 deg, vor42 to 4 decimals for display).
+- Map lines thinned to one point every 6 hours plus the last point; the track panel keeps every hourly point.
+- Genesis region shown only for the three hotspots SE-BR, LA-PLATA and ARG (Danilo, 2026-12-15).
 
 ## Southwestern Atlantic Cyclone Tracks and Semi-Lagrangian LEC diagnostics (1979-2020)
 
@@ -17,7 +44,7 @@ _Generated 2026-08-20 18:46:17._
 **Licence:** CC-BY-4.0  
 **DOI:** [10.5281/zenodo.18133432](https://doi.org/10.5281/zenodo.18133432)  
 
-The catalogue itself: every cyclone in the monitor, its track, and its energetics.
+The previous monitor catalogue (until front CM-04). Since CM-04 it is used only to carry wind, phase-space and life-cycle data over to cyclones whose track is identical in the new catalogue (exact match, old_to_new_ids.csv of the catalogue). Its LEC terms are not shown: the formula had an error (recomputed in CM-06).
 
 **Coverage**
 
@@ -80,6 +107,21 @@ The published cyclone-tracking dataset and method behind the catalogue: feature 
 - `vor42`
 - `track geometry`
 
+## Natural Earth 1:50m land and admin-0 countries
+
+**Authors:** Natural Earth (Nathaniel Vaughn Kelso, Tom Patterson and contributors)  
+**Repository:** GitHub  
+**Version:** v5.1.2  
+**Licence:** Public domain  
+**URL:** <https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson>  
+
+Land/ocean and South American continent masks of the catalogue's selection rule (used in the catalogue repository, not by this site's code).
+
+**Monitor variables from this source**
+
+- `genesis_on_continent`
+- `touches_south_atlantic`
+
 ## The properties and genesis environments of South Atlantic cyclones
 
 **Authors:** Gramcianinov, Carolina B.; Hodges, Kevin I.; Camargo, Ricardo de (2019)  
@@ -118,11 +160,65 @@ How the semi-Lagrangian Lorenz Energy Cycle terms are computed and what they mea
 **Published in:** Journal of Open Source Software, 10(108), 7363  
 **DOI:** [10.21105/joss.07363](https://doi.org/10.21105/joss.07363)  
 
-Objective per-timestep lifecycle phase labels derived from the vorticity evolution.
+Objective per-timestep lifecycle phase labels derived from the vorticity evolution. Since CM-05 computed by the South Atlantic Cyclone Catalogue for every cyclone (catalogue_phases.parquet; CycloPhaser 2.1.3, calibration preset params-track).
 
 **Monitor variables from this source**
 
-- `period`
+- `phase`
+
+**Local transformations**
+
+- catalogue: series = -vor42 with hemisphere='southern' (vor42 stored as a positive magnitude); configuration and version in the catalogue's metadata/sources.json -> cyclophaser and phases_log.json
+- site: labels copied per hourly timestep (details/{year}.json -> phase); the previous catalogue's phases are no longer shown (Danilo, 2026-12-17)
+
+## GOES-16 Advanced Baseline Imager (ABI) Level 2 Cloud and Moisture Imagery, full disk, all bands (ABI-L2-MCMIPF)
+
+**Authors:** NOAA / NESDIS GOES-R Program  
+**Repository:** NOAA Open Data Dissemination (NODD) on AWS, bucket noaa-goes16 (anonymous HTTPS/S3 access)  
+**Licence:** NOAA NODD terms (registry.opendata.aws/noaa-goes, read 2026-12-18): open to the public and can be used as desired; NOAA requests attribution for use or dissemination of unaltered NOAA data; no statement or implication of NOAA endorsement; modified data may not be presented as original, unaltered NOAA data.  
+**URL:** <https://registry.opendata.aws/noaa-goes/>  
+
+Satellite images (enhanced infrared, water vapour, true colour) of the cyclones of 2018-2020 in the cyclone panel.
+
+**Monitor variables from this source**
+
+- `CMI_C13 (band 13, 10.3 um) -> ir`
+- `CMI_C09 (band 09, 6.9 um) -> wv`
+- `CMI_C01, CMI_C02, CMI_C03 (bands 1-3) + synthetic green, 12 UTC only -> tc`
+
+**Local transformations**
+
+- catalogue: Cyclones with genesis in 2018-2020; every 00 and 12 UTC track point
+- catalogue: brightness temperature K -> degC; nearest-neighbour sampling of the ABI fixed grid on a 1024x1024 plate carree grid, 30x30 deg centred on the track position, reduced 2x2 to 512x512
+- catalogue: pixels at view zenith angle > 87 deg, outside the disk or fill -> transparent
+- catalogue: fixed colour tables (ir, wv) and true colour R=B02, G=0.45 B02+0.1 B03+0.45 B01, B=B01, gamma 2 (docs/satellite.md); Natural Earth coastlines, 10 deg grid; WebP quality 75
+- catalogue: adapted from Victorrani/sat_goes (MIT, Copyright (c) 2026 Victor Ranieri; commit 0828382)
+- catalogue: code: src/sacatalogue/satellite/, scripts/satellite/make_satellite_images.py
+- site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17)
+
+## NOAA Climate Data Record (CDR) of Gridded Satellite Data from ISCCP B1 (GridSat-B1) Infrared Channel Brightness Temperature, Version 2 (v02r01)
+
+**Authors:** Knapp, Kenneth R.; NOAA CDR Program (2014)  
+**Repository:** NOAA NCEI (HTTPS access folder); mirror on AWS bucket noaa-cdr-gridsat-b1-pds  
+**Version:** v02r01  
+**Licence:** NOAA CDR Use Agreement (UseAgreement_01B-02.pdf, https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Geostationary_IR_Channel_Brightness_Temperature/UseAgreement_01B-02.pdf)  
+**DOI:** [10.7289/V59P2ZKR](https://doi.org/10.7289/V59P2ZKR)  
+
+Satellite images (enhanced infrared, water vapour) of the cyclones of 1980-2017 in the cyclone panel. No true colour in this record.
+
+**Monitor variables from this source**
+
+- `irwin_cdr (11 um) -> ir`
+- `irwvp (6.7 um) -> wv (absent in some early files -> status not_in_file)`
+
+**Local transformations**
+
+- catalogue: Cyclones with genesis in 1980-2017; every 00 and 12 UTC track point
+- catalogue: brightness temperature K -> degC; nearest-neighbour sampling of the 0.07 deg grid on a 1024x1024 plate carree grid, 30x30 deg centred on the track position, reduced 2x2 to 512x512
+- catalogue: south of 70 S (grid edge) and fill -> transparent
+- catalogue: same colour tables as GOES-16 (docs/satellite.md); Natural Earth coastlines, 10 deg grid; WebP quality 75
+- catalogue: code: src/sacatalogue/satellite/, scripts/satellite/make_satellite_images.py
+- site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17)
 
 ## Cyclone Phase Space classification of Southwestern Atlantic cyclones (1979-2020)
 
