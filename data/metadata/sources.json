@@ -238,7 +238,7 @@
       "alternative_checked": "CPTEC/INPE 'retangular' archive (ftp.cptec.inpe.br/goes/goes16/retangular/chNN/, 2017-2025, ~13 MB per channel file) covers only CPTEC's South America rectangle; not used (AWS reachable from Swell).",
       "access_date": "2026-12-18",
       "pending": false,
-      "role": "Satellite images (enhanced infrared, water vapour, true colour) of the cyclones of 2018-2020 in the cyclone panel.",
+      "role": "Satellite images (enhanced infrared, water vapour, true colour) of the cyclones of 2018-2020, laid on the map at the cyclone position (images at 00 and 12 UTC, marked with stars on the track).",
       "variables": [
         "CMI_C13 (band 13, 10.3 um) -> ir",
         "CMI_C09 (band 09, 6.9 um) -> wv",
@@ -251,7 +251,7 @@
         "catalogue: fixed colour tables (ir, wv) and true colour R=B02, G=0.45 B02+0.1 B03+0.45 B01, B=B01, gamma 2 (docs/satellite.md); Natural Earth coastlines, 10 deg grid; WebP quality 75",
         "catalogue: adapted from Victorrani/sat_goes (MIT, Copyright (c) 2026 Victor Ranieri; commit 0828382)",
         "catalogue: code: src/sacatalogue/satellite/, scripts/satellite/make_satellite_images.py",
-        "site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17)"
+        "site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17); in the browser each plate carree crop is resampled row by row to Web Mercator before it is laid on the map (site PR #21; display only, values unchanged)"
       ],
       "swell_path": "data/processed/satellite/{ir,wv,tc}/{year}/ and data/processed/satellite_index.parquet of the catalogue clone on Swell",
       "attribution": "Images derived from GOES-16 ABI data, courtesy of NOAA (modified: cropped and re-coloured).",
@@ -286,7 +286,7 @@
       "quality_note": "irwin_cdr is the only CDR-quality variable; irwvp has post-calibration but gaps and calibration issues remain (NCEI known issues); early data may have navigation errors.",
       "access_date": "2026-12-18",
       "pending": false,
-      "role": "Satellite images (enhanced infrared, water vapour) of the cyclones of 1980-2017 in the cyclone panel. No true colour in this record.",
+      "role": "Satellite images (enhanced infrared, water vapour) of the cyclones of 1980-2017, laid on the map at the cyclone position (images at 00 and 12 UTC, marked with stars on the track). No true colour in this record.",
       "variables": [
         "irwin_cdr (11 um) -> ir",
         "irwvp (6.7 um) -> wv (absent in some early files -> status not_in_file)"
@@ -297,7 +297,7 @@
         "catalogue: south of 70 S (grid edge) and fill -> transparent",
         "catalogue: same colour tables as GOES-16 (docs/satellite.md); Natural Earth coastlines, 10 deg grid; WebP quality 75",
         "catalogue: code: src/sacatalogue/satellite/, scripts/satellite/make_satellite_images.py",
-        "site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17)"
+        "site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17); in the browser each plate carree crop is resampled row by row to Web Mercator before it is laid on the map (site PR #21; display only, values unchanged)"
       ],
       "swell_path": "data/processed/satellite/{ir,wv}/{year}/ and data/processed/satellite_index.parquet of the catalogue clone on Swell",
       "access_used": "AWS mirror (faster from Swell than NCEI HTTPS: 5.4 s against 19.7 s for one 1995 time), HTTP range reads of the irwin_cdr and irwvp chunks only (~12 MB per time against ~47-58 MB per file)",
