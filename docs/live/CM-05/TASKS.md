@@ -83,12 +83,13 @@ free space not yet verified.
 
 | Task | Since | Notes |
 |---|---|---|
-| T7 — Mandate 03: site data, transfer in two steps, Mac preview | 2026-12-18 | [MANDATE-03.md](MANDATE-03.md); first attempt stopped correctly (run at 1.6 %, 14:23 UTC); restart after the run ends (~2026-12-19 13–16 UTC). Provisional handoff for the mother: [HANDOFF_PROVISIONAL.md](HANDOFF_PROVISIONAL.md). |
+| — | | Nothing in progress (T7 done, child to review). |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T7 — Mandate 03, build 03 | 2026-12-20 | [BUILD_03_REPORT.md](BUILD_03_REPORT.md). Satellite run done (29,974 times, 0 failures, 372,268 images, 6.9 GB, 22.9 h). Site data on Swell `2026-12-20-cm05` (exit 0; phases 25,508/25,508; satellite 372,268 = index `ok`; no warnings). 3a + 3b on the Mac, verified against the manifest (372,403 files; 4.7–7.6 MB/s with 8 connections). Preview (full data) at http://localhost:8765/monitor/: lint, build, smoke 5/5; screenshots in `screens/`. To publish: 7.53 GB in 372,403 files. |
 | T1 — Opening | 2026-12-17 | Atlas `active` (checked with the Atlas Vivo reader: valid, no warnings), front folder, queue line. |
 | T2 — Interview | 2026-12-17 | Three answers above. |
 | T5 — Site: new phases for every cyclone; satellite viewer | 2026-12-17 | Site PR #17 merged. Build script reads `catalogue_phases.parquet` (old phases dropped) and `--satellite`; `SatelliteViewer` (IR / WV / true colour, synced with the timeline). Checked on a synthetic catalogue (headless Chromium). Child's small decision: water vapour = GOES ch09 (6.9 µm), closest to GridSat's 6.7 µm, so both eras read alike. |
