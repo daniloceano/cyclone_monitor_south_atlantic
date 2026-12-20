@@ -31,13 +31,13 @@ import {
   quadrantDistance,
 } from "@/lib/windQuadrants";
 import dynamic from "next/dynamic";
+import { useSatelliteEntries } from "@/lib/useSatellite";
 
 // Dynamic imports for chart components (client-side only, no SSR)
 const LECTimeSeries = dynamic(() => import("./LECTimeSeries"), { ssr: false });
 const LECBoxDiagram = dynamic(() => import("./LECBoxDiagram"), { ssr: false });
 const VorticityTimeSeries = dynamic(() => import("./VorticityTimeSeries"), { ssr: false });
 const HartPhaseDiagram = dynamic(() => import("./HartPhaseDiagram"), { ssr: false });
-const SatelliteViewer = dynamic(() => import("./SatelliteViewer"), { ssr: false });
 
 interface TrackDetailPanelProps {
   track: TrackSummary;
@@ -282,13 +282,7 @@ export default function TrackDetailPanel({
 
         {/* ── Satellite images (front CM-05) ──────────────────────────────── */}
         {timesteps && timesteps.length > 0 && !loading && (
-          <SatelliteViewer
-            trackId={track.id}
-            year={track.year}
-            timesteps={timesteps}
-            selectedTimestep={selectedTimestep}
-            onTimestepSelect={onTimestepSelect}
-          />
+          <SatelliteNote trackId={track.id} year={track.year} />
         )}
 
         {/* ── Wind section ───────────────────────────────────────────────── */}
@@ -996,6 +990,34 @@ function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) 
 }
 
 // ── Utility: info row ──────────────────────────────────────────────────────────
+// ── Satellite note: the images themselves are drawn on the map ────────────────
+const SAT_SOURCE: Record<string, string> = {
+  goes16: "GOES-16, 2018–2020",
+  gridsat_b1: "GridSat-B1, 1980–2017",
+};
+
+function SatelliteNote({ trackId, year }: { trackId: number; year: number }) {
+  const entries = useSatelliteEntries(trackId, year);
+  if (entries === undefined || entries === null) return null;
+  return (
+    <div
+      className="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-600"
+      data-testid="satellite-note"
+    >
+      <p className="font-semibold text-slate-700 mb-0.5">Satellite images</p>
+      {entries.length === 0 ? (
+        <p>No satellite image for this cyclone (images start in 1980).</p>
+      ) : (
+        <p>
+          {entries.length} image times ({SAT_SOURCE[entries[0].src] ?? entries[0].src}), at 00 and
+          12 UTC. They are the <span className="text-amber-500">★</span> on the track: click one to
+          see the image on the map; the map&apos;s top-right box changes the product.
+        </p>
+      )}
+    </div>
+  );
+}
+
 function InfoRow({
   label,
   value,

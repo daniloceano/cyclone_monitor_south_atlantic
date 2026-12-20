@@ -22,6 +22,12 @@
  *     invisibility; non-selected timestep markers are also faded.
  *   - The selected timestep gets a larger, bright marker.
  *
+ * Satellite images (front CM-05):
+ *   - Timesteps that have a satellite image (00 and 12 UTC) are drawn as stars
+ *     in their phase colour instead of circles; the other timesteps stay circles.
+ *   - The image nearest the selected timestep is drawn on the map, under the
+ *     track and the markers, by SatelliteMapLayer (control in the top-right corner).
+ *
  * ─────────────────────────────────────────────────────────────────────────────
  * ## Intensity-Based Track Coloring (unselected state)
  *
@@ -53,6 +59,7 @@ import {
   TileLayer,
   Polyline,
   CircleMarker,
+  Marker,
   useMap,
   Tooltip,
   Pane,
@@ -80,6 +87,8 @@ import MapControl from "./MapControl";
 import BandLegend from "./BandLegend";
 import WindMapOverlay, { WindLegend } from "./WindMapOverlay";
 import { markerShapeFor } from "@/lib/windQuadrants";
+import SatelliteMapLayer from "./SatelliteMapLayer";
+import { useSatelliteEntries, useSatelliteLegend } from "@/lib/useSatellite";
 
 // Fix Leaflet's default icon paths broken by webpack. The marker images are
 // self-hosted in public/leaflet/ (copied from leaflet/dist/images, same version),
@@ -114,6 +123,28 @@ interface CycloneMapProps {
   // Basin overlay — all optional
   basinCollection: BasinCollection | null;
   selectedBasins: string[];
+}
+
+// ── Star icon for timesteps with a satellite image ─────────────────────────────
+const starIconCache = new Map<string, L.DivIcon>();
+function starIcon(color: string, size: number, stroke: string, strokeWidth: number, opacity: number): L.DivIcon {
+  const key = `${color}|${size}|${stroke}|${strokeWidth}|${opacity}`;
+  let icon = starIconCache.get(key);
+  if (!icon) {
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" style="display:block;opacity:${opacity}">` +
+      `<path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" ` +
+      `fill="${color}" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linejoin="round"/></svg>`;
+    icon = L.divIcon({
+      html: svg,
+      className: "sat-star",
+      iconSize: [size, size],
+      iconAnchor: [size / 2, size / 2],
+      tooltipAnchor: [0, -size / 2],
+    });
+    starIconCache.set(key, icon);
+  }
+  return icon;
 }
 
 // South Atlantic centre
@@ -185,6 +216,14 @@ export default function CycloneMap({
     );
     return i >= 0 ? drawLons[i] : selectedTimestep.lon;
   }, [selectedTimestep, timesteps, drawLons]);
+
+  // Satellite images of the selected cyclone (cached per genesis year).
+  const satEntries = useSatelliteEntries(selectedTrack?.id ?? null, selectedTrack?.year ?? null);
+  const satLegend = useSatelliteLegend();
+  const satTimes = useMemo(
+    () => new Set((satEntries ?? []).map((e) => e.t)),
+    [satEntries]
+  );
 
   // Dim the polyline further when a specific timestep is focused
   const selectedTrackStyle = selectedTimestep ? STYLE_SELECTED_DIM : STYLE_SELECTED;
@@ -282,6 +321,43 @@ export default function CycloneMap({
                 selectedTimestep !== null &&
                 selectedTimestep.date === ts.date &&
                 selectedTimestep.lon === ts.lon;
+
+              // Times with a satellite image: a star instead of a circle.
+              if (satTimes.has(ts.date)) {
+                const faded = selectedTimestep !== null && !isThisSelected;
+                const icon = isThisSelected
+                  ? starIcon(color, 30, "#1e293b", 2, 1)
+                  : starIcon(color, 20, "#1e293b", 1.2, faded ? 0.75 : 1);
+                return (
+                  <Marker
+                    key={`ts-${selectedTrack.id}-${i}`}
+                    position={pos}
+                    icon={icon}
+                    pane="timestep-markers"
+                    zIndexOffset={isThisSelected ? 1000 : 100}
+                    eventHandlers={{
+                      click: (e) => {
+                        L.DomEvent.stopPropagation(e);
+                        e.originalEvent?.stopPropagation();
+                        onTimestepSelect(ts);
+                      },
+                    }}
+                  >
+                    <Tooltip direction="top" offset={[0, -4]} opacity={0.9}>
+                      <div className="text-xs">
+                        <div className="font-semibold">{formatDatetime(ts.date)}</div>
+                        <div>{formatLat(ts.lat)}, {formatLon(ts.lon)}</div>
+                        <div className="capitalize" style={{ color }}>
+                          {ts.phase} · ζ = {ts.vor42.toFixed(3)}
+                        </div>
+                        <div className="text-gray-500 text-[12px]">
+                          ★ Satellite image{isThisSelected ? " on the map" : " · click to show"}
+                        </div>
+                      </div>
+                    </Tooltip>
+                  </Marker>
+                );
+              }
 
               // When a timestep is active, fade all others to context but keep clickable
               if (selectedTimestep && !isThisSelected) {
@@ -385,6 +461,19 @@ export default function CycloneMap({
               );
             })}
         </Pane>
+
+        {/* ── Satellite image of the selected cyclone (front CM-05) ────────── */}
+        {selectedTrack && timesteps && drawLons && satEntries && satEntries.length > 0 && (
+          <SatelliteMapLayer
+            trackId={selectedTrack.id}
+            entries={satEntries}
+            legend={satLegend}
+            timesteps={timesteps}
+            drawLons={drawLons}
+            selectedTimestep={selectedTimestep}
+            onTimestepSelect={onTimestepSelect}
+          />
+        )}
 
         {/* ── Wind overlay (only when a timestep is selected) ──────────────── */}
         {selectedTimestep && (
