@@ -151,3 +151,34 @@ test("data files fetched by the pages exist and parse", async () => {
     assert.ok(subset.tracks.every((t) => t.genesis_on_continent), "subset has other cyclones");
   }
 });
+
+// Satellite values (CM-10): when the build has them, the first listed crop must
+// inflate to width × height bytes, and the coastlines the viewer draws must load.
+test("satellite value crops inflate to the encoded size", async () => {
+  const { gunzipSync } = await import("node:zlib");
+  const legendRes = await get(`${BASE}/data/satellite/legend.json`);
+  if (legendRes.status !== 200) return; // build without satellite data
+  const legend = JSON.parse(legendRes.body);
+  if (!legend.encoding) return; // CM-05 build: images only
+  const coast = await get(`${BASE}/geo/coastlines_50m.json`);
+  assert.equal(coast.status, 200, "coastlines missing");
+  assert.ok(JSON.parse(coast.body).rings.length > 0, "coastlines empty");
+  const summary = JSON.parse((await get(`${BASE}/data/summary.json`)).body);
+  for (const year of summary.years) {
+    const res = await get(`${BASE}/data/satellite/index/${year}.json`);
+    if (res.status !== 200) continue;
+    for (const [id, entries] of Object.entries(JSON.parse(res.body).tracks)) {
+      const e = entries.find((x) => x.v && x.v.length);
+      if (!e) continue;
+      const p = e.v[0];
+      const stamp = e.t.slice(0, 13).replace(/[-T]/g, "");
+      const url = `${BASE}/data/satellite_values/${p}/${e.t.slice(0, 4)}/${id}_${stamp}.u8.gz`;
+      const raw = await fetch(origin + url);
+      assert.equal(raw.status, 200, url);
+      const bytes = gunzipSync(Buffer.from(await raw.arrayBuffer()));
+      const enc = legend.encoding[p];
+      assert.equal(bytes.length, enc.width * enc.height, url);
+      return;
+    }
+  }
+});

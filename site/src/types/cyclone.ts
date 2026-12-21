@@ -744,6 +744,26 @@ export interface SatelliteEntry {
   src: "goes16" | "gridsat_b1";
   /** Products available at this time. */
   p: SatelliteProduct[];
+  /**
+   * Products stored as brightness-temperature values at this time (front CM-10):
+   * coloured in the browser; the WebP image is used only for the others.
+   */
+  v?: SatelliteValueProduct[];
+}
+
+/** Products stored as values (front CM-10). */
+export type SatelliteValueProduct = "ir" | "wv";
+
+/** Encoding of the value files (satellite_legend.json → "encoding", front CM-10). */
+export interface SatelliteValueEncoding {
+  format: string;
+  width: number;
+  height: number;
+  nodata: number;
+  vmin: number;
+  vmax: number;
+  units: string;
+  step?: number;
 }
 
 export interface SatelliteYearIndex {
@@ -761,4 +781,6 @@ export interface SatelliteLegendProduct {
 
 export interface SatelliteLegend {
   products: Partial<Record<SatelliteProduct, SatelliteLegendProduct>>;
+  /** Value encoding per product; absent in CM-05 builds. */
+  encoding?: Partial<Record<SatelliteValueProduct, SatelliteValueEncoding>>;
 }
