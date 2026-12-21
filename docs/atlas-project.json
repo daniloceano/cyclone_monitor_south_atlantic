@@ -316,8 +316,25 @@
       "title": "CM-10 — Satélite como dado",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-10",
-      "summary": "Autorizada, ainda não aberta: guardar a temperatura de brilho em arquivos compactos e colorir no navegador.",
-      "state": "not-opened"
+      "summary": "Aberta em 21/12/2026: guardar a temperatura de brilho medida (infravermelho e vapor d'água) em arquivos compactos e colorir no navegador, com troca de mapa de cores e valor sob o cursor. True color continua como imagem.",
+      "state": "active",
+      "since": "2026-12-21",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-21",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Abertura da frente CM-10 (satélite como dado: formato, conversão na Swell, visualizador no site, publicação no MASTER com aceite); ERA5 fora"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-10/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-10/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-21"
+        }
+      ]
     }
   ]
 }
