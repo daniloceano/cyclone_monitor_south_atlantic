@@ -21,12 +21,14 @@
  * own position; a note says when it is not exactly the selected time. The control
  * in the top-right corner chooses the product, steps between image times (which
  * selects that timestep on the timeline), sets the opacity and hides the image.
- * The first image shown for a cyclone brings the map to it (once per cyclone, so
- * stepping through the images does not move the map); "Zoom to image" does it again.
+ * The first image shown for a cyclone brings the map to it (once per cyclone);
+ * stepping with the arrows re-centres the map on each new image, keeping the zoom;
+ * "Zoom to image" fits it again.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ImageOverlay, Pane, Rectangle, useMap } from "react-leaflet";
+import L from "leaflet";
 import {
   SatelliteEntry,
   SatelliteLegend,
@@ -249,9 +251,23 @@ export default function SatelliteMapLayer({
     }
   }, [overlayUrl, box, trackId, zoomToImage]);
 
-  const selectImageTime = (iso: string) => {
+  // Stepping with the arrows re-centres the map on the new image (zoom kept), offset
+  // so the image sits in the middle of the area left of this control.
+  const recenterNext = useRef(false);
+  useEffect(() => {
+    if (!box || !recenterNext.current) return;
+    recenterNext.current = false;
+    const centre = L.latLng((box.s + box.n) / 2, (box.west + box.east) / 2);
+    const z = map.getZoom();
+    const target = map.unproject(map.project(centre, z).add([135, 0]), z);
+    map.panTo(target, { animate: true, duration: 0.4 });
+  }, [map, box]);
+
+  const selectImageTime = (iso: string, recenter = false) => {
     const i = tsIndex.get(iso);
-    if (i !== undefined) onTimestepSelect(timesteps[i]);
+    if (i === undefined) return;
+    recenterNext.current = recenter;
+    onTimestepSelect(timesteps[i]);
   };
 
   const offsetH =
@@ -362,7 +378,7 @@ export default function SatelliteMapLayer({
           {/* Image time with previous / next; stepping selects that timestep. */}
           <div className="flex items-center gap-1">
             <button
-              onClick={() => prevEntry && selectImageTime(prevEntry.t)}
+              onClick={() => prevEntry && selectImageTime(prevEntry.t, true)}
               disabled={!prevEntry}
               className="text-sm leading-none px-2 py-1 rounded border border-slate-300 disabled:opacity-40 hover:bg-slate-100"
               title="Previous image"
@@ -374,7 +390,7 @@ export default function SatelliteMapLayer({
               {current ? fmtTime(current.t) : `${available.length} image times`}
             </div>
             <button
-              onClick={() => nextEntry && selectImageTime(nextEntry.t)}
+              onClick={() => nextEntry && selectImageTime(nextEntry.t, true)}
               disabled={!nextEntry}
               className="text-sm leading-none px-2 py-1 rounded border border-slate-300 disabled:opacity-40 hover:bg-slate-100"
               title="Next image"
