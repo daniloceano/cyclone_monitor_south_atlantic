@@ -22,7 +22,7 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
 |---|---|---|
 | Q1 | Population: all 25,508 catalogue cyclones or a subset? | **decided 2026-12-21: all catalogue cyclones** (Danilo, decision card; [DECISIONS.md](../DECISIONS.md)). |
 | Q2 | Reuse of the 3,820 cyclones already computed in the corrected rerun: criterion of equality | **decided 2026-12-21: criterion L2 accepted** (Danilo, decision card); mandate 01 implements it and tests it on pilots |
-| Q3 | Aggregate LEC by the new CycloPhaser phases (CM-05) or by the article's frozen windows? | asked 2026-12-21; does not affect the run (the LEC is computed per timestep for the whole track; aggregation is a later, separate step) |
+| Q3 | Aggregate LEC by the new CycloPhaser phases (CM-05) or by the article's frozen windows? | **decided 2026-12-21: new CycloPhaser phases (CM-05)** for the site (Danilo, decision card); does not affect the run (the LEC is computed per timestep for the whole track; aggregation is a later, separate step) |
 
 ## Tasks
 
@@ -32,7 +32,7 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
 | T2 — Mandate 01 (Swell): catalogue population in the rerun workflow, key preflight, pilots, start of the full run | mandate written 2026-12-21 | [MANDATE-01.md](MANDATE-01.md). Part A starts the run; Part B (re-executions) reports progress. |
 | T3 — Population decision (Q1) and, if a subset, stop line for the run | done 2026-12-21 | All cyclones: **no stop line**, every tier runs. |
 | T4 — Reuse decision (Q2), checked on pilot evidence | decided 2026-12-21; pilot check in mandate 01 | |
-| T5 — Phase aggregation decision (Q3) | to do | |
+| T5 — Phase aggregation decision (Q3) | done 2026-12-21 | New CycloPhaser phases; article windows only in the article repository. |
 | T6 — Product: versioned LEC dataset in the catalogue (per-timestep terms, provenance), validated | to do | after the run |
 | T7 — Case checks with Danilo (cases chosen with him) | to do | |
 | T8 — Site: LEC diagram and series in the cyclone panel, version note, 3-hourly → 1-hourly interpolation with `lec_original` (AGENTS.md § 5) | to do | |

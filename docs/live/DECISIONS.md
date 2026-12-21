@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| CM-06 phases: **the site aggregates the LEC by the new CycloPhaser phases (CM-05)** for all cyclones; the article's frozen lifecycle windows stay only in the article repository (`lec-climatology-rerun`). | Danilo, CM-06 decision card: only option covering every cyclone, consistent with the phases the site already shows. |
 | CM-06 reuse: **reuse an already computed corrected LEC only when the 3-hourly track (times and positions) and the run configuration are identical** to the new catalogue's (criterion L2 in `CM-06/TASKS.md`); two such cyclones are recomputed as pilots to confirm equality. Everything else is computed. | Danilo, CM-06 decision card: identical inputs give identical results; saves about half a day. |
 | CM-06 population: **compute the corrected LEC for all catalogue cyclones** (25,508 in the 2026-12-16 build), not a subset. The run still goes in tiers (article regions first), with no stop line. | Danilo, CM-06 decision card: the site shows every cyclone. |
 | Open **CM-06 — LEC with the corrected formula** now, first, because it is the longest run; it may use all of Danilo's CDS keys. **CM-10** (satellite as data) and **CM-11** (regional ERA5 fields for the site) run in parallel and must not use the CDS keys. On Swell, CM-06 has priority for resources. | Danilo, 2026-12-21: start the slow LEC first and solve satellite and ERA5 alongside. |
