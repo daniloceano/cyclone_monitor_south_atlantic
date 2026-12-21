@@ -10,6 +10,12 @@ This mandate has two parts. The full run takes about a day, so the first executi
 **Part A** and stops; when Danilo says "execute the mandate CM-10/01" again, check the run
 and do **Part B**. Each execution skips what its report already shows as done.
 
+**Sharing Swell with CM-06 (LEC), which has priority:** this mandate uses no CDS key (it
+reads only NOAA's public archives on AWS). Before the sample and before the full run,
+check whether CM-06 jobs are running on Swell (`tmux ls`, `top`/`uptime`): if they are,
+use `--workers 3` instead of 6 (the run is network-bound and simply takes longer; it can
+be restarted later with 6, it resumes). Never stop or slow a CM-06 job.
+
 Code: catalogue `main` with PR #8 (`scripts/satellite/make_satellite_values.py`); site
 `main` with PR #25 (viewer and builder). Env on Swell: `sacat312` (as CM-05).
 
