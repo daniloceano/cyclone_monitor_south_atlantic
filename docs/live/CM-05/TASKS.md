@@ -83,12 +83,13 @@ free space not yet verified.
 
 | Task | Since | Notes |
 |---|---|---|
-| — | | Nothing in progress (T7 done, child to review). |
+| — | | Nothing in progress (T9 done: published; Danilo's visual check and front closing pending). |
 
 ## Done
 
 | Task | Date | Result |
 |---|---|---|
+| T9 — Mandate 04, publication on MASTER (with CM-09) | 2026-12-21 | [PUBLISH_MASTER.md](PUBLISH_MASTER.md). Commit `8d7d542`; data `2026-12-20-cm05` copied over Danilo's single shared session (9 tar pieces, 7.86 GB, ≈ 6.4 MB/s, sha256 9/9), all 372,403 files checked against the manifest on the web machine; lint, build, smoke 5/5; `.prev` = CM-04 publication; published with hard links (used space fell 0.55 GB); out vs live identical (372,453 files; sha256 of 185 non-image files + 2,000 images); URLs 200; live `total_tracks` 25,508. WebP served without Content-Type (works in Chrome; Apache not changed). Mac clean-up listed, not done. Next: Danilo's visual check on https://master.iag.usp.br/monitor/. |
 | T8 — Satellite image on the map (Danilo's request to Claude Code, 2026-12-20) | 2026-12-20 | [PR #21](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/21), merged by the child after review (CI green, coastlines checked on screens 06–07). Stars mark times with an image; the image is re-projected to Mercator and laid on the map; control top right (product, ‹ ›, opacity, hide, zoom). Lint, build, smoke 5/5; local preview at http://localhost:8765/monitor/ already shows it. Screens 06–08. Registry text fixed in PR #22 (merged). Next: Danilo's visual acceptance, then [MANDATE-04.md](MANDATE-04.md) (publication, with CM-09). |
 | T7 — Mandate 03, build 03 | 2026-12-20 | [BUILD_03_REPORT.md](BUILD_03_REPORT.md). Satellite run done (29,974 times, 0 failures, 372,268 images, 6.9 GB, 22.9 h). Site data on Swell `2026-12-20-cm05` (exit 0; phases 25,508/25,508; satellite 372,268 = index `ok`; no warnings). 3a + 3b on the Mac, verified against the manifest (372,403 files; 4.7–7.6 MB/s with 8 connections). Preview (full data) at http://localhost:8765/monitor/: lint, build, smoke 5/5; screenshots in `screens/`. To publish: 7.53 GB in 372,403 files. |
 | T1 — Opening | 2026-12-17 | Atlas `active` (checked with the Atlas Vivo reader: valid, no warnings), front folder, queue line. |
