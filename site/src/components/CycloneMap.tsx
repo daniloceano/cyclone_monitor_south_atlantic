@@ -506,6 +506,15 @@ export default function CycloneMap({
           </MapControl>
         )}
 
+        {/* ── Empty canvas panes must not swallow clicks (bug fixed in CM-05) ─ */}
+        {/* With preferCanvas each pane gets its own <canvas> covering the whole map,
+            and Leaflet keeps it after its layers are removed. A higher, empty
+            canvas then catches every click, so after "Clear" the tracks below could
+            no longer be clicked. Panes only take pointer events while they hold
+            interactive layers. */}
+        <PanePointerEvents name="timestep-markers" enabled={selectedTrack !== null} />
+        <PanePointerEvents name="wind-markers" enabled={selectedTimestep !== null} />
+
         {/* ── Map event handler (click on ocean clears selection) ─────────── */}
         <MapClickHandler onClear={onClearSelection} hasSelection={selectedTrack !== null} />
       </MapContainer>
@@ -630,6 +639,17 @@ function TrackPolyline({
       )}
     </Polyline>
   );
+}
+
+// ── Pointer events of a pane ──────────────────────────────────────────────────
+/** Let a pane (and the canvas Leaflet puts in it) take clicks only when enabled. */
+function PanePointerEvents({ name, enabled }: { name: string; enabled: boolean }) {
+  const map = useMap();
+  useLayoutEffect(() => {
+    const pane = map.getPane(name);
+    if (pane) pane.style.pointerEvents = enabled ? "" : "none";
+  }, [map, name, enabled]);
+  return null;
 }
 
 // ── Map-level click clears selection ──────────────────────────────────────────
