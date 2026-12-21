@@ -10,6 +10,12 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 |---|---|---|
 | _(none at the moment)_ | | |
 
+## 2026-12-21
+
+| Decision | Rationale |
+|---|---|
+| Open front **CM-10 — Satellite as data**: store brightness temperature values (compact, storm-centred, polarwx-style) instead of coloured images for infrared and water vapour, and colour them in the browser. | Danilo, 2026-12-21, after the mother's look at polarwx.com: lets the site change colour maps and show values, with small files. |
+
 ## 2026-12-18
 
 | Decision | Rationale |
