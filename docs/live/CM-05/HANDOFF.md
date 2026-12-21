@@ -1,7 +1,10 @@
 # CM-05 — Life cycle (CycloPhaser) and satellite imagery: handoff
 
-Child conversation, 2026-12-21. Status: **delivered and published on MASTER (2026-12-21,
-together with CM-09); waiting for Danilo's visual acceptance to close.**
+Child conversation, 2026-12-21. Status: **closed (2026-12-21): published on MASTER together with
+CM-09 and accepted by Danilo** ("Está tudo certo"; after the mandate 05 republish: "Tudo
+certo agora!"). Last-minute additions, republished code-only the same day: Clear no longer
+blocks map clicks (PR #23) and ‹ / › in the satellite control re-centre the map (PR #24);
+Mac copies of the site data deleted with Danilo's agreement ([PUBLISH_MASTER.md](PUBLISH_MASTER.md)).
 
 ## What the front delivered
 

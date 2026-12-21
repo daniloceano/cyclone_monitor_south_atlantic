@@ -83,7 +83,7 @@ free space not yet verified.
 
 | Task | Since | Notes |
 |---|---|---|
-| — | | Nothing in progress (T10 done: republished; Danilo checks Clear and ‹ / › on MASTER → front closes). |
+| — | | Nothing in progress. **Front closed 2026-12-21** with Danilo's acceptance ("Tudo certo agora!"). |
 
 ## Done
 
