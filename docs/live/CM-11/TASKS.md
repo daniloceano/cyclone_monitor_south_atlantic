@@ -21,9 +21,9 @@ Fields beyond the initial ones go to `IDEAS.md`.
 | Task | State | Notes |
 |---|---|---|
 | T1 — Measure the source and choose store, resolution and packing | done 2026-12-21 (in the cloud) | F1. The throughput Swell → Google is still to be measured (mandate 01, part A). |
-| T2 — Catalogue code: build the regional store (run, check, verify), provenance | to do | |
-| T3 — Site: field selector, map synced with the timeline, value under the cursor, legend | to do | |
-| T4 — Mandate 01 (Swell): measure throughput, full run, checks, site data, Mac preview | to do | |
+| T2 — Catalogue code: build the regional store (run, check, verify), provenance | done 2026-12-21 | Catalogue PR [#9](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/9) (merged after CI): `scripts/era5/make_era5_fields.py`, `docs/era5.md`, registry `era5_arco_wb2_512x256`. Tested in the cloud on June 2019 (120 times): 25 MB/s with 2 connections, `check` and `verify` pass. |
+| T3 — Site: field selector, map synced with the timeline, value under the cursor, legend | done 2026-12-21 | Site PR [#26](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/26) (merged after CI, lint, static build, smoke 6/6 and a look in headless Chromium with real June 2019 fields: [screens/](screens/)). Control top-left: Off / Surface / 500 hPa / 250 hPa; colours, lines, arrows, opacity; value under the cursor. Site build `--era5`. Provenance `era5_fields`, About. CM-10's satellite component not touched. |
+| T4 — Mandate 01 (Swell): measure throughput, full run, checks, site data, Mac preview | mandate written 2026-12-21 | [MANDATE-01.md](MANDATE-01.md): Part A (sample, gate, start the run), Part B (checks, site data with satellite + ERA5, partial Mac preview). |
 | T5 — Danilo's visual acceptance, MASTER space check, publication | to do | |
 
 ## Findings
@@ -69,6 +69,13 @@ and wind, 250 hPa wind. Units as ERA5 except: pressure in hPa (Pa / 100) and geo
 height in m (z / 9.80665).
 
 ## Small decisions taken by the child (reversible)
+
+- 2026-12-21: site display. Wind speed in 9 discrete bands of the CM-09 wind palette
+  (surface from 10 m/s by 5; 500 hPa from 20 by 10; 250 hPa from 30 by 10, jets);
+  pressure contours every 4 hPa (1000 hPa thick), 500 hPa height every 6 dam (564 dam
+  thick); arrows point where the wind blows to. Window = whole track + 15°, fixed while
+  the cyclone is open. Default: Off (the satellite image is shown first); the choice is
+  kept between cyclones. Nearest 6-hourly time to the selected timestep (≤ 3 h, noted).
 
 - 2026-12-21: 0.703° conservative store (F1) instead of 0.25° (7× the read) — the
   opening prompt left the resolution to the child after measuring.
