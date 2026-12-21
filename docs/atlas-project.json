@@ -207,7 +207,7 @@
       "title": "CM-05 — Ciclo de vida (CycloPhaser) e satélite",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-05",
-      "summary": "Entrevista feita (GOES 2018–2020 + GridSat 1980–2017, imagem a cada 12 h; só fases novas). Código do CycloPhaser e site prontos. Aguardando o Danilo rodar o mandato 01 na Swell.",
+      "summary": "Publicada no MASTER em 21/12/2026 junto com a CM-09: fases do CycloPhaser para os 25.508 ciclones e 372 mil imagens de satélite no mapa (GOES 2018–2020, GridSat 1980–2017). Aguardando o aceite visual do Danilo para fechar.",
       "state": "waiting",
       "since": "2026-12-17",
       "authorization": {
@@ -231,6 +231,13 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-05/MANDATE-01.md",
           "summary": "Mandato 01 (Swell)",
           "at": "2026-12-17"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-05/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-05/HANDOFF.md",
+          "summary": "Handoff da frente (aguarda aceite)",
+          "at": "2026-12-21"
         }
       ]
     },
