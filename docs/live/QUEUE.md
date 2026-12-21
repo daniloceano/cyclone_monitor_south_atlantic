@@ -41,7 +41,7 @@ validation. Each front ends with results Danilo can check on the site.
 | CM-07 | CPS for all cyclones, checked on cases and satellite | `not-opened` (after CM-05) | — | — |
 | CM-08 | Explosive cyclones | `not-opened` (after CM-04) | — | — |
 | CM-10 | Satellite as data (brightness temperature coloured in the browser) | `active` (opened 2026-12-21) | 2026-12-21 | [CM-10/](CM-10/) |
-| CM-11 | Regional ERA5 fields for the site (on-demand per cyclone) | `not-opened` (authorised 2026-12-21; parallel, no CDS keys) | — | — |
+| CM-11 | Regional ERA5 fields for the site (on-demand per cyclone) | `active` (opened 2026-12-21; parallel, no CDS keys) | 2026-12-21 | [CM-11/](CM-11/) |
 | CM-09 | Visual adjustments (discrete colour scales, legend, wind and vorticity colour maps, About sources as drop-downs) | `done` 2026-12-18 (accepted by Danilo; [handoff](CM-09/HANDOFF.md)); published on MASTER together with CM-05 | 2026-12-18 | [CM-09/](CM-09/) |
 
 Exact order after CM-05 is Danilo's call when each front is proposed.
