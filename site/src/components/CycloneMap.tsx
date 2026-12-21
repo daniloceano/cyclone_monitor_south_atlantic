@@ -27,6 +27,8 @@
  *     in their phase colour instead of circles; the other timesteps stay circles.
  *   - The image nearest the selected timestep is drawn on the map, under the
  *     track and the markers, by SatelliteMapLayer (control in the top-right corner).
+ *   ERA5 fields (front CM-11): pressure, height and wind around the cyclone, by
+ *     Era5MapLayer (control in the top-left corner), above the satellite image.
  *
  * ─────────────────────────────────────────────────────────────────────────────
  * ## Intensity-Based Track Coloring (unselected state)
@@ -88,6 +90,7 @@ import BandLegend from "./BandLegend";
 import WindMapOverlay, { WindLegend } from "./WindMapOverlay";
 import { markerShapeFor } from "@/lib/windQuadrants";
 import SatelliteMapLayer from "./SatelliteMapLayer";
+import Era5MapLayer from "./Era5MapLayer";
 import { useSatelliteEntries, useSatelliteLegend } from "@/lib/useSatellite";
 
 // Fix Leaflet's default icon paths broken by webpack. The marker images are
@@ -472,6 +475,16 @@ export default function CycloneMap({
             drawLons={drawLons}
             selectedTimestep={selectedTimestep}
             onTimestepSelect={onTimestepSelect}
+          />
+        )}
+
+        {/* ── ERA5 fields around the selected cyclone (front CM-11) ─────────── */}
+        {selectedTrack && timesteps && timesteps.length > 0 && drawLons && (
+          <Era5MapLayer
+            trackId={selectedTrack.id}
+            timesteps={timesteps}
+            drawLons={drawLons}
+            selectedTimestep={selectedTimestep}
           />
         )}
 

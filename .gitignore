@@ -132,3 +132,6 @@ coverage/
 
 # Download logs (wget writes wget-log when run in the background)
 wget-log*
+
+# ERA5 fields (CM-11): built on Swell, never in Git (~27 GB)
+site/public/data/era5/
