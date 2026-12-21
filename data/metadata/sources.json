@@ -137,12 +137,15 @@
       "repository": "GitHub",
       "url": "https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson",
       "license": "Public domain",
-      "role": "Land/ocean and South American continent masks of the catalogue's selection rule (used in the catalogue repository, not by this site's code).",
+      "role": "Land/ocean and South American continent masks of the catalogue's selection rule (catalogue repository); coastlines drawn by the site over the satellite values (CM-10).",
       "variables": [
         "genesis_on_continent",
-        "touches_south_atlantic"
+        "touches_south_atlantic",
+        "ne_50m_land polygon rings -> site/public/geo/coastlines_50m.json"
       ],
-      "transforms": []
+      "transforms": [
+        "site (CM-10): scripts/make_coastlines.py: rings of ne_50m_land v5.1.2 reaching south of 30 N, rounded to 0.01 deg -> site/public/geo/coastlines_50m.json (drawn in gold over the satellite values, like the coastlines in the CM-05 images)"
+      ]
     },
     "genesis_regions": {
       "kind": "method",
@@ -251,9 +254,11 @@
         "catalogue: fixed colour tables (ir, wv) and true colour R=B02, G=0.45 B02+0.1 B03+0.45 B01, B=B01, gamma 2 (docs/satellite.md); Natural Earth coastlines, 10 deg grid; WebP quality 75",
         "catalogue: adapted from Victorrani/sat_goes (MIT, Copyright (c) 2026 Victor Ranieri; commit 0828382)",
         "catalogue: code: src/sacatalogue/satellite/, scripts/satellite/make_satellite_images.py",
-        "site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17); in the browser each plate carree crop is resampled row by row to Web Mercator before it is laid on the map (site PR #21; display only, values unchanged)"
+        "site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17); in the browser each plate carree crop is resampled row by row to Web Mercator before it is laid on the map (site PR #21; display only, values unchanged)",
+        "catalogue (CM-10): ir and wv also stored as values: brightness temperature degC on the same 512x512 crop (2x2 mean of the 1024x1024 nearest ABI samples), 8-bit linear code (0 = no data; 1-255 = -110 to +55 degC, step 0.65 K), gzip; satellite_values/{product}/{year}/{track_id}_{YYYYMMDDHH}.u8.gz (scripts/satellite/make_satellite_values.py, catalogue PR #8)",
+        "site (CM-10): value crops inflated and coloured in the browser with the selected colour map (default: the catalogue tables), value under the cursor shown in degC and K; Natural Earth coastlines drawn over them; then resampled to Web Mercator as the images (display only, values unchanged)"
       ],
-      "swell_path": "data/processed/satellite/{ir,wv,tc}/{year}/ and data/processed/satellite_index.parquet of the catalogue clone on Swell",
+      "swell_path": "data/processed/satellite/{ir,wv,tc}/{year}/ and data/processed/satellite_index.parquet of the catalogue clone on Swell; values (CM-10): data/processed/satellite_values/{ir,wv}/{year}/ and data/processed/satellite_values_index.parquet",
       "attribution": "Images derived from GOES-16 ABI data, courtesy of NOAA (modified: cropped and re-coloured).",
       "mirrored_from": "daniloceano/south-atlantic-cyclone-catalogue metadata/sources.json -> goes16_abi (CM-05 mandate 02, 2026-12-18; catalogue PR #5)"
     },
@@ -297,9 +302,11 @@
         "catalogue: south of 70 S (grid edge) and fill -> transparent",
         "catalogue: same colour tables as GOES-16 (docs/satellite.md); Natural Earth coastlines, 10 deg grid; WebP quality 75",
         "catalogue: code: src/sacatalogue/satellite/, scripts/satellite/make_satellite_images.py",
-        "site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17); in the browser each plate carree crop is resampled row by row to Web Mercator before it is laid on the map (site PR #21; display only, values unchanged)"
+        "site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17); in the browser each plate carree crop is resampled row by row to Web Mercator before it is laid on the map (site PR #21; display only, values unchanged)",
+        "catalogue (CM-10): ir and wv also stored as values: brightness temperature degC on the same 512x512 crop (nearest 0.07 deg grid point), 8-bit linear code (0 = no data; 1-255 = -110 to +55 degC, step 0.65 K), gzip; satellite_values/{product}/{year}/{track_id}_{YYYYMMDDHH}.u8.gz (scripts/satellite/make_satellite_values.py, catalogue PR #8)",
+        "site (CM-10): value crops inflated and coloured in the browser with the selected colour map (default: the catalogue tables), value under the cursor shown in degC and K; Natural Earth coastlines drawn over them; then resampled to Web Mercator as the images (display only, values unchanged)"
       ],
-      "swell_path": "data/processed/satellite/{ir,wv}/{year}/ and data/processed/satellite_index.parquet of the catalogue clone on Swell",
+      "swell_path": "data/processed/satellite/{ir,wv}/{year}/ and data/processed/satellite_index.parquet of the catalogue clone on Swell; values (CM-10): data/processed/satellite_values/{ir,wv}/{year}/ and data/processed/satellite_values_index.parquet",
       "access_used": "AWS mirror (faster from Swell than NCEI HTTPS: 5.4 s against 19.7 s for one 1995 time), HTTP range reads of the irwin_cdr and irwvp chunks only (~12 MB per time against ~47-58 MB per file)",
       "mirrored_from": "daniloceano/south-atlantic-cyclone-catalogue metadata/sources.json -> gridsat_b1 (CM-05 mandate 02, 2026-12-18; catalogue PR #5)"
     },

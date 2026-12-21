@@ -28,7 +28,9 @@ Inputs
                     catalogue_cyclones.parquet, old_to_new_ids.csv,
                     catalogue_phases.parquet (+ phases_log.json)
   --satellite DIR   optional: catalogue folder with satellite_index.parquet,
-                    satellite_legend.json and satellite/{product}/{year}/*.webp
+                    satellite_legend.json and satellite/{product}/{year}/*.webp;
+                    if it also has satellite_values_index.parquet (CM-10), the
+                    satellite_values/{product}/{year}/*.u8.gz crops are linked too
   --old-data DIR    the old site data (default: site/public/data, i.e. the files
                     currently in Git and on MASTER): summary.json, details/,
                     wind/ (read only)
@@ -172,6 +174,7 @@ class OldData:
 
 
 SATELLITE_PRODUCTS = ("ir", "wv", "tc")
+SATELLITE_VALUE_PRODUCTS = ("ir", "wv")  # brightness temperature (CM-10)
 
 
 def write_satellite(sat_dir: Path, out: Path, genesis_year: dict[int, int]) -> dict:
@@ -183,6 +186,12 @@ def write_satellite(sat_dir: Path, out: Path, genesis_year: dict[int, int]) -> d
                                               "p": ["ir", "wv", "tc"]}, ...]}}
     Image path: satellite/{product}/{year of the image time}/{track_id}_{YYYYMMDDHH}.webp,
     exactly as in the catalogue. Only rows with status == "ok" are listed.
+
+    Values (front CM-10): when the catalogue folder also has
+    satellite_values_index.parquet, the ``ir``/``wv`` brightness-temperature crops are
+    linked under satellite_values/{product}/{year}/{track_id}_{YYYYMMDDHH}.u8.gz and
+    each index entry gets "v": the products available as values at that time (the
+    site colours those in the browser and uses the WebP only for the others).
     """
     import os
 
@@ -198,12 +207,14 @@ def write_satellite(sat_dir: Path, out: Path, genesis_year: dict[int, int]) -> d
     if legend.exists():
         shutil.copy2(legend, sat_out / "legend.json")
     n_files, n_bytes, linked = 0, 0, 0
-    for row in idx.itertuples(index=False):
-        # `file` is relative to the catalogue folder: satellite/{product}/{year}/{name}.webp
-        if not str(row.file).startswith("satellite/"):
-            raise SystemExit(f"satellite_index.parquet: unexpected path {row.file}")
-        src = sat_dir / row.file
-        dst = out / row.file
+
+    def link(rel: str, prefix: str):
+        nonlocal n_files, n_bytes, linked
+        # `file` is relative to the catalogue folder
+        if not str(rel).startswith(prefix):
+            raise SystemExit(f"satellite index: unexpected path {rel}")
+        src = sat_dir / rel
+        dst = out / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         if not dst.exists():
             try:
@@ -213,17 +224,47 @@ def write_satellite(sat_dir: Path, out: Path, genesis_year: dict[int, int]) -> d
                 shutil.copy2(src, dst)
         n_files += 1
         n_bytes += dst.stat().st_size
+
+    for row in idx.itertuples(index=False):
+        link(row.file, "satellite/")
+    images, image_bytes = n_files, n_bytes
+
+    vals = None
+    vpath = sat_dir / "satellite_values_index.parquet"
+    if vpath.exists():
+        vals = pd.read_parquet(vpath)
+        vals = vals[(vals["status"] == "ok") & vals["track_id"].isin(set(genesis_year))]
+        unknown = sorted(set(vals["product"]) - set(SATELLITE_VALUE_PRODUCTS))
+        if unknown:
+            raise SystemExit(f"satellite_values_index.parquet: unknown products {unknown}")
+        for row in vals.itertuples(index=False):
+            link(row.file, "satellite_values/")
+    value_files, value_bytes = n_files - images, n_bytes - image_bytes
+    vkeys = ({} if vals is None else
+             vals.groupby(["track_id", "time"])["product"].agg(lambda s: set(s)).to_dict())
+
+    keys = idx[["track_id", "time", "product", "source"]]
+    if vals is not None:  # a time with values but no image still gets an entry
+        keys = pd.concat([keys, vals[["track_id", "time", "product", "source"]]], ignore_index=True)
     by_year: dict[int, dict] = {}
-    for (tid, t), g in idx.groupby(["track_id", "time"], sort=True):
+    for (tid, t), g in keys.groupby(["track_id", "time"], sort=True):
         year = genesis_year[int(tid)]
+        have = set(g["product"])
         entry = {"t": iso(t), "src": str(g["source"].iloc[0]),
-                 "p": [p for p in SATELLITE_PRODUCTS if p in set(g["product"])]}
+                 "p": [p for p in SATELLITE_PRODUCTS if p in have]}
+        v = vkeys.get((tid, t))
+        if v:
+            entry["v"] = [p for p in SATELLITE_VALUE_PRODUCTS if p in v]
         by_year.setdefault(year, {}).setdefault(str(int(tid)), []).append(entry)
     for year, tracks in sorted(by_year.items()):
         with open(sat_out / "index" / f"{year}.json", "w") as f:
             json.dump({"year": year, "tracks": tracks}, f, separators=(",", ":"))
-    return {"images": n_files, "bytes": n_bytes, "hard_links": linked,
-            "tracks": int(idx["track_id"].nunique()),
+    tracks = set(idx["track_id"]) | (set(vals["track_id"]) if vals is not None else set())
+    return {"images": images, "bytes": image_bytes, "hard_links": linked,
+            "value_files": value_files, "value_bytes": value_bytes,
+            "value_per_product": ({k: int(v) for k, v in vals["product"].value_counts().items()}
+                                  if vals is not None else {}),
+            "tracks": len(tracks),
             "per_product": {k: int(v) for k, v in idx["product"].value_counts().items()},
             "years": sorted(by_year)}
 
@@ -455,6 +496,9 @@ def main() -> int:
         satellite_counts = write_satellite(args.satellite, out, {s["id"]: s["year"] for s in summaries})
         print(f"satellite: {satellite_counts['images']:,} images, "
               f"{satellite_counts['bytes'] / 1e9:.2f} GB, {satellite_counts['tracks']:,} cyclones")
+        if satellite_counts["value_files"]:
+            print(f"satellite values: {satellite_counts['value_files']:,} files, "
+                  f"{satellite_counts['value_bytes'] / 1e9:.2f} GB")
 
     # ── Small statistics file for the About page (no hard-coded counts there) ──
     cat_log_path = cat / "build_log.json"

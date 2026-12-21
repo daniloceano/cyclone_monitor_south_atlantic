@@ -18,6 +18,7 @@ import {
   CatalogueStats,
   SatelliteLegend,
   SatelliteProduct,
+  SatelliteValueProduct,
   SatelliteYearIndex,
   SourcesRegistry,
   SummaryData,
@@ -241,4 +242,22 @@ export async function loadSatelliteLegend(): Promise<SatelliteLegend | null> {
 export function satelliteImageUrl(product: SatelliteProduct, trackId: number, isoTime: string): string {
   const stamp = isoTime.slice(0, 13).replace(/[-T]/g, "");
   return `${DATA_BASE}/satellite/${product}/${isoTime.slice(0, 4)}/${trackId}_${stamp}.webp`;
+}
+
+/** URL of one value crop (front CM-10): satellite_values/{product}/{year}/{trackId}_{YYYYMMDDHH}.u8.gz */
+export function satelliteValueUrl(product: SatelliteValueProduct, trackId: number, isoTime: string): string {
+  const stamp = isoTime.slice(0, 13).replace(/[-T]/g, "");
+  return `${DATA_BASE}/satellite_values/${product}/${isoTime.slice(0, 4)}/${trackId}_${stamp}.u8.gz`;
+}
+
+/** Coastlines drawn over the satellite values (Natural Earth 1:50m land rings, CM-10). */
+let coastlinesCache: Promise<number[][] | null> | null = null;
+export function loadCoastlines(): Promise<number[][] | null> {
+  if (!coastlinesCache) {
+    coastlinesCache = fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/geo/coastlines_50m.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => (d && Array.isArray(d.rings) ? (d.rings as number[][]) : null))
+      .catch(() => null);
+  }
+  return coastlinesCache;
 }

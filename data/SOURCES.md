@@ -8,7 +8,7 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-18 10:28:35._
+_Generated 2026-12-21 13:38:23._
 
 ## South Atlantic Cyclone Catalogue
 
@@ -115,12 +115,17 @@ The published cyclone-tracking dataset and method behind the catalogue: feature 
 **Licence:** Public domain  
 **URL:** <https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson>  
 
-Land/ocean and South American continent masks of the catalogue's selection rule (used in the catalogue repository, not by this site's code).
+Land/ocean and South American continent masks of the catalogue's selection rule (catalogue repository); coastlines drawn by the site over the satellite values (CM-10).
 
 **Monitor variables from this source**
 
 - `genesis_on_continent`
 - `touches_south_atlantic`
+- `ne_50m_land polygon rings -> site/public/geo/coastlines_50m.json`
+
+**Local transformations**
+
+- site (CM-10): scripts/make_coastlines.py: rings of ne_50m_land v5.1.2 reaching south of 30 N, rounded to 0.01 deg -> site/public/geo/coastlines_50m.json (drawn in gold over the satellite values, like the coastlines in the CM-05 images)
 
 ## The properties and genesis environments of South Atlantic cyclones
 
@@ -195,6 +200,8 @@ Satellite images (enhanced infrared, water vapour, true colour) of the cyclones 
 - catalogue: adapted from Victorrani/sat_goes (MIT, Copyright (c) 2026 Victor Ranieri; commit 0828382)
 - catalogue: code: src/sacatalogue/satellite/, scripts/satellite/make_satellite_images.py
 - site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17); in the browser each plate carree crop is resampled row by row to Web Mercator before it is laid on the map (site PR #21; display only, values unchanged)
+- catalogue (CM-10): ir and wv also stored as values: brightness temperature degC on the same 512x512 crop (2x2 mean of the 1024x1024 nearest ABI samples), 8-bit linear code (0 = no data; 1-255 = -110 to +55 degC, step 0.65 K), gzip; satellite_values/{product}/{year}/{track_id}_{YYYYMMDDHH}.u8.gz (scripts/satellite/make_satellite_values.py, catalogue PR #8)
+- site (CM-10): value crops inflated and coloured in the browser with the selected colour map (default: the catalogue tables), value under the cursor shown in degC and K; Natural Earth coastlines drawn over them; then resampled to Web Mercator as the images (display only, values unchanged)
 
 ## NOAA Climate Data Record (CDR) of Gridded Satellite Data from ISCCP B1 (GridSat-B1) Infrared Channel Brightness Temperature, Version 2 (v02r01)
 
@@ -219,6 +226,8 @@ Satellite images (enhanced infrared, water vapour) of the cyclones of 1980-2017,
 - catalogue: same colour tables as GOES-16 (docs/satellite.md); Natural Earth coastlines, 10 deg grid; WebP quality 75
 - catalogue: code: src/sacatalogue/satellite/, scripts/satellite/make_satellite_images.py
 - site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17); in the browser each plate carree crop is resampled row by row to Web Mercator before it is laid on the map (site PR #21; display only, values unchanged)
+- catalogue (CM-10): ir and wv also stored as values: brightness temperature degC on the same 512x512 crop (nearest 0.07 deg grid point), 8-bit linear code (0 = no data; 1-255 = -110 to +55 degC, step 0.65 K), gzip; satellite_values/{product}/{year}/{track_id}_{YYYYMMDDHH}.u8.gz (scripts/satellite/make_satellite_values.py, catalogue PR #8)
+- site (CM-10): value crops inflated and coloured in the browser with the selected colour map (default: the catalogue tables), value under the cursor shown in degC and K; Natural Earth coastlines drawn over them; then resampled to Web Mercator as the images (display only, values unchanged)
 
 ## Cyclone Phase Space classification of Southwestern Atlantic cyclones (1979-2020)
 

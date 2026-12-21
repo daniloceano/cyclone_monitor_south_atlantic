@@ -24,10 +24,19 @@
  * The first image shown for a cyclone brings the map to it (once per cyclone);
  * stepping with the arrows re-centres the map on each new image, keeping the zoom;
  * "Zoom to image" fits it again.
+ *
+ * Values (front CM-10): where the build has the brightness-temperature crops
+ * (index entry "v"), infrared and water vapour are fetched as bytes, coloured here
+ * with the chosen colour map (default: the catalogue's table, i.e. the CM-05 look),
+ * drawn with Natural Earth coastlines and the 10° grid as the CM-05 images were, and
+ * re-projected the same way. The value under the cursor is read from the bytes, not
+ * from the picture, and shown next to the cursor and on the colour bar. Products or
+ * builds without values fall back to the CM-05 WebP images.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ImageOverlay, Pane, Rectangle, useMap } from "react-leaflet";
+import { createPortal } from "react-dom";
+import { ImageOverlay, Pane, Rectangle, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import {
   SatelliteEntry,
@@ -35,7 +44,18 @@ import {
   SatelliteProduct,
   Timestep,
 } from "@/types/cyclone";
-import { satelliteImageUrl } from "@/lib/dataLoader";
+import { loadCoastlines, satelliteImageUrl, satelliteValueUrl } from "@/lib/dataLoader";
+import {
+  DEFAULT_ENCODING,
+  Stops,
+  buildLut,
+  byteToValue,
+  codeAt,
+  colourMapsFor,
+  colourise,
+  fetchValueCrop,
+  isValueProduct,
+} from "@/lib/satelliteValues";
 import { isoMs } from "@/lib/useSatellite";
 import MapControl from "./MapControl";
 
@@ -86,22 +106,27 @@ function tickValues(stops: [number, string][]): number[] {
 const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
 const mercLat = (y: number) => ((2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180) / Math.PI;
 
+async function loadImage(url: string): Promise<HTMLImageElement> {
+  const img = new Image();
+  img.src = url;
+  await img.decode();
+  return img;
+}
+
 /**
- * Re-project a plate carrée crop spanning [south, north] to Mercator rows between
- * the clamped latitudes [s, n]. Returns an object URL of the new PNG.
+ * Re-project a plate carrée crop (an image or a canvas, w × h) spanning
+ * [south, north] to Mercator rows between the clamped latitudes [s, n].
+ * Returns an object URL of the new PNG.
  */
 async function reprojectToMercator(
-  url: string,
+  source: CanvasImageSource,
+  w: number,
+  h: number,
   south: number,
   north: number,
   s: number,
   n: number
 ): Promise<string> {
-  const img = new Image();
-  img.src = url;
-  await img.decode();
-  const w = img.naturalWidth;
-  const h = img.naturalHeight;
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
@@ -112,11 +137,78 @@ async function reprojectToMercator(
   for (let r = 0; r < h; r++) {
     const lat = mercLat(yN - ((r + 0.5) / h) * (yN - yS));
     const src = Math.min(h - 1, Math.max(0, Math.floor(((north - lat) / (north - south)) * h)));
-    ctx.drawImage(img, 0, src, w, 1, 0, r, w, 1);
+    ctx.drawImage(source, 0, src, w, 1, 0, r, w, 1);
   }
   const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, "image/png"));
   if (!blob) throw new Error("canvas export failed");
   return URL.createObjectURL(blob);
+}
+
+const COAST = "rgba(255, 215, 0, 1)"; // gold, as in the CM-05 images
+const GRID = "rgba(255, 255, 255, 0.35)";
+
+/**
+ * Plate carrée canvas of a value crop: colours from the lookup table, then the
+ * 10° grid and the coastlines (shifted by ±360° when the box crosses ±180°).
+ */
+function valueCanvas(
+  rgba: Uint8ClampedArray,
+  w: number,
+  h: number,
+  box: { west: number; east: number; south: number; north: number },
+  rings: number[][] | null
+): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no 2d context");
+  ctx.putImageData(new ImageData(new Uint8ClampedArray(rgba), w, h), 0, 0);
+  const sx = w / (box.east - box.west);
+  const sy = h / (box.north - box.south);
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = GRID;
+  ctx.beginPath();
+  for (let g = Math.ceil(box.west / 10) * 10; g <= box.east; g += 10) {
+    const x = Math.round((g - box.west) * sx) + 0.5;
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, h);
+  }
+  for (let g = Math.ceil(box.south / 10) * 10; g <= box.north; g += 10) {
+    const y = Math.round((box.north - g) * sy) + 0.5;
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+  }
+  ctx.stroke();
+  if (rings) {
+    ctx.strokeStyle = COAST;
+    ctx.beginPath();
+    for (const ring of rings) {
+      let lo0 = Infinity, lo1 = -Infinity, la0 = Infinity, la1 = -Infinity;
+      for (let i = 0; i < ring.length; i += 2) {
+        lo0 = Math.min(lo0, ring[i]);
+        lo1 = Math.max(lo1, ring[i]);
+        la0 = Math.min(la0, ring[i + 1]);
+        la1 = Math.max(la1, ring[i + 1]);
+      }
+      if (la1 < box.south || la0 > box.north) continue;
+      for (const shift of [-360, 0, 360]) {
+        if (lo1 + shift < box.west || lo0 + shift > box.east) continue;
+        for (let i = 0; i < ring.length; i += 2) {
+          const x = (ring[i] + shift - box.west) * sx;
+          const y = (box.north - ring[i + 1]) * sy;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+      }
+    }
+    ctx.stroke();
+  }
+  return canvas;
+}
+
+function fmtValue(v: number): string {
+  return `${v.toFixed(1).replace("-", "−")} °C (${(v + 273.15).toFixed(1)} K)`;
 }
 
 interface Props {
@@ -144,6 +236,10 @@ export default function SatelliteMapLayer({
   const [opacity, setOpacity] = useState(0.85);
   const [overlayUrl, setOverlayUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  const [mapIds, setMapIds] = useState<Record<"ir" | "wv", string>>({ ir: "catalogue", wv: "catalogue" });
+  const [crop, setCrop] = useState<{ key: string; codes: Uint8Array } | null>(null);
+  const [rings, setRings] = useState<number[][] | null>(null);
+  const [hover, setHover] = useState<{ x: number; y: number; v: number | null } | null>(null);
   const map = useMap();
   const fittedFor = useRef<number | null>(null);
 
@@ -198,22 +294,71 @@ export default function SatelliteMapLayer({
     };
   }, [current, tsIndex, timesteps, drawLons]);
 
-  // Load and re-project the image whenever the image, product or box changes.
+  // Values (CM-10) for this image and product?
+  const valueProduct = isValueProduct(product) && current?.v?.includes(product) ? product : null;
+  const encoding = (valueProduct && legend?.encoding?.[valueProduct]) || DEFAULT_ENCODING;
+  const cropKey = current && valueProduct ? `${trackId}/${valueProduct}/${current.t}` : null;
+  const colourMaps = useMemo(
+    () => (valueProduct ? colourMapsFor(valueProduct, legend?.products?.[valueProduct]?.stops) : []),
+    [valueProduct, legend]
+  );
+  const colourMap = valueProduct
+    ? (colourMaps.find((m) => m.id === mapIds[valueProduct]) ?? colourMaps[0])
+    : undefined;
+
+  // Coastlines, once, when the first value crop is shown.
   useEffect(() => {
+    if (cropKey && !rings) loadCoastlines().then((r) => r && setRings(r));
+  }, [cropKey, rings]);
+
+  // Fetch the bytes of a value crop.
+  useEffect(() => {
+    if (!cropKey || !current || !valueProduct || !visible) return;
+    if (crop?.key === cropKey) return;
+    let alive = true;
     setFailed(false);
+    fetchValueCrop(satelliteValueUrl(valueProduct, trackId, current.t), encoding)
+      .then((codes) => alive && setCrop({ key: cropKey, codes }))
+      .catch(() => {
+        if (alive) {
+          setOverlayUrl(null);
+          setFailed(true);
+        }
+      });
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cropKey, visible]);
+
+  const codes = crop && crop.key === cropKey ? crop.codes : null;
+
+  // Draw the overlay: coloured values (CM-10) or the CM-05 image, re-projected.
+  useEffect(() => {
     if (!current || !box || !visible) {
       setOverlayUrl(null);
       return;
     }
+    if (valueProduct && !codes) return; // bytes still loading
+    if (!valueProduct) setFailed(false);
     let alive = true;
     let made: string | null = null;
-    reprojectToMercator(
-      satelliteImageUrl(product, trackId, current.t),
-      box.south,
-      box.north,
-      box.s,
-      box.n
-    )
+    const draw = valueProduct
+      ? Promise.resolve().then(() => {
+          const lut = buildLut(colourMap!.stops, encoding);
+          const canvas = valueCanvas(
+            colourise(codes!, lut),
+            encoding.width,
+            encoding.height,
+            box,
+            rings
+          );
+          return reprojectToMercator(canvas, encoding.width, encoding.height, box.south, box.north, box.s, box.n);
+        })
+      : loadImage(satelliteImageUrl(product, trackId, current.t)).then((img) =>
+          reprojectToMercator(img, img.naturalWidth, img.naturalHeight, box.south, box.north, box.s, box.n)
+        );
+    draw
       .then((u) => {
         made = u;
         if (alive) setOverlayUrl(u);
@@ -229,7 +374,29 @@ export default function SatelliteMapLayer({
       alive = false;
       if (made) URL.revokeObjectURL(made);
     };
-  }, [current, box, product, trackId, visible]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current, box, product, trackId, visible, valueProduct, codes, colourMap, rings]);
+
+  // Value under the cursor, read from the bytes.
+  useMapEvents({
+    mousemove(e) {
+      if (!codes || !box || !visible) {
+        if (hover) setHover(null);
+        return;
+      }
+      const b = codeAt(codes, encoding, box, e.latlng.lat, e.latlng.lng);
+      if (b === null) {
+        if (hover) setHover(null);
+        return;
+      }
+      const v = byteToValue(b, encoding);
+      setHover({ x: e.containerPoint.x, y: e.containerPoint.y, v: Number.isNaN(v) ? null : v });
+    },
+    mouseout() {
+      setHover(null);
+    },
+  });
+  useEffect(() => setHover(null), [cropKey, visible]);
 
   const zoomToImage = useCallback(() => {
     if (!box) return;
@@ -275,7 +442,11 @@ export default function SatelliteMapLayer({
       ? Math.round((isoMs(current.t) - isoMs(selectedTimestep.date)) / 3.6e6)
       : null;
   const legendItem = legend?.products?.[product];
-  const stops = legendItem?.stops;
+  const stops: Stops | undefined = colourMap?.stops ?? legendItem?.stops;
+  const hoverPct =
+    hover && hover.v !== null && stops && stops.length > 1
+      ? Math.min(100, Math.max(0, stopPercent(stops, hover.v)))
+      : null;
   const src = current?.src ?? entries[0]?.src;
 
   // Arrows: from no image (or the first/last) step to the neighbouring image time.
@@ -418,7 +589,15 @@ export default function SatelliteMapLayer({
 
           {current && visible && stops && stops.length > 1 && (
             <div className="mt-2">
-              <div className="h-2 rounded" style={{ background: gradientFromStops(stops) }} />
+              <div className="relative">
+                <div className="h-2 rounded" style={{ background: gradientFromStops(stops) }} />
+                {hoverPct !== null && (
+                  <div
+                    className="absolute -top-0.5 h-3 w-0.5 bg-slate-900 -translate-x-1/2"
+                    style={{ left: `${hoverPct}%` }}
+                  />
+                )}
+              </div>
               <div className="relative h-3 text-[10px] text-slate-500 mt-0.5">
                 {tickValues(stops).map((v) => (
                   <span
@@ -440,6 +619,33 @@ export default function SatelliteMapLayer({
                 {legendItem?.label}
                 {legendItem?.units ? ` (${legendItem.units})` : ""}
               </p>
+              {valueProduct && colourMaps.length > 1 && (
+                <label className="flex items-center gap-2 mt-1.5 text-[10px] text-slate-500">
+                  Colours
+                  <select
+                    value={colourMap?.id}
+                    onChange={(e) => setMapIds((m) => ({ ...m, [valueProduct]: e.target.value }))}
+                    className="flex-1 text-[11px] border border-slate-300 rounded px-1 py-0.5 bg-white text-slate-700"
+                    aria-label="Satellite colour map"
+                    data-testid="satellite-colour-map"
+                  >
+                    {colourMaps.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {valueProduct && (
+                <p className="text-[10px] text-slate-400 mt-1 leading-snug">
+                  {hover
+                    ? hover.v === null
+                      ? "Cursor: no data"
+                      : `Cursor: ${fmtValue(hover.v)}`
+                    : "Point at the image to read the brightness temperature."}
+                </p>
+              )}
             </div>
           )}
           {current && visible && product === "tc" && legendItem?.label && !stops && (
@@ -474,6 +680,18 @@ export default function SatelliteMapLayer({
           )}
         </div>
       </MapControl>
+
+      {hover &&
+        createPortal(
+          <div
+            className="absolute z-[1000] pointer-events-none bg-white/90 text-slate-800 text-[11px] tabular-nums px-1.5 py-0.5 rounded shadow border border-slate-300 whitespace-nowrap"
+            style={{ left: hover.x + 14, top: hover.y + 14 }}
+            data-testid="satellite-value"
+          >
+            {hover.v === null ? "No data" : fmtValue(hover.v)}
+          </div>,
+          map.getContainer()
+        )}
     </>
   );
 }
