@@ -1,0 +1,56 @@
+# CM-06 — LEC with the corrected formula
+
+Opened 2026-12-21 with Danilo's authorisation ([DECISIONS.md](../DECISIONS.md)); opening
+prompt from the mother conversation. Rules: [AGENTS.md](../../../AGENTS.md) (autonomy rule
+of 2026-12-15). **This front has priority for Swell resources and may use all of
+Danilo's CDS keys**; CM-10 and CM-11 run in parallel without CDS keys.
+
+**Goal:** Lorenz Energy Cycle computed with the corrected LorenzCycleToolKit 2.0.0 (same
+pinned commit and configuration as `daniloceano/lec-climatology-rerun`) for the cyclones
+of the new catalogue (`daniloceano/south-atlantic-cyclone-catalogue`), stored as a
+versioned catalogue product with provenance, checked on cases, and shown again on the
+site (LEC diagram and series in the cyclone panel, with a version note). Nothing of the
+old LEC returns. Published on MASTER at the end, with Danilo's visual acceptance.
+
+**Out of scope:** equations or scientific configuration changes without Danilo's
+decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on the site
+(CM-11). Anything else goes to `IDEAS.md`.
+
+## Interview (science only, one question at a time)
+
+| # | Question | State |
+|---|---|---|
+| Q1 | Population: all 25,508 catalogue cyclones or a subset? | asked 2026-12-21 (decision card; recommended: all). **Does not block the run:** see L1. |
+| Q2 | Reuse of the 3,820 cyclones already computed in the corrected rerun: criterion of equality | to ask; mandate 01 implements the proposed criterion (L2) and tests it on pilots |
+| Q3 | Aggregate LEC by the new CycloPhaser phases (CM-05) or by the article's frozen windows? | to ask; does not affect the run (the LEC is computed per timestep for the whole track; aggregation is a later, separate step) |
+
+## Tasks
+
+| Task | State | Notes |
+|---|---|---|
+| T1 — Open the front: Atlas item `active`, this folder, queue line | done 2026-12-21 | |
+| T2 — Mandate 01 (Swell): catalogue population in the rerun workflow, key preflight, pilots, start of the full run | mandate written 2026-12-21 | [MANDATE-01.md](MANDATE-01.md). Part A starts the run; Part B (re-executions) reports progress. |
+| T3 — Population decision (Q1) and, if a subset, stop line for the run | waiting for Danilo | |
+| T4 — Reuse decision (Q2), checked on pilot evidence | to do | |
+| T5 — Phase aggregation decision (Q3) | to do | |
+| T6 — Product: versioned LEC dataset in the catalogue (per-timestep terms, provenance), validated | to do | after the run |
+| T7 — Case checks with Danilo (cases chosen with him) | to do | |
+| T8 — Site: LEC diagram and series in the cyclone panel, version note, 3-hourly → 1-hourly interpolation with `lec_original` (AGENTS.md § 5) | to do | |
+| T9 — Publication on MASTER with Danilo's visual acceptance; handoff | to do | |
+
+## Local decisions (small, reversible; child conversation)
+
+- **L1 (2026-12-21) — Run order instead of waiting for Q1.** The full catalogue
+  population is prepared and run in priority tiers: tier 1 = genesis in ARG, LA-PLATA,
+  SE-BR (the article's regions), tier 2 = the other genesis boxes, tier 3 = genesis in no
+  box. Any answer to Q1 is a prefix of this order, so the CDS keys work from day one and
+  the answer only sets where the run stops. Danilo asked for the LEC to start first
+  (2026-12-21).
+- **L2 (2026-12-21) — Proposed reuse criterion (to confirm in Q2).** A cyclone already
+  computed in the corrected rerun is reused only if it is linked exactly to the new
+  catalogue (`old_to_new_ids.csv`, `matched`) **and** the 3-hourly track file the new run
+  writes (time, lat, lon, 6 decimals) is byte-identical to the one the rerun used, **and**
+  the run configuration (toolkit commit, box, levels, flags, ERA5 product) is identical.
+  Then the inputs of the toolkit are identical. Mandate 01 also recomputes two such
+  cyclones as pilots and compares them with the reused results. If Danilo prefers to
+  recompute all, the reused ones are simply queued again (about half a day).
