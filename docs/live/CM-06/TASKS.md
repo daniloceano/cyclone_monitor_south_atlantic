@@ -20,8 +20,8 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
 
 | # | Question | State |
 |---|---|---|
-| Q1 | Population: all 25,508 catalogue cyclones or a subset? | asked 2026-12-21 (decision card; recommended: all). **Does not block the run:** see L1. |
-| Q2 | Reuse of the 3,820 cyclones already computed in the corrected rerun: criterion of equality | to ask; mandate 01 implements the proposed criterion (L2) and tests it on pilots |
+| Q1 | Population: all 25,508 catalogue cyclones or a subset? | **decided 2026-12-21: all catalogue cyclones** (Danilo, decision card; [DECISIONS.md](../DECISIONS.md)). |
+| Q2 | Reuse of the 3,820 cyclones already computed in the corrected rerun: criterion of equality | asked 2026-12-21; mandate 01 implements the proposed criterion (L2) and tests it on pilots |
 | Q3 | Aggregate LEC by the new CycloPhaser phases (CM-05) or by the article's frozen windows? | to ask; does not affect the run (the LEC is computed per timestep for the whole track; aggregation is a later, separate step) |
 
 ## Tasks
@@ -30,7 +30,7 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
 |---|---|---|
 | T1 — Open the front: Atlas item `active`, this folder, queue line | done 2026-12-21 | |
 | T2 — Mandate 01 (Swell): catalogue population in the rerun workflow, key preflight, pilots, start of the full run | mandate written 2026-12-21 | [MANDATE-01.md](MANDATE-01.md). Part A starts the run; Part B (re-executions) reports progress. |
-| T3 — Population decision (Q1) and, if a subset, stop line for the run | waiting for Danilo | |
+| T3 — Population decision (Q1) and, if a subset, stop line for the run | done 2026-12-21 | All cyclones: **no stop line**, every tier runs. |
 | T4 — Reuse decision (Q2), checked on pilot evidence | to do | |
 | T5 — Phase aggregation decision (Q3) | to do | |
 | T6 — Product: versioned LEC dataset in the catalogue (per-timestep terms, provenance), validated | to do | after the run |
