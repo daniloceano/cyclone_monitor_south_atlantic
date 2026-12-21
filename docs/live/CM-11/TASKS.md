@@ -1,0 +1,77 @@
+# CM-11 — ERA5 fields on the site
+
+Opened 2026-12-21 with Danilo's authorisation ([DECISIONS.md](../DECISIONS.md)); opening
+prompt from the mother conversation. Rules: [AGENTS.md](../../../AGENTS.md) (autonomy rule
+of 2026-12-15). No interview: nothing scientific or of taste needed Danilo before the
+visual acceptance. Background: [IDEAS.md](../IDEAS.md) I-21.
+
+**Goal:** when a user opens a cyclone, the site shows ERA5 fields around it, fetching only
+that cyclone's times, without a crop per cyclone, so that adding fields later is cheap.
+
+**Sharing Swell:** CM-06 (LEC) has priority and uses all of Danilo's CDS keys. This front
+uses **no CDS key** (public ARCO-ERA5 copy on Google Cloud) and keeps its Swell run small
+(few connections, one process). CM-10 (satellite as data) also edits the cyclone map: this
+front adds its own component and control and touches the shared map file only to mount it.
+
+**Out of scope:** LEC (CM-06), satellite (CM-10), CPS (CM-07), explosive cyclones (CM-08).
+Fields beyond the initial ones go to `IDEAS.md`.
+
+## Tasks
+
+| Task | State | Notes |
+|---|---|---|
+| T1 — Measure the source and choose store, resolution and packing | done 2026-12-21 (in the cloud) | F1. The throughput Swell → Google is still to be measured (mandate 01, part A). |
+| T2 — Catalogue code: build the regional store (run, check, verify), provenance | to do | |
+| T3 — Site: field selector, map synced with the timeline, value under the cursor, legend | to do | |
+| T4 — Mandate 01 (Swell): measure throughput, full run, checks, site data, Mac preview | to do | |
+| T5 — Danilo's visual acceptance, MASTER space check, publication | to do | |
+
+## Findings
+
+### F1 — Source, resolution and size (measured in the cloud, 2026-12-21)
+
+The public ARCO-ERA5 bucket (`gs://gcp-public-data-arco-era5`, read over plain HTTPS from
+`storage.googleapis.com`, no key) holds several Zarr stores. Every chunk is **global**, so
+the cost is set by how many bytes a chunk holds, not by the region we keep.
+
+| Store | Grid | Chunk | Read per 6-hourly time (msl, u10, v10, z/u/v with 13 levels) | 1979-01-01 → 2021-01-07 |
+|---|---|---|---|---|
+| `ar/full_37-1h-0p25deg-chunk-1.zarr-v3` | 0.25°, hourly | 1 h, 37 levels | ≈ 250 MB | ≈ 15 TB |
+| `ar/1959-2022-6h-1440x721.zarr` | 0.25°, 6-hourly | 1 time, 13 levels | ≈ 118 MB (z 28.9 MB, msl 2.2, u10 3.3) | ≈ 7.3 TB |
+| `ar/1959-2022-6h-512x256_equiangular_conservative.zarr` | **0.703°**, 6-hourly, conservative (area-weighted) regrid of ERA5 0.25° (WeatherBench 2) | **8 times**, 13 levels | **≈ 16.7 MB** (134 MB per 8 times) | **≈ 1.03 TB** |
+
+Download from the cloud container: 7–23 MB/s per connection. **Chosen: the 0.703° store**
+(seven times less to read; no further interpolation by us). Cost of the coarser grid,
+measured on 8 times of June 2019 against the 0.25° store:
+
+- central pressure of 183 cyclone minima (20–70° S, < 995 hPa): 0.703° is **shallower by
+  0.25 hPa (median)**, 0.74 hPa (90th percentile), 2.6 hPa at most;
+- maximum 10 m wind in 10° boxes (255 boxes > 15 m/s): **0.5 m/s lower (median, 3 %)**,
+  1.4 m/s (90th percentile), 6.6 m/s at most.
+
+Good enough to see the cyclone's structure; the site says the fields are ERA5 at 0.7°,
+area-averaged, and does not replace the catalogue's own intensity values.
+
+**Domain:** catalogue tracks reach every longitude (0–360°) and 86.5° S to 6.7° S (catalogue
+build report), so the store keeps the **whole band 90° S – 20° N, all longitudes** (512 ×
+157 points): no "outside the domain" case, no cut through a cyclone.
+
+**Packing:** each field and time is one file of 16-bit integers, `value = offset + step ×
+n`, differenced along each row and gzip-compressed (the browser inflates and undoes the
+difference). Steps: pressure 0.1 hPa, geopotential height 1 m, wind 0.1 m/s (error ≤ half a
+step). Measured on the same sample, per time: msl 42 kB, u10/v10 59 kB each, z500 32 kB,
+u/v 500 and 250 ≈ 61 kB each — **≈ 440 kB per time for the 8 fields, ≈ 27 GB in total**
+(61,000 times). A cyclone of 4 days needs ≈ 1–2 MB per field shown. Adding a field later
+costs ≈ 2–4 GB of storage and, when it is in a store chunk already read, no extra read.
+
+**Initial fields:** mean sea level pressure, 10 m wind (u, v), 500 hPa geopotential height
+and wind, 250 hPa wind. Units as ERA5 except: pressure in hPa (Pa / 100) and geopotential
+height in m (z / 9.80665).
+
+## Small decisions taken by the child (reversible)
+
+- 2026-12-21: 0.703° conservative store (F1) instead of 0.25° (7× the read) — the
+  opening prompt left the resolution to the child after measuring.
+- 2026-12-21: whole band 90° S – 20° N instead of a South Atlantic box (tracks leave it).
+- 2026-12-21: one small binary file per field and time (same pattern as the satellite
+  values of CM-10) rather than Zarr in the browser: no extra library, no codec to port.

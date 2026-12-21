@@ -246,8 +246,32 @@
       "title": "CM-06 — LEC com a fórmula corrigida",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-06",
-      "summary": "Autorizada, ainda não aberta: LEC corrigido para o catálogo novo; roda primeiro e usa as chaves do CDS.",
-      "state": "not-opened"
+      "summary": "Aberta em 21/12/2026: LEC corrigido (LorenzCycleToolKit 2.0.0, mesma configuração da rodada corrigida) para o catálogo novo, rodando na Swell com todas as chaves do CDS, começando pelas regiões do artigo; depois produto versionado, conferência de casos e o diagrama do LEC de volta no site.",
+      "state": "active",
+      "since": "2026-12-21",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-21",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Abertura da frente CM-06 (LEC corrigido para o catálogo: rodada na Swell com todas as chaves do CDS, produto versionado, conferência de casos, site, publicação no MASTER com aceite)"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-06/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-06/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-21"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-06/MANDATE-01.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-06/MANDATE-01.md",
+          "summary": "Mandato 01 (preparar, pilotos, rodada completa)",
+          "at": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "cyclone-monitor/CM-07",
@@ -341,8 +365,25 @@
       "title": "CM-11 — Campos do ERA5 no site",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-11",
-      "summary": "Autorizada, ainda não aberta: recorte regional compacto do ERA5, lido pelo navegador só para o ciclone aberto.",
-      "state": "not-opened"
+      "summary": "Aberta em 21/12/2026: um único recorte compacto do ERA5 (Hemisfério Sul, 6 em 6 h, 1979–2021) lido pelo navegador só nos horários do ciclone aberto; pressão e vento em superfície, 500 hPa e jatos em 250 hPa. Sem chaves do CDS.",
+      "state": "active",
+      "since": "2026-12-21",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-21",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Abertura da CM-11 (recorte regional do ERA5, campos iniciais, painel no site, publicação no MASTER com aceite); sem chaves do CDS"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-11/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-11/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-21"
+        }
+      ]
     }
   ]
 }
