@@ -278,7 +278,7 @@ export default function SatelliteMapLayer({
 
   return (
     <>
-      <Pane name="satellite" style={{ zIndex: 450 }}>
+      <Pane name="satellite" style={{ zIndex: 450, pointerEvents: "none" }}>
         {overlayUrl && box && (
           <>
             <ImageOverlay
