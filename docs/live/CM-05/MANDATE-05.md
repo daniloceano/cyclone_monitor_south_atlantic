@@ -3,6 +3,8 @@
 For **Claude Code on Danilo's Mac**. Danilo accepted the CM-05 site on MASTER (2026-12-21)
 and reported an old bug: after **Clear** the map stops taking clicks. The child fixed it in
 [PR #23](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/23) (merged).
+He also asked that stepping through satellite images with the arrows re-centre the map:
+[PR #24](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/24).
 **Handing over this mandate is Danilo's authorisation** to republish the site code on
 MASTER and to delete the CM-05 data copies on the Mac (he agreed in the thread: "Concordo em
 apagar do Mac OS dados"). Scope is only what is written here.
@@ -23,7 +25,7 @@ If a step would need a new login, stop and ask him to reopen the session.
 The data do **not** change: reuse the verified data folder `site_data/2026-12-20-cm05/` on
 the web machine (372,403 files). Nothing is copied from the Mac.
 
-1. Record `git rev-parse origin/main` (at or after the merge of PR #23).
+1. Record `git rev-parse origin/main` (at or after the merge of PRs #23 and #24).
 2. Build on the web machine as in mandate 04 (same build folder, background with a log):
    checkout the recorded commit, `npm ci`, `npm run lint`,
    `STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/monitor npm run build`, then the data as hard
@@ -61,4 +63,4 @@ Add a short "Republish 2026-12-21 (mandate 05)" section to [PUBLISH_MASTER.md](P
 (documentation only, no host names, users or server paths). Tell Danilo in Portuguese
 whether it worked and ask him to open https://master.iag.usp.br/monitor/ with a hard reload
 (Cmd+Shift+R), select a cyclone, press **Clear** and check that he can click another
-cyclone on the map.
+cyclone on the map; and that ‹ / › in the satellite control re-centre the map on each image.

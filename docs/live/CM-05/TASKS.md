@@ -83,7 +83,7 @@ free space not yet verified.
 
 | Task | Since | Notes |
 |---|---|---|
-| T10 — Clear bug fix + Mandate 05 (code-only republish, Mac clean-up) | 2026-12-21 | Danilo accepted the site on MASTER and reported the old bug: after **Clear** the map stops taking clicks. Cause: with Leaflet's canvas renderer the empty timestep-marker canvas (z 650) stays over the map. Fixed in [PR #23](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/23) (merged, CI green; checked in headless Chromium). [MANDATE-05.md](MANDATE-05.md): republish code only (data unchanged) and delete the Mac copies (Danilo agreed). Then: Danilo checks Clear on MASTER → front closes. |
+| T10 — Clear bug fix + Mandate 05 (code-only republish, Mac clean-up) | 2026-12-21 | Danilo accepted the site on MASTER and reported the old bug: after **Clear** the map stops taking clicks. Cause: with Leaflet's canvas renderer the empty timestep-marker canvas (z 650) stays over the map. Fixed in [PR #23](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/23) (merged, CI green; checked in headless Chromium). Danilo also asked that ‹ / › re-centre the map on each satellite image: [PR #24](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/24) (checked in headless Chromium, zoom kept). [MANDATE-05.md](MANDATE-05.md): republish code only (data unchanged) and delete the Mac copies (Danilo agreed). Then: Danilo checks Clear on MASTER → front closes. |
 
 ## Done
 
