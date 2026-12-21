@@ -14,6 +14,8 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| Open **CM-06 — LEC with the corrected formula** now, first, because it is the longest run; it may use all of Danilo's CDS keys. **CM-10** (satellite as data) and **CM-11** (regional ERA5 fields for the site) run in parallel and must not use the CDS keys. On Swell, CM-06 has priority for resources. | Danilo, 2026-12-21: start the slow LEC first and solve satellite and ERA5 alongside. |
+| Open front **CM-11 — Regional ERA5 fields for the site**: one compact, time-chunked regional store (not per cyclone) read by the browser for the selected cyclone; first fields: surface pressure and wind, 500 hPa geopotential and wind, 250 hPa jet. | Mother's investigation (IDEAS I-21): ARCO-ERA5 cannot be read by the browser (global chunks, no CORS); a regional store keeps storage low and makes adding fields cheap. Accepted by Danilo with the parallel plan. |
 | Open front **CM-10 — Satellite as data**: store brightness temperature values (compact, storm-centred, polarwx-style) instead of coloured images for infrared and water vapour, and colour them in the browser. | Danilo, 2026-12-21, after the mother's look at polarwx.com: lets the site change colour maps and show values, with small files. |
 
 ## 2026-12-18

@@ -246,7 +246,7 @@
       "title": "CM-06 — LEC com a fórmula corrigida",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-06",
-      "summary": "Proposta, ainda não aberta: Reaproveitar o LEC corrigido e conferir os resultados.",
+      "summary": "Autorizada, ainda não aberta: LEC corrigido para o catálogo novo; roda primeiro e usa as chaves do CDS.",
       "state": "not-opened"
     },
     {
@@ -335,6 +335,14 @@
           "at": "2026-12-21"
         }
       ]
+    },
+    {
+      "id": "cyclone-monitor/CM-11",
+      "title": "CM-11 — Campos do ERA5 no site",
+      "front": "Macroetapa 3 — Refazer o catálogo",
+      "mission": "CM-11",
+      "summary": "Autorizada, ainda não aberta: recorte regional compacto do ERA5, lido pelo navegador só para o ciclone aberto.",
+      "state": "not-opened"
     }
   ]
 }
