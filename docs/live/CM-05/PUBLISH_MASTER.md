@@ -128,3 +128,32 @@ user's home). Swell data and the catalogue untouched; only documentation committ
 **For Danilo:** open https://master.iag.usp.br/monitor/ with a hard reload (Cmd+Shift+R)
 and check a cyclone's phases, the satellite stars and image on the map, the map legend
 above the attribution, the wind legend and the About source menus (CM-09).
+
+## Republish 2026-12-21 (mandate 05)
+
+Code-only republish after Danilo's acceptance ([MANDATE-05.md](MANDATE-05.md)): Clear fix
+(PR #23) and re-centring on each satellite image (PR #24). Same access (Danilo's shared
+entry-point session, one connection at a time, no menu, no new login), same folders.
+**Data unchanged:** the verified data folder `2026-12-20-cm05` was reused; nothing copied.
+
+| Check | Result |
+|---|---|
+| Commit (`origin/main`) | `21eaf2d78531e608770d1a7e49c2ac728a13fc8b` (includes PRs #23, #24) |
+| `npm ci`, `npm run lint`, static build | pass (lint 0 problems, 5 static pages) |
+| `out/data/` | 372,403 files, all hard links of the data folder; Git `site/public/data/` untouched |
+| `BASE_PATH=/monitor npm run test:smoke` | **5/5 pass** |
+| Rollback copy `.prev` | today's accepted CM-05 site (commit `8d7d542`), 372,453 files, **all hard links** of the live files; replaces the CM-04 `.prev` (the CM-04 data folder is kept). Space used **fell 0.55 GB** (the old CM-04 copy was real files); `.prev` costs 20 MB of its own |
+| Publish | `data/` hard links of the data folder (0 exceptions) |
+| `site/out/` vs publish folder | file list identical (372,453); sha256 of all 185 non-image files identical; live `index.html` = build |
+| Fix in the JS bundle | pane `pointerEvents` code and the re-centring code present in the published chunks (re-centring absent before) |
+| `curl -sI` `/monitor/`, `/monitor/about/`, `/monitor/data/summary.json`, one 2019 IR image | all 200 |
+| Headless Chrome on the live site | 19970326: ‹ › move the map to each image (2/2); after **Clear** the timestep and wind panes take no pointer events, the tracks canvas is on top, and a click on the map selects another cyclone |
+
+Rollback (not needed): `rsync -a --delete <PUBLISH_DIR>.prev/ <PUBLISH_DIR>/`.
+
+**Mac clean-up (Part B, authorised by Danilo):** local preview server (port 8765, the process
+started by Claude Code) stopped; preview folder (site copy, `node_modules`, `.next`, data
+hard links) and `~/cm05_site_data/2026-12-20-cm05/` deleted. Kept: `~/cm05_site_data/_transfer/`
+and `_transfer04/` (scripts and logs). Free space **24.7 GiB → 33.5 GiB (8.8 GiB freed)**,
+disk 95 % → 93 %. The same data remain on Swell (`/home/danilocs/cyclone_monitor_site_data/2026-12-20-cm05/`)
+and on the web machine (live data source).
