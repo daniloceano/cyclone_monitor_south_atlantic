@@ -8,7 +8,7 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-21 13:38:23._
+_Generated 2026-12-21 14:12:05._
 
 ## South Atlantic Cyclone Catalogue
 
@@ -350,7 +350,32 @@ Per-quadrant 100 m wind extrema at every timestep: the Wind 100 m display variab
 **Repository:** Copernicus Climate Data Store  
 **DOI:** [10.1002/qj.3803](https://doi.org/10.1002/qj.3803)  
 
-The underlying reanalysis from which the tracking, the energetics, the phase-space parameters and both wind datasets are derived. The monitor never reads ERA5 directly.
+The underlying reanalysis from which the tracking, the energetics, the phase-space parameters and both wind datasets are derived. Since CM-11 the site also shows ERA5 fields around the open cyclone (entry era5_fields).
+
+## ERA5 hourly data on pressure and single levels, 6-hourly, 13 levels, regridded to 0.703125 deg (512 x 256, first-order conservative) — ARCO-ERA5 copy prepared with WeatherBench 2
+
+**Authors:** Hersbach, H.; Bell, B.; Berrisford, P.; et al. (ECMWF / Copernicus Climate Change Service) (2020)  
+**Repository:** Google Cloud public dataset gcp-public-data-arco-era5, store ar/1959-2022-6h-512x256_equiangular_conservative.zarr (Zarr v2, anonymous HTTPS at storage.googleapis.com); store metadata created 2023-06-16  
+**Version:** store as published 2023-06-16 (time 1959-01-01 to 2021-12-31 18 UTC every 6 h, 92,044 times)  
+**Licence:** ERA5: Licence to use Copernicus Products, replaced for Climate Data Store products by CC-BY 4.0 on 2025-07-02 (ECMWF forum notice); ARCO-ERA5 README: use under the Copernicus licence terms, acknowledge C3S and cite ARCO-ERA5 and ERA5. Required notice: 'Contains modified Copernicus Climate Change Service information [year]. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.'  
+**DOI:** [10.1002/qj.3803](https://doi.org/10.1002/qj.3803)  
+
+ERA5 fields shown around the cyclone on the site (front CM-11): one regional store, 6-hourly, for the catalogue's time range.
+
+**Monitor variables from this source**
+
+- `mean_sea_level_pressure (Pa) -> msl (hPa)`
+- `10m_u_component_of_wind, 10m_v_component_of_wind (m s-1) -> u10, v10`
+- `geopotential at 500 hPa (m2 s-2) -> z500 geopotential height (m, z / 9.80665)`
+- `u_component_of_wind, v_component_of_wind at 500 and 250 hPa (m s-1) -> u500, v500, u250, v250`
+
+**Local transformations**
+
+- Times from the catalogue's first point (floored to 6 h) to its last (rounded up to 6 h), every 6 h
+- Rows with latitude <= 20.5 N kept (band 89.65 S - 20.04 N, 157 rows), all 512 longitudes; no interpolation by us
+- Unit conversions only as listed in variables
+- Packed as int16 (value = offset + step x code; steps 0.1 hPa, 1 m, 0.1 m s-1; error <= step / 2), row differences, gzip (format i16-delta-gzip/1, docs/era5.md)
+- Site (CM-11): era5/{field}/{YYYY}/{YYYYMMDDHH}.i16.gz linked from the catalogue build with era5/meta.json; the browser fetches only the 6-hourly times of the open cyclone (nearest time to the selected timestep, at most 3 h away), samples the grid bilinearly for drawing in Web Mercator, shades wind speed in discrete bands of the site's wind palette, draws pressure (4 hPa) and 500 hPa height (6 dam) contours and wind arrows (display only, values unchanged)
 
 ## Brazilian offshore sedimentary basins
 

@@ -168,9 +168,12 @@ export default function AboutPage() {
                   <>
                     Lifecycle phases are assigned objectively from the vorticity
                     evolution of each track. Every dataset above is ultimately
-                    derived from the same reanalysis; the monitor never reads it
-                    directly. Satellite images come from NOAA&apos;s GOES-16
-                    (2018–2020) and GridSat-B1 (1980–2017) archives.
+                    derived from the same reanalysis. The ERA5 fields shown around
+                    an open cyclone (pressure, 500&nbsp;hPa height, wind at the
+                    surface, 500 and 250&nbsp;hPa) come from the public ARCO-ERA5
+                    copy at 0.7°, every 6&nbsp;h. Satellite images come from
+                    NOAA&apos;s GOES-16 (2018–2020) and GridSat-B1 (1980–2017)
+                    archives.
                   </>
                 }
                 entries={[
@@ -178,6 +181,7 @@ export default function AboutPage() {
                   { key: "goes16_abi", label: "Satellite 2018–2020", entry: src("goes16_abi") },
                   { key: "gridsat_b1", label: "Satellite 1980–2017", entry: src("gridsat_b1") },
                   { key: "era5", label: "Reanalysis", entry: src("era5") },
+                  { key: "era5_fields", label: "ERA5 fields on the map", entry: src("era5_fields") },
                   { key: "sedimentary_basins", label: "Sedimentary basins", entry: src("sedimentary_basins") },
                 ]}
               />
@@ -718,6 +722,15 @@ export default function AboutPage() {
                 volume="146(730)"
                 pages="1999–2049"
                 doi="10.1002/qj.3803"
+              />
+              <Reference
+                authors="Rasp, S., Hoyer, S., Merose, A., Langmore, I., Battaglia, P., Russell, T., et al."
+                year="2024"
+                title="WeatherBench 2: A benchmark for the next generation of data-driven global weather models"
+                journal="Journal of Advances in Modeling Earth Systems"
+                volume="16"
+                pages="e2023MS004019"
+                doi="10.1029/2023MS004019"
               />
               <p className="text-xs font-medium uppercase tracking-wide text-gray-400 pt-2">
                 Colour scales

@@ -31,6 +31,8 @@ Inputs
                     satellite_legend.json and satellite/{product}/{year}/*.webp;
                     if it also has satellite_values_index.parquet (CM-10), the
                     satellite_values/{product}/{year}/*.u8.gz crops are linked too
+  --era5 DIR        optional (CM-11): catalogue folder with era5/meta.json and
+                    era5/{field}/{YYYY}/*.i16.gz; every file is linked under era5/
   --old-data DIR    the old site data (default: site/public/data, i.e. the files
                     currently in Git and on MASTER): summary.json, details/,
                     wind/ (read only)
@@ -43,7 +45,8 @@ Outputs (in --out)
   make_summary_subset.py), details/{year}.json, wind/{year}.json, wind/meta.json,
   sources.json, basins.geojson (copied), build_log.json; with --satellite also
   satellite/legend.json, satellite/index/{year}.json and the images (hard links
-  when on the same filesystem, else copies) under satellite/{product}/{year}/.
+  when on the same filesystem, else copies) under satellite/{product}/{year}/;
+  with --era5 also era5/meta.json and era5/{field}/{YYYY}/*.i16.gz (hard links).
   Run scripts/compute_basin_intersections.py --data-dir OUT afterwards.
 
 Nothing here changes a value: vorticity, positions, wind and CPS numbers are
@@ -269,6 +272,50 @@ def write_satellite(sat_dir: Path, out: Path, genesis_year: dict[int, int]) -> d
             "years": sorted(by_year)}
 
 
+def write_era5(era5_dir: Path, out: Path) -> dict:
+    """Link the catalogue's regional ERA5 store (front CM-11) under out/era5/.
+
+    The store is shared by every cyclone (no per-cyclone files): era5/meta.json
+    (grid, fields, encoding, time range) and era5/{field}/{YYYY}/{YYYYMMDDHH}.i16.gz.
+    Every field listed in meta.json must have a file for every 6-hourly time of its
+    range, otherwise the build stops (the catalogue's ``check`` guarantees it).
+    """
+    import os
+
+    src_root = era5_dir / "era5"
+    meta = json.load(open(src_root / "meta.json"))
+    if meta.get("format") != "i16-delta-gzip/1":
+        raise SystemExit(f"era5/meta.json: unknown format {meta.get('format')}")
+    t0 = pd.Timestamp(meta["time"]["start"])
+    t1 = pd.Timestamp(meta["time"]["end"])
+    times = pd.date_range(t0, t1, freq=f"{int(meta['time']['step_hours'])}h")
+    dst_root = out / "era5"
+    dst_root.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src_root / "meta.json", dst_root / "meta.json")
+    n_files, n_bytes, linked, missing = 0, 0, 0, []
+    for field in meta["fields"]:
+        for t in times:
+            rel = f"{field}/{t:%Y}/{t:%Y%m%d%H}.i16.gz"
+            src = src_root / rel
+            if not src.exists():
+                missing.append(rel)
+                continue
+            dst = dst_root / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            if not dst.exists():
+                try:
+                    os.link(src, dst)
+                    linked += 1
+                except OSError:
+                    shutil.copy2(src, dst)
+            n_files += 1
+            n_bytes += dst.stat().st_size
+    if missing:
+        raise SystemExit(f"era5: {len(missing)} files missing, e.g. {missing[:5]}")
+    return {"files": n_files, "bytes": n_bytes, "hard_links": linked, "times": len(times),
+            "fields": list(meta["fields"]), "start": meta["time"]["start"], "end": meta["time"]["end"]}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--catalogue", required=True, type=Path)
@@ -276,6 +323,7 @@ def main() -> int:
     ap.add_argument("--sources", type=Path, default=PROJECT_ROOT / "data" / "metadata" / "sources.json")
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--satellite", type=Path, default=None)
+    ap.add_argument("--era5", type=Path, default=None)
     args = ap.parse_args()
 
     t0 = datetime.now(timezone.utc)
@@ -500,6 +548,12 @@ def main() -> int:
             print(f"satellite values: {satellite_counts['value_files']:,} files, "
                   f"{satellite_counts['value_bytes'] / 1e9:.2f} GB")
 
+    era5_counts = None
+    if args.era5:
+        era5_counts = write_era5(args.era5, out)
+        print(f"era5: {era5_counts['files']:,} files, {era5_counts['bytes'] / 1e9:.2f} GB, "
+              f"{era5_counts['times']:,} times, {era5_counts['start']} to {era5_counts['end']}")
+
     # ── Small statistics file for the About page (no hard-coded counts there) ──
     cat_log_path = cat / "build_log.json"
     cat_log = json.load(open(cat_log_path)) if cat_log_path.exists() else {}
@@ -542,6 +596,7 @@ def main() -> int:
         "inputs": {str(p): sha256(p) for p in (points_path, cyclones_path, match_path, phases_path,
                                                  args.old_data / "summary.json", args.sources)},
         "satellite": satellite_counts,
+        "era5": era5_counts,
         "counts": {
             "tracks": len(summaries),
             "points": int(len(pts)),
