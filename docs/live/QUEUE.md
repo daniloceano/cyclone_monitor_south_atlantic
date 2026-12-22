@@ -54,7 +54,7 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 |---|---|---|---|---|
 | CM-12 | Classroom and sharing (I-24, I-25, search of I-27, I-30) | `active` (opened 2026-12-22; parallel, no Swell run) | 2026-12-22 | [CM-12/](CM-12/) |
 | CM-13 | Where and when: density maps, click on a place, research shortcuts (I-26, rest of I-27) | `not-opened` (proposed) | — | — |
-| CM-14 | Extreme-wind field and waves (I-28, I-29) | `not-opened` (proposed, after CM-11) | — | — |
+| CM-14 | Extreme-wind field, waves and sea surface temperature (I-28, I-29, I-32) | `not-opened` (proposed, after CM-11) | — | — |
 
 ### Follow-ups from CM-04 (not fronts)
 
