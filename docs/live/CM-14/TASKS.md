@@ -27,8 +27,8 @@ CM-11 ends. CM-10, CM-11 and CM-12 are published together: this front stays out 
 
 | Topic | State | Child's proposal |
 |---|---|---|
-| Percentiles of wind and waves: whole year or by month | asked 2026-12-22 | Whole year. |
-| Rule that says which wind is the cyclone's | next | From F3. |
+| Percentiles of wind and waves: whole year or by month | **decided 2026-12-22: both, by a button**; whole year is the default | Done in site PR #35. |
+| Rule that says which wind is the cyclone's | asked 2026-12-22 | Up to 1000 km from the centre; where two cyclones overlap, the nearest one. It holds about 98 % of the p95 excess of F3 above its far-away level, against about 74 % for 6° (667 km). |
 | Rule for waves | to ask | From F3. |
 | Fixed thresholds in m/s and m | to ask | They come from Danilo or the operators. |
 | SST reference period and warming trend | to ask | 1991–2020, trend kept; see F4. |

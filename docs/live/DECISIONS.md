@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| Rare wind and waves (CM-14): compared with the **whole year (default) or with the same month, by a button**. | Danilo, decision card. The files for both are produced anyway. |
 | Explosive cyclones (CM-08): use the **pressure column of the track database** and flag the doubtful cyclones (a closed low at only one end of the 24 h). Revisit after the LEC run if needed. | Danilo, in conversation. A recalculation from ERA5 has one meaning everywhere but may take a neighbouring cyclone's low. |
 | Explosive cyclones (CM-08): **relative criterion** (Lim and Simmonds 2002): 24 h fall of the central pressure minus the climatological pressure of the place, adjusted by latitude, 1 bergeron or more. The classic rate (Sanders and Gyakum 1980) is kept in the data. | Danilo, decision card: half of the cyclones marked by the classic criterion in the test (81 of 162) do not pass once the climatological pressure is discounted. |
 | CPS of the 19 notable cases on the site (CM-07, PR #34): **look approved** — CPS class beside the published class, phase diagram per case, no single type for the cyclone. Publication comes after the joint one of CM-10, CM-11 and CM-12. | Danilo, on the image of Catarina, Iba and Akará. |
