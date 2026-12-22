@@ -8,7 +8,7 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-22 15:44:48._
+_Generated 2026-12-22 20:22:07._
 
 ## South Atlantic Cyclone Catalogue
 
@@ -175,6 +175,26 @@ Objective per-timestep lifecycle phase labels derived from the vorticity evoluti
 
 - catalogue: series = -vor42 with hemisphere='southern' (vor42 stored as a positive magnitude); configuration and version in the catalogue's metadata/sources.json -> cyclophaser and phases_log.json
 - site: labels copied per hourly timestep (details/{year}.json -> phase); the previous catalogue's phases are no longer shown (Danilo, 2026-12-17)
+
+## Explosive Cyclone Development in the Southern Hemisphere and a Comparison with Northern Hemisphere Events
+
+**Authors:** Lim, Eun-Pa; Simmonds, Ian (2002)  
+**Published in:** Monthly Weather Review, 130(9), 2188-2209  
+**DOI:** [10.1175/1520-0493(2002)130<2188:ECDITS>2.0.CO;2](https://doi.org/10.1175/1520-0493(2002)130<2188:ECDITS>2.0.CO;2)  
+
+Criterion of the explosive cyclones (Danilo, 2026-12-22): the 24 h fall of central pressure, minus the change of the climatological pressure along the track, scaled by latitude, of 1 bergeron or more. Calculated by the South Atlantic Cyclone Catalogue for every cyclone; the site copies class, rate and window.
+
+**Monitor variables from this source**
+
+- `explosive`
+- `rate`
+- `window_start`
+
+**Local transformations**
+
+- catalogue: central pressure of the track database (ERA5), climatological pressure of 1981-2020 from ERA5; 24 h windows from 00, 06, 12 and 18 UTC, without smoothing; method and limits in the catalogue's docs/explosive.md, entry era5_arco_025_hourly of its metadata/sources.json
+- catalogue: windows whose pressure was not measured in the same way at both ends are measured again at the vorticity centre from ERA5, and left out when below 1 bergeron
+- site: scripts/build_explosive.py copies docs/live/CM-08/explosive_final.csv.gz to site/public/explosive/explosive.json (rate rounded to 2 decimals)
 
 ## GOES-16 Advanced Baseline Imager (ABI) Level 2 Cloud and Moisture Imagery, full disk, all bands (ABI-L2-MCMIPF)
 
@@ -493,3 +513,5 @@ Track of Anita (2010) in the gallery of notable cyclones (SID 2010067S25317).
   - The lifecycle-phase framework and its colour convention.
 - Gramcianinov, Carolina B.; Campos, Ricardo M.; Guedes Soares, Carlos; de Camargo, Ricardo (2020). *Analysis of Atlantic extratropical storm tracks characteristics in 41 years of ERA5 and CFSR/CFSv2 databases*. Ocean Engineering, 216, 108111. [10.1016/j.oceaneng.2020.108111](https://doi.org/10.1016/j.oceaneng.2020.108111)
   - Companion analysis of the tracking dataset.
+- Sanders, Frederick; Gyakum, John R. (1980). *Synoptic-Dynamic Climatology of the "Bomb"*. Monthly Weather Review, 108(10), 1589-1606. [10.1175/1520-0493(1980)108<1589:SDCOT>2.0.CO;2](https://doi.org/10.1175/1520-0493(1980)108<1589:SDCOT>2.0.CO;2)
+  - First definition of an explosive cyclone (24 hPa in 24 h at 60 degrees), which the relative criterion builds on.

@@ -31,6 +31,7 @@ scripts/
 ├── generate_wind_json.py              base → wind/{year}.json, wind/meta.json
 ├── process_sedimentary_basins.py      basin shapefiles → basins.geojson
 ├── build_notable_cases.py             data/notable/ → site/public/notable/cases.json (gallery)
+├── build_explosive.py                 catalogue's explosive cyclones → site/public/explosive/explosive.json
 ├── compute_basin_intersections.py     tracks × basins → basin_intersections.json
 └── data_status.py                     table of downloads: size, progress, state (--refresh measures on Swell)
 ```
