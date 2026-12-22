@@ -2,7 +2,7 @@
   "format": "atlas-project/1",
   "initiative": "cyclone-monitor",
   "objective": "monitor-ciclones",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "items": [
     {
       "id": "cyclone-monitor/CM-01",
@@ -384,6 +384,30 @@
           "at": "2026-12-21"
         }
       ]
+    },
+    {
+      "id": "cyclone-monitor/CM-12",
+      "title": "CM-12 — Aula e compartilhamento",
+      "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
+      "mission": "CM-12",
+      "summary": "Autorizada, ainda não aberta: português e inglês, play, galeria de casos, explicações, link direto e busca.",
+      "state": "not-opened"
+    },
+    {
+      "id": "cyclone-monitor/CM-13",
+      "title": "CM-13 — Onde e quando",
+      "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
+      "mission": "CM-13",
+      "summary": "Proposta: mapas de frequência por mês e estação, clique num ponto e atalhos de pesquisa.",
+      "state": "not-opened"
+    },
+    {
+      "id": "cyclone-monitor/CM-14",
+      "title": "CM-14 — Vento extremo e ondas",
+      "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
+      "mission": "CM-14",
+      "summary": "Proposta, depois da CM-11: campo de vento com limiares e altura de onda.",
+      "state": "not-opened"
     }
   ]
 }

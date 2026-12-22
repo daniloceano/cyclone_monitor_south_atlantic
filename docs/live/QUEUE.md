@@ -6,7 +6,7 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-21 (CM-06, CM-10 and CM-11 authorised to run in parallel)._
+_Last updated: 2026-12-22 (CM-12 authorised; CM-13 and CM-14 proposed)._
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
@@ -45,6 +45,16 @@ validation. Each front ends with results Danilo can check on the site.
 | CM-09 | Visual adjustments (discrete colour scales, legend, wind and vorticity colour maps, About sources as drop-downs) | `done` 2026-12-18 (accepted by Danilo; [handoff](CM-09/HANDOFF.md)); published on MASTER together with CM-05 | 2026-12-18 | [CM-09/](CM-09/) |
 
 Exact order after CM-05 is Danilo's call when each front is proposed.
+
+## Macro-stage 4 — Teaching, research support and outreach
+
+Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
+
+| Front | Title | State | Opened | Folder |
+|---|---|---|---|---|
+| CM-12 | Classroom and sharing (I-24, I-25, search of I-27, I-30) | `not-opened` (authorised 2026-12-22; parallel, no Swell run) | — | — |
+| CM-13 | Where and when: density maps, click on a place, research shortcuts (I-26, rest of I-27) | `not-opened` (proposed) | — | — |
+| CM-14 | Extreme-wind field and waves (I-28, I-29) | `not-opened` (proposed, after CM-11) | — | — |
 
 ### Follow-ups from CM-04 (not fronts)
 
