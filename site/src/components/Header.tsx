@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 
 import InstitutionLogos from "@/components/InstitutionLogos";
@@ -13,6 +14,11 @@ interface HeaderProps {
   availableVariables: DisplayVariable[];
   displayVariables: Record<DisplayVariable, DisplayVariableInfo>;
   onDisplayVariableChange: (v: DisplayVariable) => void;
+  /** Address that opens exactly this view. */
+  getLink: () => string;
+  /** Larger text, for a projector. */
+  large: boolean;
+  onLargeChange: (v: boolean) => void;
 }
 
 /**
@@ -26,12 +32,15 @@ export default function Header({
   availableVariables,
   displayVariables,
   onDisplayVariableChange,
+  getLink,
+  large,
+  onLargeChange,
 }: HeaderProps) {
   const { t } = useI18n();
   return (
-    <header className="flex-shrink-0 h-12 bg-white border-b border-gray-200 flex items-center px-4 gap-4 z-10 shadow-sm">
+    <header className="ui-scale flex-shrink-0 min-h-12 bg-white border-b border-gray-200 flex flex-wrap md:flex-nowrap items-center px-3 md:px-4 gap-x-3 md:gap-x-4 gap-y-1 py-1 md:py-0 z-10 shadow-sm">
       {/* Title */}
-      <div className="flex items-center gap-2 min-w-0">
+      <div className="flex items-center gap-2 min-w-0 flex-1 md:flex-initial">
         {/* Spiral icon */}
         <svg
           viewBox="0 0 24 24"
@@ -53,7 +62,7 @@ export default function Header({
       </div>
 
       {/* ── Display variable ──────────────────────────────────────────────── */}
-      <div className="flex items-center gap-2 min-w-0">
+      <div className="flex items-center gap-2 min-w-0 order-last md:order-none w-full md:w-auto">
         <span className="hidden lg:block text-xs text-gray-400 flex-shrink-0">
           {t.header.display}
         </span>
@@ -82,20 +91,35 @@ export default function Header({
                 }`}
               >
                 {/* Full name where there is room, short form on narrow screens */}
-                <span className="hidden xl:inline">{info ? t.vars[info.field].label : v}</span>
-                <span className="xl:hidden">{info ? t.vars[info.field].short : v}</span>
+                <span className={large ? "hidden" : "hidden xl:inline"}>{info ? t.vars[info.field].label : v}</span>
+                <span className={large ? "" : "xl:hidden"}>{info ? t.vars[info.field].short : v}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      <div className="flex-1" />
+      <div className="hidden md:block flex-1" />
+
+      <ShareButton getLink={getLink} />
+
+      <button
+        onClick={() => onLargeChange(!large)}
+        aria-pressed={large}
+        title={large ? t.header.normalText : t.header.largeText}
+        aria-label={large ? t.header.normalText : t.header.largeText}
+        className={`hidden md:block px-2 py-1 text-xs rounded border transition ${
+          large ? "bg-blue-600 text-white border-blue-600" : "text-gray-600 border-gray-200 hover:bg-gray-50"
+        }`}
+        data-testid="large-text"
+      >
+        A+
+      </button>
 
       {/* About link */}
       <Link
         href="/about"
-        className="hidden sm:block text-xs text-gray-500 hover:text-blue-600 transition px-2 py-1 rounded hover:bg-gray-50"
+        className="text-xs text-gray-500 hover:text-blue-600 transition px-2 py-1 rounded hover:bg-gray-50"
       >
         {t.header.about}
       </Link>
@@ -103,5 +127,30 @@ export default function Header({
       <LanguageSwitch />
       <InstitutionLogos />
     </header>
+  );
+}
+
+/** Copies the direct link. Where the browser blocks the clipboard, says so. */
+function ShareButton({ getLink }: { getLink: () => string }) {
+  const { t } = useI18n();
+  const [result, setResult] = useState<"done" | "fail" | null>(null);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(getLink());
+      setResult("done");
+    } catch {
+      setResult("fail");
+    }
+    setTimeout(() => setResult(null), 3000);
+  };
+  return (
+    <button
+      onClick={copy}
+      title={t.header.shareHint}
+      className="px-2 py-1 text-xs rounded border border-gray-200 text-gray-600 hover:bg-gray-50 transition whitespace-nowrap"
+      data-testid="copy-link"
+    >
+      {result === "done" ? t.header.shareDone : result === "fail" ? t.header.shareFail : t.header.share}
+    </button>
   );
 }

@@ -57,8 +57,9 @@ import {
   isValueProduct,
 } from "@/lib/satelliteValues";
 import { isoMs } from "@/lib/useSatellite";
+import type { SatelliteView } from "@/lib/viewLink";
 import { Formatters, named, useI18n } from "@/i18n";
-import MapControl from "./MapControl";
+import MapControl, { ControlCard } from "./MapControl";
 
 const PRODUCTS: SatelliteProduct[] = ["ir", "wv", "tc"];
 
@@ -199,6 +200,9 @@ function fmtValue(v: number, f: Formatters): string {
   return `${f.num(v, 1).replace("-", "−")} °C (${f.num(v + 273.15, 1)} K)`;
 }
 
+/** Width kept free for the control: none on phones, where it is closed by default. */
+const controlRoom = (map: L.Map) => (map.getSize().x < 700 ? 30 : 300);
+
 interface Props {
   trackId: number;
   entries: SatelliteEntry[];
@@ -208,6 +212,11 @@ interface Props {
   drawLons: number[];
   selectedTimestep: Timestep | null;
   onTimestepSelect: (ts: Timestep) => void;
+  /** Product and visibility, held by the page (they are part of the direct link). */
+  view: SatelliteView;
+  onViewChange: (v: SatelliteView) => void;
+  /** True while the image of the current time is being fetched or drawn. */
+  onBusyChange: (busy: boolean) => void;
 }
 
 export default function SatelliteMapLayer({
@@ -218,12 +227,15 @@ export default function SatelliteMapLayer({
   drawLons,
   selectedTimestep,
   onTimestepSelect,
+  view,
+  onViewChange,
+  onBusyChange,
 }: Props) {
   const { t, f } = useI18n();
-  const [product, setProduct] = useState<SatelliteProduct>("ir");
-  const [visible, setVisible] = useState(true);
+  const { product, visible } = view;
   const [opacity, setOpacity] = useState(0.85);
   const [overlayUrl, setOverlayUrl] = useState<string | null>(null);
+  const [drawnKey, setDrawnKey] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [mapIds, setMapIds] = useState<Record<"ir" | "wv", string>>({ ir: "catalogue", wv: "catalogue" });
   const [crop, setCrop] = useState<{ key: string; codes: Uint8Array } | null>(null);
@@ -236,7 +248,7 @@ export default function SatelliteMapLayer({
 
   // Keep the product when the cyclone changes if it exists, else fall back to infrared.
   useEffect(() => {
-    if (!entries.some((e) => e.p.includes(product))) setProduct("ir");
+    if (!entries.some((e) => e.p.includes(product))) onViewChange({ ...view, product: "ir" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trackId, entries]);
 
@@ -300,6 +312,14 @@ export default function SatelliteMapLayer({
     if (cropKey && !rings) loadCoastlines().then((r) => r && setRings(r));
   }, [cropKey, rings]);
 
+  // Tell the page (play of the life cycle) while the current image is not on the map yet.
+  const imageKey = current && visible ? `${trackId}/${product}/${current.t}` : null;
+  const busy = imageKey !== null && !failed && drawnKey !== imageKey;
+  useEffect(() => {
+    onBusyChange(busy);
+    return () => onBusyChange(false);
+  }, [busy, onBusyChange]);
+
   // Fetch the bytes of a value crop.
   useEffect(() => {
     if (!cropKey || !current || !valueProduct || !visible) return;
@@ -350,8 +370,10 @@ export default function SatelliteMapLayer({
     draw
       .then((u) => {
         made = u;
-        if (alive) setOverlayUrl(u);
-        else URL.revokeObjectURL(u);
+        if (alive) {
+          setOverlayUrl(u);
+          setDrawnKey(imageKey);
+        } else URL.revokeObjectURL(u);
       })
       .catch(() => {
         if (alive) {
@@ -395,7 +417,7 @@ export default function SatelliteMapLayer({
         [box.s, box.west],
         [box.n, box.east],
       ],
-      { paddingTopLeft: [30, 30], paddingBottomRight: [300, 30], maxZoom: 6 }
+      { paddingTopLeft: [30, 30], paddingBottomRight: [controlRoom(map), 30], maxZoom: 6 }
     );
   }, [map, box]);
 
@@ -415,7 +437,7 @@ export default function SatelliteMapLayer({
     recenterNext.current = false;
     const centre = L.latLng((box.s + box.n) / 2, (box.west + box.east) / 2);
     const z = map.getZoom();
-    const target = map.unproject(map.project(centre, z).add([135, 0]), z);
+    const target = map.unproject(map.project(centre, z).add([controlRoom(map) / 2 - 15, 0]), z);
     map.panTo(target, { animate: true, duration: 0.4 });
   }, [map, box]);
 
@@ -485,17 +507,13 @@ export default function SatelliteMapLayer({
       </Pane>
 
       <MapControl position="topright">
-        <div
-          className="bg-white/95 rounded-lg shadow-md border border-slate-200 p-2.5 w-72 text-slate-700"
-          data-testid="satellite-control"
-        >
+        <ControlCard title={t.sat.title} className="w-72" testId="satellite-control">
           <div className="flex items-center justify-between gap-2 mb-1.5">
             <div className="min-w-0">
-              <p className="text-xs font-semibold">{t.sat.title}</p>
               {src && <p className="text-[10px] text-slate-500 truncate">{t.sat.sources[src]}</p>}
             </div>
             <button
-              onClick={() => setVisible((v) => !v)}
+              onClick={() => onViewChange({ product, visible: !visible })}
               className="text-[11px] px-2 py-0.5 rounded border border-slate-300 hover:bg-slate-100 flex-shrink-0"
               title={visible ? t.sat.hideTip : t.sat.showTip}
             >
@@ -511,10 +529,7 @@ export default function SatelliteMapLayer({
                 <button
                   key={key}
                   disabled={!enabled}
-                  onClick={() => {
-                    setProduct(key);
-                    setVisible(true);
-                  }}
+                  onClick={() => onViewChange({ product: key, visible: true })}
                   title={
                     enabled
                       ? label
@@ -666,7 +681,7 @@ export default function SatelliteMapLayer({
               </button>
             </div>
           )}
-        </div>
+        </ControlCard>
       </MapControl>
 
       {hover &&

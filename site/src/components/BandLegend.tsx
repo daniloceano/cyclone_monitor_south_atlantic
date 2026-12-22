@@ -78,7 +78,7 @@ export default function BandLegend({
           ))}
         </div>
       </div>
-      {caption && <div className="text-[10px] text-gray-400 mt-1 leading-tight max-w-[230px]">{caption}</div>}
+      {caption && <div className="hidden md:block text-[10px] text-gray-400 mt-1 leading-tight max-w-[230px]">{caption}</div>}
     </div>
   );
 }

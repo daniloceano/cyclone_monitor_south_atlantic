@@ -15,36 +15,59 @@
  * - When many tracks are available, user can narrow down search
  */
 
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { TrackSummary } from "@/types/cyclone";
 import { useI18n } from "@/i18n";
+import { SearchState, isSearchActive, searchTracks } from "@/lib/search";
+import SearchBox from "./SearchBox";
 
 interface AvailableTracksListProps {
+  /** Cyclones on the map: inside the filters and the date/place search. */
   tracks: TrackSummary[];
+  /** Every cyclone loaded, to say what the search finds outside the filters. */
+  allTracks: TrackSummary[];
+  search: SearchState;
+  onSearchChange: (s: SearchState) => void;
+  onRemoveFilters: () => void;
+  dateRange: { start: string; end: string };
   onTrackSelect: (track: TrackSummary) => void;
 }
 
 const ITEMS_PER_PAGE = 10;
 
+const matchesText = (track: TrackSummary, query: string) =>
+  String(track.id).includes(query) || String(track.year).includes(query);
+
 export default function AvailableTracksList({
   tracks,
+  allTracks,
+  search,
+  onSearchChange,
+  onRemoveFilters,
+  dateRange,
   onTrackSelect,
 }: AvailableTracksListProps) {
   const { t, f } = useI18n();
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Filter tracks by search query (track_id or year)
+  // Text search (ID or year); the date/place search already shaped `tracks`.
+  const query = searchQuery.trim();
   const filteredTracks = useMemo(() => {
-    if (!searchQuery.trim()) return tracks;
-    
-    const query = searchQuery.trim().toLowerCase();
-    return tracks.filter((track) => {
-      const trackId = String(track.id).toLowerCase();
-      const year = String(track.year).toLowerCase();
-      return trackId.includes(query) || year.includes(query);
-    });
-  }, [tracks, searchQuery]);
+    if (!query) return tracks;
+    return tracks.filter((track) => matchesText(track, query));
+  }, [tracks, query]);
+
+  // What the same searches find outside the filters, so an empty list explains itself.
+  const outside = useMemo(() => {
+    if (!query && !isSearchActive(search)) return 0;
+    const all = searchTracks(allTracks, search);
+    const matches = query ? all.filter((track) => matchesText(track, query)) : all;
+    return matches.length - filteredTracks.length;
+  }, [allTracks, search, query, filteredTracks]);
+
+  // A new list starts at its first page.
+  useEffect(() => setCurrentPage(1), [tracks]);
 
   // Pagination
   const totalPages = Math.max(1, Math.ceil(filteredTracks.length / ITEMS_PER_PAGE));
@@ -69,7 +92,7 @@ export default function AvailableTracksList({
   };
 
   return (
-    <div className="flex flex-col flex-1 overflow-hidden bg-white">
+    <div className="flex flex-col flex-1 md:overflow-hidden bg-white">
       {/* Header */}
       <div className="px-3 py-3 border-b border-gray-200 flex-shrink-0">
         <h3 className="text-sm font-semibold text-gray-900 mb-2">{t.list.title}</h3>
@@ -85,6 +108,20 @@ export default function AvailableTracksList({
           onChange={handleSearchChange}
           className="w-full px-2.5 py-1.5 text-sm border border-gray-300 rounded bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
         />
+        <SearchBox
+          search={search}
+          onChange={onSearchChange}
+          firstDay={dateRange.start.slice(0, 10)}
+          lastDay={dateRange.end.slice(0, 10)}
+        />
+        {outside > 0 && (
+          <p className="mt-2 text-xs text-gray-600" data-testid="outside-filters">
+            {t.search.outside(outside, f.int(outside))}{" "}
+            <button onClick={onRemoveFilters} className="text-blue-600 hover:underline">
+              {t.search.removeFilters}
+            </button>
+          </p>
+        )}
       </div>
 
       {/* Results info */}
@@ -95,7 +132,7 @@ export default function AvailableTracksList({
       )}
 
       {/* Tracks list */}
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 md:min-h-[12rem] md:overflow-y-auto">
         {paginatedTracks.length > 0 ? (
           <ul className="divide-y divide-gray-200">
             {paginatedTracks.map((track) => (
@@ -127,7 +164,7 @@ export default function AvailableTracksList({
         ) : (
           <div className="flex items-center justify-center h-32 text-center px-3">
             <div className="text-gray-500 text-sm">
-              {searchQuery ? (
+              {query || isSearchActive(search) ? (
                 <>
                   <p className="font-medium mb-1">{t.list.notFound}</p>
                   <p className="text-xs">{t.list.tryOther}</p>

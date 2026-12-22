@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import dynamic from "next/dynamic";
 
 import {
@@ -19,6 +19,7 @@ import {
   BasinIntersections,
   BasinFilterState,
   EMPTY_BASIN_FILTER,
+  PHASE_COLORS,
 } from "@/types/cyclone";
 import {
   loadSummary,
@@ -32,11 +33,15 @@ import {
 } from "@/lib/dataLoader";
 import { filterTracks, filterTracksByBasin } from "@/lib/filters";
 import { windLevelFor } from "@/lib/windQuadrants";
+import { EMPTY_SEARCH, SearchState, searchPoint, searchTracks } from "@/lib/search";
+import { DEFAULT_SATELLITE, SatelliteView, ViewState, parseViewLink, viewQuery } from "@/lib/viewLink";
+import type { Era5LayerId } from "@/lib/era5";
 
 import FilterPanel from "@/components/FilterPanel";
 import AvailableTracksList from "@/components/AvailableTracksList";
 import TrackDetailPanel from "@/components/TrackDetailPanel";
 import Header from "@/components/Header";
+import LifeCyclePlayer, { PlayerPoint, Speed } from "@/components/LifeCyclePlayer";
 import { useI18n } from "@/i18n";
 
 // Leaflet uses browser globals (window, document) — must be loaded client-side only.
@@ -55,7 +60,7 @@ function MapPlaceholder() {
 }
 
 export default function HomePage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   // ── Data state ─────────────────────────────────────────────────────────────
   const [summaryData, setSummaryData] = useState<SummaryData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -90,6 +95,46 @@ export default function HomePage() {
   const [basinIntersections, setBasinIntersections] = useState<BasinIntersections | null>(null);
   const [basinFilter, setBasinFilter] = useState<BasinFilterState>(EMPTY_BASIN_FILTER);
 
+  // ── Search, layers of the open cyclone, playback ───────────────────────────
+  const [search, setSearch] = useState<SearchState>(EMPTY_SEARCH);
+  const [satellite, setSatellite] = useState<SatelliteView>(DEFAULT_SATELLITE);
+  const [era5Layer, setEra5Layer] = useState<Era5LayerId | "off">("off");
+  const [satelliteBusy, setSatelliteBusy] = useState(false);
+  const [era5Busy, setEra5Busy] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState<Speed>(6);
+  const [large, setLarge] = useState(false);
+  /** Changes when the map should fit the whole open track. */
+  const [fitKey, setFitKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-large", large);
+    return () => document.documentElement.removeAttribute("data-large");
+  }, [large]);
+
+  // ── Direct link ────────────────────────────────────────────────────────────
+  // The address is read once, before the data arrive. The cyclone it names may only be
+  // in the full catalogue, so it stays pending until found (or known to be missing).
+  const linkRef = useRef<ViewState | null>(null);
+  const [linkRead, setLinkRead] = useState(false);
+  const [pending, setPending] = useState<{ cyclone: number; time: string | null } | null>(null);
+  const [linkMissing, setLinkMissing] = useState<number | null>(null);
+  const [defaultRegions, setDefaultRegions] = useState<string[]>([]);
+
+  useEffect(() => {
+    const link = parseViewLink(window.location.search);
+    linkRef.current = link;
+    setDisplayVariable(link.variable);
+    setWindMetric(link.windMetric);
+    setBasinFilter(link.basin);
+    setSatellite(link.satellite);
+    setEra5Layer(link.era5);
+    setSearch(link.search);
+    setFilters({ ...link.filters, regions: link.filters.regions ?? [] });
+    if (link.cyclone !== null) setPending({ cyclone: link.cyclone, time: link.time });
+    setLinkRead(true);
+  }, []);
+
   // ── Load summary + wind meta + basin data on mount ─────────────────────────
   // The page opens on the cyclones with genesis over South America (Danilo,
   // 2026-12-17). Their small file is drawn first; summary.json (all cyclones)
@@ -101,7 +146,11 @@ export default function HomePage() {
     const defaultRegion = (data: SummaryData) => {
       const key = data.origin_filters?.south_america;
       if (key && data.regions.includes(key)) {
-        setFilters((f) => (f === EMPTY_FILTERS ? { ...f, regions: [key] } : f));
+        setDefaultRegions([key]);
+        // A link without `r` keeps the site's default region.
+        if (linkRef.current?.filters.regions === null) {
+          setFilters((f) => ({ ...f, regions: [key] }));
+        }
       }
     };
     Promise.all([
@@ -173,13 +222,13 @@ export default function HomePage() {
   const filteredTracks = useMemo(() => {
     if (!summaryData || !displayInfo) return [];
     const tracks = filterTracks(
-      summaryData.tracks,
+      searchTracks(summaryData.tracks, search),
       filters,
       displayInfo,
       summaryData.origin_filters
     );
     return filterTracksByBasin(tracks, basinFilter, basinIntersections);
-  }, [summaryData, displayInfo, filters, basinFilter, basinIntersections]);
+  }, [summaryData, displayInfo, filters, search, basinFilter, basinIntersections]);
 
   // ── Per-track wind lookup for the selected track ───────────────────────────
   const windTrackData = useMemo((): Record<string, WindTimestepEntry> | null => {
@@ -192,13 +241,18 @@ export default function HomePage() {
   const windLevel = windLevelFor(displayVariable);
 
   // ── Track selection handler ────────────────────────────────────────────────
-  const handleTrackSelect = useCallback(async (track: TrackSummary) => {
+  const requestRef = useRef(0);
+  const openTrack = useCallback(async (track: TrackSummary, time: string | null, fit: boolean) => {
+    const request = ++requestRef.current;
+    setPlaying(false);
+    setLinkMissing(null);
     setSelectedTrack(track);
     setSelectedTimestep(null);
     setTimesteps(null);
     setDetailError(null);
     setDetailLoading(true);
     setWindYearData(null); // clear stale data while loading
+    if (fit) setFitKey(`${track.id}/${request}`);
 
     try {
       // One wind file per year carries both heights, so switching the display
@@ -207,23 +261,112 @@ export default function HomePage() {
         loadYearDetails(track.year),
         loadWindYear(track.year), // null if wind data absent
       ]);
-      const detail = getTrackDetail(yearDetails, track.id);
-      setTimesteps(detail?.timesteps ?? []);
+      if (request !== requestRef.current) return; // another cyclone was opened meanwhile
+      const steps = getTrackDetail(yearDetails, track.id)?.timesteps ?? [];
+      setTimesteps(steps);
       setWindYearData(windYear);
+      if (time) setSelectedTimestep(steps.find((s) => s.date.startsWith(time)) ?? null);
     } catch (err) {
+      if (request !== requestRef.current) return;
       setDetailError(err instanceof Error ? err.message : "");
     } finally {
-      setDetailLoading(false);
+      if (request === requestRef.current) setDetailLoading(false);
     }
   }, []);
 
+  // A click on the map keeps the view; opening from the list fits the track.
+  const handleMapSelect = useCallback((track: TrackSummary) => openTrack(track, null, false), [openTrack]);
+  const handleListSelect = useCallback((track: TrackSummary) => openTrack(track, null, true), [openTrack]);
+
   const handleClearSelection = useCallback(() => {
+    requestRef.current++;
+    setPlaying(false);
     setSelectedTrack(null);
     setTimesteps(null);
     setSelectedTimestep(null);
     setDetailError(null);
+    setDetailLoading(false);
     setWindYearData(null);
   }, []);
+
+  /** A time chosen by hand (map, chart, slider) stops the playback. */
+  const handleTimestepSelect = useCallback((ts: Timestep | null) => {
+    setPlaying(false);
+    setSelectedTimestep(ts);
+  }, []);
+
+  // Open the cyclone of the link as soon as its summary is loaded.
+  useEffect(() => {
+    if (!pending || !summaryData) return;
+    const track = summaryData.tracks.find((s) => s.id === pending.cyclone);
+    if (track) {
+      setPending(null);
+      openTrack(track, pending.time, true);
+    } else if (!partialData) {
+      setPending(null);
+      setLinkMissing(pending.cyclone);
+    }
+  }, [pending, summaryData, partialData, openTrack]);
+
+  // ── Playback ───────────────────────────────────────────────────────────────
+  const playerPoints = useMemo<PlayerPoint[]>(
+    () =>
+      (timesteps ?? []).map((s) => ({
+        date: s.date,
+        color: s.phase && PHASE_COLORS[s.phase],
+        label: s.phase && t.phases[s.phase],
+      })),
+    [timesteps, t]
+  );
+  const playerIndex = useMemo(
+    () => (timesteps && selectedTimestep ? timesteps.indexOf(selectedTimestep) : -1),
+    [timesteps, selectedTimestep]
+  );
+  const handleStep = useCallback((i: number) => setSelectedTimestep(timesteps?.[i] ?? null), [timesteps]);
+
+  // ── Keep the address in step with the view ─────────────────────────────────
+  const linkQuery = useCallback(
+    () =>
+      viewQuery(
+        {
+          cyclone: selectedTrack?.id ?? null,
+          time: selectedTimestep?.date.slice(0, 13) ?? null,
+          variable: displayVariable,
+          windMetric,
+          filters,
+          basin: basinFilter,
+          satellite,
+          era5: era5Layer,
+          search,
+        },
+        defaultRegions,
+        lang
+      ),
+    [selectedTrack, selectedTimestep, displayVariable, windMetric, filters, basinFilter, satellite,
+      era5Layer, search, defaultRegions, lang]
+  );
+  const getLink = useCallback(
+    () => `${window.location.origin}${window.location.pathname}?${linkQuery()}`,
+    [linkQuery]
+  );
+  // Wait for the data, for the cyclone of a link and for the time it names; during the
+  // playback the address rests (browsers limit how often it may change).
+  const settled = linkRead && !!summaryData && !pending && !detailLoading && !playing;
+  useEffect(() => {
+    if (!settled) return;
+    const timer = setTimeout(() => window.history.replaceState(null, "", `?${linkQuery()}`), 300);
+    return () => clearTimeout(timer);
+  }, [settled, linkQuery]);
+
+  const handleRemoveFilters = useCallback(() => {
+    setFilters(EMPTY_FILTERS);
+    setBasinFilter(EMPTY_BASIN_FILTER);
+  }, []);
+
+  const searchArea = useMemo(() => {
+    const point = searchPoint(search);
+    return point && { lat: point[0], lon: point[1], km: search.km };
+  }, [search]);
 
   // ── Render ─────────────────────────────────────────────────────────────────
   if (initialLoading) {
@@ -254,17 +397,22 @@ export default function HomePage() {
   }
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden">
+    <div className="flex flex-col min-h-dvh md:h-dvh md:overflow-hidden">
       <Header
         displayVariable={displayVariable}
         availableVariables={availableVariables}
         displayVariables={summaryData!.display_variables}
         onDisplayVariableChange={handleDisplayVariableChange}
+        getLink={getLink}
+        large={large}
+        onLargeChange={setLarge}
       />
 
-      <div className="flex flex-1 overflow-hidden">
+      {/* Side by side from tablets up; on phones the map stays on top and the panel
+          scrolls under it. */}
+      <div className="flex flex-col md:flex-row flex-1 md:overflow-hidden">
         {/* ── Left sidebar ───────────────────────────────────────────────── */}
-        <aside className="w-80 xl:w-96 flex-shrink-0 bg-white border-r border-gray-200 flex flex-col overflow-hidden shadow-sm">
+        <aside className="ui-scale order-last md:order-none w-full md:w-80 xl:w-96 md:flex-shrink-0 bg-white md:border-r border-gray-200 flex flex-col md:overflow-y-auto shadow-sm">
           <FilterPanel
             summaryData={summaryData!}
             filters={filters}
@@ -276,12 +424,18 @@ export default function HomePage() {
             basinIntersections={basinIntersections}
             basinFilter={basinFilter}
             onBasinFilterChange={setBasinFilter}
+            compact={selectedTrack !== null}
           />
 
           {!selectedTrack && (
             <AvailableTracksList
               tracks={filteredTracks}
-              onTrackSelect={handleTrackSelect}
+              allTracks={summaryData!.tracks}
+              search={search}
+              onSearchChange={setSearch}
+              onRemoveFilters={handleRemoveFilters}
+              dateRange={summaryData!.date_range}
+              onTrackSelect={handleListSelect}
             />
           )}
 
@@ -290,7 +444,7 @@ export default function HomePage() {
               track={selectedTrack}
               timesteps={timesteps}
               selectedTimestep={selectedTimestep}
-              onTimestepSelect={setSelectedTimestep}
+              onTimestepSelect={handleTimestepSelect}
               onClear={handleClearSelection}
               loading={detailLoading}
               error={detailError !== null ? `${t.page.detailFailed} ${detailError}`.trim() : null}
@@ -306,14 +460,26 @@ export default function HomePage() {
         </aside>
 
         {/* ── Map ────────────────────────────────────────────────────────── */}
-        <main className="flex-1 relative overflow-hidden">
+        <main className="h-[52dvh] md:h-auto md:flex-1 sticky top-0 md:static z-[5] flex flex-col min-w-0 bg-white">
+          <div className="relative flex-1 overflow-hidden">
           {partialData && (
             <div
               className="absolute top-2 left-1/2 -translate-x-1/2 z-[1000] bg-white/95 border border-gray-200 shadow-sm rounded px-3 py-1.5 text-xs text-gray-600 flex items-center gap-2"
               role="status"
             >
               <span className="w-3 h-3 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-              {t.page.partial}
+              {pending ? t.page.linkWaiting : t.page.partial}
+            </div>
+          )}
+          {linkMissing !== null && (
+            <div
+              className="absolute top-2 left-1/2 -translate-x-1/2 z-[1000] bg-amber-50 border border-amber-300 shadow-sm rounded px-3 py-1.5 text-xs text-amber-900 flex items-center gap-2"
+              role="alert"
+            >
+              {t.page.linkMissing(String(linkMissing))}
+              <button onClick={() => setLinkMissing(null)} aria-label={t.page.close} title={t.page.close}>
+                ✕
+              </button>
             </div>
           )}
           <CycloneMap
@@ -323,8 +489,8 @@ export default function HomePage() {
             selectedTimestep={selectedTimestep}
             displayVariable={displayVariable}
             displayInfo={displayInfo}
-            onTrackSelect={handleTrackSelect}
-            onTimestepSelect={setSelectedTimestep}
+            onTrackSelect={handleMapSelect}
+            onTimestepSelect={handleTimestepSelect}
             onClearSelection={handleClearSelection}
             windTrackData={windTrackData}
             windMeta={windMeta}
@@ -332,7 +498,31 @@ export default function HomePage() {
             windMetric={windMetric}
             basinCollection={basinCollection}
             selectedBasins={basinFilter.selectedBasins}
+            satellite={satellite}
+            onSatelliteChange={setSatellite}
+            era5Layer={era5Layer}
+            onEra5LayerChange={setEra5Layer}
+            onSatelliteBusy={setSatelliteBusy}
+            onEra5Busy={setEra5Busy}
+            fitKey={fitKey}
+            follow={playing}
+            searchArea={searchArea}
           />
+          </div>
+          {selectedTrack && timesteps && (
+            <LifeCyclePlayer
+              points={playerPoints}
+              index={playerIndex}
+              playing={playing}
+              speed={speed}
+              busy={satelliteBusy || era5Busy}
+              hint={t.player.start}
+              onPlayingChange={setPlaying}
+              onSpeedChange={setSpeed}
+              onStep={handleStep}
+              onPick={(i) => handleTimestepSelect(timesteps[i])}
+            />
+          )}
         </main>
       </div>
     </div>

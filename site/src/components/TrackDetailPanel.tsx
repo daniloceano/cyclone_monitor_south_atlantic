@@ -102,7 +102,7 @@ export default function TrackDetailPanel({
   const w100Entry = windEntryAll?.[windLevel] ?? null;
 
   return (
-    <div className="flex flex-col flex-1 overflow-hidden border-t border-gray-200">
+    <div className="flex flex-col flex-1 md:overflow-hidden border-t border-gray-200">
       {/* ── Panel header ──────────────────────────────────────────────────── */}
       <div className="flex items-center justify-between px-3 py-2.5 flex-shrink-0 bg-orange-50 border-b border-orange-100">
         <div>
@@ -120,7 +120,7 @@ export default function TrackDetailPanel({
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto custom-scrollbar px-3 pb-4 space-y-3 pt-2">
+      <div className="flex-1 md:overflow-y-auto custom-scrollbar px-3 pb-4 space-y-3 pt-2">
         {/* ── Track summary ─────────────────────────────────────────────── */}
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-2.5 space-y-1.5">
           <InfoRow label={t.panel.genesis} value={f.datetime(track.start)} />

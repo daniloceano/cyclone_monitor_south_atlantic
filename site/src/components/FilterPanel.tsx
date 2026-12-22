@@ -36,6 +36,8 @@ interface FilterPanelProps {
   basinIntersections: BasinIntersections | null;
   basinFilter: BasinFilterState;
   onBasinFilterChange: (f: BasinFilterState) => void;
+  /** Show only the title until opened (while a cyclone is open). */
+  compact: boolean;
 }
 
 export default function FilterPanel({
@@ -49,12 +51,15 @@ export default function FilterPanel({
   basinIntersections,
   basinFilter,
   onBasinFilterChange,
+  compact,
 }: FilterPanelProps) {
   const { t, f } = useI18n();
   type SectionKey =
     | "year" | "month" | "region" | "basin"
     | "intensity" | "type";
-  const [expanded, setExpanded] = useState<SectionKey | null>("year");
+  const [expanded, setExpanded] = useState<SectionKey | null>(null);
+  const [openWhileCompact, setOpenWhileCompact] = useState(false);
+  const showSections = !compact || openWhileCompact;
 
   const hasFilters = hasActiveFilters(filters);
 
@@ -148,7 +153,19 @@ export default function FilterPanel({
             {t.filters.clearAll}
           </button>
         )}
+        {compact && (
+          <button
+            onClick={() => setOpenWhileCompact(!openWhileCompact)}
+            aria-expanded={openWhileCompact}
+            className="text-xs text-gray-500 hover:text-gray-700"
+          >
+            {openWhileCompact ? t.panel.hide : t.panel.show}
+          </button>
+        )}
       </div>
+
+      {showSections && (
+        <>
 
       {/* Year filter */}
       <FilterSection
@@ -459,6 +476,8 @@ export default function FilterPanel({
             </p>
           </div>
         </FilterSection>
+      )}
+        </>
       )}
     </div>
   );

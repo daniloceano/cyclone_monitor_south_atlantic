@@ -119,3 +119,14 @@
   filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9));
   cursor: pointer;
 }
+
+/* ── Larger text for a projector (button A+ in the header, front CM-12) ─────────
+ * Scales the texts around the map (header, side panel, player, map cards), never the
+ * map container: Leaflet measures its own pixels. */
+html[data-large] .ui-scale {
+  zoom: 1.25;
+}
+html[data-large] .leaflet-tooltip,
+html[data-large] .leaflet-tooltip * {
+  font-size: 16px !important;
+}
