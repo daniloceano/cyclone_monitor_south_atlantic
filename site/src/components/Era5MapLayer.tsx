@@ -40,6 +40,7 @@ import {
   compass,
   contourLevels,
   contourSegments,
+  isGlobal,
   loadEra5Grid,
   loadEra5Meta,
   nearestEra5Time,
@@ -144,8 +145,8 @@ async function drawLayer(
       const win = new Float32Array(rows * cols);
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          const gc = (((c0 + c) % g.cols) + g.cols) % g.cols;
-          win[r * cols + c] = g.values[(r0 + r) * g.cols + gc];
+          const gc = isGlobal(g) ? (((c0 + c) % g.cols) + g.cols) % g.cols : c0 + c;
+          win[r * cols + c] = gc < 0 || gc >= g.cols ? NaN : g.values[(r0 + r) * g.cols + gc];
         }
       }
       const toPx = (rr: number, cc: number) =>
@@ -323,11 +324,14 @@ export default function Era5MapLayer({
     Promise.all(want.map((name) => loadEra5Grid(store, meta, name, stamp)))
       .then(([u, v, c]) => {
         if (alive) setFields({ key, u, v, c: c ?? null });
-        // Prefetch the previous and next times (published positions are 12 h apart).
+        // Prefetch the previous and next times.
         const t0 = Date.parse(`${era5Time}Z`);
-        for (const dt of store === "notable" ? [-12, 12] : [-6, 6]) {
-          const iso = new Date(t0 + dt * 3.6e6).toISOString().slice(0, 19);
-          if (nearestEra5Time(iso, meta) === iso) {
+        const i = timesteps.findIndex((p) => p.date === era5Time);
+        const near = meta.times
+          ? [timesteps[i - 1]?.date, timesteps[i + 1]?.date]
+          : [-6, 6].map((dt) => new Date(t0 + dt * 3.6e6).toISOString().slice(0, 19));
+        for (const iso of near) {
+          if (iso && nearestEra5Time(iso, meta) === iso) {
             want.forEach((name) => loadEra5Grid(store, meta, name, stampOf(iso)).catch(() => undefined));
           }
         }
@@ -336,7 +340,7 @@ export default function Era5MapLayer({
     return () => {
       alive = false;
     };
-  }, [store, meta, layer, era5Time]);
+  }, [store, meta, layer, era5Time, timesteps]);
 
   useMapEvents({
     zoomend() {
@@ -440,7 +444,7 @@ export default function Era5MapLayer({
       </Pane>
 
       <MapControl position="topleft">
-        <ControlCard title={t.era5.title} note={t.era5.grid} className="w-64" testId="era5-control">
+        <ControlCard title={t.era5.title} note={store === "notable" ? t.era5.gridNotable : t.era5.grid} className="w-64" testId="era5-control">
           {meta === null ? (
             <p className="text-[10px] text-slate-500 leading-snug">
               {t.era5.none}

@@ -95,7 +95,7 @@ export const about = {
           derived from the same reanalysis. The ERA5 fields shown around
           an open cyclone (pressure, 500&nbsp;hPa height, wind at the
           surface, 500 and 250&nbsp;hPa) come from the public ARCO-ERA5
-          copy at 0.7°, every 6&nbsp;h. Satellite images come from
+          copy at 0.7°, every 6&nbsp;h (0.25° for the notable cases). Satellite images come from
           NOAA&apos;s GOES-16 (2018–2020) and GridSat-B1 (1980–2017)
           archives.
         </>

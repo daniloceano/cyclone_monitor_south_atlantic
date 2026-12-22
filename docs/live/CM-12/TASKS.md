@@ -51,12 +51,23 @@ yes to its three points: content, sources and this round. The amount to read was
 12 GB), so the child ran it in the cloud session instead of writing a mandate for Swell.
 
 `scripts/build_notable_layers.py`, catalogue code at `2438284`, output in
-`site/public/notable/{satellite,era5}/` (in this repository, 38 MB):
+`site/public/notable/{satellite,era5}/` (in this repository, about 61 MB):
 
 | Part | Result |
 |---|---|
 | Satellite, 19 cases, every published time | 164 of 165 times, 36.1 MB. Missing: Raoni, 2021-06-29 12 UTC (no GOES-16 scan at that hour in the archive); the site shows the nearest image and says so |
-| ERA5, 6 cases of 2021 to 2024 | 48 times, 1.9 MB stored, 8.8 GB read |
+| ERA5, 19 cases, at 0.25° (replaced the ~0.7° fields the same day, [decision](../DECISIONS.md) of 2026-12-22) | 165 of 165 times, 24.8 MB stored, 54 GB read, no regridding |
 | Check, satellite | 12 times read again: largest difference 0.3248 K (half a step), same no-data areas |
 | Check, ERA5 stored values | within half a step in every field |
-| Check, regridding of 2022 to 2024 | same method applied to 3 times that both stores have: differences up to 0.0004 hPa, 0.002 m and 0.0012 m/s over the whole band |
+| ERA5 against the published values, at the lowest published pressure of each case | Pressure within 9 hPa in 18 cases. Catarina: 1007 hPa against 972 hPa, about the same as at ~0.7° (the finer grid does not recover it). Wind weaker than published in 17 of 19 (strongest within 500 km; the published averaging period is not stated) |
+
+### For CM-07 (CPS): what was read and where it is
+
+- **Source:** `gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3` (hourly, 0.25°,
+  37 levels, no key), at the 165 published times only.
+- **Kept:** `msl` (hPa), `u10`, `v10`, `z500`, `u500`, `v500`, `u250`, `v250`. **Not kept:** the other
+  pressure levels, so CM-07 reads the geopotential of 900 to 300 hPa itself.
+- **Where:** `site/public/notable/era5/{field}/{YYYY}/{YYYYMMDDHH}.i16.gz`, grid, offsets and times in
+  `era5/meta.json`. Region 62° S to 5° N, 75° W to 0; no data further than 18° from the positions of the case.
+- **Reading in Python:** `read_body` and `decode` of the catalogue's `sacatalogue.era5.encoding`, with
+  `rows` and `cols` from `meta.json` (example: `compare` in `scripts/build_notable_layers.py`).

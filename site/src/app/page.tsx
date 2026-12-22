@@ -438,14 +438,10 @@ export default function HomePage() {
             cases: notable.data?.cases ?? [],
             selected: selectedCase,
             index: caseIndex,
-            era5Store:
-              selectedCase && summaryData && selectedCase.points[0].t > summaryData.date_range.end
-                ? ("notable" as const)
-                : ("main" as const),
             onSelect: handleCaseSelect,
             onPick: handleCasePick,
           },
-    [gallery, notable.data, selectedCase, caseIndex, summaryData, handleCaseSelect, handleCasePick]
+    [gallery, notable.data, selectedCase, caseIndex, handleCaseSelect, handleCasePick]
   );
 
   const searchArea = useMemo(() => {

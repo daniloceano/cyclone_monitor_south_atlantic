@@ -484,6 +484,7 @@ export const ui = {
   era5: {
     title: "ERA5 fields",
     grid: "0.7° · every 6 h",
+    gridNotable: "0.25°",
     none: "This build has no ERA5 fields yet.",
     off: "Off",
     offTip: "No ERA5 field",

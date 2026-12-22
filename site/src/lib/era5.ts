@@ -57,9 +57,9 @@ export interface Era5Grid {
 
 const ROOT = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /**
- * "main": the catalogue's store, every 6 h. "notable": the times of the gallery's cases
- * after the end of the main store (front CM-12, scripts/build_notable_layers.py); same
- * grid and format, with no data far from the case.
+ * "main": the catalogue's store, 0.7°, every 6 h. "notable": the published times of the
+ * gallery's cases at 0.25° (front CM-12, scripts/build_notable_layers.py); same fields and
+ * format, regional grid, with no data far from the case.
  */
 export type Era5Store = "main" | "notable";
 const BASE: Record<Era5Store, string> = { main: `${ROOT}/data/era5`, notable: `${ROOT}/notable/era5` };
@@ -169,6 +169,9 @@ export function loadEra5Grid(
   return p;
 }
 
+/** The grid goes round the globe, so its columns wrap (the gallery's store is regional). */
+export const isGlobal = (g: Era5Grid) => Math.abs(g.cols * g.dlon - 360) < 1e-6;
+
 /**
  * Bilinear value at (lat, lon); lon in any range (wrapped onto the grid's 0–360°).
  * NaN outside the band or next to no data.
@@ -177,7 +180,8 @@ export function sample(g: Era5Grid, lat: number, lon: number): number {
   const y = (lat - g.latFirst) / g.dlat;
   if (y < 0 || y > g.rows - 1) return NaN;
   let x = (lon - g.lonFirst) / g.dlon;
-  x = ((x % g.cols) + g.cols) % g.cols;
+  if (isGlobal(g)) x = ((x % g.cols) + g.cols) % g.cols;
+  else if (x < 0 || x >= g.cols - 1) return NaN;
   const r0 = Math.min(g.rows - 2, Math.floor(y));
   const c0 = Math.floor(x);
   const c1 = (c0 + 1) % g.cols;
