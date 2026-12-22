@@ -25,6 +25,8 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 | Track density maps (CM-13): the catalogue's regional selection is an acknowledged limitation, stated beside the map, not a reason to hold it back. | Danilo accepts the bias as long as it is recognised. |
 | Open **CM-08 — Explosive cyclones** and **CM-14 — Extreme wind, waves and sea surface temperature**. The LEC keeps priority on Swell. | Danilo, message to the mother. |
 | **CM-13 — Maps and statistics goes to the end of the queue**, after every front that downloads or computes data (CM-06, CM-07, CM-08, CM-14). | Danilo: the statistics are then computed only once. |
+| Wind and waves (CM-14) cover **the whole South Atlantic**. | Danilo: useful beyond this site. |
+| Project data move to the storage area **`/p1-sto-swell/danilocs`**, made for keeping data. New large products (CM-14, CM-07) are written there from the start; runs already going (CM-06, CM-10, CM-11) finish where they are and move later. ERA5 already in that area is checked for reuse first (variables, period, grid, domain, origin). | Danilo's proposal: frees Swell. Order by the mother: moving a running job would risk it. Originals are deleted only after a verified copy and Danilo's explicit ok. |
 
 ## 2026-12-21
 
