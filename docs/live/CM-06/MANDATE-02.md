@@ -46,6 +46,21 @@ end of the record, so the two routes add up.
    If the gate fails, stop and report the numbers. Do not try other routes without a new
    mandate.
 
+## 1b. CDS with fewer levels: measure the queue (Danilo, 2026-12-22)
+
+Danilo expects smaller CDS requests (fewer levels) to wait less in the queue. The toolkit
+benchmark (13 levels, 5° area) still waited 2.7 h (median) per new request, so measure it
+here: in the same hour, submit 10 pending cyclones with the 13 levels of the toolkit's
+level test (1000, 925, 850, 700, 600, 500, 400, 300, 250, 200, 150, 100, 50 hPa) and 10
+comparable pending cyclones (similar days and box) with the usual 37, each on its own key,
+using the toolkit's CDS route unchanged except for the level list (a run-root option, not
+a toolkit edit). Record queue wait, run time and MB per request for each.
+**Rule:** if the 13-level requests are at least 2× faster (median total time per cyclone),
+switch the CDS route to 13 levels for every cyclone it computes from then on, with a
+`levels` column (`37` / `13`) per cyclone in the state and the product; the ARCO route
+stays at 37 (chunks hold all levels, so fewer levels save nothing there). Otherwise keep 37.
+The 20 test cyclones count as normal results (with their `levels` recorded).
+
 ## 2. Code (branch `cm06/catalogue-population`, same PR or a new one on top)
 
 `scripts/lec_climatology_rerun/arco_extract.py` (+ tests):
@@ -92,6 +107,7 @@ Portuguese and in two or three lines, how fast it is going now and when it shoul
 ## Acceptance criteria
 
 - [ ] Store identified; read rates measured; CM-10/CM-11 not hurt.
+- [ ] CDS queue measured with 13 vs 37 levels; rule applied and recorded.
 - [ ] Equivalence on 3 cyclones: field and LEC-term tables; gate passed.
 - [ ] Extractor and scheduler change with tests; PRs open (lec repository, catalogue provenance).
 - [ ] Both routes running (`lec-catalogue`, `lec-arco`); no cyclone computed twice.

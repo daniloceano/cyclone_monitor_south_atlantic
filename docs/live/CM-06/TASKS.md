@@ -64,3 +64,6 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
   for all cyclones alive then, while the CDS works from the other end of the record.
   Gate: field and LEC-term equivalence on 3 cyclones (mandate 02). Fallback if too slow:
   Danilo decides on fewer levels or a 6-hourly step.
+- **L4 (2026-12-22) — Fewer levels on the CDS, if it pays.** Danilo expects smaller CDS
+  requests to queue less. Mandate 02 measures 13 vs 37 levels on 10 + 10 cyclones; if 13 is
+  at least 2× faster, the CDS route switches to 13 levels, recorded per cyclone (`levels`).
