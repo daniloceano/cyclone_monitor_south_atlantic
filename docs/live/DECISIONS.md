@@ -23,6 +23,8 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 | ERA5 fields of the notable cases at **0.25°** instead of ~0.7° (CM-12). | Avoids the extra smoothing; few cases, little data. ERA5 itself still weakens small systems. |
 | Open front **CM-07 — CPS** now, in two steps: method and test on the 19 notable cases first (small, in the cloud), then the whole catalogue on Swell after the CM-06 run. | The notable cases have published classifications, so they test the method; Swell stays free for the LEC. |
 | Track density maps (CM-13): the catalogue's regional selection is an acknowledged limitation, stated beside the map, not a reason to hold it back. | Danilo accepts the bias as long as it is recognised. |
+| Open **CM-08 — Explosive cyclones** and **CM-14 — Extreme wind, waves and sea surface temperature**. The LEC keeps priority on Swell. | Danilo, message to the mother. |
+| **CM-13 — Maps and statistics goes to the end of the queue**, after every front that downloads or computes data (CM-06, CM-07, CM-08, CM-14). | Danilo: the statistics are then computed only once. |
 
 ## 2026-12-21
 

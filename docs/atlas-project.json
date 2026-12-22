@@ -303,7 +303,7 @@
       "title": "CM-08 — Ciclones explosivos",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-08",
-      "summary": "Proposta, ainda não aberta: Classificação de ciclones explosivos.",
+      "summary": "Autorizada, ainda não aberta: critério de aprofundamento explosivo para todos os ciclones.",
       "state": "not-opened"
     },
     {
@@ -432,7 +432,7 @@
       "title": "CM-13 — Mapas e estatísticas",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-13",
-      "summary": "Proposta: aba com densidade de trajetórias e estatísticas por filtro, About com dados e métodos, atalhos de pesquisa.",
+      "summary": "No fim da fila, depois das frentes que baixam ou calculam dados: densidade de trajetórias, estatísticas por filtro e About com dados e métodos.",
       "state": "not-opened"
     },
     {
@@ -440,7 +440,7 @@
       "title": "CM-14 — Vento extremo, ondas e temperatura do mar",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-14",
-      "summary": "Proposta, depois da CM-11: campo de vento com limiares, altura de onda, temperatura do mar e sua anomalia.",
+      "summary": "Autorizada, ainda não aberta: campo de vento com limiares, altura de onda, temperatura do mar e sua anomalia.",
       "state": "not-opened"
     }
   ]
