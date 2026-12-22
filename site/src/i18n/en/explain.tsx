@@ -68,7 +68,7 @@ export const explain = {
     ],
     sst: [
       "This is the temperature of the water at the surface, one value per day. Off Argentina and southern Brazil a cold and a warm current meet, and the temperature changes a lot in a few kilometres.",
-      "“Departure from normal” compares the day with the mean of the same time of year: red is warmer than normal, blue is colder.",
+      "“Departure from normal” compares the day with the mean of the same time of year: red is warmer than normal, blue is colder. The mean is from 1991 to 2020 and the warming of the ocean was not removed, so early years tend to look colder.",
       "The map shows that two things happened together, not that one caused the other. The detail of these data changed over the years, so small patches from different decades should not be compared.",
     ],
     wind: [

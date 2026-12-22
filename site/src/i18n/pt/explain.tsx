@@ -66,7 +66,7 @@ export const explain: typeof en = {
     ],
     sst: [
       "É a temperatura da água na superfície, um valor por dia. Na costa da Argentina e do sul do Brasil, uma corrente fria e uma quente se encontram, e a temperatura muda muito em poucos quilômetros.",
-      "“Diferença do normal” compara o dia com a média da mesma época do ano: vermelho é mais quente que o normal, azul é mais frio.",
+      "“Diferença do normal” compara o dia com a média da mesma época do ano: vermelho é mais quente que o normal, azul é mais frio. A média é de 1991 a 2020 e o aquecimento do oceano não foi descontado, então anos antigos tendem a parecer mais frios.",
       "O mapa mostra que as duas coisas aconteceram juntas, não que uma causou a outra. O detalhe destes dados mudou ao longo dos anos: manchas pequenas de décadas diferentes não devem ser comparadas.",
     ],
     wind: [
