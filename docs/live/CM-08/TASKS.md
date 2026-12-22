@@ -16,7 +16,7 @@ them on the site (filter, and the cyclone panel with the hour of fastest deepeni
 | T2 — Published criteria, with the number of cyclones each one marks | done 2026-12-22, on four years | F3. |
 | T3 — Danilo chooses the criterion | done 2026-12-22 | Relative (Lim and Simmonds 2002); the classic rate is kept in the data. |
 | T3b — Danilo chooses the pressure: column or recalculated | waiting for Danilo since 2026-12-22 | F1, F4, F5. |
-| T4 — Calculation for the whole catalogue | to do | |
+| T4 — Calculation for the whole catalogue | code ready, not run | Catalogue PR [#15](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/15), pressure climatology included; [MANDATE-01.md](MANDATE-01.md) is a draft until T3b. |
 | T5 — Comparison with published climatologies and known cases | to do | |
 | T6 — Site, method note, sources | to do | |
 | T7 — Publication on MASTER, handoff | to do | |
