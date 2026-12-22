@@ -8,7 +8,7 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-22 14:26:09._
+_Generated 2026-12-22 15:44:48._
 
 ## South Atlantic Cyclone Catalogue
 
@@ -362,7 +362,7 @@ The underlying reanalysis from which the tracking, the energetics, the phase-spa
 **Licence:** ERA5: Licence to use Copernicus Products, replaced for Climate Data Store products by CC-BY 4.0 on 2025-07-02 (ECMWF forum notice); ARCO-ERA5 README: use under the Copernicus licence terms, acknowledge C3S and cite ARCO-ERA5 and ERA5. Required notice: 'Contains modified Copernicus Climate Change Service information [year]. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.'  
 **DOI:** [10.1002/qj.3803](https://doi.org/10.1002/qj.3803)  
 
-ERA5 fields shown around the cyclone on the site (front CM-11): one regional store, 6-hourly, for the catalogue's time range. Also the 6 notable cases of 2021-2024 in the gallery (front CM-12), at the published times.
+ERA5 fields shown around the cyclone on the site (front CM-11): one regional store, 6-hourly, for the catalogue's time range. Also the 19 notable cases of the gallery (front CM-12) at 0.25 deg, at the published times.
 
 **Monitor variables from this source**
 
@@ -378,7 +378,7 @@ ERA5 fields shown around the cyclone on the site (front CM-11): one regional sto
 - Unit conversions only as listed in variables
 - Packed as int16 (value = offset + step x code; steps 0.1 hPa, 1 m, 0.1 m s-1; error <= step / 2), row differences, gzip (format i16-delta-gzip/1, docs/era5.md)
 - Site (CM-11): era5/{field}/{YYYY}/{YYYYMMDDHH}.i16.gz linked from the catalogue build with era5/meta.json; the browser fetches only the 6-hourly times of the open cyclone (nearest time to the selected timestep, at most 3 h away), samples the grid bilinearly for drawing in Web Mercator, shades wind speed in discrete bands of the site's wind palette, draws pressure (4 hPa) and 500 hPa height (6 dam) contours and wind arrows (display only, values unchanged)
-- Gallery (CM-12), read on 2026-12-22 by scripts/build_notable_layers.py -> site/public/notable/era5/: cases up to 2021-12-31 from the same store; Yakecan, Akara and Bigua (2022-2024) from ar/full_37-1h-0p25deg-chunk-1.zarr-v3 (ERA5 0.25 deg, hourly, final data to 2026-09-30), regridded by us to the same 0.703125 deg grid with first-order conservative (area-weighted) averaging; same units and packing; no data further than 18 deg from the positions of the case
+- Gallery (CM-12), read on 2026-12-22 by scripts/build_notable_layers.py -> site/public/notable/era5/: all 19 cases from ar/full_37-1h-0p25deg-chunk-1.zarr-v3 of the same bucket (ERA5 0.25 deg, hourly, final data to 2026-09-30), no regridding; same fields, units and packing; region 62 S - 5 N, 75 W - 0, no data further than 18 deg from the positions of the case
 
 ## Brazilian offshore sedimentary basins
 

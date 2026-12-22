@@ -13,20 +13,22 @@ gives it other positions and times.
              later: GOES-16 (ir, wv, and true colour at 12 UTC).
              -> satellite/{ir,wv}/{case}_{YYYYMMDDHH}.u8.gz, satellite/tc/*.webp,
                 satellite/index.json, satellite/legend.json
-  era5       Only the cases that the site's main ERA5 store does not cover (--era5-from).
-             Up to 2021-12-31: the 0.703125 deg ARCO store of CM-11. Later: the hourly
-             0.25 deg ARCO store, regridded here to the same grid with the same
-             first-order conservative (area-weighted) method.
-             Values further than MARGIN degrees from the case's positions are "no data".
+  era5       Every published time of every case, from the hourly 0.25 deg ARCO-ERA5 store,
+             on its own grid (no regridding). The main store of the site (CM-11, 0.7 deg)
+             is not used here: these systems are small and it weakens them more
+             (decision of 2026-12-22). Fields and packing are those of CM-11.
+             The files cover REGION; values further than MARGIN degrees from the case's
+             positions are "no data".
              -> era5/{field}/{YYYY}/{YYYYMMDDHH}.i16.gz, era5/meta.json
-  verify     Reads some source files again and compares them with the stored values, and
-             compares the regridding with the published 0.703125 deg store.
+  verify     Reads some source files again and compares them with the stored values.
+  compare    Lowest pressure and strongest 10 m wind of ERA5 near each published position
+             against the published values (printed only).
 
 Outputs are under site/public/notable/, outside site/public/data/, which is rebuilt from
 the catalogue. Files already made are kept, so a stopped run continues.
 
 Usage (needs h5py fsspec aiohttp requests numcodecs pandas pyarrow pillow):
-  python scripts/build_notable_layers.py satellite era5 verify --catalogue ../south-atlantic-cyclone-catalogue
+  python scripts/build_notable_layers.py satellite era5 verify compare --catalogue ../south-atlantic-cyclone-catalogue
 """
 
 from __future__ import annotations
@@ -36,6 +38,7 @@ import importlib.util
 import json
 import shutil
 import sys
+import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -48,8 +51,10 @@ OUT = ROOT / "site" / "public" / "notable"
 WORK = ROOT / "tmp" / "notable_layers"
 MARGIN = 18.0  # degrees around the positions; the map draws 15
 GOES_FROM = 2018
-STORE_025 = "full_37-1h-0p25deg-chunk-1.zarr-v3"
-T0_025 = datetime(1900, 1, 1)
+ERA5_STORE = "full_37-1h-0p25deg-chunk-1.zarr-v3"
+ERA5_T0 = datetime(1900, 1, 1)
+REGION = {"north": 5.0, "south": -62.0, "west": -75.0, "east": 0.0}
+STEP = 0.25
 
 
 def load_catalogue_code(path: Path):
@@ -149,161 +154,103 @@ def build_satellite(a) -> None:
 
 # ------------------------------------------------------------------------ ERA5
 
-def overlap(src_edges: np.ndarray, dst_edges: np.ndarray) -> np.ndarray:
-    """Length of each source cell inside each target cell, (target, source)."""
-    lo = np.maximum(dst_edges[:-1, None], src_edges[None, :-1])
-    hi = np.minimum(dst_edges[1:, None], src_edges[None, 1:])
-    return np.clip(hi - lo, 0, None)
-
-
-def regrid_weights(enc) -> tuple[np.ndarray, np.ndarray]:
-    """First-order conservative weights 0.25 deg -> 0.703125 deg, latitudes ascending."""
-    lat = np.clip(np.linspace(-90.125, 90.125, 722), -90, 90)
-    wlat = overlap(np.sin(np.radians(lat)), np.sin(np.radians(np.linspace(-90, 90, enc.NLAT_SRC + 1))))
-    src = np.arange(1441) * 0.25 - 0.125
-    dst = (np.arange(enc.NLON_SRC + 1) - 0.5) * enc.DLON
-    wlon = sum(overlap(src + s, dst) for s in (-360.0, 0.0, 360.0))
-    return wlat / wlat.sum(1, keepdims=True), wlon / wlon.sum(1, keepdims=True)
-
-
 class Era5Source:
     def __init__(self, arco, enc):
-        self.arco, self.enc = arco, enc
-        self.meta = arco.metadata()
-        for v in enc.source_vars():
-            arco.check_layout(self.meta, v)
-        lat = arco.read_coord(self.meta, "latitude").astype("float64")
-        self.rows = np.where(lat <= enc.LAT_NORTH_LIMIT)[0][::-1]
-        self.lat = lat[self.rows]
-        self.levels = [int(x) for x in arco.read_coord(self.meta, "level")]
-        self.last = arco.index_time(self.meta["time/.zarray"]["shape"][0] - 1)
-        self.weights = regrid_weights(enc)
-        self.bytes = 0
-
-    def coarse(self, when: list[datetime]) -> dict[datetime, dict[str, np.ndarray]]:
-        """All fields at times of one 8-time chunk of the 0.703125 deg store."""
-        g = self.arco.time_index(when[0]) // self.arco.CHUNK_T
-        arrays = {}
-        for v in self.enc.source_vars():
-            arrays[v], n = self.arco.read_group(self.meta, v, g)
-            self.bytes += n
-        out = {}
-        for t in when:
-            k = self.arco.time_index(t) - g * self.arco.CHUNK_T
-            out[t] = {}
-            for name, f in self.enc.FIELDS.items():
-                x = arrays[f["var"]][k]
-                x = x if f["level"] is None else x[self.levels.index(f["level"])]
-                out[t][name] = x.T[self.rows].astype("float64") * f["scale"]
-        return out
-
-    def fine(self, t: datetime) -> dict[str, np.ndarray]:
-        """All fields at one time of the 0.25 deg store, regridded."""
-        i = int((t - T0_025).total_seconds() // 3600)
-        wlat, wlon = self.weights
-        arrays, out = {}, {}
-        for name, f in self.enc.FIELDS.items():
-            v = f["var"]
-            if v not in arrays:
-                nd = 3 if f["level"] is None else 4
-                raw = self._get(f"{v}/{i}" + ".0" * (nd - 1))
-                x = np.frombuffer(self.arco.blosc_decode(raw), dtype="<f4")
-                arrays[v] = x.reshape((-1, 721, 1440)) if nd == 4 else x.reshape((1, 721, 1440))
-            k = 0 if f["level"] is None else self.fine_levels.index(f["level"])
-            x = arrays[v][k].astype("float64")[::-1]  # south first, as the weights
-            if not np.isfinite(x).all():
-                raise SystemExit(f"{t} {name}: missing values in the source")
-            out[name] = (wlat @ x @ wlon.T)[self.rows] * f["scale"]
-        return out
+        self.arco, self.enc, self.bytes = arco, enc, 0
+        self.levels = [int(x) for x in np.frombuffer(self._get("level/0"), "<i8")]
+        lat = np.frombuffer(self._get("latitude/0"), "<f4").astype("float64")
+        lon = np.frombuffer(self._get("longitude/0"), "<f4").astype("float64")
+        if not (np.allclose(lat, np.linspace(90, -90, 721)) and np.allclose(lon, np.arange(1440) * STEP)):
+            raise SystemExit("ERA5 store: unexpected grid")
+        self.lat = np.arange(REGION["north"], REGION["south"] - STEP / 2, -STEP)
+        self.lon = np.arange(REGION["west"], REGION["east"] + STEP / 2, STEP)
+        self.rows = np.rint((90 - self.lat) / STEP).astype(int)
+        self.cols = np.rint((self.lon % 360) / STEP).astype(int)
 
     def _get(self, key: str) -> bytes:
-        r = self.arco.session().get(f"{self.arco.BASE}{STORE_025}/{key}", timeout=300)
-        r.raise_for_status()
+        for attempt in range(5):
+            try:
+                r = self.arco.session().get(f"{self.arco.BASE}{ERA5_STORE}/{key}", timeout=300)
+                r.raise_for_status()
+                break
+            except OSError:
+                if attempt == 4:
+                    raise
+                time.sleep(2**attempt)
         self.bytes += len(r.content)
-        return r.content
+        return self.arco.blosc_decode(r.content)
 
-    @property
-    def fine_levels(self) -> list[int]:
-        if not hasattr(self, "_levels"):
-            self._levels = [int(x) for x in np.frombuffer(self.arco.blosc_decode(self._get("level/0")), "<i8")]
-            lat = np.frombuffer(self.arco.blosc_decode(self._get("latitude/0")), "<f4")
-            lon = np.frombuffer(self.arco.blosc_decode(self._get("longitude/0")), "<f4")
-            if not (np.allclose(lat, np.linspace(90, -90, 721)) and np.allclose(lon, np.arange(1440) / 4)):
-                raise SystemExit("0.25 deg store: unexpected grid")
-        return self._levels
-
-
-def era5_cases(a) -> list[dict]:
-    return [c for c in cases() if c["points"][0]["t"] >= a.era5_from]
+    def read(self, t: datetime, names=None) -> dict[str, np.ndarray]:
+        """Fields of one time on REGION, in the stored units."""
+        i = int((t - ERA5_T0).total_seconds() // 3600)
+        names = names or list(self.enc.FIELDS)
+        out = {}
+        for v in dict.fromkeys(self.enc.FIELDS[n]["var"] for n in names):
+            of_v = [n for n in names if self.enc.FIELDS[n]["var"] == v]
+            nd = 3 if self.enc.FIELDS[of_v[0]]["level"] is None else 4
+            x = np.frombuffer(self._get(f"{v}/{i}" + ".0" * (nd - 1)), "<f4").reshape(-1, 721, 1440)
+            for n in of_v:
+                f = self.enc.FIELDS[n]
+                k = 0 if f["level"] is None else self.levels.index(f["level"])
+                y = x[k][np.ix_(self.rows, self.cols)].astype("float64") * f["scale"]
+                if not np.isfinite(y).all():
+                    raise SystemExit(f"{t} {n}: missing values in the source")
+                out[n] = y
+        return out
 
 
 def window(c: dict, src: Era5Source) -> np.ndarray:
     """True on the grid points kept for a case."""
     lat = [p["lat"] for p in c["points"]]
     lon = [p["lon"] for p in c["points"]]
-    glon = (np.arange(src.enc.NLON_SRC) * src.enc.DLON + 180) % 360 - 180
-    rows = (src.lat >= min(lat) - MARGIN) & (src.lat <= max(lat) + MARGIN)
-    cols = (glon >= min(lon) - MARGIN) & (glon <= max(lon) + MARGIN)
-    return rows[:, None] & cols[None, :]
+    s, n, w, e = min(lat) - MARGIN, max(lat) + MARGIN, min(lon) - MARGIN, max(lon) + MARGIN
+    if s < REGION["south"] or n > REGION["north"] or w < REGION["west"] or e > REGION["east"]:
+        raise SystemExit(f"{c['id']}: enlarge REGION")
+    return ((src.lat >= s) & (src.lat <= n))[:, None] & ((src.lon >= w) & (src.lon <= e))[None, :]
 
 
-def era5_batches(a, src: Era5Source) -> list[tuple[dict, list[datetime], bool]]:
-    """(case, times read together, from the 0.703125 deg store?)"""
-    out = []
-    for c in era5_cases(a):
-        groups: dict = {}
-        for p in c["points"]:
-            t = datetime.fromisoformat(p["t"])
-            coarse = t <= src.last
-            groups.setdefault((coarse, src.arco.time_index(t) // src.arco.CHUNK_T if coarse else t), []).append(t)
-        out += [(c, ts, key[0]) for key, ts in groups.items()]
+def era5_times() -> list[tuple[dict, datetime]]:
+    out = sorted(((c, datetime.fromisoformat(p["t"])) for c in cases() for p in c["points"]), key=lambda x: x[1])
+    if len({t for _, t in out}) != len(out):
+        raise SystemExit("two cases share a time: the files would overwrite each other")
     return out
 
 
 def build_era5(a) -> None:
     *_, arco, enc = load_catalogue_code(a.catalogue)
     src = Era5Source(arco, enc)
-    src.fine_levels  # read once, before the threads
-    clipped = 0
+    todo = era5_times()
 
-    def path(name: str, t: datetime) -> Path:
-        return OUT / enc.rel_path(name, t.strftime("%Y%m%d%H"))
-
-    def one(batch) -> int:
-        c, times, coarse = batch
-        if all(path(n, t).exists() for t in times for n in enc.FIELDS):
+    def one(item) -> int:
+        c, t = item
+        path = {n: OUT / enc.rel_path(n, t.strftime("%Y%m%d%H")) for n in enc.FIELDS}
+        if all(p.exists() for p in path.values()):
             return 0
-        fields = src.coarse(times) if coarse else {times[0]: src.fine(times[0])}
-        keep, n_clip = window(c, src), 0
-        for t, by_name in fields.items():
-            for name, v in by_name.items():
-                codes, st = enc.encode(np.where(keep, v, np.nan), name)
-                n_clip += st["n_clip"]
-                enc.write_atomic(path(name, t), enc.file_body(codes))
-        print(f"  {c['id']} {times[0]:%Y-%m-%d %H} ({len(times)}, {'0.70' if coarse else '0.25'} deg store)", flush=True)
-        return n_clip
+        keep, clipped = window(c, src), 0
+        for name, v in src.read(t).items():
+            codes, st = enc.encode(np.where(keep, v, np.nan), name)
+            clipped += st["n_clip"]
+            enc.write_atomic(path[name], enc.file_body(codes))
+        return clipped
 
-    batches = era5_batches(a, src)
     with ThreadPoolExecutor(a.workers) as ex:
-        clipped = sum(ex.map(one, batches))
-    times = sorted(t for _, ts, _ in batches for t in ts)
-    if len(set(times)) != len(times):
-        raise SystemExit("two cases share a time: the files would overwrite each other")
+        clipped = sum(ex.map(one, todo))
     write_json(OUT / "era5" / "meta.json", {
         "format": enc.FORMAT,
-        "time": {"start": times[0].isoformat(), "end": times[-1].isoformat(), "step_hours": 6},
-        "times": [t.isoformat() for t in times],
-        "grid": enc.grid_meta(src.lat),
+        "time": {"start": todo[0][1].isoformat(), "end": todo[-1][1].isoformat(), "step_hours": 6},
+        "times": [t.isoformat() for _, t in todo],
+        "grid": {
+            "rows": len(src.lat), "cols": len(src.lon),
+            "lat_first": src.lat[0], "lat_last": src.lat[-1], "dlat": -STEP,
+            "lon_first": src.lon[0], "dlon": STEP,
+        },
         "fields": enc.fields_meta(),
         "window_deg": MARGIN,
-        "source": {
-            "to_" + src.last.date().isoformat(): f"gs://gcp-public-data-arco-era5/ar/{arco.STORE}",
-            "later": f"gs://gcp-public-data-arco-era5/ar/{STORE_025}, conservative regrid to the same grid",
-        },
+        "source": f"gs://gcp-public-data-arco-era5/ar/{ERA5_STORE}",
         "generated_by": "scripts/build_notable_layers.py",
     })
     size = sum(f.stat().st_size for f in (OUT / "era5").rglob("*.gz"))
-    print(f"era5: {len(times)} times, {size / 1e6:.1f} MB stored, {src.bytes / 1e9:.2f} GB read, {clipped} clipped")
+    print(f"era5: {len(todo)} times, {size / 1e6:.1f} MB stored, {src.bytes / 1e9:.2f} GB read, {clipped} clipped")
 
 
 # ------------------------------------------------------------------------ verify
@@ -345,36 +292,42 @@ def verify(a) -> None:
           f"same no-data areas {all(s for *_, s in res)}: {'pass' if good else 'FAIL'}")
 
     src = Era5Source(arco, enc)
-    src.fine_levels
-    batches = era5_batches(a, src)
-    old = [b for b in batches if b[2]]
-    new = [b for b in batches if not b[2]]
-    chosen = [old[i] for i in rng.choice(len(old), 2, replace=False)] + [new[i] for i in rng.choice(len(new), 2, replace=False)]
+    todo = era5_times()
     worst = {}
-    for c, times, coarse in chosen:
-        fields = src.coarse(times) if coarse else {times[0]: src.fine(times[0])}
+    for i in rng.choice(len(todo), a.n_verify, replace=False):
+        c, t = todo[i]
         keep = window(c, src)
-        for t, by_name in fields.items():
-            for name, v in by_name.items():
-                codes = enc.read_body((OUT / enc.rel_path(name, t.strftime("%Y%m%d%H"))).read_bytes(), *v.shape)
-                stored = enc.decode(codes, name)
-                ok &= bool((np.isfinite(stored) == keep).all())
-                worst[name] = max(worst.get(name, 0.0), float(np.nanmax(np.abs(stored - v)[keep])))
+        for name, v in src.read(t).items():
+            codes = enc.read_body((OUT / enc.rel_path(name, t.strftime("%Y%m%d%H"))).read_bytes(), *v.shape)
+            stored = enc.decode(codes, name)
+            ok &= bool((np.isfinite(stored) == keep).all())
+            worst[name] = max(worst.get(name, 0.0), float(np.abs(stored - v)[keep].max()))
     good = all(w <= enc.FIELDS[n]["step"] / 2 + 1e-6 for n, w in worst.items())
     ok &= good
-    print(f"era5 stored values: largest difference {worst}: {'pass' if good else 'FAIL'}")
-
-    # Regridding: the 0.25 deg store treated here against the published 0.703125 deg store.
-    diff = {}
-    for c, times, _ in old[:: max(1, len(old) // 3)][:3]:
-        a_, b_ = src.coarse(times[:1])[times[0]], src.fine(times[0])
-        for name in enc.FIELDS:
-            diff[name] = max(diff.get(name, 0.0), float(np.abs(a_[name] - b_[name]).max()))
-    good = all(d <= enc.FIELDS[n]["step"] for n, d in diff.items())
-    ok &= good
-    print(f"era5 regridding against the published store, whole band: largest difference {diff}: {'pass' if good else 'FAIL'}")
+    print(f"era5: {a.n_verify} times read again, largest difference {worst}: {'pass' if good else 'FAIL'}")
     if not ok:
         raise SystemExit("verify failed")
+
+
+def compare(a) -> None:
+    *_, enc = load_catalogue_code(a.catalogue)
+    g = json.loads((OUT / "era5" / "meta.json").read_text())["grid"]
+    lat = g["lat_first"] + g["dlat"] * np.arange(g["rows"])
+    lon = g["lon_first"] + g["dlon"] * np.arange(g["cols"])
+
+    def field(name: str, t: str) -> np.ndarray:
+        return enc.decode(enc.read_body((OUT / enc.rel_path(name, stamp(t))).read_bytes(), g["rows"], g["cols"]), name)
+
+    print("case, time of the lowest published pressure (or strongest wind): published hPa and kt, "
+          "ERA5 lowest pressure within 300 km and strongest 10 m wind within 500 km")
+    for c in cases():
+        top = lambda p: max(map(float, p["wind"].split("/")))  # noqa: E731
+        p = min(c["points"], key=lambda p: (p["p"] or 9999, -top(p)))
+        x = np.radians(lon[None, :] - p["lon"]) * np.cos(np.radians((lat[:, None] + p["lat"]) / 2))
+        km = 6371 * np.hypot(x, np.radians(lat[:, None] - p["lat"]))
+        msl = field("msl", p["t"])[km <= 300].min()
+        wind = np.hypot(field("u10", p["t"]), field("v10", p["t"]))[km <= 500].max() * 3600 / 1852
+        print(f"  {c['id']:9} {p['t'][:13]}  {p['p'] or '-':>5} hPa {p['wind']:>6} kt   {msl:7.1f} hPa {wind:5.1f} kt")
 
 
 def write_json(path: Path, data: dict) -> None:
@@ -384,15 +337,14 @@ def write_json(path: Path, data: dict) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("steps", nargs="+", choices=["satellite", "era5", "verify"])
+    ap.add_argument("steps", nargs="+", choices=["satellite", "era5", "verify", "compare"])
     ap.add_argument("--catalogue", type=Path, default=ROOT.parent / "south-atlantic-cyclone-catalogue")
-    ap.add_argument("--era5-from", default="2021-01-07T01", help="cases that begin after the main ERA5 store")
     ap.add_argument("--workers", type=int, default=3)
-    ap.add_argument("--n-verify", type=int, default=12, help="satellite times read again")
+    ap.add_argument("--n-verify", type=int, default=12, help="times read again, of each kind")
     a = ap.parse_args()
     a.catalogue = a.catalogue.resolve()
     for s in a.steps:
-        {"satellite": build_satellite, "era5": build_era5, "verify": verify}[s](a)
+        {"satellite": build_satellite, "era5": build_era5, "verify": verify, "compare": compare}[s](a)
 
 
 if __name__ == "__main__":

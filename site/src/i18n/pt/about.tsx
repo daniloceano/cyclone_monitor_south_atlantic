@@ -98,7 +98,7 @@ export const about: AboutMessages = {
           vorticidade de cada trajetória. Todos os conjuntos acima derivam, no fundo, da mesma
           reanálise. Os campos do ERA5 mostrados em torno de um ciclone aberto (pressão, altura de
           500&nbsp;hPa e vento à superfície, em 500 e em 250&nbsp;hPa) vêm da cópia pública ARCO-ERA5 em
-          0,7°, de 6 em 6&nbsp;h. As imagens de satélite vêm dos arquivos GOES-16 (2018–2020) e
+          0,7°, de 6 em 6&nbsp;h (0,25° nos casos notáveis). As imagens de satélite vêm dos arquivos GOES-16 (2018–2020) e
           GridSat-B1 (1980–2017) da NOAA.
         </>
       ),

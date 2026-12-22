@@ -216,7 +216,7 @@ export default function CycloneMap({
   const { t } = useI18n();
   const thresholds = displayInfo?.quantile_thresholds ?? null;
   // Images and fields of a case are placed by its published positions, never through a
-  // catalogue ID. The main ERA5 store covers the whole region in the catalogue period.
+  // catalogue ID.
   const galleryCase = gallery?.selected ?? null;
   const casePoints = useMemo(
     () => galleryCase?.points.map((p) => ({ date: p.t, lat: p.lat, lon: p.lon })) ?? null,
@@ -575,7 +575,7 @@ export default function CycloneMap({
         {gallery?.selected && casePoints && (
           <Era5MapLayer
             trackId={gallery.selected.id}
-            store={gallery.era5Store}
+            store="notable"
             timesteps={casePoints}
             drawLons={caseLons}
             selectedTimestep={casePoints[gallery.index] ?? null}
@@ -788,7 +788,13 @@ function MapView({
   useEffect(() => {
     if (!fitKey || !path?.length) return;
     map.invalidateSize();
-    map.fitBounds(L.latLngBounds(path), { padding: [50, 50], maxZoom: 6 });
+    // Room for the map cards on both sides; on phones they start closed.
+    const wide = map.getSize().x >= 900;
+    map.fitBounds(L.latLngBounds(path), {
+      paddingTopLeft: [wide ? 290 : 50, 50],
+      paddingBottomRight: [wide ? 310 : 50, 50],
+      maxZoom: 6,
+    });
     // Only a new request moves the map, not a re-render of the same track.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, fitKey]);

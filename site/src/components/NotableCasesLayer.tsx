@@ -13,7 +13,6 @@ import L from "leaflet";
 
 import { useI18n } from "@/i18n";
 import { CasePoint, NotableCase, classStyle } from "@/lib/notable";
-import type { Era5Store } from "@/lib/era5";
 import MapControl, { ControlCard } from "./MapControl";
 
 export interface GalleryView {
@@ -21,8 +20,6 @@ export interface GalleryView {
   selected: NotableCase | null;
   /** Selected position of the open case, −1 when none. */
   index: number;
-  /** Which ERA5 store has the dates of the open case. */
-  era5Store: Era5Store;
   onSelect: (c: NotableCase) => void;
   onPick: (i: number) => void;
 }

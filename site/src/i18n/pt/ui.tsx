@@ -508,6 +508,7 @@ export const ui: UiMessages = {
   era5: {
     title: "Campos do ERA5",
     grid: "0,7° · 6 em 6 h",
+    gridNotable: "0,25°",
     none: "Esta versão ainda não tem campos do ERA5.",
     off: "Nenhum",
     offTip: "Sem campo do ERA5",

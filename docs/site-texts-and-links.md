@@ -49,10 +49,10 @@ only fills the search by date and place.
 
 Satellite images and ERA5 fields are shown at the published times, centred on the published positions.
 `scripts/build_notable_layers.py` makes them in `site/public/notable/{satellite,era5}/` with the code and
-formats of the catalogue repository (CM-05, CM-10, CM-11). The main ERA5 store covers the whole region
-in the catalogue period, so the 13 cases inside it use that store; only the 6 later ones have their own
-files. At ~0.7° ERA5 shows small systems much weaker than published (Catarina, 2004-03-27 06 UTC: about
-1007 hPa against 974 hPa).
+formats of the catalogue repository (CM-05, CM-10, CM-11). The gallery has its own ERA5 files at 0.25°
+(the rest of the site uses the 0.7° store). ERA5 still shows Catarina much weaker than published
+(2004-03-27 18 UTC: about 1007 hPa against 972 hPa); `build_notable_layers.py compare` prints the
+comparison for every case.
 
  Case texts are in `site/src/i18n/{en,pt}/cases.tsx`.
 To add a case: register the source first, then add its rows, its texts in both languages, and run

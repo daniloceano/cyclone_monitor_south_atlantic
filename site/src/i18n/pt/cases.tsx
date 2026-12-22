@@ -36,7 +36,7 @@ export const cases: typeof en = {
     "A tabela cobre só o período em que a Marinha classificou o sistema, não a vida inteira dele. A maioria das posições é arredondada para 1 grau, a cada 12 horas.",
   windowOther: "Posições a cada 6 horas, como publicadas.",
   layers:
-    "Os quadros no mapa mostram imagens de satélite e campos do ERA5 nos horários publicados, centrados nas posições publicadas. O ERA5 tem uma grade grossa e mostra ciclones pequenos, como o Catarina, bem mais fracos que os valores publicados.",
+    "Os quadros no mapa mostram imagens de satélite e campos do ERA5 nos horários publicados, centrados nas posições publicadas. Aqui o ERA5 tem grade de 0,25°. Na maioria dos casos a pressão fica a poucos hPa da publicada, mas ele não enxerga bem sistemas pequenos e intensos: no Catarina mostra cerca de 1007 hPa, contra 972 hPa publicados. O vento também costuma ser mais fraco que o publicado.",
   find: "Ver os ciclones do catálogo nestas datas e nesta área",
   findNote:
     "Lista os ciclones ativos nestas datas que passaram a até 500 km. Estar perto não prova que é o mesmo sistema.",

@@ -73,23 +73,23 @@
     },
     {
       "id": "notable",
-      "name": "Casos notórios: satélite e ERA5",
+      "name": "Casos notórios: satélite",
       "front": "CM-12",
       "state": "done",
-      "read_gb": 12,
-      "expected_gb": 0.04,
-      "reported_gb": 0.04,
+      "read_gb": 2,
+      "expected_gb": 0.036,
+      "reported_gb": 0.036,
       "reported_in": "docs/live/CM-12/TASKS.md"
     },
     {
       "id": "notable_025",
       "name": "Casos notórios: ERA5 em 0,25°",
       "front": "CM-12",
-      "state": "waiting",
-      "waiting_for": "CM-12",
-      "read_gb": 30,
-      "expected_gb": 0.05,
-      "reported_in": "docs/live/IDEAS.md (mother's estimate, 2026-12-22)"
+      "state": "done",
+      "read_gb": 54,
+      "expected_gb": 0.025,
+      "reported_gb": 0.025,
+      "reported_in": "docs/live/CM-12/TASKS.md"
     },
     {
       "id": "wind_025",
