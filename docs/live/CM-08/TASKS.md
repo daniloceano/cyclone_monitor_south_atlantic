@@ -16,8 +16,9 @@ them on the site (filter, and the cyclone panel with the hour of fastest deepeni
 | T2 — Published criteria, with the number of cyclones each one marks | done 2026-12-22, on four years | F3. |
 | T3 — Danilo chooses the criterion | done 2026-12-22 | Relative (Lim and Simmonds 2002); the classic rate is kept in the data. |
 | T3b — Danilo chooses the pressure: column or recalculated | done 2026-12-22 | Column of the database, with the doubtful cyclones flagged (F1, F4, F5). After the LEC run, see with Danilo whether anything should change. |
-| T4 — Calculation for the whole catalogue | run 2026-12-22, to be checked by the child | [RUN_01_REPORT.md](RUN_01_REPORT.md): gate passed; 2,871 of 25,508 explosive, 995 of them with the pressure changing meaning; [explosive.csv.gz](explosive.csv.gz). Code: catalogue PR [#18](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/18). |
-| T4b — Flagged cyclones measured again, counts under published conventions | run 2026-12-22, to be checked by the child | [RUN_02_REPORT.md](RUN_02_REPORT.md): 636 of the 995 flagged confirmed at the vorticity centre, 359 not; control counts match; [doubtful.csv.gz](doubtful.csv.gz). Mandate: [MANDATE-02.md](MANDATE-02.md). |
+| T4 — Calculation for the whole catalogue | done 2026-12-22, checked | [RUN_01_REPORT.md](RUN_01_REPORT.md): gate passed; 2,871 of 25,508 explosive, 995 of them with the pressure changing meaning; [explosive.csv.gz](explosive.csv.gz). Code: catalogue PR [#18](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/18). |
+| T4b — Flagged cyclones measured again, counts under published conventions | done 2026-12-22, checked | [RUN_02_REPORT.md](RUN_02_REPORT.md): 636 of the 995 flagged confirmed at the vorticity centre, 359 not; control counts match; [doubtful.csv.gz](doubtful.csv.gz). Mandate: [MANDATE-02.md](MANDATE-02.md). |
+| T4c — Danilo decides about the 359 not confirmed | waiting for Danilo since 2026-12-22 | Decision card: leave the class (recommended), keep with a flag, or a category of their own. |
 | T5 — Comparison with published climatologies and known cases | to do | |
 | T6 — Site, method note, sources | to do | |
 | T7 — Publication on MASTER, handoff | to do | |
@@ -44,6 +45,13 @@ Details, sources and limits: `docs/explosive.md` in the catalogue repository.
   the database does. The flag alone does not mean a wrong class: 343 flagged cyclones have a rate of 1.3 or more. Mandate 02 measures them again.
 - **F7 — The number is high against published ones** (about 68 a year here; Lim and Simmonds 26 a year in the whole hemisphere with coarse data
   and windows from 00 UTC; Andrade et al. 271 and 299 in 2010–2020 in their box, 436 here). To explain in T5 before it goes to the site.
+- **F8 — 359 flagged cyclones fall below 1 when both ends are measured at the vorticity centre** (median 0.90; 130 of them reach 1 with the lowest
+  pressure within 5°). At least 268 of the 995 flagged also reach 1 in another window with a closed low at both ends (2,144 − 1,876), so some of the 359 may
+  stay explosive under a rule that accepts any window measured in one way. Without the 359: 2,512 cyclones (9.8 %), about 60 a year.
+- **F9 — Against published counts.** With windows from 00 UTC, as Lim and Simmonds: 1,631 (39 a year) against their 26 for the whole hemisphere. In the box of
+  Andrade et al., 2010–2020: classic 856 of 5,324 cyclones (16 %) against 299 of 2,705 (11 %). This database follows twice as many cyclones there, on data finer than
+  theirs; that part explains the total, not the higher share. Not resolved.
+  Xu et al. (2024, Geosci. Lett. 11, 38), same criterion on ERA5 at 100 km: 51.7 a year at 50–70° S around the globe, most in winter and autumn, as here.
 
 ## Open points
 
