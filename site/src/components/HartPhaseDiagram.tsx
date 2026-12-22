@@ -30,6 +30,7 @@
 
 import React, { useMemo } from "react";
 import { Timestep, CPS_CLASS_COLORS } from "@/types/cyclone";
+import { useI18n } from "@/i18n";
 
 // ─── Geometry ─────────────────────────────────────────────────────────────────
 const W = 300;
@@ -61,6 +62,7 @@ export default function HartPhaseDiagram({
   selectedTimestep,
   onTimestepSelect,
 }: HartPhaseDiagramProps) {
+  const { t } = useI18n();
   const pts: Pt[] = useMemo(
     () =>
       timesteps
@@ -85,7 +87,7 @@ export default function HartPhaseDiagram({
   if (pts.length === 0) {
     return (
       <p className="text-xs text-gray-400 italic py-3 text-center">
-        No Cyclone Phase Space data for this cyclone.
+        {t.hart.none}
       </p>
     );
   }
@@ -102,8 +104,8 @@ export default function HartPhaseDiagram({
   return (
     <div className="space-y-2">
       <Panel
-        title="B vs V<sub>T</sub><sup>L</sup>"
-        xLabel="V_T^L  (lower thermal wind)"
+        title={<>B {t.hart.versus} V<sub>T</sub><sup>L</sup></>}
+        xLabel={t.hart.vtlAxis}
         yLabel="B (m)"
         xDomain={vtlDomain}
         yDomain={bDomain}
@@ -124,8 +126,8 @@ export default function HartPhaseDiagram({
       />
 
       <Panel
-        title="V<sub>T</sub><sup>U</sup> vs V<sub>T</sub><sup>L</sup>"
-        xLabel="V_T^L  (lower thermal wind)"
+        title={<>V<sub>T</sub><sup>U</sup> {t.hart.versus} V<sub>T</sub><sup>L</sup></>}
+        xLabel={t.hart.vtlAxis}
         yLabel="V_T^U"
         xDomain={vtlDomain}
         yDomain={vtuDomain}
@@ -153,20 +155,18 @@ export default function HartPhaseDiagram({
               className="w-2.5 h-2.5 rounded-full"
               style={{ background: CPS_CLASS_COLORS[c] }}
             />
-            {c}
+            {t.cpsStates[c]}
           </span>
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-x-3 text-[11px] text-gray-400">
-        <span>● computed (3-hourly)</span>
-        <span>○ interpolated</span>
-        <span>▲ genesis</span>
-        <span>■ lysis</span>
+        <span>{t.hart.computed}</span>
+        <span>{t.hart.interpolated}</span>
+        <span>{t.hart.genesis}</span>
+        <span>{t.hart.lysis}</span>
       </div>
       <p className="text-[11px] text-gray-400 leading-tight">
-        Shaded bands are the classification thresholds. Positive V<sub>T</sub> = warm
-        core. Persistence (≥ 36 h) decides the per-cyclone class, so a brief
-        excursion into a band does not reclassify the system.
+        {t.hart.note}
       </p>
     </div>
   );
@@ -192,7 +192,7 @@ interface Band {
 }
 
 interface PanelProps {
-  title: string;
+  title: React.ReactNode;
   xLabel: string;
   yLabel: string;
   xDomain: [number, number];
@@ -220,6 +220,7 @@ function Panel({
   bands,
   guides,
 }: PanelProps) {
+  const { t, f } = useI18n();
   const sx = (v: number) =>
     PAD_L + ((v - xDomain[0]) / (xDomain[1] - xDomain[0])) * PLOT_W;
   const sy = (v: number) =>
@@ -234,10 +235,7 @@ function Panel({
 
   return (
     <div>
-      <p
-        className="text-[12px] font-semibold text-gray-600 mb-0.5"
-        dangerouslySetInnerHTML={{ __html: title }}
-      />
+      <p className="text-[12px] font-semibold text-gray-600 mb-0.5">{title}</p>
       <svg viewBox={`0 0 ${W} ${PANEL_H}`} className="w-full" style={{ height: PANEL_H }}>
         {/* Classification bands */}
         {bands.map((b, i) => {
@@ -322,9 +320,9 @@ function Panel({
               onClick={() => onSelect?.(p.ts)}
             >
               <title>
-                {`${p.ts.date} · ${p.ts.cps_class ?? "unclassified"}\n` +
-                  `B = ${p.b.toFixed(1)} m\nVTL = ${p.vtl.toFixed(1)}\nVTU = ${p.vtu.toFixed(1)}` +
-                  (p.original ? "\n(computed)" : "\n(interpolated)")}
+                {`${f.datetime(p.ts.date)} · ${t.cpsStates[p.ts.cps_class ?? "unclassified"]}\n` +
+                  `B = ${f.num(p.b, 1)} m\nVTL = ${f.num(p.vtl, 1)}\nVTU = ${f.num(p.vtu, 1)}\n` +
+                  (p.original ? t.detail.computed : t.detail.interpolated)}
               </title>
             </circle>
           );

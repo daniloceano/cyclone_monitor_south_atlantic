@@ -403,11 +403,6 @@ export const CPS_CLASS_COLORS: Record<string, string> = {
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-export const MONTH_NAMES = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-];
-
 /**
  * Phase colour mapping.
  * Phases follow the Cyclophaser convention:
@@ -424,14 +419,6 @@ export const PHASE_COLORS: Record<string, string> = {
   mature:          "#ea9393",
   decay:           "#ccd3bf",
   residual:        "#9e9e9e",   // gray: CycloPhaser "residual"
-};
-
-export const PHASE_LABELS: Record<string, string> = {
-  incipient:       "Incipient",
-  intensification: "Intensification",
-  mature:          "Mature",
-  decay:           "Decay",
-  residual:        "Residual",
 };
 
 // ─── Wind types ───────────────────────────────────────────────────────────────

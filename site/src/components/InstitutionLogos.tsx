@@ -5,6 +5,8 @@
  * and next/link-style base-path handling does not apply to <img>, so the base path
  * (e.g. /monitor on MASTER, empty in local development) is added here.
  */
+import { useI18n } from "@/i18n";
+
 /* eslint-disable @next/next/no-img-element -- static export: no image optimiser */
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -38,9 +40,10 @@ export default function InstitutionLogos() {
 
 /** Larger logos with names, for the top of the About page. */
 export function InstitutionLogosBanner() {
+  const { t } = useI18n();
   return (
     <section
-      aria-label="Institutions"
+      aria-label={t.institutions}
       className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12"
     >
       {[PROJECT, LAB].map((logo) => (

@@ -17,7 +17,7 @@
 
 import { useState, useMemo } from "react";
 import { TrackSummary } from "@/types/cyclone";
-import { formatDatetime } from "@/lib/utils";
+import { useI18n } from "@/i18n";
 
 interface AvailableTracksListProps {
   tracks: TrackSummary[];
@@ -30,6 +30,7 @@ export default function AvailableTracksList({
   tracks,
   onTrackSelect,
 }: AvailableTracksListProps) {
+  const { t, f } = useI18n();
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -71,17 +72,15 @@ export default function AvailableTracksList({
     <div className="flex flex-col flex-1 overflow-hidden bg-white">
       {/* Header */}
       <div className="px-3 py-3 border-b border-gray-200 flex-shrink-0">
-        <h3 className="text-sm font-semibold text-gray-900 mb-2">Available Tracks</h3>
+        <h3 className="text-sm font-semibold text-gray-900 mb-2">{t.list.title}</h3>
         <p className="text-xs text-gray-500 mb-2">
-          {tracks.length > 0 
-            ? `${tracks.length} track${tracks.length !== 1 ? 's' : ''}`
-            : 'No tracks available'}
+          {tracks.length > 0 ? t.list.count(tracks.length, f.int(tracks.length)) : t.list.none}
         </p>
 
         {/* Search box */}
         <input
           type="text"
-          placeholder="Search track ID or year…"
+          placeholder={t.search.idOrYear}
           value={searchQuery}
           onChange={handleSearchChange}
           className="w-full px-2.5 py-1.5 text-sm border border-gray-300 rounded bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
@@ -91,7 +90,7 @@ export default function AvailableTracksList({
       {/* Results info */}
       {filteredTracks.length > 0 && (
         <div className="px-3 py-1.5 text-xs text-gray-600 bg-gray-50 flex-shrink-0">
-          Showing {startIdx + 1}–{Math.min(endIdx, filteredTracks.length)} of {filteredTracks.length}
+          {t.list.showing(f.int(startIdx + 1), f.int(Math.min(endIdx, filteredTracks.length)), f.int(filteredTracks.length))}
         </div>
       )}
 
@@ -111,10 +110,10 @@ export default function AvailableTracksList({
                         {track.id}
                       </div>
                       <div className="text-xs text-gray-600 mt-0.5">
-                        Genesis: {formatDatetime(track.start)}
+                        {t.list.genesis}: {f.datetime(track.start)}
                       </div>
                       <div className="text-xs text-gray-600">
-                        Lysis: {formatDatetime(track.end)}
+                        {t.list.lysis}: {f.datetime(track.end)}
                       </div>
                     </div>
                     <div className="text-xs text-gray-500 flex-shrink-0 pt-0.5">
@@ -130,13 +129,13 @@ export default function AvailableTracksList({
             <div className="text-gray-500 text-sm">
               {searchQuery ? (
                 <>
-                  <p className="font-medium mb-1">No tracks found</p>
-                  <p className="text-xs">Try a different search term</p>
+                  <p className="font-medium mb-1">{t.list.notFound}</p>
+                  <p className="text-xs">{t.list.tryOther}</p>
                 </>
               ) : (
                 <>
-                  <p className="font-medium mb-1">No tracks available</p>
-                  <p className="text-xs">Adjust filters to see tracks</p>
+                  <p className="font-medium mb-1">{t.list.none}</p>
+                  <p className="text-xs">{t.list.adjust}</p>
                 </>
               )}
             </div>
@@ -152,11 +151,11 @@ export default function AvailableTracksList({
             disabled={currentPage === 1}
             className="px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
-            ← Prev
+            {t.list.prev}
           </button>
 
           <span className="text-xs text-gray-600">
-            Page {currentPage} / {totalPages}
+            {t.list.page(f.int(currentPage), f.int(totalPages))}
           </span>
 
           <button
@@ -164,7 +163,7 @@ export default function AvailableTracksList({
             disabled={currentPage === totalPages}
             className="px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
-            Next →
+            {t.list.next}
           </button>
         </div>
       )}

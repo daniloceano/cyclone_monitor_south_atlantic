@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Timestep, PHASE_LABELS, PHASE_COLORS } from "@/types/cyclone";
+import { Timestep, PHASE_COLORS } from "@/types/cyclone";
+import { useI18n } from "@/i18n";
 
 interface LECBoxDiagramProps {
   timesteps: Timestep[];
@@ -120,6 +121,7 @@ function computeAverages(ts: Timestep[]): PhaseAverages | null {
  * Data source: De Souza et al. (2025), Climate Dynamics.
  */
 export default function LECBoxDiagram({ timesteps }: LECBoxDiagramProps) {
+  const { t, f } = useI18n();
   const [selectedPhase, setSelectedPhase] = useState<PhaseKey>("all");
   const [viewMode, setViewMode] = useState<"diagram" | "table">("diagram");
 
@@ -127,11 +129,11 @@ export default function LECBoxDiagram({ timesteps }: LECBoxDiagramProps) {
   const allAverages = useMemo(() => {
     const result: Record<PhaseKey, PhaseAverages | null> = {
       all: computeAverages(timesteps),
-      incipient:       computeAverages(timesteps.filter((t) => t.phase === "incipient")),
-      intensification: computeAverages(timesteps.filter((t) => t.phase === "intensification")),
-      mature:          computeAverages(timesteps.filter((t) => t.phase === "mature")),
-      decay:           computeAverages(timesteps.filter((t) => t.phase === "decay")),
-      residual:        computeAverages(timesteps.filter((t) => t.phase === "residual")),
+      incipient:       computeAverages(timesteps.filter((s) => s.phase === "incipient")),
+      intensification: computeAverages(timesteps.filter((s) => s.phase === "intensification")),
+      mature:          computeAverages(timesteps.filter((s) => s.phase === "mature")),
+      decay:           computeAverages(timesteps.filter((s) => s.phase === "decay")),
+      residual:        computeAverages(timesteps.filter((s) => s.phase === "residual")),
     };
     return result;
   }, [timesteps]);
@@ -142,16 +144,12 @@ export default function LECBoxDiagram({ timesteps }: LECBoxDiagramProps) {
   if (!allAverages["all"]) {
     return (
       <div className="text-center text-gray-500 py-8 text-xs">
-        No LEC energetics data available for this cyclone.
+        {t.lec.none}
       </div>
     );
   }
 
-  const fmt = (val: number, decimals = 2): string => {
-    if (Math.abs(val) < 0.001 && decimals >= 3) return "0.000";
-    if (Math.abs(val) < 0.01  && decimals >= 2) return val.toFixed(decimals);
-    return val.toFixed(decimals);
-  };
+  const fmt = (val: number, decimals = 2): string => f.num(val, decimals);
 
   return (
     <div className="flex flex-col space-y-2">
@@ -165,7 +163,7 @@ export default function LECBoxDiagram({ timesteps }: LECBoxDiagramProps) {
               : "text-gray-600 border-gray-300 hover:border-gray-400"
           }`}
         >
-          All Phases
+          {t.lec.allPhases}
         </button>
         {availablePhases.map((phase) => (
           <button
@@ -180,7 +178,7 @@ export default function LECBoxDiagram({ timesteps }: LECBoxDiagramProps) {
                 : { color: PHASE_COLORS[phase] }
             }
           >
-            {PHASE_LABELS[phase]}
+            {t.phases[phase]}
           </button>
         ))}
       </div>
@@ -197,7 +195,7 @@ export default function LECBoxDiagram({ timesteps }: LECBoxDiagramProps) {
                 : "text-gray-500 hover:text-gray-700"
             }`}
           >
-            {mode === "diagram" ? "Diagram" : "Table"}
+            {mode === "diagram" ? t.lec.diagram : t.lec.table}
           </button>
         ))}
       </div>
@@ -212,11 +210,7 @@ export default function LECBoxDiagram({ timesteps }: LECBoxDiagramProps) {
           />
         ) : (
           <div className="text-center text-gray-400 py-4 text-xs">
-            No LEC data for{" "}
-            {selectedPhase === "all"
-              ? "this track"
-              : `"${PHASE_LABELS[selectedPhase as string]}" phase`}
-            .
+            {selectedPhase === "all" ? t.lec.noTrack : t.lec.noPhase(t.phases[selectedPhase])}
           </div>
         )
       ) : (
@@ -255,20 +249,21 @@ function DiagramView({
   phase: PhaseKey;
   fmt: (val: number, decimals?: number) => string;
 }) {
-  const phaseLabel =
-    phase === "all"
-      ? "Lifecycle average"
-      : `${PHASE_LABELS[phase as string]} phase average`;
-  const interpCount = averages.count - averages.originalCount;
+  const { t, f } = useI18n();
+  const phaseLabel = phase === "all" ? t.lec.lifecycleAverage : t.lec.phaseAverage(t.phases[phase]);
+  const counts = t.lec.timesteps(
+    f.int(averages.originalCount),
+    f.int(averages.count - averages.originalCount)
+  );
 
   return (
     <div className="flex flex-col items-center">
       <p className="text-xs text-gray-500 mb-3 text-center">
         {phaseLabel} ·{" "}
-        <span className="text-blue-600">{averages.originalCount} original</span>
+        <span className="text-blue-600">{counts.original}</span>
         {" / "}
-        <span className="text-blue-400">{interpCount} interp.</span>
-        {" timesteps"}
+        <span className="text-blue-400">{counts.interpolated}</span>
+        {` ${counts.after}`}
       </p>
 
       {/*
@@ -328,9 +323,9 @@ function DiagramView({
 
         {/* ═══ Row 2: ∂Az/∂t and ∂Kz/∂t with boundary fluxes ═══ */}
         <ExternalTerm label="BAz" value={averages.BAz} color={LEC_COLORS.boundary} fmt={fmt} arrow="→" />
-        <TendencyBox label="∂Az/∂t" value={averages.Az} color="#1e40af" subtext="Zonal APE" fmt={fmt} />
+        <TendencyBox label="∂Az/∂t" value={averages.Az} color="#1e40af" subtext={t.lec.names.Az} fmt={fmt} />
         <ConversionArrow label="Cz" value={averages.Cz} color={LEC_COLORS.latentHeat} fmt={fmt} direction="horizontal" />
-        <TendencyBox label="∂Kz/∂t" value={averages.Kz} color="#3b82f6" subtext="Zonal KE" fmt={fmt} />
+        <TendencyBox label="∂Kz/∂t" value={averages.Kz} color="#3b82f6" subtext={t.lec.names.Kz} fmt={fmt} />
         <ExternalTerm label="BKz" value={averages.BKz} color={LEC_COLORS.boundary} fmt={fmt} arrow="←" />
 
         {/* ═══ Row 3: Vertical conversions Ca and Ck ═══ */}
@@ -342,9 +337,9 @@ function DiagramView({
 
         {/* ═══ Row 4: ∂Ae/∂t and ∂Ke/∂t with boundary fluxes ═══ */}
         <ExternalTerm label="BAe" value={averages.BAe} color={LEC_COLORS.boundary} fmt={fmt} arrow="→" />
-        <TendencyBox label="∂Ae/∂t" value={averages.Ae} color="#dc2626" subtext="Eddy APE" fmt={fmt} />
+        <TendencyBox label="∂Ae/∂t" value={averages.Ae} color="#dc2626" subtext={t.lec.names.Ae} fmt={fmt} />
         <ConversionArrow label="Ce" value={averages.Ce} color={LEC_COLORS.baroclinic} fmt={fmt} direction="horizontal" />
-        <TendencyBox label="∂Ke/∂t" value={averages.Ke} color="#f97316" subtext="Eddy KE" fmt={fmt} />
+        <TendencyBox label="∂Ke/∂t" value={averages.Ke} color="#f97316" subtext={t.lec.names.Ke} fmt={fmt} />
         <ExternalTerm label="BKe" value={averages.BKe} color={LEC_COLORS.boundary} fmt={fmt} arrow="←" />
 
         {/* ═══ Row 5: Arrows to Ge and from RKe ═══ */}
@@ -364,23 +359,23 @@ function DiagramView({
 
       {/* ═══ Legend ═══ */}
       <div className="mt-4 space-y-1 text-xs text-gray-500 text-center">
-        <p className="font-medium">Arrows show positive flux direction</p>
+        <p className="font-medium">{t.lec.arrows}</p>
         <div className="flex flex-wrap justify-center gap-x-3 gap-y-0.5">
           <span>
-            <span style={{ color: LEC_COLORS.baroclinic }}>●</span> Baroclinic (Ca, Ce)
+            <span style={{ color: LEC_COLORS.baroclinic }}>●</span> {t.lec.legendBaroclinic}
           </span>
           <span>
-            <span style={{ color: LEC_COLORS.barotropic }}>●</span> Barotropic (Ck)
+            <span style={{ color: LEC_COLORS.barotropic }}>●</span> {t.lec.legendBarotropic}
           </span>
           <span>
-            <span style={{ color: LEC_COLORS.latentHeat }}>●</span> Generation (Cz, Gz, Ge)
+            <span style={{ color: LEC_COLORS.latentHeat }}>●</span> {t.lec.legendGeneration}
           </span>
           <span>
-            <span style={{ color: LEC_COLORS.boundary }}>●</span> Boundary (BA*, BK*)
+            <span style={{ color: LEC_COLORS.boundary }}>●</span> {t.lec.legendBoundary}
           </span>
         </div>
         <p className="text-gray-400">
-          Reservoirs: ×10⁵ J m⁻² · Fluxes: W m⁻²
+          {t.lec.units}
         </p>
       </div>
     </div>
@@ -515,60 +510,16 @@ function TendencyBox({
 
 // ─── Table view ───────────────────────────────────────────────────────────────
 
-const TABLE_GROUPS: { header: string; terms: { key: LecTermKey; label: string; desc: string }[] }[] = [
-  {
-    header: "Energy Tendencies (×10⁵ J m⁻²)",
-    terms: [
-      { key: "Az",  label: "∂Az/∂t",  desc: "Zonal APE tendency" },
-      { key: "Ae",  label: "∂Ae/∂t",  desc: "Eddy APE tendency"  },
-      { key: "Kz",  label: "∂Kz/∂t",  desc: "Zonal KE tendency"  },
-      { key: "Ke",  label: "∂Ke/∂t",  desc: "Eddy KE tendency"   },
-    ],
-  },
-  {
-    header: "Conversions (W m⁻²)",
-    terms: [
-      { key: "Cz",  label: "Cz",  desc: "∂Az/∂t → ∂Kz/∂t"                  },
-      { key: "Ca",  label: "Ca",  desc: "∂Az/∂t → ∂Ae/∂t (baroclinic)"     },
-      { key: "Ce",  label: "Ce",  desc: "∂Ae/∂t → ∂Ke/∂t (baroclinic)"    },
-      { key: "Ck",  label: "Ck",  desc: "∂Ke/∂t → ∂Kz/∂t (barotropic)" },
-    ],
-  },
-  {
-    header: "Boundary Fluxes (W m⁻²)",
-    terms: [
-      { key: "BAz", label: "BAz", desc: "Entering ∂Az/∂t from left" },
-      { key: "BAe", label: "BAe", desc: "Entering ∂Ae/∂t from left" },
-      { key: "BKz", label: "BKz", desc: "Entering ∂Kz/∂t from right" },
-      { key: "BKe", label: "BKe", desc: "Entering ∂Ke/∂t from right" },
-    ],
-  },
-  {
-    header: "Generation (W m⁻²)",
-    terms: [
-      { key: "Gz",  label: "Gz",  desc: "Entering ∂Az/∂t from top" },
-      { key: "Ge",  label: "Ge",  desc: "Entering ∂Ae/∂t from bottom"  },
-    ],
-  },
-  {
-    header: "Residuals (W m⁻²)",
-    terms: [
-      { key: "RGz", label: "RGz", desc: "Zonal APE generation residual" },
-      { key: "RGe", label: "RGe", desc: "Eddy APE generation residual" },
-      { key: "RKz", label: "RKz", desc: "Zonal KE dissipation residual" },
-      { key: "RKe", label: "RKe", desc: "Eddy KE dissipation residual" },
-    ],
-  },
+const TABLE_GROUPS: {
+  group: "tendencies" | "conversions" | "boundary" | "generation" | "residuals";
+  terms: LecTermKey[];
+}[] = [
+  { group: "tendencies", terms: ["Az", "Ae", "Kz", "Ke"] },
+  { group: "conversions", terms: ["Cz", "Ca", "Ce", "Ck"] },
+  { group: "boundary", terms: ["BAz", "BAe", "BKz", "BKe"] },
+  { group: "generation", terms: ["Gz", "Ge"] },
+  { group: "residuals", terms: ["RGz", "RGe", "RKz", "RKe"] },
 ];
-
-const PHASE_COL_LABELS: Record<PhaseKey, string> = {
-  all:             "All",
-  incipient:       "Incip.",
-  intensification: "Intens.",
-  mature:          "Mature",
-  decay:           "Decay",
-  residual:        "Resid.",
-};
 
 function TableView({
   allAverages,
@@ -579,6 +530,7 @@ function TableView({
   availablePhases: Exclude<PhaseKey, "all">[];
   fmt: (val: number, decimals?: number) => string;
 }) {
+  const { t } = useI18n();
   const cols: PhaseKey[] = ["all", ...availablePhases];
 
   const cell = (avg: PhaseAverages | null, key: LecTermKey): string => {
@@ -592,39 +544,39 @@ function TableView({
       <table className="text-xs w-full border-collapse">
         <thead>
           <tr className="border-b border-gray-200">
-            <th className="text-left py-1 pr-1 text-gray-500 font-medium whitespace-nowrap">Term</th>
-            <th className="text-left py-1 pr-2 text-gray-400 font-normal hidden sm:table-cell">Meaning</th>
+            <th className="text-left py-1 pr-1 text-gray-500 font-medium whitespace-nowrap">{t.lec.term}</th>
+            <th className="text-left py-1 pr-2 text-gray-400 font-normal hidden sm:table-cell">{t.lec.meaning}</th>
             {cols.map((p) => (
               <th
                 key={p}
                 className="text-right py-1 px-1.5 text-gray-600 font-medium min-w-[46px]"
                 style={p !== "all" ? { color: PHASE_COLORS[p] } : undefined}
               >
-                {PHASE_COL_LABELS[p]}
+                {t.lec.columns[p]}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {TABLE_GROUPS.map((group) => (
-            <React.Fragment key={group.header}>
+          {TABLE_GROUPS.map(({ group, terms }) => (
+            <React.Fragment key={group}>
               <tr>
                 <td
                   colSpan={2 + cols.length}
                   className="pt-2 pb-0.5 text-xs text-gray-400 font-semibold uppercase tracking-wide"
                 >
-                  {group.header}
+                  {t.lec.groups[group]}
                 </td>
               </tr>
-              {group.terms.map((term) => (
-                <tr key={term.key} className="border-b border-gray-100 hover:bg-gray-50">
-                  <td className="py-0.5 pr-1 font-mono font-medium text-gray-700">{term.label}</td>
+              {terms.map((term) => (
+                <tr key={term} className="border-b border-gray-100 hover:bg-gray-50">
+                  <td className="py-0.5 pr-1 font-mono font-medium text-gray-700">{group === "tendencies" ? `∂${term}/∂t` : term}</td>
                   <td className="py-0.5 pr-2 text-gray-400 whitespace-nowrap hidden sm:table-cell">
-                    {term.desc}
+                    {t.lec.desc[term]}
                   </td>
                   {cols.map((p) => {
                     const avg = allAverages[p];
-                    const numVal = avg ? avg[term.key] : null;
+                    const numVal = avg ? avg[term] : null;
                     return (
                       <td
                         key={p}
@@ -632,7 +584,7 @@ function TableView({
                           numVal !== null && numVal < 0 ? "text-red-600" : "text-gray-700"
                         }`}
                       >
-                        {cell(avg, term.key)}
+                        {cell(avg, term)}
                       </td>
                     );
                   })}
@@ -654,9 +606,9 @@ function TableView({
             <td
               className="pb-1 pr-1"
               colSpan={2}
-              title="Timesteps with original (3-hourly) LEC values"
+              title={t.lec.originalTip}
             >
-              original
+              {t.lec.original}
             </td>
             {cols.map((p) => (
               <td key={p} className="pb-1 px-1.5 text-right text-blue-500">
@@ -667,8 +619,7 @@ function TableView({
         </tbody>
       </table>
       <p className="mt-2 text-xs text-gray-400 leading-tight">
-        Positive values = flux in arrow direction (see Diagram). Negative = reverse direction.
-        Blue = original 3-hourly timesteps used in averages.
+        {t.lec.tableNote}
       </p>
     </div>
   );

@@ -4,7 +4,6 @@ import { useState } from "react";
 import {
   FilterState,
   SummaryData,
-  MONTH_NAMES,
   BasinFilterState,
   BasinCollection,
   BasinIntersections,
@@ -18,11 +17,10 @@ import {
 } from "@/types/cyclone";
 import {
   toggleValue,
-  getBasinFilterModeLabel,
-  getBasinWindHeightLabel,
   basinStatKey,
   hasActiveFilters,
 } from "@/lib/filters";
+import { named, useI18n } from "@/i18n";
 import IntensityFilter from "./IntensityFilter";
 
 interface FilterPanelProps {
@@ -52,6 +50,7 @@ export default function FilterPanel({
   basinFilter,
   onBasinFilterChange,
 }: FilterPanelProps) {
+  const { t, f } = useI18n();
   type SectionKey =
     | "year" | "month" | "region" | "basin"
     | "intensity" | "type";
@@ -127,10 +126,7 @@ export default function FilterPanel({
   };
 
   /** Wording for the basin explainer, matching the selected height. */
-  const heightPhrase =
-    basinFilter.windHeight === "any"
-      ? "10 m or 100 m wind"
-      : `${basinFilter.windHeight} m wind`;
+  const heightPhrase = t.filters.heightPhrase[basinFilter.windHeight];
 
   return (
     <div className="flex flex-col border-b border-gray-200 flex-shrink-0">
@@ -138,10 +134,10 @@ export default function FilterPanel({
       <div className="flex items-center justify-between px-3 py-2.5">
         <div>
           <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-wide">
-            Filters
+            {t.filters.title}
           </h2>
           <p className="text-xs text-gray-400 mt-0.5">
-            {filteredCount.toLocaleString()} tracks visible
+            {t.filters.visible(f.int(filteredCount))}
           </p>
         </div>
         {hasAnyFilter && (
@@ -149,14 +145,14 @@ export default function FilterPanel({
             onClick={clearAll}
             className="text-xs text-blue-600 hover:text-blue-700 transition"
           >
-            Clear all
+            {t.filters.clearAll}
           </button>
         )}
       </div>
 
       {/* Year filter */}
       <FilterSection
-        title="Year"
+        title={t.filters.year}
         active={filters.years.length > 0}
         expanded={expanded === "year"}
         onToggle={() => setExpanded(expanded === "year" ? null : "year")}
@@ -181,7 +177,7 @@ export default function FilterPanel({
 
       {/* Month filter */}
       <FilterSection
-        title="Month"
+        title={t.filters.month}
         active={filters.months.length > 0}
         expanded={expanded === "month"}
         onToggle={() => setExpanded(expanded === "month" ? null : "month")}
@@ -198,7 +194,7 @@ export default function FilterPanel({
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200"
               }`}
             >
-              {MONTH_NAMES[m - 1]}
+              {f.month(m)}
             </button>
           ))}
         </div>
@@ -206,7 +202,7 @@ export default function FilterPanel({
 
       {/* Region filter */}
       <FilterSection
-        title="Region"
+        title={t.filters.region}
         active={filters.regions.length > 0}
         expanded={expanded === "region"}
         onToggle={() => setExpanded(expanded === "region" ? null : "region")}
@@ -223,7 +219,7 @@ export default function FilterPanel({
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200"
               }`}
             >
-              {r}
+              {named(t.data.regions, r)}
             </button>
           ))}
         </div>
@@ -233,7 +229,7 @@ export default function FilterPanel({
           the map's colours and this control can never disagree. */}
       {displayInfo?.intensity_pdf && (
         <FilterSection
-          title={`Intensity (${displayInfo.short_label.toLowerCase()})`}
+          title={t.filters.intensity(t.vars[displayInfo.field].short.toLowerCase())}
           active={intensityActive}
           expanded={expanded === "intensity"}
           onToggle={() => setExpanded(expanded === "intensity" ? null : "intensity")}
@@ -256,7 +252,7 @@ export default function FilterPanel({
       {/* Cyclone type (CPS) filter */}
       {summaryData.cps_groups && summaryData.cps_groups.length > 0 && (
         <FilterSection
-          title="Cyclone Type (CPS)"
+          title={t.filters.type}
           active={typeBadge > 0}
           expanded={expanded === "type"}
           onToggle={() => setExpanded(expanded === "type" ? null : "type")}
@@ -265,8 +261,7 @@ export default function FilterPanel({
         >
           <div className="space-y-2">
             <p className="text-[12px] text-gray-400 leading-tight">
-              Thermal structure from the Cyclone Phase Space. A class is only
-              assigned when it persists ≥ 36 h.
+              {t.filters.typeNote}
             </p>
 
             {/* Coarse groups */}
@@ -287,10 +282,10 @@ export default function FilterPanel({
                         className="w-2.5 h-2.5 rounded-full flex-shrink-0"
                         style={{ background: CPS_GROUP_COLORS[group] ?? "#9ca3af" }}
                       />
-                      {group}
+                      {named(t.data.cpsGroups, group)}
                     </span>
                     <span className={`text-[12px] ${on ? "text-white/70" : "text-gray-400"}`}>
-                      {count}
+                      {f.int(count)}
                     </span>
                   </button>
                 );
@@ -301,7 +296,7 @@ export default function FilterPanel({
             {summaryData.cps_classes && summaryData.cps_classes.length > 0 && (
               <details className="mt-1">
                 <summary className="text-[12px] text-gray-500 cursor-pointer hover:text-gray-700">
-                  Exact class codes
+                  {t.filters.exactCodes}
                 </summary>
                 <div className="flex flex-wrap gap-1 mt-1.5">
                   {summaryData.cps_classes.map(({ code, label, count }) => {
@@ -310,14 +305,14 @@ export default function FilterPanel({
                       <button
                         key={code}
                         onClick={() => toggleCpsClass(code)}
-                        title={`${label} — ${count} cyclones`}
+                        title={t.filters.codeTip(named(t.data.cpsLabels, label), f.int(count))}
                         className={`text-[12px] px-1.5 py-0.5 rounded transition ${
                           on
                             ? "bg-blue-600 text-white"
                             : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                         }`}
                       >
-                        {code} <span className="opacity-60">{count}</span>
+                        {code} <span className="opacity-60">{f.int(count)}</span>
                       </button>
                     );
                   })}
@@ -337,13 +332,12 @@ export default function FilterPanel({
                   className="mt-0.5"
                 />
                 <span className="text-[13px] text-gray-600 leading-tight">
-                  Warm seclusion only{" "}
+                  {t.filters.warmOnly}{" "}
                   <span className="text-gray-400">
-                    ({summaryData.warm_seclusion_count})
+                    ({f.int(summaryData.warm_seclusion_count ?? 0)})
                   </span>
                   <span className="block text-[11px] text-gray-400">
-                    Systems with a persistent run rejected as a Shapiro–Keyser
-                    warm seclusion rather than a genuine hybrid core.
+                    {t.filters.warmNote}
                   </span>
                 </span>
               </label>
@@ -355,7 +349,7 @@ export default function FilterPanel({
       {/* Basin filter */}
       {basinCollection && (
         <FilterSection
-          title="Sedimentary Basin"
+          title={t.filters.basin}
           active={hasBasinFilter}
           expanded={expanded === "basin"}
           onToggle={() => setExpanded(expanded === "basin" ? null : "basin")}
@@ -364,7 +358,7 @@ export default function FilterPanel({
           <div className="space-y-2">
             {/* Filter mode selector */}
             <div className="flex items-center gap-1 mb-2">
-              <span className="text-xs text-gray-500 mr-1">Filter by:</span>
+              <span className="text-xs text-gray-500 mr-1">{t.filters.filterBy}</span>
               {(["any", "center", "wind_max"] as BasinFilterMode[]).map((mode) => (
                 <button
                   key={mode}
@@ -374,15 +368,9 @@ export default function FilterPanel({
                       ? "bg-teal-600 text-white"
                       : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
-                  title={
-                    mode === "center" 
-                      ? "Track center passes through basin" 
-                      : mode === "wind_max" 
-                      ? "Maximum wind position passes through basin"
-                      : "Either center or maximum wind passes through basin"
-                  }
+                  title={t.filters.basinModeTip[mode]}
                 >
-                  {getBasinFilterModeLabel(mode)}
+                  {t.filters.basinMode[mode]}
                 </button>
               ))}
             </div>
@@ -397,7 +385,7 @@ export default function FilterPanel({
                   basinFilter.mode === "center" ? "text-gray-300" : "text-gray-500"
                 }`}
               >
-                Wind height:
+                {t.filters.windHeight}
               </span>
               {(["10", "100", "any"] as BasinWindHeight[]).map((h) => {
                 const disabled = basinFilter.mode === "center";
@@ -413,13 +401,9 @@ export default function FilterPanel({
                         ? "bg-teal-600 text-white"
                         : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                     }`}
-                    title={
-                      h === "any"
-                        ? "Satisfied if the 10 m OR the 100 m wind maximum enters the basin"
-                        : `Use the ${h} m wind maximum position`
-                    }
+                    title={t.filters.windHeightTip[h]}
                   >
-                    {getBasinWindHeightLabel(h)}
+                    {t.filters.windHeightLabel[h]}
                   </button>
                 );
               })}
@@ -431,7 +415,7 @@ export default function FilterPanel({
                 onClick={clearBasinFilter}
                 className="text-[12px] text-teal-600 hover:text-teal-700 mb-1"
               >
-                Clear basin filter
+                {t.filters.clearBasin}
               </button>
             )}
 
@@ -462,7 +446,7 @@ export default function FilterPanel({
                     >
                       <span className="truncate mr-2">{basin.properties.display_name}</span>
                       <span className={`text-[12px] ${isSelected ? "text-teal-200" : "text-gray-400"}`}>
-                        {trackCount}
+                        {f.int(trackCount)}
                       </span>
                     </button>
                   );
@@ -471,12 +455,7 @@ export default function FilterPanel({
 
             {/* Info text */}
             <p className="text-[12px] text-gray-400 mt-1">
-              {basinFilter.mode === "center" &&
-                "Tracks whose cyclone centre passes through the basin"}
-              {basinFilter.mode === "wind_max" &&
-                `Tracks whose ${heightPhrase} maximum passes through the basin`}
-              {basinFilter.mode === "any" &&
-                `Tracks whose centre or ${heightPhrase} maximum passes through the basin`}
+              {t.filters.basinInfo[basinFilter.mode](heightPhrase)}
             </p>
           </div>
         </FilterSection>

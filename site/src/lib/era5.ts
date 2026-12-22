@@ -186,47 +186,36 @@ export interface WindBands {
   step: number;
 }
 
+/** What a layer draws; its names are interface text (i18n, era5.layers). */
 export interface Era5Layer {
   id: Era5LayerId;
-  label: string;
-  short: string;
   u: string;
   v: string;
   /** Field drawn as contour lines, its interval and the unit shown. */
-  contour?: { field: string; interval: number; emphasise?: number; label: string; unitScale: number; unit: string };
+  contour?: { field: string; interval: number; emphasise?: number; unitScale: number; unit: string };
   wind: WindBands;
-  windLabel: string;
 }
 
 export const ERA5_LAYERS: Era5Layer[] = [
   {
     id: "surface",
-    label: "Surface: pressure + 10 m wind",
-    short: "Surface",
     u: "u10",
     v: "v10",
-    contour: { field: "msl", interval: 4, emphasise: 1000, label: "Mean sea level pressure", unitScale: 1, unit: "hPa" },
+    contour: { field: "msl", interval: 4, emphasise: 1000, unitScale: 1, unit: "hPa" },
     wind: { start: 10, step: 5 },
-    windLabel: "10 m wind speed",
   },
   {
     id: "z500",
-    label: "500 hPa: height + wind",
-    short: "500 hPa",
     u: "u500",
     v: "v500",
-    contour: { field: "z500", interval: 60, emphasise: 5640, label: "500 hPa geopotential height", unitScale: 0.1, unit: "dam" },
+    contour: { field: "z500", interval: 60, emphasise: 5640, unitScale: 0.1, unit: "dam" },
     wind: { start: 20, step: 10 },
-    windLabel: "500 hPa wind speed",
   },
   {
     id: "jet250",
-    label: "250 hPa: jet streams",
-    short: "250 hPa",
     u: "u250",
     v: "v250",
     wind: { start: 30, step: 10 },
-    windLabel: "250 hPa wind speed",
   },
 ];
 

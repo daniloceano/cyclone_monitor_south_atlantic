@@ -36,14 +36,6 @@ export const QUADRANT_DISPLAY: Record<QuadrantKey, string> = {
 /** Iteration order that makes a 2×2 grid read NW, NE, SW, SE once relabelled. */
 export const GRID_KEYS: readonly QuadrantKey[] = ["SW", "SE", "NW", "NE"];
 
-/** Full geographic name, for tooltips. */
-export const QUADRANT_NAMES: Record<string, string> = {
-  NW: "Northwest",
-  NE: "Northeast",
-  SW: "Southwest",
-  SE: "Southeast",
-};
-
 /** Wind level implied by the active display variable.
  *  Vorticity carries no height of its own, so it falls back to 10 m — the
  *  single-state rule that stops any two panels disagreeing about height. */

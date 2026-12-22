@@ -54,7 +54,7 @@ import {
   globalQuadrant,
   quadrantDistance,
 } from "@/lib/windQuadrants";
-import { formatDatetime } from "@/lib/utils";
+import { useI18n } from "@/i18n";
 import { getWindColor, windBands } from "@/lib/colors";
 import BandLegend from "./BandLegend";
 
@@ -62,12 +62,6 @@ import BandLegend from "./BandLegend";
 
 /** Half-width of the Lagrangian domain in degrees. */
 const HALF = 10; // → 20° × 20° total domain
-
-/** Statistic display labels. */
-const METRIC_LABELS: Record<WindMetric, string> = {
-  max: "Max wind",
-  p99: "P99 wind",
-};
 
 /**
  * Square marker, sized in PIXELS so it stays visually comparable to the circle
@@ -129,6 +123,7 @@ export default function WindMapOverlay({
   levelLabel,
   globalMax,
 }: WindMapOverlayProps) {
+  const { t, f } = useI18n();
   // Domain bounds: [SW corner, NE corner] in Leaflet [lat, lon]
   const domainBounds: [[number, number], [number, number]] = [
     [cycloneLat - HALF, cycloneLon - HALF],
@@ -144,8 +139,8 @@ export default function WindMapOverlay({
     [cycloneLat + HALF, cycloneLon],
   ];
 
-  const metricLabel = METRIC_LABELS[metric];
-  const dateLabel = formatDatetime(date);
+  const metricLabel = t.wind.metric[metric];
+  const dateLabel = f.datetime(date);
 
   // The quadrant carrying the timestep extremum, recomputed from the values.
   const gq = globalQuadrant(data);
@@ -189,7 +184,7 @@ export default function WindMapOverlay({
       >
         <Tooltip direction="top" offset={[0, -8]} opacity={0.92}>
           <div className="text-xs">
-            <div className="font-semibold text-gray-800">Cyclone centre</div>
+            <div className="font-semibold text-gray-800">{t.wind.centre}</div>
             <div className="text-gray-500">{dateLabel}</div>
           </div>
         </Tooltip>
@@ -213,7 +208,7 @@ export default function WindMapOverlay({
           const color = getWindColor(qVal, globalMax);
           const isGlobal = gq === qd;
           // Geographic label — the source inverts N/S (see windQuadrants.ts).
-          const geoLabel = QUADRANT_DISPLAY[qd] ?? qd;
+          const geoLabel = t.quadrants[QUADRANT_DISPLAY[qd]];
           // Euclidean degrees, exactly as the source defines it.
           const qDist = quadrantDistance(q);
 
@@ -238,28 +233,27 @@ export default function WindMapOverlay({
                       border: "1px solid #fff",
                     }}
                   />
-                  {geoLabel} quadrant
+                  {t.wind.quadrant(geoLabel)}
                   {isGlobal && (
-                    <span className="text-orange-600 font-semibold ml-1">★ global max</span>
+                    <span className="text-orange-600 font-semibold ml-1">{t.wind.globalMax}</span>
                   )}
                 </div>
                 <div className="text-gray-500">
                   {levelLabel} · {metricLabel} · {dateLabel}
                 </div>
                 <div className="font-semibold text-gray-900">
-                  Wind speed: {qVal.toFixed(2)} m s⁻¹
+                  {t.wind.speed}: {f.num(qVal, 2)} m s⁻¹
                 </div>
                 {qDist != null && (
                   <div className="text-gray-600">
-                    Distance to centre: {qDist.toFixed(2)}°
+                    {t.wind.toCentre}: {f.num(qDist, 2)}°
                   </div>
                 )}
                 <div className="text-gray-600">
-                  Δlon: {dLon.toFixed(3)}°&ensp;Δlat: {dLat.toFixed(3)}°
+                  Δlon: {f.num(dLon, 3)}°&ensp;Δlat: {f.num(dLat, 3)}°
                 </div>
                 <div className="text-gray-500 font-mono text-[12px]">
-                  {Math.abs(qLat).toFixed(3)}°{qLat < 0 ? "S" : "N"},{" "}
-                  {Math.abs(qLon).toFixed(3)}°{qLon < 0 ? "W" : "E"}
+                  {f.lat(qLat, 3)}, {f.lon(qLon, 3)}
                 </div>
               </div>
             </Tooltip>
@@ -313,6 +307,7 @@ interface WindLegendProps {
 }
 
 export function WindLegend({ globalMax, metric, shape, levelLabel }: WindLegendProps) {
+  const { t, f } = useI18n();
   return (
     <BandLegend
       title={
@@ -330,7 +325,7 @@ export function WindLegend({ globalMax, metric, shape, levelLabel }: WindLegendP
       bands={windBands(globalMax)}
       decimals={0}
       swatch={24}
-      caption={`Scale maximum: ${globalMax.toFixed(1)} m s⁻¹ (all cyclones).`}
+      caption={t.wind.scaleMax(f.num(globalMax, 1))}
     />
   );
 }
