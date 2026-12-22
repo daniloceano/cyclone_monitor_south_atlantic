@@ -39,7 +39,7 @@ validation. Each front ends with results Danilo can check on the site.
 | CM-05 | Life cycle (CycloPhaser) and satellite imagery | `done` 2026-12-21 (accepted by Danilo; [handoff](CM-05/HANDOFF.md)); published on MASTER with CM-09 | 2026-12-17 | [CM-05/](CM-05/) |
 | CM-06 | LEC with the corrected formula | `active` (opened 2026-12-21; first, uses all CDS keys) | 2026-12-21 | [CM-06/](CM-06/) |
 | CM-07 | CPS for all cyclones and the 19 notable cases (I-33), checked on cases and satellite | `waiting` (opened 2026-12-22; method and notable cases approved; the full run on Swell is ready and waits for the end of CM-06) | 2026-12-22 | [CM-07/](CM-07/) |
-| CM-08 | Explosive cyclones | `active` (opened 2026-12-22) | 2026-12-22 | [CM-08/](CM-08/) |
+| CM-08 | Explosive cyclones | `waiting` (opened 2026-12-22; criteria tested, Danilo chooses) | 2026-12-22 | [CM-08/](CM-08/) |
 | CM-10 | Satellite as data (brightness temperature coloured in the browser) | `active` (opened 2026-12-21) | 2026-12-21 | [CM-10/](CM-10/) |
 | CM-11 | Regional ERA5 fields for the site (on-demand per cyclone) | `active` (opened 2026-12-21; parallel, no CDS keys) | 2026-12-21 | [CM-11/](CM-11/) |
 | CM-09 | Visual adjustments (discrete colour scales, legend, wind and vorticity colour maps, About sources as drop-downs) | `done` 2026-12-18 (accepted by Danilo; [handoff](CM-09/HANDOFF.md)); published on MASTER together with CM-05 | 2026-12-18 | [CM-09/](CM-09/) |
