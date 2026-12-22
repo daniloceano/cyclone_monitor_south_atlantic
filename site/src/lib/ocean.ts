@@ -4,8 +4,8 @@
  * Three stores of the catalogue in the format of lib/era5.ts (docs/ocean-fields.md there):
  * wind025 (wind speed, 0.25°, 6 h), waves (0.5°, 6 h) and sst (0.25°, daily at 12 UTC),
  * each with a climatology:
- *   wind025/climatology/ws10_p{90,95,99}_00, waves/climatology/hs_p{90,95,99}_00
- *     values exceeded at most 10, 5 and 1 % of the time at that place (00 = whole year);
+ *   wind025/climatology/ws10_p{90,95,99}_{00..12}, waves/climatology/hs_p{90,95,99}_{00..12}
+ *     values exceeded at most 10, 5 and 1 % of the time at that place (00 = whole year, 01–12 = month);
  *   sst/climatology/sst_mean_{001..366}   usual temperature of that day of the year.
  *
  * Each layer shows the value itself or the value compared with what is usual there:
@@ -16,7 +16,12 @@ import { WIND_PALETTE } from "@/lib/colors";
 import { Era5Grid, Era5Meta, Era5Store, isGlobal, loadClimatology, sample } from "@/lib/era5";
 
 export type OceanLayerId = "wind" | "waves" | "sst";
-export type OceanMode = "value" | "compared";
+/**
+ * The value, or the value compared with what is usual: with the whole year ("compared") or,
+ * for wind and waves, with the same month ("month"; Danilo, 2026-12-22: both, by a button).
+ * The sea temperature is always compared with the same time of year.
+ */
+export type OceanMode = "value" | "compared" | "month";
 
 /** Discrete scale: colours[i] fills edges[i] ≤ v < edges[i + 1]; the last is open-ended. */
 export interface Scale {
@@ -84,11 +89,11 @@ export function dayOfYear(iso: string): string {
 }
 
 /** The usual values a time is compared with: three percentiles, or the mean of the day. */
-export function loadUsual(layer: OceanLayer, meta: Era5Meta, iso: string): Promise<Era5Grid[]> {
+export function loadUsual(layer: OceanLayer, meta: Era5Meta, iso: string, mode: OceanMode): Promise<Era5Grid[]> {
   const names =
     layer.id === "sst"
       ? [`sst_mean_${dayOfYear(iso)}`]
-      : PERCENTILES.map((p) => `${layer.field}_p${p}_00`);
+      : PERCENTILES.map((p) => `${layer.field}_p${p}_${mode === "month" ? iso.slice(5, 7) : "00"}`);
   return Promise.all(names.map((n) => loadClimatology(layer.store, meta, layer.field, n)));
 }
 

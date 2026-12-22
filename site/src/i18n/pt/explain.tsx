@@ -56,7 +56,7 @@ export const explain: typeof en = {
     ],
     windField: [
       "As cores mostram a velocidade do vento a 10 m de altura em cada lugar, e as setas, para onde ele sopra.",
-      "Em “O que é raro”, cada lugar é comparado com ele mesmo: a cor mais escura marca vento que só acontece ali em 1% do tempo. Um vento de 13 m/s é raro na costa de São Paulo e comum no oceano mais ao sul.",
+      "Em “O que é raro”, cada lugar é comparado com ele mesmo: a cor mais escura marca vento que só acontece ali em 1% do tempo. Um vento de 13 m/s é raro na costa de São Paulo e comum no oceano mais ao sul. A comparação pode ser com o ano todo ou só com o mesmo mês.",
       "Os valores vêm de uma reanálise (ERA5): são médias, sem rajadas, e costumam ficar abaixo do pico real, sobretudo em ciclones pequenos.",
     ],
     waves: [

@@ -522,7 +522,12 @@ export const ui: UiMessages = {
     common: "comum aqui",
     stronger: (p) => `acima de ${p}% dos horários aqui`,
     rarest: (p) => `entre os ${p}% mais altos deste lugar`,
-    rarityNote: "Comparado com todos os horários de 1979 a 2020 em cada lugar.",
+    compareWith: "Comparar com:",
+    reference: { compared: "ano todo", month: "este mês" },
+    rarityNote: {
+      compared: "Todos os horários de 1979 a 2020 em cada lugar.",
+      month: "Só os horários do mesmo mês, de 1979 a 2020, em cada lugar.",
+    },
   },
   era5: {
     title: "Campos do ERA5",

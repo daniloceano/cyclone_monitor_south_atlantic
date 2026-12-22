@@ -279,8 +279,8 @@ def write_ocean(root: Path, out: Path) -> dict:
     """Link the wind (0.25°), wave and sea temperature stores of front CM-14, each with the
     climatology it is compared with, under out/{wind025,waves,sst}/."""
     counts = {}
-    for name, field, wanted in (("wind025", "ws10", [f"ws10_p{p}_00" for p in (90, 95, 99)]),
-                                ("waves", "hs", [f"hs_p{p}_00" for p in (90, 95, 99)]),
+    for name, field, wanted in (("wind025", "ws10", [f"ws10_p{p}_{m:02d}" for p in (90, 95, 99) for m in range(13)]),
+                                ("waves", "hs", [f"hs_p{p}_{m:02d}" for p in (90, 95, 99) for m in range(13)]),
                                 ("sst", "sst", [f"sst_mean_{d:03d}" for d in range(1, 367)])):
         src = root / name / "climatology"
         lost = [w for w in wanted if not (src / f"{w}.i16.gz").exists()]

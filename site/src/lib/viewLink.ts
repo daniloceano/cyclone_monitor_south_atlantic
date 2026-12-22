@@ -9,7 +9,7 @@
  *   y, m, r, cg, cc, ws      filters: years, months, regions, CPS groups, CPS codes, warm seclusion
  *   i  intensity bounds      "min..max" (range) or "min.." with prefix "c" (cut-off)
  *   b, bm, bh                basins, basin mode, wind height
- *   em                       wind, wave and sea layers: "compared" with usual values
+ *   em                       wind, wave and sea layers: "compared" with the year, "month"
  *   sat, era                 satellite product ("off" = hidden), ERA5 layer
  *   d, p, km                 search: dates "from..to", place key or "lat,lon", radius
  *   g                        gallery of notable cyclones: case id, or "all" for the list
@@ -123,7 +123,7 @@ export function parseViewLink(search: string): ViewState {
       visible: sat !== "off",
     },
     era5: oneOf<FieldLayerId | "off">(q.get("era"), [...FIELD_LAYERS, "off"], "off"),
-    oceanMode: oneOf<OceanMode>(q.get("em"), ["value", "compared"], "value"),
+    oceanMode: oneOf<OceanMode>(q.get("em"), ["value", "compared", "month"], "value"),
     search: parseSearch(q),
     gallery: /^[a-z]+$/.test(q.get("g") ?? "") ? q.get("g") : null,
   };

@@ -79,7 +79,7 @@ async function loadFields(layer: OceanLayer, mode: OceanMode, meta: Era5Meta, is
   const stamp = stampOf(iso);
   const [value, usual, extra] = await Promise.all([
     loadEra5Grid(layer.store, meta, layer.field, stamp),
-    loadUsual(layer, meta, iso),
+    loadUsual(layer, meta, iso, mode),
     layer.id === "waves"
       ? Promise.all(["mwd", "tp"].map((f) => loadEra5Grid(layer.store, meta, f, stamp)))
       : layer.id === "wind"
@@ -372,9 +372,9 @@ export default function OceanMapLayer({
                 {(["value", "compared"] as const).map((m) => (
                   <button
                     key={m}
-                    onClick={() => onModeChange(m)}
+                    onClick={() => (m === "value" || mode === "value") && onModeChange(m)}
                     className={`text-[11px] px-1 py-0.5 rounded border ${
-                      mode === m ? "bg-blue-50 text-blue-800 border-blue-400 font-medium" : "bg-white text-slate-600 border-slate-300"
+                      (mode === "value") === (m === "value") ? "bg-blue-50 text-blue-800 border-blue-400 font-medium" : "bg-white text-slate-600 border-slate-300"
                     }`}
                     data-testid={`ocean-mode-${m}`}
                   >
@@ -413,7 +413,7 @@ export default function OceanMapLayer({
                   </div>
                   <p className="text-[10px] text-slate-500">
                     {layer.unit}
-                    {layer.id === "sst" && mode === "compared" && ` · ${o.anomalyNote}`}
+                    {layer.id === "sst" && mode !== "value" && ` · ${o.anomalyNote}`}
                   </p>
                 </div>
               )}
@@ -425,7 +425,22 @@ export default function OceanMapLayer({
                       {s.label}
                     </p>
                   ))}
-                  <p className="text-[10px] text-slate-500">{o.rarityNote}</p>
+                  <div className="flex items-center gap-2 pt-1 text-[10px] text-slate-600">
+                    <span>{o.compareWith}</span>
+                    {(["compared", "month"] as const).map((m) => (
+                      <label key={m} className="flex items-center gap-1">
+                        <input
+                          type="radio"
+                          name="ocean-reference"
+                          checked={mode === m}
+                          onChange={() => onModeChange(m)}
+                          data-testid={`ocean-reference-${m}`}
+                        />
+                        {o.reference[m]}
+                      </label>
+                    ))}
+                  </div>
+                  <p className="text-[10px] text-slate-500">{o.rarityNote[mode === "month" ? "month" : "compared"]}</p>
                 </div>
               )}
               <div className="mt-1.5 flex items-center gap-2 text-[10px] text-slate-600">

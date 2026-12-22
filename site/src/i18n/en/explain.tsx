@@ -58,7 +58,7 @@ export const explain = {
     ],
     windField: [
       "The colours show the wind speed at 10 m above the surface at each place, and the arrows show where it blows to.",
-      "In “What is rare”, each place is compared with itself: the darkest colour marks wind that happens there only 1% of the time. A wind of 13 m/s is rare off São Paulo and common in the ocean further south.",
+      "In “What is rare”, each place is compared with itself: the darkest colour marks wind that happens there only 1% of the time. A wind of 13 m/s is rare off São Paulo and common in the ocean further south. The comparison can be with the whole year or only with the same month.",
       "The values come from a reanalysis (ERA5): they are means, without gusts, and are usually below the real peak, above all in small cyclones.",
     ],
     waves: [

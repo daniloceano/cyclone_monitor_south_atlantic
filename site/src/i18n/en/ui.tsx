@@ -498,7 +498,12 @@ export const ui = {
     common: "common here",
     stronger: (p: number) => `above ${p}% of the times here`,
     rarest: (p: number) => `among the highest ${p}% at this place`,
-    rarityNote: "Compared with all the times from 1979 to 2020 at each place.",
+    compareWith: "Compare with:",
+    reference: { compared: "whole year", month: "this month" },
+    rarityNote: {
+      compared: "All the times from 1979 to 2020 at each place.",
+      month: "Only the times of the same month, 1979 to 2020, at each place.",
+    },
   },
   era5: {
     title: "ERA5 fields",
