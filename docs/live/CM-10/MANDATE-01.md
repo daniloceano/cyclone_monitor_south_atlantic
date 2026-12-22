@@ -79,7 +79,7 @@ Check `progress`: if the run has not finished, report its progress in two lines 
    usual clone, e.g. `~/cm10_site_data/<same name as $OUT>/`. Preview as in CM-05
    (temporary copy of `site/` at the same commit, data in `public/data`, `npm ci`, lint,
    `STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/monitor npm run build`,
-   `BASE_PATH=/monitor npm run test:smoke` **6/6**), served at
+   `BASE_PATH=/monitor npm run test:smoke` (**all pass**; 8 checks since PR #31)), served at
    http://localhost:8765/monitor/ (stop only a preview server you started yourself).
 5. **Screenshots** (headless Chrome 1440×900, WebP or PNG < 500 kB) into
    `docs/live/CM-10/screens/`: `10_goes_ir_cursor` (a 2019 cyclone, Infrared, the pointer
@@ -89,6 +89,11 @@ Check `progress`: if the run has not finished, report its progress in two lines 
 6. **Sizes for publishing:** files and bytes of the whole `$OUT/data` (JSON, WebP images,
    value crops separately), for the MASTER space check in the next mandate. Do not
    connect to MASTER.
+
+**Publication (agreed 2026-12-22 with CM-11 and CM-12):** one MASTER publication for the
+three fronts, from CM-11's Part B preview, with one acceptance by Danilo; CM-11 builds its
+site data only after this Part B ends, and CM-12 writes the single publication mandate.
+So when Part B ends, also say in the report's last line that CM-11 can proceed.
 
 ## Do not
 
@@ -113,5 +118,5 @@ preview is ready at the local address (Part B).
 - [ ] Part A: space checked; tests pass; sample measured; gate passed; run started in `cm10val`.
 - [ ] Part B: run finished, 0 failed times; `check` and `verify` pass.
 - [ ] Site data built on Swell (exit 0, value files = `ok` rows), manifest written.
-- [ ] Partial data on the Mac, verified; preview with lint, build and smoke 6/6; screenshots committed.
+- [ ] Partial data on the Mac, verified; preview with lint, build and smoke all passing; screenshots committed.
 - [ ] `RUN_01_REPORT.md` and the TASKS line on `main`.
