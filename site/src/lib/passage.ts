@@ -7,8 +7,12 @@
  * cyclone's life: the strongest wind at each place, and the hours with wind beyond the
  * place's own p95 (each time counts for 6 h, so durations come in steps of 6 h).
  *
- * Waves follow the same rule as a first approximation (Danilo, 2026-12-22). Swell that has
- * travelled farther than 1000 km, or arrives after the cyclone has gone, is left out.
+ * Waves travel, so a high wave (beyond the place's p95) is traced back (Danilo, 2026-12-22, as
+ * a first approximation): from the place, against the mean direction, at the deep-water group
+ * speed of the peak period, 0 to 72 h in steps of 6 h. It belongs to the cyclone when one of
+ * these earlier places was within 1000 km of the centre at that earlier time, and no other
+ * cyclone was nearer. Limits: direction and period describe the whole sea, not one wave
+ * train; land in the way is ignored; waves of systems outside the catalogue can enter.
  */
 
 import type { Timestep } from "@/types/cyclone";
@@ -21,7 +25,7 @@ const EARTH_KM = 6371;
 const RAD = Math.PI / 180;
 
 export interface Passage {
-  /** Strongest value at each place; NaN where the cyclone's circle never was. */
+  /** Strongest value at each place (waves: only the high ones); NaN where nothing is the cyclone's. */
   max: Era5Grid;
   /** Hours beyond p95; NaN as above. */
   hours: Era5Grid;
@@ -58,6 +62,37 @@ export function addTime(
   }
 }
 
+export const TRACE_HOURS = 72;
+/** Deep-water group speed g·T / 4π in km/h, per second of period. */
+const GROUP_KMH = (9.81 / (4 * Math.PI)) * 3.6;
+
+export type Lag = { hours: number; own: Centre; others: Centre[] };
+
+/** Adds one time of the waves: `lags` are the cyclone's centres 0 to 72 h before it. */
+export function addWaveTime(
+  max: Float32Array, hours: Float32Array, hs: Era5Grid, tp: Era5Grid, mwd: Era5Grid, p95: Era5Grid, lags: Lag[], stepHours: number
+) {
+  const limit = Math.sin(PASSAGE_KM / (2 * EARTH_KM)) ** 2;
+  for (let i = 0; i < hs.values.length; i++) {
+    const x = hs.values[i];
+    if (!(x > p95.values[i]) || Number.isNaN(tp.values[i]) || Number.isNaN(mwd.values[i])) continue;
+    const lat = (hs.latFirst + Math.floor(i / hs.cols) * hs.dlat) * RAD;
+    const lon = (hs.lonFirst + (i % hs.cols) * hs.dlon) * RAD;
+    const from = mwd.values[i] * RAD;
+    const mine = lags.some((l) => {
+      const d = (GROUP_KMH * tp.values[i] * l.hours) / EARTH_KM;
+      const la = Math.asin(Math.sin(lat) * Math.cos(d) + Math.cos(lat) * Math.sin(d) * Math.cos(from));
+      const lo =
+        lon + Math.atan2(Math.sin(from) * Math.sin(d) * Math.cos(lat), Math.cos(d) - Math.sin(lat) * Math.sin(la));
+      const h = hav(la / RAD, lo / RAD, l.own);
+      return h <= limit && !l.others.some((o) => hav(la / RAD, lo / RAD, o) < h);
+    });
+    if (!mine) continue;
+    if (!(max[i] >= x)) max[i] = x;
+    hours[i] = (Number.isNaN(hours[i]) ? 0 : hours[i]) + stepHours;
+  }
+}
+
 /** Centres of the catalogue's other cyclones at the given times. */
 async function otherCentres(trackId: number | string, dates: string[]): Promise<Map<string, Centre[]>> {
   const first = Number(dates[0].slice(0, 4));
@@ -82,15 +117,40 @@ export async function loadPassage(
 ): Promise<Passage> {
   const steps = timesteps.filter((s) => nearestEra5Time(s.date, meta) === s.date);
   if (!steps.length) throw new Error("no time of the store in this track");
+  const step = meta.time.step_hours;
   const others = await otherCentres(trackId, steps.map((s) => s.date));
   const n = p95.values.length;
   const max = new Float32Array(n).fill(NaN);
   const hours = new Float32Array(n).fill(NaN);
+  if (layer.id === "waves") {
+    const ms = (iso: string) => Date.parse(`${iso}Z`);
+    const own = new Map(steps.map((s) => [ms(s.date), s]));
+    const times: string[] = [];
+    for (let t = ms(steps[0].date); t <= ms(steps[steps.length - 1].date) + TRACE_HOURS * 3.6e6; t += step * 3.6e6) {
+      const iso = nearestEra5Time(new Date(t).toISOString().slice(0, 19), meta);
+      if (iso && ms(iso) === t) times.push(iso);
+    }
+    for (let i = 0; i < times.length; i += 6) {
+      const part = times.slice(i, i + 6);
+      const grids = await Promise.all(
+        part.map((d) => Promise.all(["hs", "tp", "mwd"].map((f) => loadEra5Grid(layer.store, meta, f, stampOf(d)))))
+      );
+      grids.forEach(([hs, tp, mwd], k) => {
+        const lags: Lag[] = [];
+        for (let h = 0; h <= TRACE_HOURS; h += step) {
+          const c = own.get(ms(part[k]) - h * 3.6e6);
+          if (c) lags.push({ hours: h, own: c, others: others.get(c.date) ?? [] });
+        }
+        addWaveTime(max, hours, hs, tp, mwd, p95, lags, step);
+      });
+    }
+    return { max: { ...p95, values: max }, hours: { ...p95, values: hours } };
+  }
   // A few at a time: long tracks have more than a hundred files.
   for (let i = 0; i < steps.length; i += 6) {
     const part = steps.slice(i, i + 6);
     const grids = await Promise.all(part.map((s) => loadEra5Grid(layer.store, meta, layer.field, stampOf(s.date))));
-    grids.forEach((g, k) => addTime(max, hours, g, p95, part[k], others.get(part[k].date) ?? [], meta.time.step_hours));
+    grids.forEach((g, k) => addTime(max, hours, g, p95, part[k], others.get(part[k].date) ?? [], step));
   }
   return { max: { ...p95, values: max }, hours: { ...p95, values: hours } };
 }

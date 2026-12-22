@@ -535,7 +535,7 @@ export const ui: UiMessages = {
         modes: { max: "ondas mais altas", hours: "horas de ondas raras" },
         at: (max, h) => `até ${max} m · ${h} h de ondas raras`,
         hoursUnit: "horas entre os 5% mais altos do lugar no ano, em passos de 6 h",
-        note: "Aproximação: só o mar a até 1000 km do centro, na mesma hora. Ondas que viajaram para mais longe não aparecem, e parte do mar mostrado pode vir de outro sistema.",
+        note: "Aproximação: só ondas raras no lugar que, pela direção e pelo período, saíram de até 1000 km do centro do ciclone, em até 72 h. Não considera ilhas e costas no caminho e pode incluir ondas de outro sistema.",
       },
     },
     limitsButton: "Limites",

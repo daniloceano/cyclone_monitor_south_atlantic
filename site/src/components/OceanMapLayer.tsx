@@ -251,6 +251,10 @@ export default function OceanMapLayer({
     if (!timesteps.length || !meta) return null;
     const lats = timesteps.map((p) => p.lat);
     const g = meta.grid;
+    // Waves of the passage can reach any coast: the whole region.
+    if (passage && layer?.id === "waves") {
+      return { south: g.lat_last, north: g.lat_first, west: g.lon_first, east: g.lon_first + (g.cols - 1) * g.dlon };
+    }
     // 1000 km (9°) of the passage is wider in longitude at high latitudes.
     const lonMargin = Math.max(MARGIN, 9.5 / Math.cos((Math.min(70, Math.max(...lats.map(Math.abs))) * Math.PI) / 180));
     const b = {
@@ -260,7 +264,7 @@ export default function OceanMapLayer({
       east: Math.min(Math.max(...drawLons) + lonMargin, g.lon_first + (g.cols - 1) * g.dlon),
     };
     return b.south < b.north && b.west < b.east ? b : null;
-  }, [timesteps, drawLons, meta]);
+  }, [timesteps, drawLons, meta, layer, passage]);
 
   const ref = selectedTimestep ?? timesteps[0] ?? null;
   const time = meta && ref ? nearestEra5Time(ref.date, meta) : null;

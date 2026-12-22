@@ -511,7 +511,7 @@ export const ui = {
         modes: { max: "highest waves", hours: "hours of rare waves" },
         at: (max: string, h: string) => `up to ${max} m · ${h} h of rare waves`,
         hoursUnit: "hours among the highest 5% of the year at the place, in steps of 6 h",
-        note: "An approximation: only the sea within 1000 km of the centre, at the same time. Waves that travelled farther are not shown, and part of the sea shown may come from another system.",
+        note: "An approximation: only waves that are rare at the place and, by their direction and period, left from within 1000 km of the centre of the cyclone, up to 72 h before. Islands and coasts in the way are ignored, and waves of another system can be included.",
       },
     },
     limitsButton: "Limits",
