@@ -103,6 +103,17 @@ export const about: AboutMessages = {
         </>
       ),
     },
+    notable: {
+      title: "Casos notáveis",
+      lead: (
+        <>
+          A galeria mostra ciclones com nome, com as posições, os ventos, as pressões e as classes
+          publicados pela Marinha do Brasil, por McTaggart-Cowan et al. (2006) para o Catarina e pelo
+          IBTrACS para o Anita. Os valores não são alterados nem interpolados. É um conjunto à parte:
+          nenhum caso está ligado a um ciclone do catálogo.
+        </>
+      ),
+    },
   },
   entries: {
     catalogue: "Catálogo",
@@ -120,6 +131,9 @@ export const about: AboutMessages = {
     era5: "Reanálise",
     era5_fields: "Campos do ERA5 no mapa",
     sedimentary_basins: "Bacias sedimentares",
+    notable_navy: "17 casos, do Arani ao Biguá",
+    notable_catarina: "Catarina",
+    notable_ibtracs: "Anita",
   },
 
   catalogue: {

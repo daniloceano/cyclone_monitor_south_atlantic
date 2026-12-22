@@ -505,6 +505,107 @@
       "transforms": [
         "Shapefiles converted to GeoJSON; geometries repaired with make_valid(); CRS verified as EPSG:4326 with no reprojection; basin ids normalised."
       ]
+    },
+    "notable_navy": {
+      "kind": "data",
+      "name": "Post-event reports of tropical and subtropical cyclones in METAREA V (Arani to Biguá, 17 reports)",
+      "authors": [
+        "Marinha do Brasil, Centro de Hidrografia da Marinha (CHM), Serviço Meteorológico Marinho (SMM)"
+      ],
+      "year": null,
+      "doi": null,
+      "url": "https://www.marinha.mil.br/chm/dados-do-smm-monitoramento-de-ciclones",
+      "repository": "Brazilian Navy website (one PDF per cyclone; URL, table and page of each in data/notable/cases.json)",
+      "license": "Creative Commons Attribution-NoDerivs 3.0 Unported (statement on the page above). The site reproduces, with attribution, only the published positions, winds, pressures and classes; no text or figure of the reports.",
+      "access_date": "2026-12-22",
+      "pending": false,
+      "role": "Positions, wind, central pressure and class of 17 cases of the gallery of notable cyclones.",
+      "variables": [
+        "time_utc",
+        "lat",
+        "lon",
+        "class_original",
+        "wind_kt",
+        "pressure_hpa"
+      ],
+      "transforms": [
+        "transcribed from the table of each report to data/notable/positions.csv, values unchanged",
+        "class given a code (SD, SS, TD, TS); the original wording is kept",
+        "scripts/build_notable_cases.py -> site/public/notable/cases.json (no interpolation, no link to catalogue IDs)"
+      ],
+      "caveats": [
+        "The tables cover the period in which the Navy classified the system, not its whole life cycle.",
+        "Most positions are given to the nearest degree, every 12 h; the averaging period of the wind is not stated."
+      ]
+    },
+    "notable_catarina": {
+      "kind": "data",
+      "name": "Analysis of Hurricane Catarina (2004)",
+      "authors": [
+        "McTaggart-Cowan, Ron",
+        "Bosart, Lance F.",
+        "Davis, Christopher A.",
+        "Atallah, Eyad H.",
+        "Gyakum, John R.",
+        "Emanuel, Kerry A."
+      ],
+      "year": 2006,
+      "journal": "Monthly Weather Review",
+      "volume": "134(11)",
+      "pages": "3029-3053",
+      "doi": "10.1175/MWR3330.1",
+      "license": "Copyright American Meteorological Society. The site reproduces, with citation, only the positions, winds, pressures and states of Table 1 (analysis by R. Edson, University of Guam); no text or figure of the article.",
+      "access_date": "2026-12-22",
+      "pending": false,
+      "role": "Track of Catarina in the gallery of notable cyclones (Table 1, p. 3034).",
+      "variables": [
+        "time_utc",
+        "lat",
+        "lon",
+        "class_original",
+        "wind_kt",
+        "pressure_hpa"
+      ],
+      "transforms": [
+        "transcribed from Table 1 to data/notable/positions.csv, values unchanged",
+        "states Ex, Hy, TS, H1, H2 kept as in the table (Hy = hybrid, shown as hybrid)",
+        "scripts/build_notable_cases.py -> site/public/notable/cases.json (no interpolation, no link to catalogue IDs)"
+      ]
+    },
+    "notable_ibtracs": {
+      "kind": "data",
+      "name": "International Best Track Archive for Climate Stewardship (IBTrACS), version 4r01",
+      "authors": [
+        "Gahtan, J.",
+        "Knapp, K. R.",
+        "Schreck, C. J.",
+        "Diamond, H. J.",
+        "Kossin, J. P.",
+        "Kruk, M. C."
+      ],
+      "year": 2024,
+      "version": "v04r01 (South Atlantic list)",
+      "doi": "10.25921/82ty-9e16",
+      "url": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+      "repository": "NOAA National Centers for Environmental Information",
+      "license": "No formal licence named on the product page (read 2026-12-22): developed to support scientific research; WMO Resolution 40 is the guide for commercial use; citation of the dataset and of Knapp et al. (2010, doi:10.1175/2009BAMS2755.1) requested.",
+      "access_date": "2026-09-14",
+      "pending": false,
+      "role": "Track of Anita (2010) in the gallery of notable cyclones (SID 2010067S25317).",
+      "variables": [
+        "ISO_TIME",
+        "USA_LAT",
+        "USA_LON",
+        "USA_WIND",
+        "USA_PRES",
+        "NATURE",
+        "USA_STATUS"
+      ],
+      "transforms": [
+        "the 6-hourly rows of SID 2010067S25317, USA/ATCF columns, to data/notable/positions.csv, values unchanged",
+        "NATURE=DS, USA_STATUS=LO shown as 'not classified'",
+        "scripts/build_notable_cases.py -> site/public/notable/cases.json (no interpolation, no link to catalogue IDs)"
+      ]
     }
   },
   "additional_references": {

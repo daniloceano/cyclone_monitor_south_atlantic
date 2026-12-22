@@ -44,6 +44,9 @@ import Header from "@/components/Header";
 import LifeCyclePlayer, { PlayerPoint, Speed } from "@/components/LifeCyclePlayer";
 import { useI18n } from "@/i18n";
 
+import NotableCasesPanel from "@/components/NotableCasesPanel";
+import { NotableCase, classStyle, searchNear, useNotable } from "@/lib/notable";
+
 // Leaflet uses browser globals (window, document) — must be loaded client-side only.
 const CycloneMap = dynamic(() => import("@/components/CycloneMap"), {
   ssr: false,
@@ -60,7 +63,7 @@ function MapPlaceholder() {
 }
 
 export default function HomePage() {
-  const { t, lang } = useI18n();
+  const { t, m, lang } = useI18n();
   // ── Data state ─────────────────────────────────────────────────────────────
   const [summaryData, setSummaryData] = useState<SummaryData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -107,6 +110,16 @@ export default function HomePage() {
   /** Changes when the map should fit the whole open track. */
   const [fitKey, setFitKey] = useState<string | null>(null);
 
+  // ── Gallery of notable cyclones ────────────────────────────────────────────
+  // null: the catalogue is open; "all": the list of cases; otherwise a case id.
+  const [gallery, setGallery] = useState<string | null>(null);
+  const [caseIndex, setCaseIndex] = useState(-1);
+  const notable = useNotable(gallery !== null);
+  const selectedCase = useMemo(
+    () => notable.data?.cases.find((c) => c.id === gallery) ?? null,
+    [notable.data, gallery]
+  );
+
   useEffect(() => {
     document.documentElement.toggleAttribute("data-large", large);
     return () => document.documentElement.removeAttribute("data-large");
@@ -118,6 +131,7 @@ export default function HomePage() {
   const linkRef = useRef<ViewState | null>(null);
   const [linkRead, setLinkRead] = useState(false);
   const [pending, setPending] = useState<{ cyclone: number; time: string | null } | null>(null);
+  const [pendingCase, setPendingCase] = useState<{ id: string; time: string | null } | null>(null);
   const [linkMissing, setLinkMissing] = useState<number | null>(null);
   const [defaultRegions, setDefaultRegions] = useState<string[]>([]);
 
@@ -131,7 +145,10 @@ export default function HomePage() {
     setEra5Layer(link.era5);
     setSearch(link.search);
     setFilters({ ...link.filters, regions: link.filters.regions ?? [] });
-    if (link.cyclone !== null) setPending({ cyclone: link.cyclone, time: link.time });
+    if (link.gallery !== null) {
+      setGallery(link.gallery);
+      if (link.gallery !== "all") setPendingCase({ id: link.gallery, time: link.time });
+    } else if (link.cyclone !== null) setPending({ cyclone: link.cyclone, time: link.time });
     setLinkRead(true);
   }, []);
 
@@ -308,7 +325,55 @@ export default function HomePage() {
     }
   }, [pending, summaryData, partialData, openTrack]);
 
+  // ── Gallery: open, choose a case, go back ──────────────────────────────────
+  const openGallery = useCallback(
+    (id: string | null) => {
+      handleClearSelection();
+      setLinkMissing(null);
+      setGallery(id);
+      setCaseIndex(-1);
+      if (id !== null) setFitKey(`gallery-${id}/${++requestRef.current}`);
+    },
+    [handleClearSelection]
+  );
+  const handleCaseSelect = useCallback((c: NotableCase | null) => openGallery(c?.id ?? "all"), [openGallery]);
+  const handleCasePick = useCallback((i: number) => {
+    setPlaying(false);
+    setCaseIndex(i);
+  }, []);
+  const handleFindInCatalogue = useCallback(
+    (c: NotableCase) => {
+      openGallery(null);
+      setSearch(searchNear(c));
+      setFilters(EMPTY_FILTERS);
+      setBasinFilter(EMPTY_BASIN_FILTER);
+    },
+    [openGallery]
+  );
+  // The case of a link, once the gallery's file has arrived.
+  useEffect(() => {
+    if (!pendingCase || !(notable.data || notable.failed)) return;
+    const c = notable.data?.cases.find((x) => x.id === pendingCase.id);
+    if (c) setCaseIndex(pendingCase.time ? c.points.findIndex((p) => p.t.startsWith(pendingCase.time!)) : -1);
+    else setGallery("all");
+    setPendingCase(null);
+  }, [pendingCase, notable]);
+  // Fit the map when the file arrives after the gallery was opened.
+  const galleryLoaded = notable.data !== null;
+  useEffect(() => {
+    if (galleryLoaded) setFitKey(`gallery-loaded/${++requestRef.current}`);
+  }, [galleryLoaded]);
+
   // ── Playback ───────────────────────────────────────────────────────────────
+  const casePoints = useMemo<PlayerPoint[]>(
+    () =>
+      (selectedCase?.points ?? []).map((p) => ({
+        date: p.t,
+        color: classStyle(p.c).color,
+        label: m.cases.classes[p.c],
+      })),
+    [selectedCase, m]
+  );
   const playerPoints = useMemo<PlayerPoint[]>(
     () =>
       (timesteps ?? []).map((s) => ({
@@ -329,8 +394,9 @@ export default function HomePage() {
     () =>
       viewQuery(
         {
+          gallery,
           cyclone: selectedTrack?.id ?? null,
-          time: selectedTimestep?.date.slice(0, 13) ?? null,
+          time: (selectedCase ? selectedCase.points[caseIndex]?.t : selectedTimestep?.date)?.slice(0, 13) ?? null,
           variable: displayVariable,
           windMetric,
           filters,
@@ -342,7 +408,7 @@ export default function HomePage() {
         defaultRegions,
         lang
       ),
-    [selectedTrack, selectedTimestep, displayVariable, windMetric, filters, basinFilter, satellite,
+    [gallery, selectedCase, caseIndex, selectedTrack, selectedTimestep, displayVariable, windMetric, filters, basinFilter, satellite,
       era5Layer, search, defaultRegions, lang]
   );
   const getLink = useCallback(
@@ -351,7 +417,7 @@ export default function HomePage() {
   );
   // Wait for the data, for the cyclone of a link and for the time it names; during the
   // playback the address rests (browsers limit how often it may change).
-  const settled = linkRead && !!summaryData && !pending && !detailLoading && !playing;
+  const settled = linkRead && !!summaryData && !pending && !pendingCase && !detailLoading && !playing;
   useEffect(() => {
     if (!settled) return;
     const timer = setTimeout(() => window.history.replaceState(null, "", `?${linkQuery()}`), 300);
@@ -362,6 +428,21 @@ export default function HomePage() {
     setFilters(EMPTY_FILTERS);
     setBasinFilter(EMPTY_BASIN_FILTER);
   }, []);
+
+  const handleCaseClear = useCallback(() => handleCaseSelect(null), [handleCaseSelect]);
+  const galleryView = useMemo(
+    () =>
+      gallery === null
+        ? null
+        : {
+            cases: notable.data?.cases ?? [],
+            selected: selectedCase,
+            index: caseIndex,
+            onSelect: handleCaseSelect,
+            onPick: handleCasePick,
+          },
+    [gallery, notable.data, selectedCase, caseIndex, handleCaseSelect, handleCasePick]
+  );
 
   const searchArea = useMemo(() => {
     const point = searchPoint(search);
@@ -413,6 +494,44 @@ export default function HomePage() {
       <div className="flex flex-col md:flex-row flex-1 md:overflow-hidden">
         {/* ── Left sidebar ───────────────────────────────────────────────── */}
         <aside className="ui-scale order-last md:order-none w-full md:w-80 xl:w-96 md:flex-shrink-0 bg-white md:border-r border-gray-200 flex flex-col md:overflow-y-auto shadow-sm">
+          {!selectedTrack && (
+            <div className="flex border-b border-gray-200 flex-shrink-0" role="tablist">
+              {([null, "all"] as const).map((g) => {
+                const active = (gallery === null) === (g === null);
+                return (
+                  <button
+                    key={String(g)}
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => openGallery(g)}
+                    className={`flex-1 px-3 py-2.5 text-xs font-medium border-b-2 transition ${
+                      active
+                        ? "border-blue-600 text-blue-700"
+                        : "border-transparent text-gray-500 hover:text-gray-800 hover:bg-gray-50"
+                    }`}
+                    data-testid={g ? "tab-gallery" : "tab-catalogue"}
+                  >
+                    {g ? m.cases.tabGallery : m.cases.tabCatalogue}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {gallery !== null && (
+            <NotableCasesPanel
+              data={notable.data}
+              failed={notable.failed}
+              selected={selectedCase}
+              index={caseIndex}
+              catalogueEnd={summaryData!.date_range.end}
+              onSelect={handleCaseSelect}
+              onPick={handleCasePick}
+              onFind={handleFindInCatalogue}
+            />
+          )}
+
+          {gallery === null && (
           <FilterPanel
             summaryData={summaryData!}
             filters={filters}
@@ -426,8 +545,9 @@ export default function HomePage() {
             onBasinFilterChange={setBasinFilter}
             compact={selectedTrack !== null}
           />
+          )}
 
-          {!selectedTrack && (
+          {gallery === null && !selectedTrack && (
             <AvailableTracksList
               tracks={filteredTracks}
               allTracks={summaryData!.tracks}
@@ -491,7 +611,7 @@ export default function HomePage() {
             displayInfo={displayInfo}
             onTrackSelect={handleMapSelect}
             onTimestepSelect={handleTimestepSelect}
-            onClearSelection={handleClearSelection}
+            onClearSelection={gallery === null ? handleClearSelection : handleCaseClear}
             windTrackData={windTrackData}
             windMeta={windMeta}
             windLevel={windLevel}
@@ -507,8 +627,23 @@ export default function HomePage() {
             fitKey={fitKey}
             follow={playing}
             searchArea={searchArea}
+            gallery={galleryView}
           />
           </div>
+          {selectedCase && (
+            <LifeCyclePlayer
+              points={casePoints}
+              index={caseIndex}
+              playing={playing}
+              speed={speed}
+              busy={false}
+              hint={t.player.startCase}
+              onPlayingChange={setPlaying}
+              onSpeedChange={setSpeed}
+              onStep={setCaseIndex}
+              onPick={handleCasePick}
+            />
+          )}
           {selectedTrack && timesteps && (
             <LifeCyclePlayer
               points={playerPoints}

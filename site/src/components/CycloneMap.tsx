@@ -93,6 +93,7 @@ import WindMapOverlay, { WindLegend } from "./WindMapOverlay";
 import { markerShapeFor } from "@/lib/windQuadrants";
 import SatelliteMapLayer from "./SatelliteMapLayer";
 import Era5MapLayer from "./Era5MapLayer";
+import NotableCasesLayer, { GalleryView, galleryPath } from "./NotableCasesLayer";
 import type { Era5LayerId } from "@/lib/era5";
 import type { SatelliteView } from "@/lib/viewLink";
 import { useSatelliteEntries, useSatelliteLegend } from "@/lib/useSatellite";
@@ -143,6 +144,8 @@ interface CycloneMapProps {
   follow: boolean;
   /** Place of the search, drawn as a circle. */
   searchArea: { lat: number; lon: number; km: number } | null;
+  /** Gallery of notable cyclones; replaces the catalogue tracks while open. */
+  gallery: GalleryView | null;
 }
 
 // ── Star icon for timesteps with a satellite image ─────────────────────────────
@@ -208,9 +211,11 @@ export default function CycloneMap({
   fitKey,
   follow,
   searchArea,
+  gallery,
 }: CycloneMapProps) {
   const { t } = useI18n();
   const thresholds = displayInfo?.quantile_thresholds ?? null;
+  const galleryPoint = gallery?.selected?.points[gallery.index] ?? null;
 
   // Resolve the wind entry for the selected timestep, at the active height only.
   const windEntry =
@@ -299,7 +304,7 @@ export default function CycloneMap({
           {/* Render tracks based on selection state.
               When selected, only render the selected track.
               When not selected, render all tracks with intensity colors. */}
-          {selectedTrack ? (
+          {gallery ? null : selectedTrack ? (
             // Single selected track mode
             <TrackPolyline
               key={`sel-${selectedTrack.id}`}
@@ -508,7 +513,7 @@ export default function CycloneMap({
         )}
 
         {/* ── Intensity legend (only when no track selected) ─────────────── */}
-        {!selectedTrack && thresholds && displayInfo && (
+        {!gallery && !selectedTrack && thresholds && displayInfo && (
           <IntensityLegend thresholds={thresholds} info={displayInfo} />
         )}
 
@@ -530,11 +535,11 @@ export default function CycloneMap({
             canvas then catches every click, so after "Clear" the tracks below could
             no longer be clicked. Panes only take pointer events while they hold
             interactive layers. */}
-        <PanePointerEvents name="timestep-markers" enabled={selectedTrack !== null} />
+        <PanePointerEvents name="timestep-markers" enabled={selectedTrack !== null || !!gallery?.selected} />
         <PanePointerEvents name="wind-markers" enabled={selectedTimestep !== null} />
 
         {/* ── Place of the search ──────────────────────────────────────────── */}
-        {searchArea && !selectedTrack && (
+        {searchArea && !selectedTrack && !gallery && (
           <Circle
             center={[searchArea.lat, searchArea.lon]}
             radius={searchArea.km * 1000}
@@ -542,12 +547,29 @@ export default function CycloneMap({
           />
         )}
 
-        <MapView track={selectedTrack} fitKey={fitKey} follow={follow}
-          position={selectedTimestep ? [selectedTimestep.lat, selectedDrawLon] : null}
+        {gallery && <NotableCasesLayer {...gallery} />}
+
+        <MapView
+          path={
+            gallery
+              ? galleryPath(gallery)
+              : selectedTrack
+                ? toLeafletPath(selectedTrack.coords)
+                : null
+          }
+          fitKey={fitKey}
+          follow={follow}
+          position={
+            galleryPoint
+              ? [galleryPoint.lat, galleryPoint.lon]
+              : selectedTimestep
+                ? [selectedTimestep.lat, selectedDrawLon]
+                : null
+          }
         />
 
         {/* ── Map event handler (click on ocean clears selection) ─────────── */}
-        <MapClickHandler onClear={onClearSelection} hasSelection={selectedTrack !== null} />
+        <MapClickHandler onClear={onClearSelection} hasSelection={selectedTrack !== null || !!gallery?.selected} />
       </MapContainer>
     </div>
   );
@@ -704,16 +726,16 @@ function PanePointerEvents({ name, enabled }: { name: string; enabled: boolean }
 
 // ── Movements of the map asked for by the page ────────────────────────────────
 /**
- * Fits the whole track when `fitKey` changes, keeps the selected position in view while
+ * Fits the whole path when `fitKey` changes, keeps the selected position in view while
  * `follow` is on, and tells Leaflet when its container changes size.
  */
 function MapView({
-  track,
+  path,
   fitKey,
   follow,
   position,
 }: {
-  track: TrackSummary | null;
+  path: [number, number][] | null;
   fitKey: string | null;
   follow: boolean;
   position: [number, number] | null;
@@ -727,9 +749,9 @@ function MapView({
   }, [map]);
 
   useEffect(() => {
-    if (!fitKey || !track) return;
+    if (!fitKey || !path?.length) return;
     map.invalidateSize();
-    map.fitBounds(L.latLngBounds(toLeafletPath(track.coords)), { padding: [50, 50], maxZoom: 6 });
+    map.fitBounds(L.latLngBounds(path), { padding: [50, 50], maxZoom: 6 });
     // Only a new request moves the map, not a re-render of the same track.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, fitKey]);

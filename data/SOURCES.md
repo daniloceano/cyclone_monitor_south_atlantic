@@ -8,7 +8,7 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-21 14:12:05._
+_Generated 2026-12-22 13:28:02._
 
 ## South Atlantic Cyclone Catalogue
 
@@ -397,6 +397,80 @@ Basin polygons used by the sedimentary-basin filter.
 **Local transformations**
 
 - Shapefiles converted to GeoJSON; geometries repaired with make_valid(); CRS verified as EPSG:4326 with no reprojection; basin ids normalised.
+
+## Post-event reports of tropical and subtropical cyclones in METAREA V (Arani to Biguá, 17 reports)
+
+**Authors:** Marinha do Brasil, Centro de Hidrografia da Marinha (CHM), Serviço Meteorológico Marinho (SMM)  
+**Repository:** Brazilian Navy website (one PDF per cyclone; URL, table and page of each in data/notable/cases.json)  
+**Licence:** Creative Commons Attribution-NoDerivs 3.0 Unported (statement on the page above). The site reproduces, with attribution, only the published positions, winds, pressures and classes; no text or figure of the reports.  
+**URL:** <https://www.marinha.mil.br/chm/dados-do-smm-monitoramento-de-ciclones>  
+
+Positions, wind, central pressure and class of 17 cases of the gallery of notable cyclones.
+
+**Monitor variables from this source**
+
+- `time_utc`
+- `lat`
+- `lon`
+- `class_original`
+- `wind_kt`
+- `pressure_hpa`
+
+**Local transformations**
+
+- transcribed from the table of each report to data/notable/positions.csv, values unchanged
+- class given a code (SD, SS, TD, TS); the original wording is kept
+- scripts/build_notable_cases.py -> site/public/notable/cases.json (no interpolation, no link to catalogue IDs)
+
+## Analysis of Hurricane Catarina (2004)
+
+**Authors:** McTaggart-Cowan, Ron; Bosart, Lance F.; Davis, Christopher A.; Atallah, Eyad H.; Gyakum, John R.; Emanuel, Kerry A. (2006)  
+**Published in:** Monthly Weather Review, 134(11), 3029-3053  
+**Licence:** Copyright American Meteorological Society. The site reproduces, with citation, only the positions, winds, pressures and states of Table 1 (analysis by R. Edson, University of Guam); no text or figure of the article.  
+**DOI:** [10.1175/MWR3330.1](https://doi.org/10.1175/MWR3330.1)  
+
+Track of Catarina in the gallery of notable cyclones (Table 1, p. 3034).
+
+**Monitor variables from this source**
+
+- `time_utc`
+- `lat`
+- `lon`
+- `class_original`
+- `wind_kt`
+- `pressure_hpa`
+
+**Local transformations**
+
+- transcribed from Table 1 to data/notable/positions.csv, values unchanged
+- states Ex, Hy, TS, H1, H2 kept as in the table (Hy = hybrid, shown as hybrid)
+- scripts/build_notable_cases.py -> site/public/notable/cases.json (no interpolation, no link to catalogue IDs)
+
+## International Best Track Archive for Climate Stewardship (IBTrACS), version 4r01
+
+**Authors:** Gahtan, J.; Knapp, K. R.; Schreck, C. J.; Diamond, H. J.; Kossin, J. P.; Kruk, M. C. (2024)  
+**Repository:** NOAA National Centers for Environmental Information  
+**Version:** v04r01 (South Atlantic list)  
+**Licence:** No formal licence named on the product page (read 2026-12-22): developed to support scientific research; WMO Resolution 40 is the guide for commercial use; citation of the dataset and of Knapp et al. (2010, doi:10.1175/2009BAMS2755.1) requested.  
+**DOI:** [10.25921/82ty-9e16](https://doi.org/10.25921/82ty-9e16)  
+
+Track of Anita (2010) in the gallery of notable cyclones (SID 2010067S25317).
+
+**Monitor variables from this source**
+
+- `ISO_TIME`
+- `USA_LAT`
+- `USA_LON`
+- `USA_WIND`
+- `USA_PRES`
+- `NATURE`
+- `USA_STATUS`
+
+**Local transformations**
+
+- the 6-hourly rows of SID 2010067S25317, USA/ATCF columns, to data/notable/positions.csv, values unchanged
+- NATURE=DS, USA_STATUS=LO shown as 'not classified'
+- scripts/build_notable_cases.py -> site/public/notable/cases.json (no interpolation, no link to catalogue IDs)
 
 ---
 
