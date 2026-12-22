@@ -390,8 +390,25 @@
       "title": "CM-12 — Aula e compartilhamento",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-12",
-      "summary": "Autorizada, ainda não aberta: português e inglês, play, galeria de casos, explicações, link direto e busca.",
-      "state": "not-opened"
+      "summary": "Aberta em 22/12/2026: site em português e inglês, link direto, play do ciclo de vida, explicações para iniciantes, busca por data e lugar, galeria de 19 casos marcantes, uso em projetor e celular. Sem rodada na Swell; publicação no MASTER junto com a CM-10 e a CM-11.",
+      "state": "active",
+      "since": "2026-12-22",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-22",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Abertura da CM-12 (idiomas, link direto, play, explicações, busca, galeria, projetor e celular; publicação no MASTER com aceite)"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-12/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-12/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "cyclone-monitor/CM-13",
