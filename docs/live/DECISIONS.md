@@ -18,6 +18,8 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 | Notable cases come from Danilo's compilation of named and tropical systems, citing the primary sources (mostly Brazilian Navy). | The TRACK catalogue was built for extratropical cyclones and has few notable cases. |
 | Show wind as a **field**, not only the point of maximum wind. Thresholds for an extreme-wind view are still open (I-28). | Danilo finds the field more informative; feasibility to be assessed. |
 | ERA5 fields of the notable cases at **0.25°** instead of ~0.7° (CM-12). | Avoids the extra smoothing; few cases, little data. ERA5 itself still weakens small systems. |
+| Open front **CM-07 — CPS** now, in two steps: method and test on the 19 notable cases first (small, in the cloud), then the whole catalogue on Swell after the CM-06 run. | The notable cases have published classifications, so they test the method; Swell stays free for the LEC. |
+| Track density maps (CM-13): the catalogue's regional selection is an acknowledged limitation, stated beside the map, not a reason to hold it back. | Danilo accepts the bias as long as it is recognised. |
 
 ## 2026-12-21
 
