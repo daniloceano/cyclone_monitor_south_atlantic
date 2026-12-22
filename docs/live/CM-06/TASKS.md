@@ -39,6 +39,10 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
 | T8 — Site: LEC diagram and series in the cyclone panel, version note, 3-hourly → 1-hourly interpolation with `lec_original` (AGENTS.md § 5) | to do | |
 | T9 — Publication on MASTER with Danilo's visual acceptance; handoff | to do | |
 
+## Dependencies
+
+- **CM-07 waits for this run (2026-12-22):** its CPS run on Swell (`docs/live/CM-07/MANDATE-01.md`) starts only after the LEC production ends. When it ends, tell the CM-07 thread.
+
 ## Local decisions (small, reversible; child conversation)
 
 - **L1 (2026-12-21) — Run order instead of waiting for Q1.** The full catalogue
