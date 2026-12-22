@@ -19,7 +19,7 @@ No CDS key is used: the run reads only the public ARCO-ERA5 bucket (`storage.goo
    `--workers 4 --conns 4` below; otherwise `--workers 8 --conns 6`. Never stop or slow another job.
 2. **Space:** `df -h` of the filesystem with the catalogue clone's `data/processed/`. Needs 5 GB free
    (the result is under 1 GB).
-3. **Catalogue clone** `/home/danilocs/south-atlantic-cyclone-catalogue/`: `git pull` on `main` (must include PR #13).
+3. **Catalogue clone** `/home/danilocs/south-atlantic-cyclone-catalogue/`: `git pull` on `main` (must include PRs #13 and #15).
    Env `sacat312`: `pip install -e ".[cps]"`. `pytest -q tests/test_cps.py` must pass **with no skipped test**.
 4. **Plan:** `python scripts/cps/make_cps.py plan`. Record it all. Expected: 25,508 tracks (the 2026-12-16 build),
    first and last time inside 1979-01 to 2021-01, about 1.6 TB. `tracks_crossing_180` counts jumps between 3-hourly positions and should be
