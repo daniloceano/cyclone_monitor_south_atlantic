@@ -303,8 +303,8 @@
       "title": "CM-08 — Ciclones explosivos",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-08",
-      "summary": "Aberta em 22/12/2026: critério escolhido pelo Danilo (queda da pressão descontando o clima do lugar, Lim e Simmonds 2002). Espera ele decidir se usa a pressão da base ou se recalcula pelo ERA5; depois, cálculo para todos os ciclones e site.",
-      "state": "waiting",
+      "summary": "Aberta em 22/12/2026: critério escolhido pelo Danilo (queda da pressão descontando o clima do lugar, Lim e Simmonds 2002), com a pressão da base e aviso nos casos duvidosos. Cálculo pronto para rodar na Swell; depois, conferência e site.",
+      "state": "active",
       "since": "2026-12-22",
       "authorization": {
         "status": "granted",

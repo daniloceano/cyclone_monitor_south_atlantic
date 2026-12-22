@@ -1,6 +1,6 @@
 # CM-08 — Mandate 01: explosive deepening of the whole catalogue on Swell
 
-**DRAFT: execute only if Danilo chooses the pressure column of the database** (task T3b in [TASKS.md](TASKS.md)).
+Ready to execute. Danilo chose the pressure column of the database, with the doubtful cyclones flagged (2026-12-22).
 
 For **Claude Code on Danilo's Mac** (Swell through ssh with key). Scope is only what is written here. Rules: this repository's
 `AGENTS.md` and the catalogue's `AGENTS.md`. Method: the catalogue's `docs/explosive.md`.

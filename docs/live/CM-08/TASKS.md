@@ -15,8 +15,8 @@ them on the site (filter, and the cyclone panel with the hour of fastest deepeni
 | T1 — Meaning of the `mslp` and `wind10` columns | done 2026-12-22, small sample | F1, F2. To repeat on a larger sample in the Swell mandate. |
 | T2 — Published criteria, with the number of cyclones each one marks | done 2026-12-22, on four years | F3. |
 | T3 — Danilo chooses the criterion | done 2026-12-22 | Relative (Lim and Simmonds 2002); the classic rate is kept in the data. |
-| T3b — Danilo chooses the pressure: column or recalculated | waiting for Danilo since 2026-12-22 | F1, F4, F5. |
-| T4 — Calculation for the whole catalogue | code ready, not run | Catalogue PR [#15](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/15), pressure climatology included; [MANDATE-01.md](MANDATE-01.md) is a draft until T3b. |
+| T3b — Danilo chooses the pressure: column or recalculated | done 2026-12-22 | Column of the database, with the doubtful cyclones flagged (F1, F4, F5). After the LEC run, see with Danilo whether anything should change. |
+| T4 — Calculation for the whole catalogue | code ready, not run | Catalogue PR [#18](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/18), pressure climatology included; [MANDATE-01.md](MANDATE-01.md) is ready to execute. |
 | T5 — Comparison with published climatologies and known cases | to do | |
 | T6 — Site, method note, sources | to do | |
 | T7 — Publication on MASTER, handoff | to do | |
@@ -42,6 +42,6 @@ Details, sources and limits: `docs/explosive.md` in the catalogue repository.
 
 ## Open points
 
-- After T3: use the column as it is, or recalculate the pressure with one meaning for every hour (F1, F4).
+- After the LEC run: is a recalculation of the pressure from ERA5 worth it (F1, F4, F5)?
 - Read Sanders and Gyakum (1980) and the exact rule of Allen et al. (2010) in the originals: not reachable from this session.
 - Whether a pressure minimum can belong to a neighbouring cyclone was not tested.
