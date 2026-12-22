@@ -17,26 +17,30 @@ No CDS key is used: the run reads only the public ARCO-ERA5 bucket (`storage.goo
 1. **Is Swell free?** `tmux ls`, `uptime`, and the CM-06 progress (`lec-arco`, `docs/live/CM-06/`). If its
    production is still running, stop and report in one line. If CM-10 or CM-11 is still running, use
    `--workers 4 --conns 4` below; otherwise `--workers 8 --conns 6`. Never stop or slow another job.
-2. **Space:** `df -h` of the filesystem with the catalogue clone's `data/processed/`. Needs 5 GB free
-   (the result is under 1 GB).
-3. **Catalogue clone** `/home/danilocs/south-atlantic-cyclone-catalogue/`: `git pull` on `main` (must include PRs #13 and #15).
+2. **Output folder:** new products go to Danilo's storage area (decision of 2026-12-22). Set
+   `OUT=/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed` (create it; if CM-14 already uses another name for the
+   catalogue's products there, use the same parent and say so). Check with `df -h` that 5 GB are free (the result is under 1 GB) and
+   measure the writing: 500 files of 100 kB in a test folder of your own, then remove that folder. If the area cannot be written to or this takes
+   more than 60 s, use the catalogue clone's `data/processed/` instead (leave `--out` away) and record why.
+   Every `make_cps.py` command below takes `--out $OUT`; the track table is still read from the clone's `data/processed/`.
+3. **Catalogue clone** `/home/danilocs/south-atlantic-cyclone-catalogue/`: `git pull` on `main` (must include PRs #13, #15 and #17).
    Env `sacat312`: `pip install -e ".[cps]"`. `pytest -q tests/test_cps.py` must pass **with no skipped test**.
-4. **Plan:** `python scripts/cps/make_cps.py plan`. Record it all. Expected: 25,508 tracks (the 2026-12-16 build),
+4. **Plan:** `python scripts/cps/make_cps.py plan --out $OUT`. Record it all. Expected: 25,508 tracks (the 2026-12-16 build),
    first and last time inside 1979-01 to 2021-01, about 1.6 TB. `tracks_crossing_180` counts jumps between 3-hourly positions and should be
    near the 427 of CM-06. Tracks shorter than the first multiple of 3 h may be missing from the count: report how many.
-5. **Sample:** `python scripts/cps/make_cps.py sample --days 24 --n-verify 12 --workers W --conns C`. Record
+5. **Sample:** `python scripts/cps/make_cps.py sample --out $OUT --days 24 --n-verify 12 --workers W --conns C`. Record
    `cps_sample_work/sample_run.json`.
    **Gate:** `verify.pass` is true, no failed day, projected read ≤ 3 TB, projected time ≤ 72 h. If any fails, stop and report.
 6. **Full run**, detached in `tmux` session `cm07cps`:
-   `python scripts/cps/make_cps.py run --workers W --conns C 2>&1 | tee -a /home/danilocs/cm07_tmp/cps_run.log`
+   `python scripts/cps/make_cps.py run --out $OUT --workers W --conns C 2>&1 | tee -a /home/danilocs/cm07_tmp/cps_run.log`
    (create the folder first). It continues by itself if restarted.
 7. Report Part A with the first `progress` line and the projected end. Stop.
 
 ## Part B — after the run
 
-1. `progress`. If it has not finished, report it in two lines and stop. If days failed (`cps_work/failed.jsonl`), give
+1. `progress --out $OUT`. If it has not finished, report it in two lines and stop. If days failed (`cps_work/failed.jsonl`), give
    `run` once more; if some still fail, stop and report the errors.
-2. `assemble`, then `check --n-verify 40`. It must print `"pass": true`. If only `outside_plausible` fails, do not change any limit:
+2. `assemble --out $OUT`, then `check --out $OUT --n-verify 40`. It must print `"pass": true`. If only `outside_plausible` fails, do not change any limit:
    list the rows (track, time, position, values) in the report and stop.
 3. **Comparison with the previous CPS**, full table: rows of `site/public/data/details/*.json` with `cps_original` true against
    `B`, `VTL`, `VTU` (not the means), same `track_id` and time, **only tracks whose positions are identical in both** (within the 0.01° of the
@@ -47,7 +51,7 @@ No CDS key is used: the run reads only the public ARCO-ERA5 bucket (`storage.goo
 4. **Description for Danilo**, numbers only: times by class; cyclones that hold each class for 36 h or more (first to last of
    consecutive times); the same for the tracks CM-06 deferred at 180°; times over land above 1,000 m if a height field is at hand
    (otherwise say it was not done).
-5. Write `data/processed/MANIFEST_cps.sha256.txt` with the sha256 of `catalogue_cps.parquet`, `cps_checks.json` and of the
+5. Write `$OUT/MANIFEST_cps.sha256.txt` with the sha256 of `catalogue_cps.parquet`, `cps_checks.json` and of the
    `catalogue_points.parquet` used. Report file sizes.
 
 ## Do not
