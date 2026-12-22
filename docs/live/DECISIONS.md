@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| CPS (CM-07): **method approved** for the 19 notable cases and the catalogue: 500 km radius, centre at the track position, motion from the previous position, thresholds of the previous data, computed every 3 h, running mean of 3 times. | Danilo, decision card: it reproduces the values and dates of the Akará article with the same thresholds. |
 | CPS (CM-07): **centred running mean of 3 times** of B, −VTL and −VTU as the standard for every CPS; 5 times tested as a precaution. | Danilo: it is what the Akará article used. Test in [CM-07/TASKS.md](CM-07/TASKS.md), F5. |
 | Open front **CM-12 — Classroom and sharing**: Portuguese/English, play button, gallery of notable cases, plain explanations, direct link, search by date and place. Runs in parallel with CM-06, CM-10 and CM-11. | Danilo agreed with the mother's proposal. Audiences: teaching, research support, outreach. No large data. |
 | Notable cases come from Danilo's compilation of named and tropical systems, citing the primary sources (mostly Brazilian Navy). | The TRACK catalogue was built for extratropical cyclones and has few notable cases. |
