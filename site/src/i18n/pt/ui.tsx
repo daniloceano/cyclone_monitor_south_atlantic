@@ -469,7 +469,7 @@ export const ui: UiMessages = {
     show: "Mostrar",
     hideTip: "Ocultar a imagem",
     showTip: "Mostrar a imagem",
-    tcOnly: "Cor verdadeira só existe para 2018–2020 (GOES-16), às 12 UTC",
+    tcOnly: "Cor verdadeira só existe a partir de 2018 (GOES-16), às 12 UTC",
     notAvailable: "Não disponível para este ciclone",
     prev: "Imagem anterior",
     next: "Próxima imagem",
@@ -477,6 +477,7 @@ export const ui: UiMessages = {
     stars: (star) => (
       <>A {star} na trajetória marca os horários com imagem. Clique em uma, ou use as setas.</>
     ),
+    pickPosition: "Escolha uma posição do caso para ver a imagem, ou use as setas.",
     nearest: (h, after) =>
       `Imagem mais próxima: ${h} h ${after ? "depois" : "antes"} do horário escolhido (mostrada onde o ciclone estava).`,
     notFound: "Imagem não encontrada.",

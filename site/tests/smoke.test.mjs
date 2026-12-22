@@ -200,3 +200,25 @@ test("gallery of notable cyclones is complete", async () => {
     }
   }
 });
+
+// Images and fields of the gallery: every file the indexes announce exists, at a
+// published time of the case.
+test("satellite images and ERA5 fields of the gallery exist", async () => {
+  const json = async (p) => JSON.parse((await get(`${BASE}/notable/${p}`)).body);
+  const { cases } = await json("cases.json");
+  const { tracks } = await json("satellite/index.json");
+  const era5 = await json("era5/meta.json");
+  const stamp = (t) => t.slice(0, 13).replace(/[-T]/g, "");
+  const files = [];
+  for (const c of cases) {
+    assert.ok(tracks[c.id]?.length, `${c.id}: no satellite image`);
+    for (const e of tracks[c.id]) {
+      assert.ok(c.points.some((p) => p.t === e.t), `${c.id} ${e.t}: not a published time`);
+      for (const p of e.p) files.push(`satellite/${p}/${c.id}_${stamp(e.t)}.${p === "tc" ? "webp" : "u8.gz"}`);
+    }
+  }
+  for (const t of era5.times) {
+    for (const f of Object.keys(era5.fields)) files.push(`era5/${f}/${t.slice(0, 4)}/${stamp(t)}.i16.gz`);
+  }
+  for (const f of files) assert.equal((await get(`${BASE}/notable/${f}`)).status, 200, f);
+});

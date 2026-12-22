@@ -29,6 +29,8 @@ export interface Era5FieldMeta {
 
 export interface Era5Meta {
   format: string;
+  /** Only in a store with scattered times: the times it has (ISO, UTC, no zone). */
+  times?: string[];
   time: { start: string; end: string; step_hours: number };
   grid: {
     rows: number;
@@ -53,26 +55,34 @@ export interface Era5Grid {
   dlon: number;
 }
 
-const BASE = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/data/era5`;
+const ROOT = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+/**
+ * "main": the catalogue's store, every 6 h. "notable": the times of the gallery's cases
+ * after the end of the main store (front CM-12, scripts/build_notable_layers.py); same
+ * grid and format, with no data far from the case.
+ */
+export type Era5Store = "main" | "notable";
+const BASE: Record<Era5Store, string> = { main: `${ROOT}/data/era5`, notable: `${ROOT}/notable/era5` };
 
-let metaCache: Promise<Era5Meta | null> | null = null;
-/** era5/meta.json, or null when the build has no ERA5 fields. */
-export function loadEra5Meta(): Promise<Era5Meta | null> {
-  if (!metaCache) {
-    metaCache = fetch(`${BASE}/meta.json`)
+const metaCache: Partial<Record<Era5Store, Promise<Era5Meta | null>>> = {};
+/** meta.json of a store, or null when the build has no ERA5 fields. */
+export function loadEra5Meta(store: Era5Store): Promise<Era5Meta | null> {
+  let meta = metaCache[store];
+  if (!meta) {
+    meta = metaCache[store] = fetch(`${BASE[store]}/meta.json`)
       .then((r) => (r.ok ? (r.json() as Promise<Era5Meta>) : null))
       .then((m) => (m && m.format === "i16-delta-gzip/1" ? m : null))
       .catch(() => null);
   }
-  return metaCache;
+  return meta;
 }
 
 /** YYYYMMDDHH of an ISO time (stored without zone, UTC). */
 export const stampOf = (iso: string) =>
   `${iso.slice(0, 4)}${iso.slice(5, 7)}${iso.slice(8, 10)}${iso.slice(11, 13)}`;
 
-export function era5Url(field: string, stamp: string): string {
-  return `${BASE}/${field}/${stamp.slice(0, 4)}/${stamp}.i16.gz`;
+export function era5Url(store: Era5Store, field: string, stamp: string): string {
+  return `${BASE[store]}/${field}/${stamp.slice(0, 4)}/${stamp}.i16.gz`;
 }
 
 const isoMs = (iso: string) => Date.parse(iso.endsWith("Z") ? iso : `${iso}Z`);
@@ -82,6 +92,7 @@ const isoMs = (iso: string) => Date.parse(iso.endsWith("Z") ? iso : `${iso}Z`);
  * Timesteps are hourly; fields are 6-hourly, so the gap is at most 3 h.
  */
 export function nearestEra5Time(iso: string, meta: Era5Meta): string | null {
+  if (meta.times) return meta.times.includes(iso) ? iso : null;
   const stepMs = meta.time.step_hours * 3.6e6;
   const t0 = isoMs(meta.time.start);
   const t1 = isoMs(meta.time.end);
@@ -134,13 +145,18 @@ const gridCache = new Map<string, Promise<Era5Grid>>();
 const CACHE_MAX = 160;
 
 /** One field at one time (cached; failures are not cached). */
-export function loadEra5Grid(meta: Era5Meta, field: string, stamp: string): Promise<Era5Grid> {
-  const key = `${field}/${stamp}`;
+export function loadEra5Grid(
+  store: Era5Store,
+  meta: Era5Meta,
+  field: string,
+  stamp: string
+): Promise<Era5Grid> {
+  const key = `${store}/${field}/${stamp}`;
   const hit = gridCache.get(key);
   if (hit) return hit;
   const f = meta.fields[field];
   if (!f) return Promise.reject(new Error(`unknown field ${field}`));
-  const p = fetch(era5Url(field, stamp))
+  const p = fetch(era5Url(store, field, stamp))
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.arrayBuffer();

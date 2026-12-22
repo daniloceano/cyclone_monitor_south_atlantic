@@ -204,15 +204,19 @@ function fmtValue(v: number, f: Formatters): string {
 /** Width kept free for the control: none on phones, where it is closed by default. */
 const controlRoom = (map: L.Map) => (map.getSize().x < 700 ? 30 : 300);
 
+/** All the layer needs of a cyclone: where and when (UTC, no zone). */
+type SatellitePoint = Pick<Timestep, "date" | "lat" | "lon">;
+
 interface Props {
-  trackId: number;
+  /** Catalogue ID, or the text id of a notable case (gallery, front CM-12). */
+  trackId: number | string;
   entries: SatelliteEntry[];
   legend: SatelliteLegend | null;
-  timesteps: Timestep[];
+  timesteps: SatellitePoint[];
   /** Drawing longitudes of the timesteps (continuous across ±180°). */
   drawLons: number[];
-  selectedTimestep: Timestep | null;
-  onTimestepSelect: (ts: Timestep) => void;
+  selectedTimestep: SatellitePoint | null;
+  onTimestepSelect: (index: number) => void;
   /** Product and visibility, held by the page (they are part of the direct link). */
   view: SatelliteView;
   onViewChange: (v: SatelliteView) => void;
@@ -243,7 +247,7 @@ export default function SatelliteMapLayer({
   const [rings, setRings] = useState<number[][] | null>(null);
   const [hover, setHover] = useState<{ x: number; y: number; v: number | null } | null>(null);
   const map = useMap();
-  const fittedFor = useRef<number | null>(null);
+  const fittedFor = useRef<number | string | null>(null);
 
   const hasProduct = (p: SatelliteProduct) => entries.some((e) => e.p.includes(p));
 
@@ -446,7 +450,7 @@ export default function SatelliteMapLayer({
     const i = tsIndex.get(iso);
     if (i === undefined) return;
     recenterNext.current = recenter;
-    onTimestepSelect(timesteps[i]);
+    onTimestepSelect(i);
   };
 
   const offsetH =
@@ -581,7 +585,9 @@ export default function SatelliteMapLayer({
 
           {!current && (
             <p className="text-[10px] text-slate-500 mt-1.5 leading-snug">
-              {t.sat.stars(<span className="text-amber-500">★</span>)}
+              {typeof trackId === "string"
+                ? t.sat.pickPosition
+                : t.sat.stars(<span className="text-amber-500">★</span>)}
             </p>
           )}
           {current && offsetH !== null && offsetH !== 0 && (

@@ -96,7 +96,7 @@ import Era5MapLayer from "./Era5MapLayer";
 import NotableCasesLayer, { GalleryView, galleryPath } from "./NotableCasesLayer";
 import type { Era5LayerId } from "@/lib/era5";
 import type { SatelliteView } from "@/lib/viewLink";
-import { useSatelliteEntries, useSatelliteLegend } from "@/lib/useSatellite";
+import { useNotableSatellite, useSatelliteEntries, useSatelliteLegend } from "@/lib/useSatellite";
 
 // Fix Leaflet's default icon paths broken by webpack. The marker images are
 // self-hosted in public/leaflet/ (copied from leaflet/dist/images, same version),
@@ -215,14 +215,16 @@ export default function CycloneMap({
 }: CycloneMapProps) {
   const { t } = useI18n();
   const thresholds = displayInfo?.quantile_thresholds ?? null;
-  // The ERA5 fields cover the whole region at every 6 h of the catalogue period, so they
-  // can be drawn around a published position without linking the case to a catalogue ID.
+  // Images and fields of a case are placed by its published positions, never through a
+  // catalogue ID. The main ERA5 store covers the whole region in the catalogue period.
   const galleryCase = gallery?.selected ?? null;
   const casePoints = useMemo(
     () => galleryCase?.points.map((p) => ({ date: p.t, lat: p.lat, lon: p.lon })) ?? null,
     [galleryCase]
   );
   const caseLons = useMemo(() => casePoints?.map((p) => p.lon) ?? [], [casePoints]);
+  const caseSatellite = useNotableSatellite(galleryCase !== null);
+  const caseEntries = (galleryCase && caseSatellite?.tracks[galleryCase.id]) || null;
   const galleryPoint = gallery?.selected?.points[gallery.index] ?? null;
 
   // Resolve the wind entry for the selected timestep, at the active height only.
@@ -486,7 +488,7 @@ export default function CycloneMap({
             timesteps={timesteps}
             drawLons={drawLons}
             selectedTimestep={selectedTimestep}
-            onTimestepSelect={onTimestepSelect}
+            onTimestepSelect={(i) => onTimestepSelect(timesteps[i])}
             view={satellite}
             onViewChange={onSatelliteChange}
             onBusyChange={onSatelliteBusy}
@@ -556,9 +558,24 @@ export default function CycloneMap({
         )}
 
         {gallery && <NotableCasesLayer {...gallery} />}
-        {gallery?.selected && gallery.hasEra5 && casePoints && (
+        {gallery?.selected && casePoints && caseEntries && (
+          <SatelliteMapLayer
+            trackId={gallery.selected.id}
+            entries={caseEntries}
+            legend={caseSatellite!.legend}
+            timesteps={casePoints}
+            drawLons={caseLons}
+            selectedTimestep={casePoints[gallery.index] ?? null}
+            onTimestepSelect={gallery.onPick}
+            view={satellite}
+            onViewChange={onSatelliteChange}
+            onBusyChange={onSatelliteBusy}
+          />
+        )}
+        {gallery?.selected && casePoints && (
           <Era5MapLayer
             trackId={gallery.selected.id}
+            store={gallery.era5Store}
             timesteps={casePoints}
             drawLons={caseLons}
             selectedTimestep={casePoints[gallery.index] ?? null}

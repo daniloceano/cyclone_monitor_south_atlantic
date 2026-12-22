@@ -16,6 +16,7 @@ import {
   BasinCollection,
   BasinIntersections,
   CatalogueStats,
+  SatelliteEntry,
   SatelliteLegend,
   SatelliteProduct,
   SatelliteValueProduct,
@@ -238,15 +239,52 @@ export async function loadSatelliteLegend(): Promise<SatelliteLegend | null> {
   return satelliteLegendCache;
 }
 
+/**
+ * Images of the gallery's cases (front CM-12, scripts/build_notable_layers.py), centred on
+ * the published positions. Cases have text ids; catalogue cyclones have numbers.
+ */
+const NOTABLE_SATELLITE = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/notable/satellite`;
+
+export interface NotableSatellite {
+  tracks: Record<string, SatelliteEntry[]>;
+  legend: SatelliteLegend;
+}
+
+let notableSatelliteCache: Promise<NotableSatellite | null> | null = null;
+export function loadNotableSatellite(): Promise<NotableSatellite | null> {
+  const get = async (name: string) => {
+    const res = await fetch(`${NOTABLE_SATELLITE}/${name}.json`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  };
+  notableSatelliteCache ??= Promise.all([get("index"), get("legend")])
+    .then(([index, legend]) => ({ tracks: index.tracks, legend }))
+    .catch(() => {
+      notableSatelliteCache = null; // try again next time
+      return null;
+    });
+  return notableSatelliteCache;
+}
+
 /** URL of one image: satellite/{product}/{year}/{trackId}_{YYYYMMDDHH}.webp */
-export function satelliteImageUrl(product: SatelliteProduct, trackId: number, isoTime: string): string {
+export function satelliteImageUrl(
+  product: SatelliteProduct,
+  trackId: number | string,
+  isoTime: string
+): string {
   const stamp = isoTime.slice(0, 13).replace(/[-T]/g, "");
+  if (typeof trackId === "string") return `${NOTABLE_SATELLITE}/${product}/${trackId}_${stamp}.webp`;
   return `${DATA_BASE}/satellite/${product}/${isoTime.slice(0, 4)}/${trackId}_${stamp}.webp`;
 }
 
 /** URL of one value crop (front CM-10): satellite_values/{product}/{year}/{trackId}_{YYYYMMDDHH}.u8.gz */
-export function satelliteValueUrl(product: SatelliteValueProduct, trackId: number, isoTime: string): string {
+export function satelliteValueUrl(
+  product: SatelliteValueProduct,
+  trackId: number | string,
+  isoTime: string
+): string {
   const stamp = isoTime.slice(0, 13).replace(/[-T]/g, "");
+  if (typeof trackId === "string") return `${NOTABLE_SATELLITE}/${product}/${trackId}_${stamp}.u8.gz`;
   return `${DATA_BASE}/satellite_values/${product}/${isoTime.slice(0, 4)}/${trackId}_${stamp}.u8.gz`;
 }
 

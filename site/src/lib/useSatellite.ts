@@ -8,7 +8,12 @@
 
 import { useEffect, useState } from "react";
 import { SatelliteEntry, SatelliteLegend } from "@/types/cyclone";
-import { loadSatelliteIndex, loadSatelliteLegend } from "@/lib/dataLoader";
+import {
+  NotableSatellite,
+  loadNotableSatellite,
+  loadSatelliteIndex,
+  loadSatelliteLegend,
+} from "@/lib/dataLoader";
 
 /** ISO time (stored without zone, UTC) → epoch ms. */
 export const isoMs = (iso: string) => Date.parse(iso.endsWith("Z") ? iso : `${iso}Z`);
@@ -46,4 +51,18 @@ export function useSatelliteLegend(): SatelliteLegend | null {
     };
   }, []);
   return legend;
+}
+
+/** Images of the gallery's cases, fetched when the first case is opened. */
+export function useNotableSatellite(enabled: boolean): NotableSatellite | null {
+  const [data, setData] = useState<NotableSatellite | null>(null);
+  useEffect(() => {
+    if (!enabled) return;
+    let alive = true;
+    loadNotableSatellite().then((d) => alive && setData(d));
+    return () => {
+      alive = false;
+    };
+  }, [enabled]);
+  return data;
 }
