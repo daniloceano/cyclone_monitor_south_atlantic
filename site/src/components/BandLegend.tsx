@@ -11,6 +11,7 @@
 import { ReactNode } from "react";
 import { ColourBand } from "@/lib/colors";
 import { useI18n } from "@/i18n";
+import Explain, { ExplainTopic } from "./Explain";
 
 interface BandLegendProps {
   title: ReactNode;
@@ -21,6 +22,8 @@ interface BandLegendProps {
   decimals: number;
   /** Small explanatory line under the scale. */
   caption?: ReactNode;
+  /** Explanation for beginners, under the scale. */
+  explain?: ExplainTopic;
   /** Swatch width in px. */
   swatch?: number;
 }
@@ -32,6 +35,7 @@ export default function BandLegend({
   below,
   decimals,
   caption,
+  explain,
   swatch = 30,
 }: BandLegendProps) {
   const { f } = useI18n();
@@ -79,6 +83,7 @@ export default function BandLegend({
         </div>
       </div>
       {caption && <div className="hidden md:block text-[10px] text-gray-400 mt-1 leading-tight max-w-[230px]">{caption}</div>}
+      {explain && <Explain topic={explain} className="mt-1 max-w-[230px]" />}
     </div>
   );
 }

@@ -215,6 +215,14 @@ export default function CycloneMap({
 }: CycloneMapProps) {
   const { t } = useI18n();
   const thresholds = displayInfo?.quantile_thresholds ?? null;
+  // The ERA5 fields cover the whole region at every 6 h of the catalogue period, so they
+  // can be drawn around a published position without linking the case to a catalogue ID.
+  const galleryCase = gallery?.selected ?? null;
+  const casePoints = useMemo(
+    () => galleryCase?.points.map((p) => ({ date: p.t, lat: p.lat, lon: p.lon })) ?? null,
+    [galleryCase]
+  );
+  const caseLons = useMemo(() => casePoints?.map((p) => p.lon) ?? [], [casePoints]);
   const galleryPoint = gallery?.selected?.points[gallery.index] ?? null;
 
   // Resolve the wind entry for the selected timestep, at the active height only.
@@ -548,6 +556,17 @@ export default function CycloneMap({
         )}
 
         {gallery && <NotableCasesLayer {...gallery} />}
+        {gallery?.selected && gallery.hasEra5 && casePoints && (
+          <Era5MapLayer
+            trackId={gallery.selected.id}
+            timesteps={casePoints}
+            drawLons={caseLons}
+            selectedTimestep={casePoints[gallery.index] ?? null}
+            layerId={era5Layer}
+            onLayerChange={onEra5LayerChange}
+            onBusyChange={onEra5Busy}
+          />
+        )}
 
         <MapView
           path={
@@ -620,6 +639,7 @@ function IntensityLegend({
         below={{ color: COLOR_BELOW, label: t.map.belowP10 }}
         decimals={nd}
         caption={t.map.bands}
+        explain={info.field === "max_vor42" ? "mapVorticity" : "mapWind"}
       />
     </MapControl>
   );

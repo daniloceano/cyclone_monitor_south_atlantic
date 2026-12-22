@@ -34,7 +34,7 @@ export const cases = {
     "The table covers only the period in which the Navy classified the system, not its whole life. Most positions are rounded to 1 degree, every 12 hours.",
   windowOther: "Positions every 6 hours, as published.",
   noLayers:
-    "Satellite images and ERA5 fields are attached to the cyclones of the catalogue, so they do not appear here.",
+    "The ERA5 box on the map shows the pressure and the wind of these dates. ERA5 has a coarse grid and shows small cyclones, such as Catarina, much weaker than the published values. Satellite images are attached to the cyclones of the catalogue, so they do not appear here.",
   find: "See the catalogue cyclones of these dates and area",
   findNote:
     "Lists cyclones active in these dates that passed within 500 km. Being close does not prove it is the same system.",

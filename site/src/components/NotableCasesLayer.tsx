@@ -20,6 +20,8 @@ export interface GalleryView {
   selected: NotableCase | null;
   /** Selected position of the open case, −1 when none. */
   index: number;
+  /** The site's ERA5 fields cover the dates of the open case. */
+  hasEra5: boolean;
   onSelect: (c: NotableCase) => void;
   onPick: (i: number) => void;
 }

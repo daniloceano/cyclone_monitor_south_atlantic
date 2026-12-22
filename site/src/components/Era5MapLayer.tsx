@@ -49,6 +49,7 @@ import {
   windFrom,
 } from "@/lib/era5";
 import { useI18n } from "@/i18n";
+import Explain from "./Explain";
 import MapControl, { ControlCard } from "./MapControl";
 
 const MARGIN = 15; // degrees around the track
@@ -227,12 +228,16 @@ async function drawLayer(
   return URL.createObjectURL(blob);
 }
 
+/** All the layer needs of a cyclone: where and when (UTC, no zone). */
+type Era5Point = Pick<Timestep, "date" | "lat" | "lon">;
+
 interface Props {
-  trackId: number;
-  timesteps: Timestep[];
+  /** Changes when another cyclone is opened. */
+  trackId: number | string;
+  timesteps: Era5Point[];
   /** Drawing longitudes of the timesteps (continuous across ±180°). */
   drawLons: number[];
-  selectedTimestep: Timestep | null;
+  selectedTimestep: Era5Point | null;
   /** Layer drawn, held by the page (it is part of the direct link). */
   layerId: Era5LayerId | "off";
   onLayerChange: (l: Era5LayerId | "off") => void;
@@ -459,6 +464,7 @@ export default function Era5MapLayer({
               {layer && (
                 <>
                   <p className="text-[11px] font-medium">{t.era5.layers[layer.id].label}</p>
+                  <Explain key={layer.id} overlay topic={layer.id} className="my-1" />
                   <p className="text-[11px] tabular-nums text-slate-600">
                     {era5Time ? f.datetime(era5Time) : "—"}
                     {!selectedTimestep && ` ${t.era5.firstTime}`}

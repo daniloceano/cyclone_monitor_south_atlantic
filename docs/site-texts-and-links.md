@@ -45,5 +45,15 @@ Named cyclones with published positions (`data/notable/`, built by
 `scripts/build_notable_cases.py`; sources `notable_*` in `data/metadata/sources.json`). It is a
 separate set: never link a case to a catalogue ID without evidence. Positions, winds and classes are
 shown as published, joined by a dashed line with nothing interpolated. The button to the catalogue
-only fills the search by date and place. Case texts are in `site/src/i18n/{en,pt}/cases.tsx`.
+only fills the search by date and place. The ERA5 fields cover the whole region every 6 h of the
+catalogue period, so they are drawn around the published positions of the cases inside it; at ~0.7°
+they show small systems much weaker than published (Catarina, 2004-03-27 06 UTC: about 1007 hPa
+against 974 hPa). Case texts are in `site/src/i18n/{en,pt}/cases.tsx`.
 To add a case: register the source first, then add its rows, its texts in both languages, and rebuild.
+
+## "What am I seeing?"
+
+`site/src/i18n/{en,pt}/explain.tsx`: simple explanations for readers with no training in meteorology,
+shown closed beside each chart and layer by `components/Explain.tsx`. They must respect the
+scientific rules of `AGENTS.md` (state at one time is not the class of the cyclone; vorticity is
+not wind speed). Changes of content are reviewed by Danilo.
