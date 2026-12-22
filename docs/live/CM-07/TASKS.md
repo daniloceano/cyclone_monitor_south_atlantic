@@ -18,6 +18,7 @@ neither. It must not delay the joint publication of CM-10, CM-11 and CM-12.
 | T2 — Reproduce previous values | done 2026-12-22 | F1. Catalogue PR [#11](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/11). |
 | T3 — CPS of the 19 notable cases | done 2026-12-22 | F2, F3; [values](cps_notable_times.csv), [figure](comparison_19_cases.png). ERA5 read in the cloud, about 13 GB. |
 | T4 — Danilo validates the method | waiting | Proposal below. |
+| T3b — Running mean of 3 times, tested against 5 | done 2026-12-22 | F5. Catalogue PR [#12](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/12); [3-hourly values](cps_notable_3hourly.csv), [figure](running_mean_3_5.png). |
 | T5 — CPS of the notable cases on the site | to do, after T4 | Published class and CPS side by side, kept apart. Not part of the joint publication. |
 | T6 — Mandate for Swell: sample, gate, resumable run | to do, after T4 and CM-06 | See "Step 2". |
 | T7 — Product, checks with Danilo, site, publication, handoff | to do | |
@@ -26,8 +27,10 @@ neither. It must not delay the joint publication of CM-10, CM-11 and CM-12.
 
 1. Keep the protocol of the previous data (levels, 500 km, motion from the previous position, thresholds),
    with the new code: it gives the same values and avoids the one-hour defect.
-2. Centre = published position for the notable cases, track position for the catalogue.
-3. Notable cases: show the class of each time only, and give the cyclone no type: several cases are too short
+2. Running mean of 3 times (decided by Danilo, 2026-12-22), with the CPS computed every 3 h, so the mean spans 6 h.
+   The catalogue tracks are hourly: a mean of 3 hourly values would smooth much less.
+3. Centre = published position for the notable cases, track position for the catalogue.
+4. Notable cases: show the class of each time only, and give the cyclone no type: several cases are too short
    for the 36 h rule.
 
 ## Findings
@@ -55,6 +58,17 @@ neither. It must not delay the joint publication of CM-10, CM-11 and CM-12.
   66 % and gives more tropical classes. The radius is the choice that matters.
 - **F4 — Gaps.** 23 of 165 times have no B: the first position of each case (19) and 4 times with a
   repeated position (Iba, Potira, Ubá, Akará).
+
+- **F5 — Running mean of 3 or 5 times** (details: catalogue `docs/cps.md`).
+  - Akará on the full 3-hourly track of the article: our values agree with the authors' file (median difference below 1
+    in the three parameters; same class in 64 of 65 times after the 3-time mean). With 3 times the main tropical period runs from
+    02-17 06Z to 02-21 06Z, the dates of the article; with 5 it starts at 02-16 21Z. Both show an interruption at 02-18 06Z–15Z
+    (−VTU from −3 to −13), present in the authors' values as well. The script in their repository uses 5 times; Danilo states 3 for the paper.
+  - 19 cases every 3 h (positions interpolated for the test): same class with 3 and 5 in 92 % of the times. Agreement with the published
+    class: 99 of 144 (3) and 100 of 144 (5). Iba is never tropical.
+  - Previous 3-hourly CPS: 3 times change 7 % of the classes and 5 times 10 %; single-time classes fall from 11,086 to 4,127 and 2,896.
+    A longer mean also makes the 36 h rule easier to meet (subtropical: 754, 925 and 1,087 cyclones, no warm-seclusion guard).
+  - The mean fills a time without B with its neighbours; long gaps (Iba's first times, stationary) stay without class.
 
 ## Step 2 — notes for the mandate
 
