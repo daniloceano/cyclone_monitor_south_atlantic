@@ -500,10 +500,20 @@ export const ui = {
     rarest: (p: number) => `among the highest ${p}% at this place`,
     passage: "Passage",
     wholeLife: "Whole life of the cyclone",
-    passageModes: { max: "strongest wind", hours: "hours of rare wind" },
-    passageAt: (max: string, h: string) => `up to ${max} m/s · ${h} h of rare wind`,
-    hoursUnit: "hours among the strongest 5% of the year at the place, in steps of 6 h",
-    passageNote: "Only wind within 1000 km of the centre. Where two cyclones overlap, the nearest one counts.",
+    passages: {
+      wind: {
+        modes: { max: "strongest wind", hours: "hours of rare wind" },
+        at: (max: string, h: string) => `up to ${max} m/s · ${h} h of rare wind`,
+        hoursUnit: "hours among the strongest 5% of the year at the place, in steps of 6 h",
+        note: "Only wind within 1000 km of the centre. Where two cyclones overlap, the nearest one counts.",
+      },
+      waves: {
+        modes: { max: "highest waves", hours: "hours of rare waves" },
+        at: (max: string, h: string) => `up to ${max} m · ${h} h of rare waves`,
+        hoursUnit: "hours among the highest 5% of the year at the place, in steps of 6 h",
+        note: "An approximation: only the sea within 1000 km of the centre, at the same time. Waves that travelled farther are not shown, and part of the sea shown may come from another system.",
+      },
+    },
     compareWith: "Compare with:",
     reference: { compared: "whole year", month: "this month" },
     rarityNote: {

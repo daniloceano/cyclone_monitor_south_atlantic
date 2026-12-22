@@ -277,6 +277,8 @@ export default function OceanMapLayer({
     };
   }, [meta, layer, mode, at, key, trackId, timesteps]);
 
+  const words = layer && layer.id !== "sst" ? o.passages[layer.id] : null;
+
   const current = fields && fields.key === key ? fields : null;
   const busy = key !== null && box !== null && failed !== key && overlay?.key !== key;
   useEffect(() => {
@@ -315,9 +317,9 @@ export default function OceanMapLayer({
   const describe = (x: Fields, lat: number, lon: number): string | null => {
     const v = sampleSea(x.value, lat, lon);
     if (Number.isNaN(v)) return null;
-    if (x.passage) {
+    if (x.passage && x.layer.id !== "sst") {
       const h = nearest(x.passage.hours, lat, lon);
-      return o.passageAt(fmt.num(sampleSea(x.passage.max, lat, lon), 1), Number.isNaN(h) ? "0" : fmt.num(h, 0));
+      return o.passages[x.layer.id].at(fmt.num(sampleSea(x.passage.max, lat, lon), 1), Number.isNaN(h) ? "0" : fmt.num(h, 0));
     }
     const parts = [`${fmt.num(v, x.layer.decimals)} ${x.layer.unit}`];
     const d = x.from ? x.from(lat, lon) : NaN;
@@ -396,8 +398,8 @@ export default function OceanMapLayer({
           </div>
           {layer && meta && (
             <>
-              <div className={`grid gap-1 mb-1.5 ${layer.id === "wind" ? "grid-cols-3" : "grid-cols-2"}`}>
-                {(["value", "compared", ...(layer.id === "wind" ? (["max"] as const) : [])] as const).map((m) => (
+              <div className={`grid gap-1 mb-1.5 ${layer.id !== "sst" ? "grid-cols-3" : "grid-cols-2"}`}>
+                {(["value", "compared", ...(layer.id !== "sst" ? (["max"] as const) : [])] as const).map((m) => (
                   <button
                     key={m}
                     onClick={() => family(mode) !== m && onModeChange(m)}
@@ -418,7 +420,7 @@ export default function OceanMapLayer({
               </p>
               {!box && <p className="text-[10px] text-amber-700">{o.outsideRegion}</p>}
               {failed === key && key && <p className="text-[10px] text-amber-700">{t.era5.failed}</p>}
-              {passage && (
+              {passage && words && (
                 <div className="flex items-center gap-2 pt-1 text-[10px] text-slate-600">
                   {(["max", "hours"] as const).map((m) => (
                     <label key={m} className="flex items-center gap-1">
@@ -429,7 +431,7 @@ export default function OceanMapLayer({
                         onChange={() => onModeChange(m)}
                         data-testid={`ocean-passage-${m}`}
                       />
-                      {o.passageModes[m]}
+                      {words.modes[m]}
                     </label>
                   ))}
                 </div>
@@ -457,7 +459,7 @@ export default function OceanMapLayer({
                     ))}
                   </div>
                   <p className="text-[10px] text-slate-500">
-                    {mode === "hours" ? o.hoursUnit : layer.unit}
+                    {mode === "hours" ? words?.hoursUnit : layer.unit}
                     {layer.id === "sst" && mode !== "value" && ` · ${o.anomalyNote}`}
                   </p>
                 </div>
@@ -508,7 +510,7 @@ export default function OceanMapLayer({
                   />
                 </label>
               </div>
-              <p className="mt-1 text-[10px] text-slate-500 leading-snug">{passage ? o.passageNote : o.layers[layer.id].note}</p>
+              <p className="mt-1 text-[10px] text-slate-500 leading-snug">{passage ? words?.note : o.layers[layer.id].note}</p>
             </>
           )}
           {!layer && <p className="text-[10px] text-slate-500 leading-snug">{o.intro}</p>}

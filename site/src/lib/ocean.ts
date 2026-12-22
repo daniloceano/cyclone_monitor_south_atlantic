@@ -22,12 +22,12 @@ export type OceanLayerId = "wind" | "waves" | "sst";
  * The sea temperature is always compared with the same time of year.
  */
 export type OceanMode = "value" | "compared" | "month" | PassageMode;
-/** Whole passage of the cyclone (lib/passage.ts), wind only: strongest value, hours beyond p95. */
+/** Whole passage of the cyclone (lib/passage.ts), wind and waves: strongest value, hours beyond p95. */
 export type PassageMode = "max" | "hours";
 export const isPassage = (m: OceanMode): m is PassageMode => m === "max" || m === "hours";
-/** The mode a layer can really show: the passage exists only for the wind. */
+/** The mode a layer can really show: the sea temperature has no passage. */
 export const modeFor = (layer: OceanLayerId, m: OceanMode): OceanMode =>
-  isPassage(m) && layer !== "wind" ? "value" : m;
+  isPassage(m) && layer === "sst" ? "value" : m;
 
 /** Discrete scale: colours[i] fills edges[i] ≤ v < edges[i + 1]; the last is open-ended. */
 export interface Scale {

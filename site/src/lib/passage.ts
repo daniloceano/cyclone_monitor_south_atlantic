@@ -1,11 +1,14 @@
 /**
- * What the wind did at each place during the passage of a cyclone (front CM-14).
+ * What the wind and the waves did at each place during the passage of a cyclone (front CM-14).
  *
  * Rule (Danilo, 2026-12-22): the wind at a place belongs to the cyclone when the place is
  * within 1000 km of its centre at that time; where circles of two cyclones of the
  * catalogue overlap, it belongs to the nearest centre. From the 6-hourly fields of the
  * cyclone's life: the strongest wind at each place, and the hours with wind beyond the
  * place's own p95 (each time counts for 6 h, so durations come in steps of 6 h).
+ *
+ * Waves follow the same rule as a first approximation (Danilo, 2026-12-22). Swell that has
+ * travelled farther than 1000 km, or arrives after the cyclone has gone, is left out.
  */
 
 import type { Timestep } from "@/types/cyclone";

@@ -524,10 +524,20 @@ export const ui: UiMessages = {
     rarest: (p) => `entre os ${p}% mais altos deste lugar`,
     passage: "Passagem",
     wholeLife: "Toda a vida do ciclone",
-    passageModes: { max: "vento mais forte", hours: "horas de vento raro" },
-    passageAt: (max, h) => `até ${max} m/s · ${h} h de vento raro`,
-    hoursUnit: "horas entre os 5% mais fortes do lugar no ano, em passos de 6 h",
-    passageNote: "Só o vento a até 1000 km do centro. Onde dois ciclones se cruzam, vale o mais próximo.",
+    passages: {
+      wind: {
+        modes: { max: "vento mais forte", hours: "horas de vento raro" },
+        at: (max, h) => `até ${max} m/s · ${h} h de vento raro`,
+        hoursUnit: "horas entre os 5% mais fortes do lugar no ano, em passos de 6 h",
+        note: "Só o vento a até 1000 km do centro. Onde dois ciclones se cruzam, vale o mais próximo.",
+      },
+      waves: {
+        modes: { max: "ondas mais altas", hours: "horas de ondas raras" },
+        at: (max, h) => `até ${max} m · ${h} h de ondas raras`,
+        hoursUnit: "horas entre os 5% mais altos do lugar no ano, em passos de 6 h",
+        note: "Aproximação: só o mar a até 1000 km do centro, na mesma hora. Ondas que viajaram para mais longe não aparecem, e parte do mar mostrado pode vir de outro sistema.",
+      },
+    },
     compareWith: "Comparar com:",
     reference: { compared: "ano todo", month: "este mês" },
     rarityNote: {
