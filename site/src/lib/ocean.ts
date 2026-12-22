@@ -20,14 +20,15 @@ export type OceanLayerId = "wind" | "waves" | "sst";
  * The value, or the value compared with what is usual: with the whole year ("compared") or,
  * for wind and waves, with the same month ("month"; Danilo, 2026-12-22: both, by a button).
  * The sea temperature is always compared with the same time of year.
+ * "limits": wind and waves beyond the fixed limits of LIMITS.
  */
-export type OceanMode = "value" | "compared" | "month" | PassageMode;
+export type OceanMode = "value" | "compared" | "month" | "limits" | PassageMode;
 /** Whole passage of the cyclone (lib/passage.ts), wind and waves: strongest value, hours beyond p95. */
 export type PassageMode = "max" | "hours";
 export const isPassage = (m: OceanMode): m is PassageMode => m === "max" || m === "hours";
-/** The mode a layer can really show: the sea temperature has no passage. */
+/** The mode a layer can really show: the sea temperature has no passage and no limits. */
 export const modeFor = (layer: OceanLayerId, m: OceanMode): OceanMode =>
-  isPassage(m) && layer === "sst" ? "value" : m;
+  (isPassage(m) || m === "limits") && layer === "sst" ? "value" : m;
 
 /** Discrete scale: colours[i] fills edges[i] ≤ v < edges[i + 1]; the last is open-ended. */
 export interface Scale {
@@ -85,6 +86,20 @@ export const HOURS: Scale = {
   edges: [6, 12, 18, 24, 36, 48],
   colors: ["#fde8a6", "#fdbb5c", "#f07f3c", "#cf3a2c", "#8c1330", "#4a0a3a"],
   below: null,
+};
+
+/**
+ * Fixed limits (sources in docs/live/CM-14/TASKS.md, F8). They belong to given warnings and
+ * operations; none is a universal limit of danger. The texts are in i18n (ocean.limits).
+ *   wind 14.4 and 17.5 m/s (28 and 34 kt), waves 3 and 4 m: Navy bad weather warnings, coastal
+ *     and ocean areas (NORMAM-701); waves 2.5 m: Navy storm surf warning, for waves reaching the coast;
+ *   wind 20 m/s, waves 3.5 m: upper limit for offloading to a shuttle tanker (Tannuri et al.);
+ *   wind 25 m/s: reference given by Danilo, without a norm behind it.
+ */
+const LIMIT_COLORS = ["#fde08a", "#f5a742", "#d9482b", "#7a1230"] as const;
+export const LIMITS: Record<"wind" | "waves", Scale> = {
+  wind: { edges: [14.4, 17.5, 20, 25], colors: LIMIT_COLORS, below: null },
+  waves: { edges: [2.5, 3, 3.5, 4], colors: LIMIT_COLORS, below: null },
 };
 
 /** Colour of a value, or null when nothing is drawn. */

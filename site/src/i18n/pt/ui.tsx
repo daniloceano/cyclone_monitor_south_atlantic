@@ -538,6 +538,13 @@ export const ui: UiMessages = {
         note: "Aproximação: só o mar a até 1000 km do centro, na mesma hora. Ondas que viajaram para mais longe não aparecem, e parte do mar mostrado pode vir de outro sistema.",
       },
     },
+    limitsButton: "Limites",
+    belowLimits: "abaixo dos limites",
+    limits: {
+      wind: ["aviso da Marinha, áreas costeiras", "aviso da Marinha, áreas oceânicas", "limite para passar óleo da plataforma ao navio", "referência do projeto, sem norma"],
+      waves: ["aviso de ressaca, se chegarem à costa", "aviso da Marinha, áreas costeiras", "limite para passar óleo da plataforma ao navio", "aviso da Marinha, áreas oceânicas"],
+    },
+    limitsNote: "Cada limite vale para um aviso ou uma operação. Estar abaixo deles não quer dizer que é seguro: o ERA5 costuma subestimar os picos.",
     compareWith: "Comparar com:",
     reference: { compared: "ano todo", month: "este mês" },
     rarityNote: {

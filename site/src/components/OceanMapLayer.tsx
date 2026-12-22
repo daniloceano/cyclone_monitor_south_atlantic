@@ -28,6 +28,7 @@ import {
 import {
   ANOMALY,
   HOURS,
+  LIMITS,
   OCEAN_LAYERS,
   OceanLayer,
   OceanMode,
@@ -113,6 +114,7 @@ function colourAt(f: Fields, lat: number, lon: number): string | null {
   if (Number.isNaN(v)) return null;
   if (f.mode === "hours") return scaleColor(v, HOURS);
   if (f.mode === "value" || f.mode === "max") return scaleColor(v, f.layer.value);
+  if (f.mode === "limits" && f.layer.id !== "sst") return scaleColor(v, LIMITS[f.layer.id]);
   if (f.layer.id === "sst") return scaleColor(v - sampleSea(f.usual[0], lat, lon), ANOMALY);
   const n = rarity(v, f.usual, lat, lon);
   return n ? RARITY_COLORS[n - 1] : null;
@@ -331,6 +333,9 @@ export default function OceanMapLayer({
     if (x.layer.id === "sst") {
       const a = v - sampleSea(x.usual[0], lat, lon);
       if (!Number.isNaN(a)) parts.push(o.anomaly(`${a >= 0 ? "+" : "−"}${fmt.num(Math.abs(a), 1)}`));
+    } else if (x.mode === "limits") {
+      const n = LIMITS[x.layer.id].edges.filter((e) => v >= e).length;
+      parts.push(n ? o.limits[x.layer.id][n - 1] : o.belowLimits);
     } else {
       const n = rarity(v, x.usual, lat, lon);
       parts.push(n ? o.stronger(PERCENTILES[n - 1]) : o.common);
@@ -357,7 +362,7 @@ export default function OceanMapLayer({
 
   const scale: Scale | null = layer && (mode === "hours" ? HOURS : mode === "value" || mode === "max" ? layer.value : layer.id === "sst" ? ANOMALY : null);
   const swatches =
-    layer && !scale
+    layer && !scale && mode !== "limits"
       ? PERCENTILES.map((p, i) => ({ colour: RARITY_COLORS[i] as string, label: o.rarest(100 - p) }))
       : [];
 
@@ -398,8 +403,8 @@ export default function OceanMapLayer({
           </div>
           {layer && meta && (
             <>
-              <div className={`grid gap-1 mb-1.5 ${layer.id !== "sst" ? "grid-cols-3" : "grid-cols-2"}`}>
-                {(["value", "compared", ...(layer.id !== "sst" ? (["max"] as const) : [])] as const).map((m) => (
+              <div className="grid grid-cols-2 gap-1 mb-1.5">
+                {(["value", "compared", ...(layer.id !== "sst" ? (["limits", "max"] as const) : [])] as const).map((m) => (
                   <button
                     key={m}
                     onClick={() => family(mode) !== m && onModeChange(m)}
@@ -408,7 +413,7 @@ export default function OceanMapLayer({
                     }`}
                     data-testid={`ocean-mode-${m}`}
                   >
-                    {m === "max" ? o.passage : o.layers[layer.id][m]}
+                    {m === "max" ? o.passage : m === "limits" ? o.limitsButton : o.layers[layer.id][m]}
                   </button>
                 ))}
               </div>
@@ -462,6 +467,19 @@ export default function OceanMapLayer({
                     {mode === "hours" ? words?.hoursUnit : layer.unit}
                     {layer.id === "sst" && mode !== "value" && ` · ${o.anomalyNote}`}
                   </p>
+                </div>
+              )}
+              {mode === "limits" && layer.id !== "sst" && (
+                <div className="mt-1.5 space-y-0.5" data-testid="ocean-legend">
+                  {LIMITS[layer.id].edges.map((e, i) => (
+                    <p key={e} className="flex items-baseline gap-1.5 text-[10px] text-slate-600 leading-snug">
+                      <span className="w-4 h-2.5 shrink-0 border border-slate-300" style={{ background: LIMITS[layer.id as "wind" | "waves"].colors[i] }} />
+                      <span>
+                        <span className="tabular-nums font-medium">≥ {fmt.num(e, Number.isInteger(e) ? 0 : 1)} {layer.unit}</span>: {o.limits[layer.id as "wind" | "waves"][i]}
+                      </span>
+                    </p>
+                  ))}
+                  <p className="text-[10px] text-slate-500 leading-snug">{o.limitsNote}</p>
                 </div>
               )}
               {swatches.length > 0 && (

@@ -514,6 +514,13 @@ export const ui = {
         note: "An approximation: only the sea within 1000 km of the centre, at the same time. Waves that travelled farther are not shown, and part of the sea shown may come from another system.",
       },
     },
+    limitsButton: "Limits",
+    belowLimits: "below the limits",
+    limits: {
+      wind: ["Brazilian Navy warning, coastal areas", "Brazilian Navy warning, ocean areas", "limit to pass oil from platform to ship", "reference of this project, not from a norm"],
+      waves: ["storm surf warning, if they reach the coast", "Brazilian Navy warning, coastal areas", "limit to pass oil from platform to ship", "Brazilian Navy warning, ocean areas"],
+    },
+    limitsNote: "Each limit is for one warning or operation. Being below them does not mean it is safe: ERA5 tends to underestimate peaks.",
     compareWith: "Compare with:",
     reference: { compared: "whole year", month: "this month" },
     rarityNote: {
