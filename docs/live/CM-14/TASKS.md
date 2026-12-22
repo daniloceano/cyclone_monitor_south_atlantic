@@ -20,7 +20,8 @@ CM-11 ends. CM-10, CM-11 and CM-12 are published together: this front stays out 
 | T3 — Decisions with Danilo | in progress | See below. |
 | T4 — Run on Swell | ready, waits for the end of CM-11 | [MANDATE-01.md](MANDATE-01.md). It does not depend on T3: the fields and both kinds of percentile are produced in any case. |
 | T5 — Site layers (wind, waves, sea temperature) and texts in both languages | prototype done 2026-12-22 | Site PR [#35](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/35), draft: **not merged before the joint publication is accepted**. Seen with real 2009 fields and preliminary climatologies. |
-| T6 — Passage of the cyclone (strongest value and duration at each place) | wind and waves done 2026-12-22 (PR #35) | The browser computes it from the same files, so nothing more is stored. Equal at every grid point to an independent Python calculation (wind: 20090012; waves: the eight cyclones of F7). CM-13 needs the same rule in Python for the whole catalogue. |
+| T6 — Passage of the cyclone (strongest value and duration at each place) | wind and waves done 2026-12-22 (PR #35) | The browser computes it from the same files, so nothing more is stored. Equal at every grid point to an independent Python calculation (wind: 20090012; waves: the eight cyclones of F7). The same rules in Python for the whole catalogue, for CM-13: catalogue PR [#21](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/21) (`passage` command), equal to the site's code at every point on those cyclones; it runs in Part B of the mandate. |
+| Method note for the "Methods" page (I-34) | draft 2026-12-22 | [METHODS.md](METHODS.md), Portuguese and English. |
 | T7 — Visual acceptance and publication | to do | After the joint publication of CM-10, CM-11 and CM-12; to be agreed with CM-07 and CM-08. |
 
 ## Decisions with Danilo (one at a time)
@@ -31,7 +32,7 @@ CM-11 ends. CM-10, CM-11 and CM-12 are published together: this front stays out 
 | Rule that says which wind is the cyclone's | **decided 2026-12-22: as proposed** | Up to 1000 km from the centre; where two cyclones overlap, the nearest one. It holds about 98 % of the p95 excess of F3 above its far-away level, against about 74 % for 6° (667 km). |
 | Rule for waves | **decided 2026-12-22: trace the waves back**, as an approximation for now; Danilo expects to need a better method later (IDEAS I-38) | From the mean direction and the deep-water group speed of the peak period, a wave beyond p95 is the cyclone's if up to 72 h before it was within 1000 km of the centre. F7. As with the wind, the nearest cyclone wins; on the eight cyclones of F7 this changed no point and at most 11 point-times. |
 | Fixed thresholds in m/s and m | **decided 2026-12-22: as proposed** (site PR #35) | Danilo recalled about 15.6, 20 and 25 m/s for wind and the Navy's 2.5 m for storm surf, and asked for research (F8). Proposed: wind 14.4, 17.5, 20 and 25 m/s; waves 2.5, 3, 3.5 and 4 m. |
-| SST reference period and warming trend | to ask | 1991–2020, trend kept; see F4. |
+| SST reference period and warming trend | asked 2026-12-22, not answered; used meanwhile: | 1991–2020, trend kept; see F4. |
 
 ## Findings
 
