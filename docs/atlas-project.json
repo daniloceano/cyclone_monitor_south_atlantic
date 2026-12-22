@@ -440,8 +440,25 @@
       "title": "CM-14 — Vento extremo, ondas e temperatura do mar",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-14",
-      "summary": "Autorizada, ainda não aberta: campo de vento com limiares, altura de onda, temperatura do mar e sua anomalia.",
-      "state": "not-opened"
+      "summary": "Aberta em 22/12/2026: vento a 10 m em 0,25° com destaque para o que é raro e o que passa de limiares fixos, passagem do ciclone, ondas, temperatura do mar e sua anomalia. Rodada grande na Swell só depois da CM-11, sem atrasar o LEC.",
+      "state": "active",
+      "since": "2026-12-22",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-22",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Abertura da CM-14 (campos de vento, ondas e temperatura do mar, camadas no site, publicação no MASTER com aceite); limiares, climatologias e regra de associação ao ciclone são decisão do responsável"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-14/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-14/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-22"
+        }
+      ]
     }
   ]
 }
