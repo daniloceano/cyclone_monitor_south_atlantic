@@ -123,30 +123,39 @@
       "name": "Vento a 10 m em 0,25°",
       "front": "CM-14",
       "state": "waiting",
-      "read_gb": 400,
-      "expected_gb": 55,
-      "reported_in": "docs/live/IDEAS.md (mother's estimate, 2026-12-22)",
-      "waiting_for": "CM-14"
+      "read_gb": 123,
+      "expected_gb": 7.1,
+      "reported_in": "docs/live/CM-14/TASKS.md",
+      "waiting_for": "fim da CM-11",
+      "paths": [
+        "{catalogue}/processed/wind025"
+      ]
     },
     {
       "id": "waves",
       "name": "Ondas (altura, período e direção)",
       "front": "CM-14",
       "state": "waiting",
-      "read_gb": 300,
-      "expected_gb": 10,
-      "reported_in": "docs/live/IDEAS.md I-29",
-      "waiting_for": "CM-14"
+      "read_gb": 222,
+      "expected_gb": 2.7,
+      "reported_in": "docs/live/CM-14/TASKS.md",
+      "waiting_for": "fim da CM-11",
+      "paths": [
+        "{catalogue}/processed/waves"
+      ]
     },
     {
       "id": "sst",
       "name": "Temperatura do mar, diária, 0,25°",
       "front": "CM-14",
       "state": "waiting",
-      "read_gb": 21,
-      "expected_gb": 3,
-      "reported_in": "docs/live/IDEAS.md I-32",
-      "waiting_for": "CM-14"
+      "read_gb": 15,
+      "expected_gb": 1.1,
+      "reported_in": "docs/live/CM-14/TASKS.md",
+      "waiting_for": "fim da CM-11",
+      "paths": [
+        "{catalogue}/processed/sst"
+      ]
     },
     {
       "id": "cps",
