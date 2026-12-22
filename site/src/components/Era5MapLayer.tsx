@@ -228,12 +228,16 @@ async function drawLayer(
   return URL.createObjectURL(blob);
 }
 
+/** All the layer needs of a cyclone: where and when (UTC, no zone). */
+type Era5Point = Pick<Timestep, "date" | "lat" | "lon">;
+
 interface Props {
-  trackId: number;
-  timesteps: Timestep[];
+  /** Changes when another cyclone is opened. */
+  trackId: number | string;
+  timesteps: Era5Point[];
   /** Drawing longitudes of the timesteps (continuous across ±180°). */
   drawLons: number[];
-  selectedTimestep: Timestep | null;
+  selectedTimestep: Era5Point | null;
   /** Layer drawn, held by the page (it is part of the direct link). */
   layerId: Era5LayerId | "off";
   onLayerChange: (l: Era5LayerId | "off") => void;

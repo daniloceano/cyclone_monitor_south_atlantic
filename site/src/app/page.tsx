@@ -438,10 +438,11 @@ export default function HomePage() {
             cases: notable.data?.cases ?? [],
             selected: selectedCase,
             index: caseIndex,
+            hasEra5: !!selectedCase && !!summaryData && selectedCase.points[0].t <= summaryData.date_range.end,
             onSelect: handleCaseSelect,
             onPick: handleCasePick,
           },
-    [gallery, notable.data, selectedCase, caseIndex, handleCaseSelect, handleCasePick]
+    [gallery, notable.data, selectedCase, caseIndex, summaryData, handleCaseSelect, handleCasePick]
   );
 
   const searchArea = useMemo(() => {
@@ -636,7 +637,7 @@ export default function HomePage() {
               index={caseIndex}
               playing={playing}
               speed={speed}
-              busy={false}
+              busy={era5Busy}
               hint={t.player.startCase}
               onPlayingChange={setPlaying}
               onSpeedChange={setSpeed}
