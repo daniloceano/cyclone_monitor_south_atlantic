@@ -13,6 +13,7 @@ import L from "leaflet";
 
 import { useI18n } from "@/i18n";
 import { CasePoint, NotableCase, classStyle } from "@/lib/notable";
+import type { Era5Store } from "@/lib/era5";
 import MapControl, { ControlCard } from "./MapControl";
 
 export interface GalleryView {
@@ -20,8 +21,8 @@ export interface GalleryView {
   selected: NotableCase | null;
   /** Selected position of the open case, −1 when none. */
   index: number;
-  /** The site's ERA5 fields cover the dates of the open case. */
-  hasEra5: boolean;
+  /** Which ERA5 store has the dates of the open case. */
+  era5Store: Era5Store;
   onSelect: (c: NotableCase) => void;
   onPick: (i: number) => void;
 }
@@ -93,10 +94,11 @@ export default function NotableCasesLayer({ cases, selected, index, onSelect, on
               center={[p.lat, p.lon]}
               radius={on ? s.radius + 4 : s.radius}
               pathOptions={{
-                color: on ? "#0f172a" : "#ffffff",
-                weight: on ? 3 : 1.5,
+                // The selected position is a ring, so the image under it stays visible.
+                color: on ? s.color : "#ffffff",
+                weight: on ? 4 : 1.5,
                 fillColor: s.color,
-                fillOpacity: index >= 0 && !on ? 0.55 : 0.95,
+                fillOpacity: on ? 0.05 : index >= 0 ? 0.55 : 0.95,
               }}
               eventHandlers={{
                 click: (e) => {

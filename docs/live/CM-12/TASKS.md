@@ -24,11 +24,12 @@ wave thresholds (CM-14); live data (I-23); LEC, CPS and explosive cyclones.
 | T2 — Direct link (cyclone, time, layer, filters, language) | done | PR #28. |
 | T3 — Play of the life cycle, synchronised with phases, satellite and ERA5 | done | PR #28. A step waits for the layers on screen, so downloads do not pile up. |
 | T4 — Search by date and place | done | PR #28. |
-| T5 — Gallery of 19 notable cases, sources registered first | done, texts in review | PR #29; ERA5 fields around the 13 cases inside the catalogue period in PR #30. |
-| T6 — "What am I seeing?" beside each chart and layer | done, texts in review | PR #30. |
+| T5 — Gallery of 19 notable cases, sources registered first | done, texts approved | PR #29; ERA5 fields around the 13 cases inside the catalogue period in PR #30. |
+| T6 — "What am I seeing?" beside each chart and layer | done, texts approved | PR #30. |
 | T7 — Projector and phone | done | PR #28. Checked in Chromium (1366 x 768, A+, iPhone 13), not on real devices. |
-| T8 — Danilo's review of the texts, visual acceptance, publication with CM-10 and CM-11 | in progress | |
-| T9 — Estimate of the round that completes satellite and ERA5 | done, proposal to Danilo | Below. Not run. |
+| T8 — Danilo's review of the texts | done 2026-12-22 | No change asked. |
+| T9 — Satellite and ERA5 around every notable case | done 2026-12-22 | Below. |
+| T10 — Visual acceptance and publication with CM-10 and CM-11 | waiting | For the CM-10 and CM-11 runs on Swell to end. The build must regenerate `sources.json`. |
 
 ## Findings
 
@@ -43,14 +44,19 @@ wave thresholds (CM-14); live data (I-23); LEC, CPS and explosive cyclones.
   copyrighted AMS article; the IBTrACS page names no formal licence. Only positions and values
   are reproduced, with citation. Pointed out to Danilo.
 
-## T9 — Round to complete the layers of the gallery (estimate, 2026-12-22)
+## T9 — Satellite and ERA5 for the gallery (done 2026-12-22)
 
-| Part | Availability (checked) | Size |
-|---|---|---|
-| Satellite, 6 cases after 2021-01-07 | GOES-16 archive has 47 of the 48 published times at 00/12 UTC (missing: Raoni, 2021-06-29 12 UTC) | about 0.25 GB read (4.8 MB per time), about 5 MB stored |
-| Satellite, the other 13 cases | GridSat-B1 to 2017, GOES-16 from 2018; not checked time by time | about 1 GB read, about 10 MB stored |
-| ERA5, Potira, Raoni and Uba (2021) | same store as CM-11 (ends 2021-12-31) | small |
-| ERA5, Yakecan, Akara and Bigua | not in the CM-11 store; in the 0.25 deg ARCO store (to 2026), which needs regridding to 0.7 deg | about 43 times, about 11 GB read |
+Danilo approved the review document on 2026-12-22 ("perfeito", no change to the texts), read as
+yes to its three points: content, sources and this round. The amount to read was small (under
+12 GB), so the child ran it in the cloud session instead of writing a mandate for Swell.
 
-Stored total well under 0.1 GB. Images would be centred on the published positions, so no catalogue
-ID is involved. Run time is hours at most; needs a mandate for Swell and a small site change.
+`scripts/build_notable_layers.py`, catalogue code at `2438284`, output in
+`site/public/notable/{satellite,era5}/` (in this repository, 38 MB):
+
+| Part | Result |
+|---|---|
+| Satellite, 19 cases, every published time | 164 of 165 times, 36.1 MB. Missing: Raoni, 2021-06-29 12 UTC (no GOES-16 scan at that hour in the archive); the site shows the nearest image and says so |
+| ERA5, 6 cases of 2021 to 2024 | 48 times, 1.9 MB stored, 8.8 GB read |
+| Check, satellite | 12 times read again: largest difference 0.3248 K (half a step), same no-data areas |
+| Check, ERA5 stored values | within half a step in every field |
+| Check, regridding of 2022 to 2024 | same method applied to 3 times that both stores have: differences up to 0.0004 hPa, 0.002 m and 0.0012 m/s over the whole band |

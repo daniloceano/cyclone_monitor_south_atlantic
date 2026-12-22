@@ -8,7 +8,7 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-22 13:28:02._
+_Generated 2026-12-22 14:26:09._
 
 ## South Atlantic Cyclone Catalogue
 
@@ -183,7 +183,7 @@ Objective per-timestep lifecycle phase labels derived from the vorticity evoluti
 **Licence:** NOAA NODD terms (registry.opendata.aws/noaa-goes, read 2026-12-18): open to the public and can be used as desired; NOAA requests attribution for use or dissemination of unaltered NOAA data; no statement or implication of NOAA endorsement; modified data may not be presented as original, unaltered NOAA data.  
 **URL:** <https://registry.opendata.aws/noaa-goes/>  
 
-Satellite images (enhanced infrared, water vapour, true colour) of the cyclones of 2018-2020, laid on the map at the cyclone position (images at 00 and 12 UTC, marked with stars on the track).
+Satellite images (enhanced infrared, water vapour, true colour) of the cyclones of 2018-2020, laid on the map at the cyclone position (images at 00 and 12 UTC, marked with stars on the track). Also the notable cases of 2019-2024 in the gallery.
 
 **Monitor variables from this source**
 
@@ -202,6 +202,7 @@ Satellite images (enhanced infrared, water vapour, true colour) of the cyclones 
 - site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17); in the browser each plate carree crop is resampled row by row to Web Mercator before it is laid on the map (site PR #21; display only, values unchanged)
 - catalogue (CM-10): ir and wv also stored as values: brightness temperature degC on the same 512x512 crop (2x2 mean of the 1024x1024 nearest ABI samples), 8-bit linear code (0 = no data; 1-255 = -110 to +55 degC, step 0.65 K), gzip; satellite_values/{product}/{year}/{track_id}_{YYYYMMDDHH}.u8.gz (scripts/satellite/make_satellite_values.py, catalogue PR #8)
 - site (CM-10): value crops inflated and coloured in the browser with the selected colour map (default: the catalogue tables), value under the cursor shown in degC and K; Natural Earth coastlines drawn over them; then resampled to Web Mercator as the images (display only, values unchanged)
+- site (CM-12, gallery of notable cases): ir, wv and (12 UTC) tc of the 11 cases of 2019-2024 at the published times and positions, same sampling and format, read on 2026-12-22 -> site/public/notable/satellite/ (scripts/build_notable_layers.py)
 
 ## NOAA Climate Data Record (CDR) of Gridded Satellite Data from ISCCP B1 (GridSat-B1) Infrared Channel Brightness Temperature, Version 2 (v02r01)
 
@@ -211,7 +212,7 @@ Satellite images (enhanced infrared, water vapour, true colour) of the cyclones 
 **Licence:** NOAA CDR Use Agreement (UseAgreement_01B-02.pdf, https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Geostationary_IR_Channel_Brightness_Temperature/UseAgreement_01B-02.pdf)  
 **DOI:** [10.7289/V59P2ZKR](https://doi.org/10.7289/V59P2ZKR)  
 
-Satellite images (enhanced infrared, water vapour) of the cyclones of 1980-2017, laid on the map at the cyclone position (images at 00 and 12 UTC, marked with stars on the track). No true colour in this record.
+Satellite images (enhanced infrared, water vapour) of the cyclones of 1980-2017, laid on the map at the cyclone position (images at 00 and 12 UTC, marked with stars on the track). No true colour in this record. Also the notable cases of 2004-2017 in the gallery.
 
 **Monitor variables from this source**
 
@@ -228,6 +229,7 @@ Satellite images (enhanced infrared, water vapour) of the cyclones of 1980-2017,
 - site: images and data/processed/satellite_legend.json copied from the catalogue build (satellite_index.parquet -> file paths); colour bar drawn from the legend (site PR #17); in the browser each plate carree crop is resampled row by row to Web Mercator before it is laid on the map (site PR #21; display only, values unchanged)
 - catalogue (CM-10): ir and wv also stored as values: brightness temperature degC on the same 512x512 crop (nearest 0.07 deg grid point), 8-bit linear code (0 = no data; 1-255 = -110 to +55 degC, step 0.65 K), gzip; satellite_values/{product}/{year}/{track_id}_{YYYYMMDDHH}.u8.gz (scripts/satellite/make_satellite_values.py, catalogue PR #8)
 - site (CM-10): value crops inflated and coloured in the browser with the selected colour map (default: the catalogue tables), value under the cursor shown in degC and K; Natural Earth coastlines drawn over them; then resampled to Web Mercator as the images (display only, values unchanged)
+- site (CM-12, gallery of notable cases): ir and wv of the 8 cases of 2004-2017 (Catarina and Anita every 6 h) at the published times and positions, same sampling and format, read on 2026-12-22 -> site/public/notable/satellite/ (scripts/build_notable_layers.py)
 
 ## Cyclone Phase Space classification of Southwestern Atlantic cyclones (1979-2020)
 
@@ -360,7 +362,7 @@ The underlying reanalysis from which the tracking, the energetics, the phase-spa
 **Licence:** ERA5: Licence to use Copernicus Products, replaced for Climate Data Store products by CC-BY 4.0 on 2025-07-02 (ECMWF forum notice); ARCO-ERA5 README: use under the Copernicus licence terms, acknowledge C3S and cite ARCO-ERA5 and ERA5. Required notice: 'Contains modified Copernicus Climate Change Service information [year]. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.'  
 **DOI:** [10.1002/qj.3803](https://doi.org/10.1002/qj.3803)  
 
-ERA5 fields shown around the cyclone on the site (front CM-11): one regional store, 6-hourly, for the catalogue's time range.
+ERA5 fields shown around the cyclone on the site (front CM-11): one regional store, 6-hourly, for the catalogue's time range. Also the 6 notable cases of 2021-2024 in the gallery (front CM-12), at the published times.
 
 **Monitor variables from this source**
 
@@ -376,6 +378,7 @@ ERA5 fields shown around the cyclone on the site (front CM-11): one regional sto
 - Unit conversions only as listed in variables
 - Packed as int16 (value = offset + step x code; steps 0.1 hPa, 1 m, 0.1 m s-1; error <= step / 2), row differences, gzip (format i16-delta-gzip/1, docs/era5.md)
 - Site (CM-11): era5/{field}/{YYYY}/{YYYYMMDDHH}.i16.gz linked from the catalogue build with era5/meta.json; the browser fetches only the 6-hourly times of the open cyclone (nearest time to the selected timestep, at most 3 h away), samples the grid bilinearly for drawing in Web Mercator, shades wind speed in discrete bands of the site's wind palette, draws pressure (4 hPa) and 500 hPa height (6 dam) contours and wind arrows (display only, values unchanged)
+- Gallery (CM-12), read on 2026-12-22 by scripts/build_notable_layers.py -> site/public/notable/era5/: cases up to 2021-12-31 from the same store; Yakecan, Akara and Bigua (2022-2024) from ar/full_37-1h-0p25deg-chunk-1.zarr-v3 (ERA5 0.25 deg, hourly, final data to 2026-09-30), regridded by us to the same 0.703125 deg grid with first-order conservative (area-weighted) averaging; same units and packing; no data further than 18 deg from the positions of the case
 
 ## Brazilian offshore sedimentary basins
 

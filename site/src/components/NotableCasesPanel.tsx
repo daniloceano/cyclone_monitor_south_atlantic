@@ -121,11 +121,11 @@ function CaseDetail({
       </dl>
 
       <div className="border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-600 space-y-2">
+        <p>{t.layers}</p>
         {later ? (
           <p>{t.afterCatalogue(f.datetime(catalogueEnd).split(" ").slice(0, 3).join(" "))}</p>
         ) : (
           <>
-            <p>{t.noLayers}</p>
             <button
               onClick={() => onFind(c)}
               className="w-full rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium px-3 py-2 transition"

@@ -438,7 +438,10 @@ export default function HomePage() {
             cases: notable.data?.cases ?? [],
             selected: selectedCase,
             index: caseIndex,
-            hasEra5: !!selectedCase && !!summaryData && selectedCase.points[0].t <= summaryData.date_range.end,
+            era5Store:
+              selectedCase && summaryData && selectedCase.points[0].t > summaryData.date_range.end
+                ? ("notable" as const)
+                : ("main" as const),
             onSelect: handleCaseSelect,
             onPick: handleCasePick,
           },
@@ -637,7 +640,7 @@ export default function HomePage() {
               index={caseIndex}
               playing={playing}
               speed={speed}
-              busy={era5Busy}
+              busy={satelliteBusy || era5Busy}
               hint={t.player.startCase}
               onPlayingChange={setPlaying}
               onSpeedChange={setSpeed}

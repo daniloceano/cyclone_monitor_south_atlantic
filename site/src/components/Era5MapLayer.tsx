@@ -36,6 +36,7 @@ import {
   Era5Grid,
   Era5LayerId,
   Era5Meta,
+  Era5Store,
   compass,
   contourLevels,
   contourSegments,
@@ -234,6 +235,7 @@ type Era5Point = Pick<Timestep, "date" | "lat" | "lon">;
 interface Props {
   /** Changes when another cyclone is opened. */
   trackId: number | string;
+  store?: Era5Store;
   timesteps: Era5Point[];
   /** Drawing longitudes of the timesteps (continuous across ±180°). */
   drawLons: number[];
@@ -247,6 +249,7 @@ interface Props {
 
 export default function Era5MapLayer({
   trackId,
+  store = "main",
   timesteps,
   drawLons,
   selectedTimestep,
@@ -272,11 +275,12 @@ export default function Era5MapLayer({
 
   useEffect(() => {
     let alive = true;
-    loadEra5Meta().then((m) => alive && setMeta(m));
+    setMeta(undefined);
+    loadEra5Meta(store).then((m) => alive && setMeta(m));
     return () => {
       alive = false;
     };
-  }, []);
+  }, [store]);
 
   const layer = ERA5_LAYERS.find((l) => l.id === layerId) ?? null;
 
@@ -316,15 +320,15 @@ export default function Era5MapLayer({
     let alive = true;
     setFailed(false);
     const want = [layer.u, layer.v, ...(layer.contour ? [layer.contour.field] : [])];
-    Promise.all(want.map((name) => loadEra5Grid(meta, name, stamp)))
+    Promise.all(want.map((name) => loadEra5Grid(store, meta, name, stamp)))
       .then(([u, v, c]) => {
         if (alive) setFields({ key, u, v, c: c ?? null });
-        // Prefetch the previous and next 6-hourly times.
+        // Prefetch the previous and next times (published positions are 12 h apart).
         const t0 = Date.parse(`${era5Time}Z`);
-        for (const dt of [-6, 6]) {
+        for (const dt of store === "notable" ? [-12, 12] : [-6, 6]) {
           const iso = new Date(t0 + dt * 3.6e6).toISOString().slice(0, 19);
           if (nearestEra5Time(iso, meta) === iso) {
-            want.forEach((name) => loadEra5Grid(meta, name, stampOf(iso)).catch(() => undefined));
+            want.forEach((name) => loadEra5Grid(store, meta, name, stampOf(iso)).catch(() => undefined));
           }
         }
       })
@@ -332,7 +336,7 @@ export default function Era5MapLayer({
     return () => {
       alive = false;
     };
-  }, [meta, layer, era5Time]);
+  }, [store, meta, layer, era5Time]);
 
   useMapEvents({
     zoomend() {

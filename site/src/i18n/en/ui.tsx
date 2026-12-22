@@ -445,7 +445,7 @@ export const ui = {
     show: "Show",
     hideTip: "Hide the image",
     showTip: "Show the image",
-    tcOnly: "True colour exists only for 2018–2020 (GOES-16), at 12 UTC",
+    tcOnly: "True colour exists only from 2018 on (GOES-16), at 12 UTC",
     notAvailable: "Not available for this cyclone",
     prev: "Previous image",
     next: "Next image",
@@ -453,6 +453,7 @@ export const ui = {
     stars: (star: ReactNode) => (
       <>{star} on the track marks the times with an image. Click one, or use the arrows.</>
     ),
+    pickPosition: "Choose a position of the case to see its image, or use the arrows.",
     nearest: (h: string, after: boolean) =>
       `Nearest image: ${h} h ${after ? "after" : "before"} the selected time (shown where the cyclone was then).`,
     notFound: "Image not found.",
