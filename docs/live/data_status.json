@@ -122,8 +122,11 @@
       "id": "cps",
       "name": "CPS",
       "front": "CM-07",
-      "state": "proposed",
-      "reported_in": "docs/live/QUEUE.md (size not estimated yet)"
+      "state": "waiting",
+      "waiting_for": "fim do LEC",
+      "read_gb": 1600,
+      "expected_gb": 0.5,
+      "reported_in": "docs/live/CM-07/MANDATE-01.md"
     }
   ],
   "measured": null
