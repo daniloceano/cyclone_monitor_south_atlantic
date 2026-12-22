@@ -15,6 +15,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 | Decision | Rationale |
 |---|---|
 | Fixed limits for wind and waves (CM-14): wind **14.4, 17.5, 20 and 25 m/s**; waves **2.5, 3, 3.5 and 4 m**. | Danilo, decision card, after a search of public sources (`CM-14/TASKS.md`, F8): Navy warnings and offloading; 25 m/s has no norm behind it, and the site says so. |
+| Waves of a cyclone (CM-14): high waves are **traced back** by direction and period, and count when they were within 1000 km of the centre up to 72 h before. | Danilo, decision card: an approximation for now; a better method will be needed (IDEAS I-38). |
 | Wind of a cyclone (CM-14): the wind **within 1000 km of the centre**; where two cyclones overlap, the nearest one. | Danilo, decision card: the signal of the cyclone fades near that distance (CM-14 F3). |
 | Rare wind and waves (CM-14): compared with the **whole year (default) or with the same month, by a button**. | Danilo, decision card. The files for both are produced anyway. |
 | Explosive cyclones (CM-08): the 359 flagged cyclones **not confirmed leave the class**. Only 24 h windows with the pressure measured in one way at both ends count, so a cyclone may still enter through another window. Replaces the doubt flag. | Danilo, decision card: measured in one way, they are below the published threshold. |
