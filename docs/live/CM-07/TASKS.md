@@ -19,8 +19,8 @@ neither. It must not delay the joint publication of CM-10, CM-11 and CM-12.
 | T3 — CPS of the 19 notable cases | done 2026-12-22 | F2, F3; [values](cps_notable_times.csv), [figure](comparison_19_cases.png). ERA5 read in the cloud, about 13 GB. |
 | T4 — Danilo validates the method | done 2026-12-22 | Approved as in the proposal below. |
 | T3b — Running mean of 3 times, tested against 5 | done 2026-12-22 | F5. Catalogue PR [#12](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/12); [3-hourly values](cps_notable_3hourly.csv), [figure](running_mean_3_5.png). |
-| T5 — CPS of the notable cases on the site | active | Published class and CPS side by side, kept apart. Not part of the joint publication. |
-| T6 — Mandate for Swell: sample, gate, resumable run | to do, after T4 and CM-06 | See "Step 2". |
+| T5 — CPS of the notable cases on the site | approved by Danilo 2026-12-22, not merged | [PR #34](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/34): CPS class beside the published one in the table, and a phase diagram per case. **Merge only after the joint publication of CM-10, CM-11 and CM-12**, so it does not enter it. |
+| T6 — Mandate for Swell: sample, gate, resumable run | ready, waits for CM-06 | [MANDATE-01.md](MANDATE-01.md); code in catalogue PR [#13](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/13). |
 | T7 — Product, checks with Danilo, site, publication, handoff | to do | |
 
 ## Method approved in T4
@@ -72,10 +72,12 @@ neither. It must not delay the joint publication of CM-10, CM-11 and CM-12.
 
 ## Step 2 — notes for the mandate
 
-- One global hour of geopotential is about 80 MB. The previous series started at the genesis hour of each
-  cyclone, which spreads over all 24 hours; fixed 3-hourly times (00, 03, … UTC) need about 123,000 fields for
-  1979–2020, roughly 10 TB, a third of an hourly read. To confirm on a sample.
-- Reuse the reading design of CM-06. Include the cyclones that cross the antimeridian (the code handles it).
+- Fixed 3-hourly times (00, 03, … UTC), about 123,000 fields. By asking only for the levels and latitudes in use, a time costs 11 to 17 MB
+  instead of about 80 MB, with identical values: **about 1.6 TB instead of 10 TB**. At the 50 MB/s CM-06 measured on Swell, about 9 h.
+- Tested in the cloud on 20 tracks (resumed after a kill, one across 180°, one at 86.5° S); 598 times agree with the previous CPS.
+- Still Danilo's to decide, with the result in hand: how the class of a **cyclone** is given (36 h rule and warm-seclusion guards of
+  the previous data, now with the running mean).
+- The cyclones that cross the antimeridian, deferred by the LEC, are included.
 
 ## What did not work
 

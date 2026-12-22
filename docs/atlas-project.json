@@ -278,8 +278,8 @@
       "title": "CM-07 — CPS para todos",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-07",
-      "summary": "Aberta em 22/12/2026: o método do CPS antigo foi reproduzido e testado nos 19 casos notórios e no Akará do artigo, com média móvel de 3 horários, e aprovado pelo Danilo em 22/12/2026. Agora: CPS dos 19 casos no site. Depois, todos os ciclones na Swell, quando o LEC terminar.",
-      "state": "active",
+      "summary": "Aberta em 22/12/2026: o método do CPS antigo foi reproduzido e testado nos 19 casos notórios e no Akará do artigo, com média móvel de 3 horários, e aprovado pelo Danilo em 22/12/2026. CPS dos 19 casos no site: visual aprovado, publicação depois da conjunta. A rodada de todos os ciclones está pronta e espera o LEC terminar na Swell.",
+      "state": "waiting",
       "since": "2026-12-22",
       "authorization": {
         "status": "granted",

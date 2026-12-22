@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| CPS of the 19 notable cases on the site (CM-07, PR #34): **look approved** — CPS class beside the published class, phase diagram per case, no single type for the cyclone. Publication comes after the joint one of CM-10, CM-11 and CM-12. | Danilo, on the image of Catarina, Iba and Akará. |
 | CPS (CM-07): **method approved** for the 19 notable cases and the catalogue: 500 km radius, centre at the track position, motion from the previous position, thresholds of the previous data, computed every 3 h, running mean of 3 times. | Danilo, decision card: it reproduces the values and dates of the Akará article with the same thresholds. |
 | CPS (CM-07): **centred running mean of 3 times** of B, −VTL and −VTU as the standard for every CPS; 5 times tested as a precaution. | Danilo: it is what the Akará article used. Test in [CM-07/TASKS.md](CM-07/TASKS.md), F5. |
 | Open front **CM-12 — Classroom and sharing**: Portuguese/English, play button, gallery of notable cases, plain explanations, direct link, search by date and place. Runs in parallel with CM-06, CM-10 and CM-11. | Danilo agreed with the mother's proposal. Audiences: teaching, research support, outreach. No large data. |
