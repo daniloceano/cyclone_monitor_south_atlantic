@@ -2,7 +2,8 @@
   "about": "Datasets the project downloads or produces: expected size and last known state. Read and refreshed by scripts/data_status.py. Sizes in GB (1e9 bytes). 'reported' values are copied by hand from the document in 'reported_in'; 'measured' values are written by --refresh. Never list MASTER server paths here: this repository is public.",
   "roots": {
     "catalogue": "/home/danilocs/south-atlantic-cyclone-catalogue/data",
-    "lec": "/p1-swell/danilocs/lec_catalogue_v1"
+    "lec": "/p1-swell/danilocs/lec_catalogue_v1",
+    "ocean": "/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed"
   },
   "items": [
     {
@@ -128,7 +129,7 @@
       "reported_in": "docs/live/CM-14/TASKS.md",
       "waiting_for": "fim da CM-11",
       "paths": [
-        "{catalogue}/processed/wind025"
+        "{ocean}/wind025"
       ]
     },
     {
@@ -141,7 +142,7 @@
       "reported_in": "docs/live/CM-14/TASKS.md",
       "waiting_for": "fim da CM-11",
       "paths": [
-        "{catalogue}/processed/waves"
+        "{ocean}/waves"
       ]
     },
     {
@@ -154,7 +155,7 @@
       "reported_in": "docs/live/CM-14/TASKS.md",
       "waiting_for": "fim da CM-11",
       "paths": [
-        "{catalogue}/processed/sst"
+        "{ocean}/sst"
       ]
     },
     {

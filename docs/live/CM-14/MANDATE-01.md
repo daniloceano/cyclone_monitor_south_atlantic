@@ -5,19 +5,36 @@ what is written here. Rules: this repository's `AGENTS.md` and the catalogue's. 
 [TASKS.md](TASKS.md) and the catalogue's `docs/ocean-fields.md`. No CDS key. Nothing is
 published on MASTER and no site data are built.
 
-**When.** Part A only after the CM-11 run (`tmux` session `cm11era5`) has ended and its
+**When.** Part A, from step 1, only after the CM-11 run (`tmux` session `cm11era5`) has ended and its
 Part B checks (steps 1 and 2 of its mandate) have passed. If it is still running, say so in
 two lines and stop. CM-06 (LEC) has priority: never stop or slow its jobs.
 
 **Cost.** About 360 GB read and 11 GB kept: 12 to 13 h at the 8 MB/s limit below, which is
 about what CM-11 has been using next to the LEC.
 
+**Where.** Products go to the storage area, not to the clone (decision of 2026-12-22):
+`OUT=/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed`. Every command below
+takes `--processed $OUT --start 1979-01-01 --end 2021-01-07`; the dates are given because
+`catalogue_points.parquet` is not in that folder. **Do not move, change or delete anything
+that already exists in `/p1-sto-swell/danilocs`.**
+
 Code: catalogue `main` with PR #16 (`scripts/era5/make_ocean_fields.py`), env `sacat312`.
 
 ## Part A — sample, then the run
 
-1. **Space:** `df -h` of the filesystem of the catalogue clone's `data/processed/`; at least
-   40 GB free, or stop.
+0. **ERA5 already there (read only; can be done before CM-11 ends).** Inventory of
+   `ERA5_surface_data_South_America`, `ERA5_surface_wind_data_Brazil` and
+   `ERA5_data_POM_init` in `/p1-sto-swell/danilocs`: size, number of files, variables,
+   period, time step, grid, domain (from the headers of a few files spread over the period)
+   and origin (README, scripts, file attributes). A dataset can replace a download only if it
+   has the variable at 0.25° (waves 0.5°), every 6 h or finer, over 20° N – 75° S,
+   100° W – 40° E, for all of 1979–2020, with known origin. If one does, stop and report
+   before downloading that store. If none does, write why in the report and go on.
+1. **Storage:** `df -h` of `/p1-sto-swell`; at least 40 GB free, or stop. The stores are
+   about 260,000 small files, so also time, in a new folder under `$OUT` that you then
+   remove, writing and reading back 2,000 files of 60 kB. Below 20 files per second either
+   way, stop and report. The range check: `python scripts/era5/make_ocean_fields.py plan`
+   without `--processed`, on the clone, must give 1979-01-01 to 2021-01-07.
 2. **Clone** `/home/danilocs/south-atlantic-cyclone-catalogue/`: `git pull` on `main`. If a
    job is reading code from this clone, look at what the pull changes first; do not pull if
    it touches that job's files. `pytest -q tests/test_ocean_fields.py` must pass.
@@ -46,7 +63,7 @@ Code: catalogue `main` with PR #16 (`scripts/era5/make_ocean_fields.py`), env `s
    year and each month) and `climatology --store sst` (daily mean 1991–2020). One at a time;
    a few GB of memory each. The SST reference is a proposal still to be confirmed by Danilo;
    it can be computed again without downloading.
-4. `data/processed/MANIFEST_ocean.sha256.txt` with the sha256 of `ocean_checks.json` and of
+4. `$OUT/MANIFEST_ocean.sha256.txt` with the sha256 of `ocean_checks.json` and of
    the `meta.json` files of the three stores and their climatologies.
 5. **Return the climatologies' small part** for the cloud conversation: copy
    `wind025/climatology/` and `waves/climatology/` (about 78 files, a few MB) into
@@ -61,7 +78,8 @@ outputs; publish; delete anything except `ocean_sample/`, which this mandate cre
 
 ## Report
 
-`docs/live/CM-14/RUN_01_REPORT.md` on `main` (Part A, then Part B): space, sample table, LEC
+`docs/live/CM-14/RUN_01_REPORT.md` on `main` (Part A, then Part B): inventory, space and
+speed of the storage area, sample table, LEC
 rate before and after, gate, run summary, checks, paths, sizes, what failed. Update the
 `wind_025`, `waves` and `sst` items of `docs/live/data_status.json` and a line in
 [TASKS.md](TASKS.md). Then tell Danilo in Portuguese, in two or three lines, what is ready.

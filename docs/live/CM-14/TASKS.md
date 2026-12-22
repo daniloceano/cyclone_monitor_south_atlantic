@@ -19,7 +19,7 @@ CM-11 ends. CM-10, CM-11 and CM-12 are published together: this front stays out 
 | T2 — Catalogue code, provenance, method notes | done 2026-12-22 | Catalogue PR [#16](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/16), merged after CI: `scripts/era5/make_ocean_fields.py`, `docs/ocean-fields.md`, registry `era5_arco_0p25_ocean`. |
 | T3 — Decisions with Danilo | in progress | See below. |
 | T4 — Run on Swell | ready, waits for the end of CM-11 | [MANDATE-01.md](MANDATE-01.md). It does not depend on T3: the fields and both kinds of percentile are produced in any case. |
-| T5 — Site layers (wind, waves, sea temperature) and texts in both languages | in progress | |
+| T5 — Site layers (wind, waves, sea temperature) and texts in both languages | prototype done 2026-12-22 | Site PR [#35](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/35), draft: **not merged before the joint publication is accepted**. Seen with real 2009 fields and preliminary climatologies. |
 | T6 — Passage of the cyclone (strongest value and duration at each place) | waits for the rule (T3) | |
 | T7 — Visual acceptance and publication | to do | After the joint publication of CM-10, CM-11 and CM-12; to be agreed with CM-07 and CM-08. |
 
@@ -82,10 +82,19 @@ Preliminary whole-year p90 / p95 / p99 of the wind (m/s): Santos basin 10.3 / 11
 Rio Grande do Sul shelf 11.8 / 13.1 / 15.7; open ocean at 40° S 30° W about 14 / 15.5 / 18.
 Percentiles alone would call 10 m/s "rare", so fixed thresholds are needed beside them.
 
+### F6 — Published wind maximum of every cyclone (from CM-08, not used yet)
+
+The `wind10` column of the track database is one hourly value per position, within 6° of the
+centre. It can check the passage view (T6); it does not replace the field.
+
 ## Small decisions taken by the child (reversible)
 
 - 2026-12-22: wind speed only, region and 0.5° waves as in F1 and F2; peak period and mean
   direction kept with the height.
 - 2026-12-22: rarity shown as three bands (between p90 and p95, p95 to p99, beyond p99), so
   the suggestions of Danilo (p90) and of the mother (p90, p95, p99) are on the same map.
+- 2026-12-22: region confirmed against Danilo's request (whole South Atlantic for wind and
+  waves): it covers the basin from coast to coast.
+- 2026-12-22: on the map, one field at a time; "what is rare" and "departure from normal" are
+  a second button of the same layer, so no new layer names are needed.
 - 2026-12-22: percentiles from all 6-hourly times of the catalogue's years.
