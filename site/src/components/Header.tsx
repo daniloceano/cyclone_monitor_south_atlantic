@@ -3,6 +3,8 @@
 import Link from "next/link";
 
 import InstitutionLogos from "@/components/InstitutionLogos";
+import LanguageSwitch from "@/components/LanguageSwitch";
+import { useI18n } from "@/i18n";
 
 import type { DisplayVariable, DisplayVariableInfo } from "@/types/cyclone";
 
@@ -25,6 +27,7 @@ export default function Header({
   displayVariables,
   onDisplayVariableChange,
 }: HeaderProps) {
+  const { t } = useI18n();
   return (
     <header className="flex-shrink-0 h-12 bg-white border-b border-gray-200 flex items-center px-4 gap-4 z-10 shadow-sm">
       {/* Title */}
@@ -45,19 +48,19 @@ export default function Header({
           <circle cx="12" cy="12" r="1.5" />
         </svg>
         <span className="text-sm font-semibold text-gray-900 truncate">
-          South Atlantic Cyclone Monitor
+          {t.siteName}
         </span>
       </div>
 
       {/* ── Display variable ──────────────────────────────────────────────── */}
       <div className="flex items-center gap-2 min-w-0">
         <span className="hidden lg:block text-xs text-gray-400 flex-shrink-0">
-          Display
+          {t.header.display}
         </span>
         <div
           className="flex items-center rounded-md border border-gray-200 bg-gray-50 p-0.5"
           role="group"
-          aria-label="Display variable"
+          aria-label={t.header.displayVariable}
         >
           {availableVariables.map((v) => {
             const info = displayVariables?.[v];
@@ -69,7 +72,7 @@ export default function Header({
                 aria-pressed={active}
                 title={
                   info
-                    ? `Colour tracks and filter intensity by ${info.label} (${info.unit})`
+                    ? t.header.colourBy(t.vars[info.field].label, info.unit)
                     : undefined
                 }
                 className={`px-2.5 py-1 text-xs rounded transition whitespace-nowrap ${
@@ -79,8 +82,8 @@ export default function Header({
                 }`}
               >
                 {/* Full name where there is room, short form on narrow screens */}
-                <span className="hidden xl:inline">{info?.label ?? v}</span>
-                <span className="xl:hidden">{info?.short_label ?? v}</span>
+                <span className="hidden xl:inline">{info ? t.vars[info.field].label : v}</span>
+                <span className="xl:hidden">{info ? t.vars[info.field].short : v}</span>
               </button>
             );
           })}
@@ -94,9 +97,10 @@ export default function Header({
         href="/about"
         className="hidden sm:block text-xs text-gray-500 hover:text-blue-600 transition px-2 py-1 rounded hover:bg-gray-50"
       >
-        About
+        {t.header.about}
       </Link>
 
+      <LanguageSwitch />
       <InstitutionLogos />
     </header>
   );

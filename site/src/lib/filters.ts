@@ -213,38 +213,6 @@ export function filterTracksByBasin(
 }
 
 /**
- * Display label for a basin filter mode.
- */
-export function getBasinFilterModeLabel(mode: BasinFilterMode): string {
-  switch (mode) {
-    case "center":
-      return "Cyclone center";
-    case "wind_max":
-      return "Maximum wind";
-    case "any":
-      return "Center or wind";
-    default:
-      return mode;
-  }
-}
-
-/**
- * Display label for the basin wind-height selector.
- */
-export function getBasinWindHeightLabel(height: BasinWindHeight): string {
-  switch (height) {
-    case "10":
-      return "10 m";
-    case "100":
-      return "100 m";
-    case "any":
-      return "Any";
-    default:
-      return height;
-  }
-}
-
-/**
  * Key into the per-basin count table for a given mode + height combination.
  * Mirrors the keys emitted by scripts/compute_basin_intersections.py.
  */

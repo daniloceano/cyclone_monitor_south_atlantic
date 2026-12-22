@@ -40,6 +40,7 @@ import {
   IntensityFilterState,
   IntensityPDF,
 } from "@/types/cyclone";
+import { useI18n } from "@/i18n";
 
 // ─── Geometry (SVG user units; the element itself scales to its container) ────
 const W = 300;
@@ -78,6 +79,7 @@ export default function IntensityFilter({
   onChange,
   matchCount,
 }: IntensityFilterProps) {
+  const { t, f } = useI18n();
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [dragging, setDragging] = useState<"min" | "max" | null>(null);
 
@@ -218,7 +220,7 @@ export default function IntensityFilter({
                 : "text-gray-600 hover:bg-gray-200"
             }`}
           >
-            Range
+            {t.intensity.range}
           </button>
           <button
             onClick={() => setMode("cutoff")}
@@ -228,7 +230,7 @@ export default function IntensityFilter({
                 : "text-gray-600 hover:bg-gray-200"
             }`}
           >
-            Cut-off
+            {t.intensity.cutoff}
           </button>
         </div>
         {isActive && (
@@ -236,7 +238,7 @@ export default function IntensityFilter({
             onClick={reset}
             className="text-[12px] text-blue-600 hover:text-blue-700 transition"
           >
-            Reset
+            {t.intensity.reset}
           </button>
         )}
       </div>
@@ -252,7 +254,7 @@ export default function IntensityFilter({
         onPointerUp={endDrag}
         onPointerLeave={endDrag}
         role="group"
-        aria-label="Intensity distribution and selection"
+        aria-label={t.intensity.chart}
       >
         {/* Full distribution (muted) */}
         <path d={areaPath} fill="#e5e7eb" />
@@ -302,10 +304,10 @@ export default function IntensityFilter({
 
         {/* Axis end labels */}
         <text x={PAD_L} y={H - 2} fontSize={6.5} fill="#6b7280">
-          {lo.toFixed(1)}
+          {f.num(lo, 1)}
         </text>
         <text x={W - PAD_R} y={H - 2} fontSize={6.5} fill="#6b7280" textAnchor="end">
-          {hi.toFixed(1)}
+          {f.num(hi, 1)}
         </text>
 
         {/* Handles */}
@@ -317,13 +319,13 @@ export default function IntensityFilter({
       <div className="flex items-center gap-1.5">
         <div className="flex-1">
           <label className="block text-[11px] text-gray-400 mb-0.5">
-            {value.mode === "cutoff" ? "Minimum" : "From"}
+            {value.mode === "cutoff" ? t.intensity.minimum : t.intensity.from}
           </label>
           <input
             type="number"
             step="0.1"
             value={value.min ?? ""}
-            placeholder={lo.toFixed(2)}
+            placeholder={f.num(lo, 2)}
             onChange={(e) => onTypedMin(e.target.value)}
             className="w-full px-1.5 py-1 text-[13px] border border-gray-300 rounded
                        focus:outline-none focus:ring-1 focus:ring-blue-400"
@@ -331,12 +333,12 @@ export default function IntensityFilter({
         </div>
         {value.mode === "range" && (
           <div className="flex-1">
-            <label className="block text-[11px] text-gray-400 mb-0.5">To</label>
+            <label className="block text-[11px] text-gray-400 mb-0.5">{t.intensity.to}</label>
             <input
               type="number"
               step="0.1"
               value={value.max ?? ""}
-              placeholder={hi.toFixed(2)}
+              placeholder={f.num(hi, 2)}
               onChange={(e) => onTypedMax(e.target.value)}
               className="w-full px-1.5 py-1 text-[13px] border border-gray-300 rounded
                          focus:outline-none focus:ring-1 focus:ring-blue-400"
@@ -355,9 +357,7 @@ export default function IntensityFilter({
             }
             className="px-1.5 py-0.5 text-[11px] rounded border border-gray-200
                        text-gray-600 hover:bg-blue-50 hover:border-blue-300 transition"
-            title={`Keep cyclones above the ${q} threshold (${pdf.quantiles[q]?.toFixed(
-              info.decimals
-            )} ${info.unit})`}
+            title={t.intensity.chipTip(q, f.value(pdf.quantiles[q], info))}
           >
             ≥ {q}
           </button>
@@ -365,12 +365,12 @@ export default function IntensityFilter({
       </div>
 
       <p className="text-[11px] text-gray-400 leading-tight">
-        Peak {info.label.toLowerCase()} ({info.unit}) per cyclone,{" "}
-        {pdf.n.toLocaleString()} tracks.{" "}
-        <span className="text-gray-500 font-medium">
-          {matchCount.toLocaleString()} match
-        </span>{" "}
-        the current filters.
+        {t.intensity.caption(
+          t.vars[info.field].label,
+          info.unit,
+          f.int(pdf.n),
+          <span className="text-gray-500 font-medium">{t.intensity.match(f.int(matchCount))}</span>
+        )}
       </p>
     </div>
   );

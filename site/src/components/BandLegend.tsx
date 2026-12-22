@@ -10,6 +10,7 @@
 
 import { ReactNode } from "react";
 import { ColourBand } from "@/lib/colors";
+import { useI18n } from "@/i18n";
 
 interface BandLegendProps {
   title: ReactNode;
@@ -33,6 +34,7 @@ export default function BandLegend({
   caption,
   swatch = 30,
 }: BandLegendProps) {
+  const { f } = useI18n();
   const swatches = [
     ...(below ? [{ color: below.color, key: "below", tip: below.label }] : []),
     ...bands.map((b) => ({
@@ -40,8 +42,8 @@ export default function BandLegend({
       key: b.name,
       tip:
         b.upper === null
-          ? `≥ ${b.lower.toFixed(decimals)} ${unit}`
-          : `${b.lower.toFixed(decimals)} – ${b.upper.toFixed(decimals)} ${unit}`,
+          ? `≥ ${f.num(b.lower, decimals)} ${unit}`
+          : `${f.num(b.lower, decimals)} – ${f.num(b.upper, decimals)} ${unit}`,
     })),
   ];
   const offset = below ? 1 : 0;
@@ -71,7 +73,7 @@ export default function BandLegend({
               className="absolute text-[11px] text-gray-600 leading-none -translate-x-1/2"
               style={{ left: (i + offset) * swatch }}
             >
-              {b.lower.toFixed(decimals)}
+              {f.num(b.lower, decimals)}
             </span>
           ))}
         </div>

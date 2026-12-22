@@ -50,8 +50,8 @@ export async function fetchValueCrop(url: string, enc: SatelliteValueEncoding): 
 export type Stops = [number, string][];
 
 export interface ColourMap {
+  /** "catalogue", "grey" or "turbo"; names in i18n (sat.colourMaps). */
   id: string;
-  label: string;
   /** [value °C, "#rrggbb"] in display order, warm to cold; equal values = sharp step. */
   stops: Stops;
 }
@@ -75,16 +75,15 @@ export function colourMapsFor(product: SatelliteValueProduct, legendStops: Stops
   if (legendStops && legendStops.length > 1) {
     maps.push({
       id: "catalogue",
-      label: product === "ir" ? "Enhanced (default)" : "Water vapour (default)",
       stops: legendStops,
     });
   }
   if (product === "ir") {
-    maps.push({ id: "grey", label: "Greyscale (cold = white)", stops: [[40, "#000000"], [-90, "#ffffff"]] });
-    maps.push({ id: "turbo", label: "Turbo (cold = red)", stops: spread(TURBO, 30, -90) });
+    maps.push({ id: "grey", stops: [[40, "#000000"], [-90, "#ffffff"]] });
+    maps.push({ id: "turbo", stops: spread(TURBO, 30, -90) });
   } else {
-    maps.push({ id: "grey", label: "Greyscale (moist = white)", stops: [[-5, "#000000"], [-80, "#ffffff"]] });
-    maps.push({ id: "turbo", label: "Turbo (moist = red)", stops: spread(TURBO, -5, -80) });
+    maps.push({ id: "grey", stops: [[-5, "#000000"], [-80, "#ffffff"]] });
+    maps.push({ id: "turbo", stops: spread(TURBO, -5, -80) });
   }
   return maps;
 }

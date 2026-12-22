@@ -48,6 +48,7 @@ import {
   windBandsLegend,
   windFrom,
 } from "@/lib/era5";
+import { useI18n } from "@/i18n";
 import MapControl from "./MapControl";
 
 const MARGIN = 15; // degrees around the track
@@ -69,10 +70,6 @@ const PALETTE_RGB = WIND_PALETTE.map(hexRgb);
 let lastLayer: Era5LayerId | "off" = "off";
 let lastShow = { shade: true, contours: true, arrows: true };
 let lastOpacity = 0.7;
-
-function fmtTime(iso: string): string {
-  return `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)} ${iso.slice(11, 13)} UTC`;
-}
 
 interface Box {
   south: number;
@@ -240,6 +237,7 @@ interface Props {
 }
 
 export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTimestep }: Props) {
+  const { t, f } = useI18n();
   const map = useMap();
   const [meta, setMeta] = useState<Era5Meta | null | undefined>(undefined);
   const [layerId, setLayerId] = useState<Era5LayerId | "off">(lastLayer);
@@ -271,9 +269,9 @@ export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTim
   const box = useMemo<Box | null>(() => {
     if (!timesteps.length || !meta) return null;
     let s = Infinity, n = -Infinity, w = Infinity, e = -Infinity;
-    timesteps.forEach((t, i) => {
-      s = Math.min(s, t.lat);
-      n = Math.max(n, t.lat);
+    timesteps.forEach((p, i) => {
+      s = Math.min(s, p.lat);
+      n = Math.max(n, p.lat);
       w = Math.min(w, drawLons[i]);
       e = Math.max(e, drawLons[i]);
     });
@@ -303,15 +301,15 @@ export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTim
     let alive = true;
     setFailed(false);
     const want = [layer.u, layer.v, ...(layer.contour ? [layer.contour.field] : [])];
-    Promise.all(want.map((f) => loadEra5Grid(meta, f, stamp)))
+    Promise.all(want.map((name) => loadEra5Grid(meta, name, stamp)))
       .then(([u, v, c]) => {
         if (alive) setFields({ key, u, v, c: c ?? null });
         // Prefetch the previous and next 6-hourly times.
-        const t = Date.parse(`${era5Time}Z`);
+        const t0 = Date.parse(`${era5Time}Z`);
         for (const dt of [-6, 6]) {
-          const iso = new Date(t + dt * 3.6e6).toISOString().slice(0, 19);
+          const iso = new Date(t0 + dt * 3.6e6).toISOString().slice(0, 19);
           if (nearestEra5Time(iso, meta) === iso) {
-            want.forEach((f) => loadEra5Grid(meta, f, stampOf(iso)).catch(() => undefined));
+            want.forEach((name) => loadEra5Grid(meta, name, stampOf(iso)).catch(() => undefined));
           }
         }
       })
@@ -342,13 +340,13 @@ export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTim
         return;
       }
       const s = Math.hypot(u, v);
-      let text = `${s.toFixed(1)} m/s from ${compass(windFrom(u, v))}`;
+      let text = t.era5.windFrom(f.num(s, 1), t.compass[compass(windFrom(u, v))]);
       if (layer.contour && fields.c) {
         const c = sample(fields.c, lat, lng);
         if (!Number.isNaN(c)) {
           text += layer.contour.unit === "dam"
-            ? ` · ${(c * layer.contour.unitScale).toFixed(1)} dam`
-            : ` · ${c.toFixed(1)} hPa`;
+            ? ` · ${f.num(c * layer.contour.unitScale, 1)} dam`
+            : ` · ${f.num(c, 1)} hPa`;
         }
       }
       setHover({ x: e.containerPoint.x, y: e.containerPoint.y, text });
@@ -421,57 +419,56 @@ export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTim
           data-testid="era5-control"
         >
           <div className="flex items-baseline justify-between gap-2 mb-1.5">
-            <p className="text-xs font-semibold">ERA5 fields</p>
-            <p className="text-[10px] text-slate-500">0.7° · every 6 h</p>
+            <p className="text-xs font-semibold">{t.era5.title}</p>
+            <p className="text-[10px] text-slate-500">{t.era5.grid}</p>
           </div>
           {meta === null ? (
             <p className="text-[10px] text-slate-500 leading-snug">
-              This build has no ERA5 fields yet.
+              {t.era5.none}
             </p>
           ) : (
             <>
               <div className="grid grid-cols-4 gap-1 mb-1.5">
-                {[{ id: "off" as const, short: "Off", label: "No ERA5 field" }, ...ERA5_LAYERS].map((l) => (
+                {(["off", ...ERA5_LAYERS.map((l) => l.id)] as const).map((id) => (
                   <button
-                    key={l.id}
-                    onClick={() => setLayerId(l.id)}
-                    title={l.label}
+                    key={id}
+                    onClick={() => setLayerId(id)}
+                    title={id === "off" ? t.era5.offTip : t.era5.layers[id].label}
                     className={`text-[11px] px-1 py-1 rounded border whitespace-nowrap transition-colors ${
-                      layerId === l.id
+                      layerId === id
                         ? "bg-slate-700 text-white border-slate-700"
                         : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
                     }`}
-                    data-testid={`era5-layer-${l.id}`}
+                    data-testid={`era5-layer-${id}`}
                   >
-                    {l.short}
+                    {id === "off" ? t.era5.off : t.era5.layers[id].short}
                   </button>
                 ))}
               </div>
 
               {layer && (
                 <>
-                  <p className="text-[11px] font-medium">{layer.label}</p>
+                  <p className="text-[11px] font-medium">{t.era5.layers[layer.id].label}</p>
                   <p className="text-[11px] tabular-nums text-slate-600">
-                    {era5Time ? fmtTime(era5Time) : "—"}
-                    {!selectedTimestep && " (first time of the track)"}
+                    {era5Time ? f.datetime(era5Time) : "—"}
+                    {!selectedTimestep && ` ${t.era5.firstTime}`}
                   </p>
                   {offsetH !== null && offsetH !== 0 && (
                     <p className="text-[10px] text-amber-700 leading-snug">
-                      Nearest ERA5 time: {Math.abs(offsetH)} h {offsetH > 0 ? "after" : "before"} the
-                      selected time.
+                      {t.era5.nearest(String(Math.abs(offsetH)), offsetH > 0)}
                     </p>
                   )}
                   {outside && (
-                    <p className="text-[10px] text-red-600">Outside the time range of the ERA5 fields.</p>
+                    <p className="text-[10px] text-red-600">{t.era5.outside}</p>
                   )}
-                  {failed && <p className="text-[10px] text-red-600">Field not found.</p>}
+                  {failed && <p className="text-[10px] text-red-600">{t.era5.failed}</p>}
                   {!failed && era5Time && !current && (
-                    <p className="text-[10px] text-slate-500">Loading…</p>
+                    <p className="text-[10px] text-slate-500">{t.loading}</p>
                   )}
 
                   {show.shade && (
                     <div className="mt-1.5">
-                      <p className="text-[10px] text-slate-500 mb-0.5">{layer.windLabel} (m s⁻¹)</p>
+                      <p className="text-[10px] text-slate-500 mb-0.5">{t.era5.layers[layer.id].wind} (m s⁻¹)</p>
                       <div className="flex">
                         {windBandsLegend(layer.wind).map((b) => (
                           <div key={b.label} className="flex-1 min-w-0">
@@ -490,29 +487,25 @@ export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTim
                   )}
                   {show.contours && layer.contour && (
                     <p className="text-[10px] text-slate-500 mt-1 leading-snug">
-                      Lines: {layer.contour.label.toLowerCase()}, every{" "}
-                      {layer.contour.interval * layer.contour.unitScale} {layer.contour.unit}
-                      {layer.contour.emphasise !== undefined &&
-                        ` (thick: ${layer.contour.emphasise * layer.contour.unitScale} ${layer.contour.unit})`}
+                      {t.era5.lines(
+                        t.era5.layers[layer.id].contour,
+                        `${layer.contour.interval * layer.contour.unitScale} ${layer.contour.unit}`,
+                        layer.contour.emphasise !== undefined
+                          ? `${layer.contour.emphasise * layer.contour.unitScale} ${layer.contour.unit}`
+                          : null
+                      )}
                     </p>
                   )}
                   {show.arrows && (
                     <p className="text-[10px] text-slate-500 leading-snug">
-                      Arrows: wind direction; one spacing long ≈{" "}
-                      {layer.wind.start + 4 * layer.wind.step} m s⁻¹.
+                      {t.era5.arrows(String(layer.wind.start + 4 * layer.wind.step))}
                     </p>
                   )}
 
                   <div className="flex gap-2 mt-1.5 text-[10px] text-slate-600">
-                    {(
-                      [
-                        ["shade", "Colours"],
-                        ["contours", "Lines"],
-                        ["arrows", "Arrows"],
-                      ] as const
-                    )
-                      .filter(([k]) => k !== "contours" || layer.contour)
-                      .map(([k, label]) => (
+                    {(["shade", "contours", "arrows"] as const)
+                      .filter((k) => k !== "contours" || layer.contour)
+                      .map((k) => (
                         <label key={k} className="flex items-center gap-1">
                           <input
                             type="checkbox"
@@ -520,13 +513,13 @@ export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTim
                             onChange={(e) => setShow((s) => ({ ...s, [k]: e.target.checked }))}
                             className="accent-slate-700"
                           />
-                          {label}
+                          {t.era5.toggles[k]}
                         </label>
                       ))}
                   </div>
                   {show.shade && (
                     <label className="flex items-center gap-2 mt-1 text-[10px] text-slate-500">
-                      Opacity
+                      {t.era5.opacity}
                       <input
                         type="range"
                         min={0.2}
@@ -535,18 +528,18 @@ export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTim
                         value={opacity}
                         onChange={(e) => setOpacity(Number(e.target.value))}
                         className="flex-1 accent-slate-700"
-                        aria-label="ERA5 colours opacity"
+                        aria-label={t.era5.opacityLabel}
                       />
                     </label>
                   )}
                   <p className="text-[10px] text-slate-400 mt-1 leading-snug">
-                    {hover ? `Cursor: ${hover.text}` : "Point at the map to read the values."}
+                    {hover ? t.era5.cursor(hover.text) : t.era5.point}
                   </p>
                 </>
               )}
               {!layer && (
                 <p className="text-[10px] text-slate-500 leading-snug">
-                  Pressure and wind around this cyclone, at the selected time.
+                  {t.era5.intro}
                 </p>
               )}
             </>

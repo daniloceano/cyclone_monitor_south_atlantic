@@ -83,7 +83,8 @@ import {
   DisplayVariableInfo,
   BasinCollection,
 } from "@/types/cyclone";
-import { formatDatetime, formatLat, formatLon, toLeafletPath, unwrapLons } from "@/lib/utils";
+import { toLeafletPath, unwrapLons } from "@/lib/utils";
+import { named, useI18n } from "@/i18n";
 import { getIntensityColor, quantileRank, intensityBands, COLOR_BELOW } from "@/lib/colors";
 import MapControl from "./MapControl";
 import BandLegend from "./BandLegend";
@@ -183,6 +184,7 @@ export default function CycloneMap({
   basinCollection,
   selectedBasins,
 }: CycloneMapProps) {
+  const { t } = useI18n();
   const thresholds = displayInfo?.quantile_thresholds ?? null;
 
   // Resolve the wind entry for the selected timestep, at the active height only.
@@ -209,13 +211,13 @@ export default function CycloneMap({
   // unwrapLons). Starts at the genesis longitude like the track line, so the
   // markers sit on the line. Labels keep the stored longitudes.
   const drawLons = useMemo(
-    () => (timesteps ? unwrapLons(timesteps.map((t) => t.lon)) : null),
+    () => (timesteps ? unwrapLons(timesteps.map((s) => s.lon)) : null),
     [timesteps]
   );
   const selectedDrawLon = useMemo(() => {
     if (!selectedTimestep || !timesteps || !drawLons) return selectedTimestep?.lon ?? 0;
     const i = timesteps.findIndex(
-      (t) => t.date === selectedTimestep.date && t.lon === selectedTimestep.lon
+      (s) => s.date === selectedTimestep.date && s.lon === selectedTimestep.lon
     );
     return i >= 0 ? drawLons[i] : selectedTimestep.lon;
   }, [selectedTimestep, timesteps, drawLons]);
@@ -347,17 +349,8 @@ export default function CycloneMap({
                     }}
                   >
                     <Tooltip direction="top" offset={[0, -4]} opacity={0.9}>
-                      <div className="text-xs">
-                        <div className="font-semibold">{formatDatetime(ts.date)}</div>
-                        <div>{formatLat(ts.lat)}, {formatLon(ts.lon)}</div>
-                        <div className="capitalize" style={{ color }}>
-                          {ts.phase} · ζ = {ts.vor42.toFixed(3)}
-                        </div>
-                        <div className="text-gray-500 text-[12px]">
-                          ★ Satellite image{isThisSelected ? " on the map" : " · click to show"}
-                        </div>
-                      </div>
-                    </Tooltip>
+                      <TimestepLabel ts={ts} color={color} note={isThisSelected ? t.map.satOnMap : t.map.satClick} />
+                  </Tooltip>
                   </Marker>
                 );
               }
@@ -385,15 +378,8 @@ export default function CycloneMap({
                     }}
                   >
                     <Tooltip direction="top" offset={[0, -8]} opacity={0.9}>
-                      <div className="text-xs">
-                        <div className="font-semibold">{formatDatetime(ts.date)}</div>
-                        <div>{formatLat(ts.lat)}, {formatLon(ts.lon)}</div>
-                        <div className="capitalize" style={{ color }}>
-                          {ts.phase} · ζ = {ts.vor42.toFixed(3)}
-                        </div>
-                        <div className="text-gray-500 text-[12px]">Click to select</div>
-                      </div>
-                    </Tooltip>
+                      <TimestepLabel ts={ts} color={color} note={t.map.click} />
+                  </Tooltip>
                   </CircleMarker>
                 );
               }
@@ -420,14 +406,8 @@ export default function CycloneMap({
                     }}
                   >
                     <Tooltip direction="top" offset={[0, -12]} opacity={0.9}>
-                      <div className="text-xs">
-                        <div className="font-semibold">{formatDatetime(ts.date)}</div>
-                        <div>{formatLat(ts.lat)}, {formatLon(ts.lon)}</div>
-                        <div className="capitalize" style={{ color }}>
-                          {ts.phase} · ζ = {ts.vor42.toFixed(3)}
-                        </div>
-                      </div>
-                    </Tooltip>
+                      <TimestepLabel ts={ts} color={color} />
+                  </Tooltip>
                   </CircleMarker>
                 );
               }
@@ -452,13 +432,7 @@ export default function CycloneMap({
                   }}
                 >
                   <Tooltip direction="top" offset={[0, -8]} opacity={0.9}>
-                    <div className="text-xs">
-                      <div className="font-semibold">{formatDatetime(ts.date)}</div>
-                      <div>{formatLat(ts.lat)}, {formatLon(ts.lon)}</div>
-                      <div className="capitalize" style={{ color }}>
-                        {ts.phase} · vor42 = {ts.vor42.toFixed(3)}
-                      </div>
-                    </div>
+                    <TimestepLabel ts={ts} color={color} />
                   </Tooltip>
                 </CircleMarker>
               );
@@ -497,7 +471,7 @@ export default function CycloneMap({
             data={metricData}
             metric={windMetric}
             shape={markerShape}
-            levelLabel={levelMeta?.label ?? (windLevel === "w100" ? "Wind 100 m" : "Wind 10 m")}
+            levelLabel={t.wind.names[windLevel]}
             globalMax={globalMax}
           />
         )}
@@ -514,7 +488,7 @@ export default function CycloneMap({
               globalMax={globalMax}
               metric={windMetric}
               shape={markerShape}
-              levelLabel={levelMeta?.label ?? (windLevel === "w100" ? "Wind 100 m" : "Wind 10 m")}
+              levelLabel={t.wind.names[windLevel]}
             />
           </MapControl>
         )}
@@ -531,6 +505,23 @@ export default function CycloneMap({
         {/* ── Map event handler (click on ocean clears selection) ─────────── */}
         <MapClickHandler onClear={onClearSelection} hasSelection={selectedTrack !== null} />
       </MapContainer>
+    </div>
+  );
+}
+
+// ── Label of a timestep marker ────────────────────────────────────────────────
+function TimestepLabel({ ts, color, note }: { ts: Timestep; color: string; note?: string }) {
+  const { t, f } = useI18n();
+  return (
+    <div className="text-xs">
+      <div className="font-semibold">{f.datetime(ts.date)}</div>
+      <div>
+        {f.lat(ts.lat)}, {f.lon(ts.lon)}
+      </div>
+      <div style={{ color }}>
+        {ts.phase ? `${t.phases[ts.phase]} · ` : ""}ζ = {f.vorticity(ts.vor42)}
+      </div>
+      {note && <div className="text-gray-500 text-[12px]">{note}</div>}
     </div>
   );
 }
@@ -552,16 +543,17 @@ function IntensityLegend({
   info: DisplayVariableInfo;
 }) {
   // Vorticity reads naturally at 1 dp here; winds at 0 dp keep the labels short.
+  const { t } = useI18n();
   const nd = info.field === "max_vor42" ? 1 : 0;
   return (
     <MapControl position="bottomright">
       <BandLegend
-        title={<>Peak {info.label.toLowerCase()}</>}
+        title={t.map.peak(t.vars[info.field].label)}
         unit={info.unit}
         bands={intensityBands(thresholds, info.field)}
-        below={{ color: COLOR_BELOW, label: "Below the 10th percentile, or no value" }}
+        below={{ color: COLOR_BELOW, label: t.map.belowP10 }}
         decimals={nd}
-        caption="Bands: percentiles 10, 25, 50, 75, 90 and 95 of all cyclones. Gray: below p10 or no value."
+        caption={t.map.bands}
       />
     </MapControl>
   );
@@ -591,12 +583,13 @@ function TrackPolyline({
   // Tooltip reports the ACTIVE variable, and derives the rank from the same
   // thresholds that produced the colour — so the number, the word and the
   // colour on screen can never describe different things.
-  const label = info ? info.label.toLowerCase() : "intensity";
+  const { t, f } = useI18n();
+  const label = info ? t.vars[info.field].label : t.map.intensity;
   const peak = info ? track[info.field] : undefined;
   const peakText =
     peak === undefined || peak === null
-      ? "no data"
-      : `${peak.toFixed(info?.decimals ?? 2)} ${info?.unit ?? ""}`.trim();
+      ? t.map.noData
+      : f.value(peak, info);
   const rank = info ? quantileRank(peak, info.quantile_thresholds) : null;
   const polylineRef = useRef<L.Polyline | null>(null);
 
@@ -638,14 +631,14 @@ function TrackPolyline({
       {!isSelected && (
         <Tooltip sticky direction="top" opacity={0.85}>
           <div className="text-xs">
-            <div className="font-semibold">Track #{track.id}</div>
-            {track.genesis_region && <div>{track.genesis_region}</div>}
+            <div className="font-semibold">{t.map.track(String(track.id))}</div>
+            {track.genesis_region && <div>{named(t.data.regions, track.genesis_region)}</div>}
             <div>
               {track.start.slice(0, 10)} → {track.end.slice(0, 10)}
             </div>
             <div>
-              Peak {label}: {peakText}
-              {rank ? ` · ${rank}` : ""}
+              {t.map.peak(label)}: {peakText}
+              {rank ? ` · ${t.rank[rank]}` : ""}
             </div>
           </div>
         </Tooltip>

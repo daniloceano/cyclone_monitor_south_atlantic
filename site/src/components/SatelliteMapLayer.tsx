@@ -57,28 +57,16 @@ import {
   isValueProduct,
 } from "@/lib/satelliteValues";
 import { isoMs } from "@/lib/useSatellite";
+import { Formatters, named, useI18n } from "@/i18n";
 import MapControl from "./MapControl";
 
-const PRODUCTS: { key: SatelliteProduct; label: string }[] = [
-  { key: "ir", label: "Infrared" },
-  { key: "wv", label: "Water vapour" },
-  { key: "tc", label: "True colour" },
-];
-
-const SOURCE_LABELS: Record<SatelliteEntry["src"], string> = {
-  goes16: "GOES-16 ABI (NOAA)",
-  gridsat_b1: "GridSat-B1 (NOAA CDR)",
-};
+const PRODUCTS: SatelliteProduct[] = ["ir", "wv", "tc"];
 
 /** Half-size of the crop (degrees) and the largest gap to the selected time. */
 const HALF = 15;
 const MAX_GAP_MS = 12 * 3.6e6;
 /** Web Mercator stops at ±85.0511°; rows beyond are dropped. */
 const MERC_LIMIT = 85;
-
-function fmtTime(iso: string): string {
-  return `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)} ${iso.slice(11, 13)} UTC`;
-}
 
 /** Position (0–100 %) of a value along the colour bar; stops run warm to cold. */
 function stopPercent(stops: [number, string][], v: number): number {
@@ -207,8 +195,8 @@ function valueCanvas(
   return canvas;
 }
 
-function fmtValue(v: number): string {
-  return `${v.toFixed(1).replace("-", "−")} °C (${(v + 273.15).toFixed(1)} K)`;
+function fmtValue(v: number, f: Formatters): string {
+  return `${f.num(v, 1).replace("-", "−")} °C (${f.num(v + 273.15, 1)} K)`;
 }
 
 interface Props {
@@ -231,6 +219,7 @@ export default function SatelliteMapLayer({
   selectedTimestep,
   onTimestepSelect,
 }: Props) {
+  const { t, f } = useI18n();
   const [product, setProduct] = useState<SatelliteProduct>("ir");
   const [visible, setVisible] = useState(true);
   const [opacity, setOpacity] = useState(0.85);
@@ -259,19 +248,19 @@ export default function SatelliteMapLayer({
   // Timestep index of each date, to place images and select times.
   const tsIndex = useMemo(() => {
     const m = new Map<string, number>();
-    timesteps.forEach((t, i) => m.set(t.date, i));
+    timesteps.forEach((s, i) => m.set(s.date, i));
     return m;
   }, [timesteps]);
 
   // Image nearest the selected timestep, within 12 h.
   const currentIdx = useMemo(() => {
     if (!selectedTimestep || available.length === 0) return -1;
-    const t = isoMs(selectedTimestep.date);
+    const sel = isoMs(selectedTimestep.date);
     let best = 0;
     available.forEach((e, i) => {
-      if (Math.abs(isoMs(e.t) - t) < Math.abs(isoMs(available[best].t) - t)) best = i;
+      if (Math.abs(isoMs(e.t) - sel) < Math.abs(isoMs(available[best].t) - sel)) best = i;
     });
-    return Math.abs(isoMs(available[best].t) - t) <= MAX_GAP_MS ? best : -1;
+    return Math.abs(isoMs(available[best].t) - sel) <= MAX_GAP_MS ? best : -1;
   }, [selectedTimestep, available]);
   const current = currentIdx >= 0 ? available[currentIdx] : null;
 
@@ -502,20 +491,21 @@ export default function SatelliteMapLayer({
         >
           <div className="flex items-center justify-between gap-2 mb-1.5">
             <div className="min-w-0">
-              <p className="text-xs font-semibold">Satellite image</p>
-              {src && <p className="text-[10px] text-slate-500 truncate">{SOURCE_LABELS[src]}</p>}
+              <p className="text-xs font-semibold">{t.sat.title}</p>
+              {src && <p className="text-[10px] text-slate-500 truncate">{t.sat.sources[src]}</p>}
             </div>
             <button
               onClick={() => setVisible((v) => !v)}
               className="text-[11px] px-2 py-0.5 rounded border border-slate-300 hover:bg-slate-100 flex-shrink-0"
-              title={visible ? "Hide the image" : "Show the image"}
+              title={visible ? t.sat.hideTip : t.sat.showTip}
             >
-              {visible ? "Hide" : "Show"}
+              {visible ? t.sat.hide : t.sat.show}
             </button>
           </div>
 
           <div className="flex gap-1 mb-2">
-            {PRODUCTS.map(({ key, label }) => {
+            {PRODUCTS.map((key) => {
+              const label = t.sat.products[key];
               const enabled = hasProduct(key);
               return (
                 <button
@@ -529,8 +519,8 @@ export default function SatelliteMapLayer({
                     enabled
                       ? label
                       : key === "tc"
-                        ? "True colour exists only for 2018–2020 (GOES-16), at 12 UTC"
-                        : "Not available for this cyclone"
+                        ? t.sat.tcOnly
+                        : t.sat.notAvailable
                   }
                   className={`flex-1 whitespace-nowrap text-[11px] px-1 py-1 rounded border transition-colors ${
                     product === key
@@ -552,20 +542,20 @@ export default function SatelliteMapLayer({
               onClick={() => prevEntry && selectImageTime(prevEntry.t, true)}
               disabled={!prevEntry}
               className="text-sm leading-none px-2 py-1 rounded border border-slate-300 disabled:opacity-40 hover:bg-slate-100"
-              title="Previous image"
-              aria-label="Previous satellite image"
+              title={t.sat.prev}
+              aria-label={t.sat.prev}
             >
               ‹
             </button>
             <div className="flex-1 text-center text-[11px] font-medium tabular-nums">
-              {current ? fmtTime(current.t) : `${available.length} image times`}
+              {current ? f.datetime(current.t) : t.sat.times(f.int(available.length))}
             </div>
             <button
               onClick={() => nextEntry && selectImageTime(nextEntry.t, true)}
               disabled={!nextEntry}
               className="text-sm leading-none px-2 py-1 rounded border border-slate-300 disabled:opacity-40 hover:bg-slate-100"
-              title="Next image"
-              aria-label="Next satellite image"
+              title={t.sat.next}
+              aria-label={t.sat.next}
             >
               ›
             </button>
@@ -573,18 +563,16 @@ export default function SatelliteMapLayer({
 
           {!current && (
             <p className="text-[10px] text-slate-500 mt-1.5 leading-snug">
-              <span className="text-amber-500">★</span> on the track marks the times with an
-              image. Click one, or use the arrows.
+              {t.sat.stars(<span className="text-amber-500">★</span>)}
             </p>
           )}
           {current && offsetH !== null && offsetH !== 0 && (
             <p className="text-[10px] text-amber-700 mt-1 leading-snug">
-              Nearest image: {Math.abs(offsetH)} h {offsetH > 0 ? "after" : "before"} the
-              selected time (shown where the cyclone was then).
+              {t.sat.nearest(String(Math.abs(offsetH)), offsetH > 0)}
             </p>
           )}
           {current && failed && (
-            <p className="text-[10px] text-red-600 mt-1">Image not found.</p>
+            <p className="text-[10px] text-red-600 mt-1">{t.sat.notFound}</p>
           )}
 
           {current && visible && stops && stops.length > 1 && (
@@ -616,22 +604,22 @@ export default function SatelliteMapLayer({
                 ))}
               </div>
               <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">
-                {legendItem?.label}
+                {legendItem ? named(t.data.satellite, legendItem.label) : null}
                 {legendItem?.units ? ` (${legendItem.units})` : ""}
               </p>
               {valueProduct && colourMaps.length > 1 && (
                 <label className="flex items-center gap-2 mt-1.5 text-[10px] text-slate-500">
-                  Colours
+                  {t.sat.colours}
                   <select
                     value={colourMap?.id}
                     onChange={(e) => setMapIds((m) => ({ ...m, [valueProduct]: e.target.value }))}
                     className="flex-1 text-[11px] border border-slate-300 rounded px-1 py-0.5 bg-white text-slate-700"
-                    aria-label="Satellite colour map"
+                    aria-label={t.sat.colourMap}
                     data-testid="satellite-colour-map"
                   >
                     {colourMaps.map((m) => (
                       <option key={m.id} value={m.id}>
-                        {m.label}
+                        {t.sat.colourMaps[valueProduct][m.id]}
                       </option>
                     ))}
                   </select>
@@ -641,20 +629,20 @@ export default function SatelliteMapLayer({
                 <p className="text-[10px] text-slate-400 mt-1 leading-snug">
                   {hover
                     ? hover.v === null
-                      ? "Cursor: no data"
-                      : `Cursor: ${fmtValue(hover.v)}`
-                    : "Point at the image to read the brightness temperature."}
+                      ? t.sat.cursorNoData
+                      : t.sat.cursor(fmtValue(hover.v, f))
+                    : t.sat.point}
                 </p>
               )}
             </div>
           )}
           {current && visible && product === "tc" && legendItem?.label && !stops && (
-            <p className="text-[10px] text-slate-500 mt-1.5">{legendItem.label}</p>
+            <p className="text-[10px] text-slate-500 mt-1.5">{named(t.data.satellite, legendItem.label)}</p>
           )}
 
           {current && visible && (
             <label className="flex items-center gap-2 mt-2 text-[10px] text-slate-500">
-              Opacity
+              {t.sat.opacity}
               <input
                 type="range"
                 min={0.2}
@@ -663,18 +651,18 @@ export default function SatelliteMapLayer({
                 value={opacity}
                 onChange={(e) => setOpacity(Number(e.target.value))}
                 className="flex-1 accent-slate-700"
-                aria-label="Satellite image opacity"
+                aria-label={t.sat.opacityLabel}
               />
             </label>
           )}
           {current && visible && (
             <div className="flex items-center justify-between mt-1">
-              <p className="text-[10px] text-slate-400">30° × 30° centred on the cyclone</p>
+              <p className="text-[10px] text-slate-400">{t.sat.crop}</p>
               <button
                 onClick={zoomToImage}
                 className="text-[10px] px-1.5 py-0.5 rounded border border-slate-300 hover:bg-slate-100"
               >
-                Zoom to image
+                {t.sat.zoom}
               </button>
             </div>
           )}
@@ -688,7 +676,7 @@ export default function SatelliteMapLayer({
             style={{ left: hover.x + 14, top: hover.y + 14 }}
             data-testid="satellite-value"
           >
-            {hover.v === null ? "No data" : fmtValue(hover.v)}
+            {hover.v === null ? t.sat.noData : fmtValue(hover.v, f)}
           </div>,
           map.getContainer()
         )}

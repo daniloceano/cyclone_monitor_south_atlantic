@@ -11,7 +11,8 @@ import {
   ResponsiveContainer,
   ReferenceArea,
 } from "recharts";
-import { Timestep, PHASE_COLORS, PHASE_LABELS } from "@/types/cyclone";
+import { Timestep, PHASE_COLORS } from "@/types/cyclone";
+import { useI18n } from "@/i18n";
 
 interface VorticityTimeSeriesProps {
   timesteps: Timestep[];
@@ -55,10 +56,11 @@ export default function VorticityTimeSeries({
   selectedTimestep,
   onTimestepSelect,
 }: VorticityTimeSeriesProps) {
+  const { t, f } = useI18n();
   if (!timesteps || timesteps.length === 0) {
     return (
       <div className="text-center text-gray-500 py-4 text-xs">
-        No timestep data available.
+        {t.vorticity.none}
       </div>
     );
   }
@@ -70,11 +72,7 @@ export default function VorticityTimeSeries({
     idx,
     hour: idx, // Assuming hourly data
     date: ts.date,
-    dateLabel: new Date(ts.date).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-    }),
+    dateLabel: f.datetime(ts.date),
     vor42: -ts.vor42,  // Negative for Southern Hemisphere
     phase: ts.phase,
   }));
@@ -121,13 +119,9 @@ export default function VorticityTimeSeries({
             data={chartData}
             margin={{ top: 10, right: 15, left: 0, bottom: 5 }}
             onClick={(state) => {
-              // Recharts passes state with activePayload on click
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              const activePayload = (state as any)?.activePayload;
-              if (activePayload?.[0]?.payload && onTimestepSelect) {
-                const idx = activePayload[0].payload.idx as number;
-                onTimestepSelect(timesteps[idx]);
-              }
+              // Recharts 3 passes the index of the point under the cursor.
+              const idx = Number(state?.activeTooltipIndex ?? NaN);
+              if (onTimestepSelect && timesteps[idx]) onTimestepSelect(timesteps[idx]);
             }}
           >
             {/* Phase background regions */}
@@ -157,7 +151,7 @@ export default function VorticityTimeSeries({
               tick={{ fontSize: 12 }}
               width={35}
               domain={[yMin, yMax]}
-              tickFormatter={(v) => v.toFixed(1)}
+              tickFormatter={(v: number) => f.num(v, 1)}
             />
             
             <Tooltip
@@ -165,19 +159,13 @@ export default function VorticityTimeSeries({
               labelFormatter={(h) => {
                 const idx = typeof h === "number" ? h : parseInt(String(h), 10) || 0;
                 const d = chartData[idx];
-                return d ? d.dateLabel : `Hour ${idx}`;
+                if (!d) return t.lec.hour(String(idx));
+                return d.phase ? `${d.dateLabel} · ${t.phases[d.phase] ?? d.phase}` : d.dateLabel;
               }}
-              formatter={(value, _name, props) => {
-                const numValue = typeof value === "number" ? value : 0;
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                const phase = (props.payload as any)?.phase;
-                return [
-                  phase
-                    ? `${numValue.toFixed(3)} ×10⁻⁵ s⁻¹ (${PHASE_LABELS[phase] ?? phase})`
-                    : `${numValue.toFixed(3)} ×10⁻⁵ s⁻¹`,
-                  "Central relative vorticity",
-                ];
-              }}
+              formatter={(value) => [
+                `${f.num(typeof value === "number" ? value : 0, 3)} ×10⁻⁵ s⁻¹`,
+                "ζ",
+              ]}
             />
 
             {/* Main vorticity line */}
@@ -188,7 +176,7 @@ export default function VorticityTimeSeries({
               strokeWidth={2}
               dot={false}
               activeDot={{ r: 6, fill: "#1e40af", stroke: "#fff", strokeWidth: 2 }}
-              name="Central relative vorticity"
+              name={t.vorticity.series}
             />
 
             {/* Marker for selected timestep */}
@@ -210,7 +198,7 @@ export default function VorticityTimeSeries({
 
       {/* Legend */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-gray-600 px-1">
-        {Object.entries(PHASE_LABELS).map(([key, label]) => (
+        {Object.entries(t.phases).map(([key, label]) => (
           <div key={key} className="flex items-center gap-1">
             <div
               className="w-3 h-3 rounded-sm"
@@ -223,8 +211,7 @@ export default function VorticityTimeSeries({
 
       {/* Info text */}
       <p className="text-[11px] text-gray-400 px-1">
-        Click on chart to select timestep · relative vorticity at 850 hPa,
-        T42-filtered (×10⁻⁵ s⁻¹)
+        {t.vorticity.hint}
       </p>
     </div>
   );

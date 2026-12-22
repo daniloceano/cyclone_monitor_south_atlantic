@@ -13,6 +13,7 @@ import {
   ReferenceLine,
 } from "recharts";
 import { Timestep } from "@/types/cyclone";
+import { useI18n } from "@/i18n";
 
 interface LECTimeSeriesProps {
   timesteps: Timestep[];
@@ -44,6 +45,7 @@ export default function LECTimeSeries({
   showBoundaries = true,
   showResiduals = true,
 }: LECTimeSeriesProps) {
+  const { t, f } = useI18n();
   // Colour palette — grouped by energy reservoir affinity
   const C = {
     Az:  "#b1cff2",  // Zonal APE
@@ -72,11 +74,7 @@ export default function LECTimeSeries({
 
   const chartData = timesteps.map((ts, idx) => ({
     hour: idx,
-    date: new Date(ts.date).toLocaleDateString("en-US", {
-      month: "short",
-      day:   "numeric",
-      hour:  "2-digit",
-    }),
+    date: f.datetime(ts.date),
     // Reservoirs scaled to ×10⁵ J m⁻²
     Az:  ts.Az  != null ? ts.Az  / 1e5 : null,
     Ae:  ts.Ae  != null ? ts.Ae  / 1e5 : null,
@@ -107,7 +105,7 @@ export default function LECTimeSeries({
   if (!hasLECData) {
     return (
       <div className="text-center text-gray-500 py-8 text-xs">
-        No LEC energetics data available for this cyclone.
+        {t.lec.none}
       </div>
     );
   }
@@ -124,9 +122,9 @@ export default function LECTimeSeries({
   const commonTooltip = (
     <Tooltip
       contentStyle={{ fontSize: 12 }}
-      labelFormatter={(h) => `Hour ${h}`}
+      labelFormatter={(h) => t.lec.hour(String(h))}
       formatter={(value) =>
-        typeof value === "number" ? value.toFixed(3) : "N/A"
+        typeof value === "number" ? f.num(value, 3) : t.lec.na
       }
     />
   );
@@ -137,7 +135,7 @@ export default function LECTimeSeries({
       {showReservoirs && (
         <div>
           <h4 className="text-sm font-medium text-gray-700 mb-2">
-            Energy Reservoirs (×10⁵ J m⁻²)
+            {t.lec.reservoirs}
           </h4>
           <div className="h-48">
             <ResponsiveContainer width="100%" height="100%">
@@ -147,10 +145,10 @@ export default function LECTimeSeries({
                 <YAxis tick={{ fontSize: 12 }} width={40} />
                 {commonTooltip}
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Line type="monotone" dataKey="Az" stroke={C.Az} strokeWidth={2} dot={false} name="Az (Zonal APE)" connectNulls />
-                <Line type="monotone" dataKey="Ae" stroke={C.Ae} strokeWidth={2} dot={false} name="Ae (Eddy APE)"  connectNulls />
-                <Line type="monotone" dataKey="Kz" stroke={C.Kz} strokeWidth={2} dot={false} name="Kz (Zonal KE)"  connectNulls />
-                <Line type="monotone" dataKey="Ke" stroke={C.Ke} strokeWidth={2} dot={false} name="Ke (Eddy KE)"   connectNulls />
+                <Line type="monotone" dataKey="Az" stroke={C.Az} strokeWidth={2} dot={false} name={`Az (${t.lec.names.Az})`} connectNulls />
+                <Line type="monotone" dataKey="Ae" stroke={C.Ae} strokeWidth={2} dot={false} name={`Ae (${t.lec.names.Ae})`}  connectNulls />
+                <Line type="monotone" dataKey="Kz" stroke={C.Kz} strokeWidth={2} dot={false} name={`Kz (${t.lec.names.Kz})`}  connectNulls />
+                <Line type="monotone" dataKey="Ke" stroke={C.Ke} strokeWidth={2} dot={false} name={`Ke (${t.lec.names.Ke})`}   connectNulls />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -161,7 +159,7 @@ export default function LECTimeSeries({
       {showConversions && (
         <div>
           <h4 className="text-sm font-medium text-gray-700 mb-2">
-            Energy Conversions &amp; Generation (W m⁻²)
+            {t.lec.conversions}
           </h4>
           <div className="h-52">
             <ResponsiveContainer width="100%" height="100%">
@@ -176,8 +174,8 @@ export default function LECTimeSeries({
                 <Line type="monotone" dataKey="Ce" stroke={C.Ce} strokeWidth={2} dot={false} name="Ce (Ae→Ke)"      connectNulls />
                 <Line type="monotone" dataKey="Ck" stroke={C.Ck} strokeWidth={2} dot={false} name="Ck (Ke→Kz)"      connectNulls />
                 <Line type="monotone" dataKey="Cz" stroke={C.Cz} strokeWidth={2} dot={false} name="Cz (Az→Kz)"      connectNulls strokeDasharray="5 3" />
-                <Line type="monotone" dataKey="Gz" stroke={C.Gz} strokeWidth={2} dot={false} name="Gz (Zonal gen.)" connectNulls strokeDasharray="3 3" />
-                <Line type="monotone" dataKey="Ge" stroke={C.Ge} strokeWidth={2} dot={false} name="Ge (Eddy gen.)"  connectNulls strokeDasharray="3 3" />
+                <Line type="monotone" dataKey="Gz" stroke={C.Gz} strokeWidth={2} dot={false} name={`Gz (${t.lec.names.Gz})`} connectNulls strokeDasharray="3 3" />
+                <Line type="monotone" dataKey="Ge" stroke={C.Ge} strokeWidth={2} dot={false} name={`Ge (${t.lec.names.Ge})`}  connectNulls strokeDasharray="3 3" />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -188,7 +186,7 @@ export default function LECTimeSeries({
       {showBoundaries && (
         <div>
           <h4 className="text-sm font-medium text-gray-700 mb-2">
-            Boundary Fluxes (W m⁻²)
+            {t.lec.boundary}
           </h4>
           <div className="h-48">
             <ResponsiveContainer width="100%" height="100%">
@@ -199,10 +197,10 @@ export default function LECTimeSeries({
                 <ReferenceLine y={0} stroke="#666" strokeDasharray="3 3" />
                 {commonTooltip}
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Line type="monotone" dataKey="BAz" stroke={C.BAz} strokeWidth={2} dot={false} name="BAz (Az boundary)" connectNulls />
-                <Line type="monotone" dataKey="BAe" stroke={C.BAe} strokeWidth={2} dot={false} name="BAe (Ae boundary)" connectNulls />
-                <Line type="monotone" dataKey="BKz" stroke={C.BKz} strokeWidth={2} dot={false} name="BKz (Kz boundary)" connectNulls />
-                <Line type="monotone" dataKey="BKe" stroke={C.BKe} strokeWidth={2} dot={false} name="BKe (Ke boundary)" connectNulls />
+                <Line type="monotone" dataKey="BAz" stroke={C.BAz} strokeWidth={2} dot={false} name={`BAz (${t.lec.names.BAz})`} connectNulls />
+                <Line type="monotone" dataKey="BAe" stroke={C.BAe} strokeWidth={2} dot={false} name={`BAe (${t.lec.names.BAe})`} connectNulls />
+                <Line type="monotone" dataKey="BKz" stroke={C.BKz} strokeWidth={2} dot={false} name={`BKz (${t.lec.names.BKz})`} connectNulls />
+                <Line type="monotone" dataKey="BKe" stroke={C.BKe} strokeWidth={2} dot={false} name={`BKe (${t.lec.names.BKe})`} connectNulls />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -213,7 +211,7 @@ export default function LECTimeSeries({
       {showResiduals && (
         <div>
           <h4 className="text-sm font-medium text-gray-700 mb-2">
-            Residuals (W m⁻²)
+            {t.lec.residuals}
           </h4>
           <div className="h-48">
             <ResponsiveContainer width="100%" height="100%">
@@ -224,10 +222,10 @@ export default function LECTimeSeries({
                 <ReferenceLine y={0} stroke="#666" strokeDasharray="3 3" />
                 {commonTooltip}
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Line type="monotone" dataKey="RGz" stroke={C.RGz} strokeWidth={2} dot={false} name="RGz (Zonal APE res.)" connectNulls />
-                <Line type="monotone" dataKey="RGe" stroke={C.RGe} strokeWidth={2} dot={false} name="RGe (Eddy APE res.)" connectNulls />
-                <Line type="monotone" dataKey="RKz" stroke={C.RKz} strokeWidth={2} dot={false} name="RKz (Zonal KE res.)" connectNulls />
-                <Line type="monotone" dataKey="RKe" stroke={C.RKe} strokeWidth={2} dot={false} name="RKe (Eddy KE res.)" connectNulls />
+                <Line type="monotone" dataKey="RGz" stroke={C.RGz} strokeWidth={2} dot={false} name={`RGz (${t.lec.names.RGz})`} connectNulls />
+                <Line type="monotone" dataKey="RGe" stroke={C.RGe} strokeWidth={2} dot={false} name={`RGe (${t.lec.names.RGe})`} connectNulls />
+                <Line type="monotone" dataKey="RKz" stroke={C.RKz} strokeWidth={2} dot={false} name={`RKz (${t.lec.names.RKz})`} connectNulls />
+                <Line type="monotone" dataKey="RKe" stroke={C.RKe} strokeWidth={2} dot={false} name={`RKe (${t.lec.names.RKe})`} connectNulls />
               </LineChart>
             </ResponsiveContainer>
           </div>

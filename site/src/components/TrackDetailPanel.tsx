@@ -5,7 +5,6 @@ import {
   TrackSummary,
   Timestep,
   PHASE_COLORS,
-  PHASE_LABELS,
   DisplayVariable,
   DisplayVariableInfo,
   WindTimestepEntry,
@@ -14,15 +13,7 @@ import {
   WindLevelKey,
   WindQArray,
 } from "@/types/cyclone";
-import {
-  formatDatetime,
-  formatLat,
-  formatLon,
-  formatVorticity,
-  formatDisplayValue,
-  formatDuration,
-  monthName,
-} from "@/lib/utils";
+import { named, useI18n } from "@/i18n";
 import { quantileRank, getWindColor, windBands } from "@/lib/colors";
 import {
   GRID_KEYS,
@@ -75,29 +66,34 @@ export default function TrackDetailPanel({
   windMetric,
   onWindMetricChange,
 }: TrackDetailPanelProps) {
+  const { t, f } = useI18n();
   const trackIdStr = String(track.id);
   const [showLECCharts, setShowLECCharts] = useState(false);
   const [lecTab, setLecTab] = useState<"timeseries" | "boxdiagram">("timeseries");
   const [showCPS, setShowCPS] = useState(false);
 
   // Count timesteps that carry LEC data
-  const lecCount = timesteps?.filter((t) => t.Kz !== undefined).length ?? 0;
+  const lecCount = timesteps?.filter((s) => s.Kz !== undefined).length ?? 0;
   // Count timesteps carrying phase-space parameters, and how many were computed
-  const cpsCount = timesteps?.filter((t) => t.cps_B !== undefined).length ?? 0;
-  const cpsOriginalCount = timesteps?.filter((t) => t.cps_original === true).length ?? 0;
+  const cpsCount = timesteps?.filter((s) => s.cps_B !== undefined).length ?? 0;
+  const cpsOriginalCount = timesteps?.filter((s) => s.cps_original === true).length ?? 0;
   // Life-cycle phases: CycloPhaser run by the catalogue for every cyclone (CM-05).
-  const phaseCount = timesteps?.filter((t) => t.phase !== undefined).length ?? 0;
+  const phaseCount = timesteps?.filter((s) => s.phase !== undefined).length ?? 0;
   const originParts = [
-    track.genesis_on_continent ? "genesis over South America" : null,
-    track.touches_south_atlantic ? "crosses the South Atlantic" : null,
+    track.genesis_on_continent ? t.panel.originContinent : null,
+    track.touches_south_atlantic ? t.panel.originOcean : null,
   ].filter(Boolean);
+
+  const rank = displayInfo
+    ? quantileRank(track[displayInfo.field], displayInfo.quantile_thresholds)
+    : null;
 
   // Wind at the ACTIVE height only. Every wind number in this panel comes from
   // here, so the panel can never show a height other than the one the display
   // selector names.
   const levelKey = windLevel === "w100" ? "wind100" : "wind10";
   const levelMeta = windMeta?.levels?.[levelKey] ?? null;
-  const levelLabel = levelMeta?.label ?? (windLevel === "w100" ? "Wind 100 m" : "Wind 10 m");
+  const levelLabel = t.wind.names[windLevel];
 
   const windEntryAll =
     selectedTimestep && windTrackData
@@ -111,49 +107,48 @@ export default function TrackDetailPanel({
       <div className="flex items-center justify-between px-3 py-2.5 flex-shrink-0 bg-orange-50 border-b border-orange-100">
         <div>
           <h2 className="text-xs font-semibold text-orange-700 uppercase tracking-wide">
-            Selected Track
+            {t.panel.selected}
           </h2>
           <p className="text-xs text-gray-500 font-mono mt-0.5">#{trackIdStr}</p>
         </div>
         <button
           onClick={onClear}
           className="text-xs text-gray-400 hover:text-gray-600 transition px-1.5 py-0.5 rounded hover:bg-orange-100"
-          title="Clear selection"
+          title={t.panel.clearTip}
         >
-          ✕ Clear
+          {t.panel.clear}
         </button>
       </div>
 
       <div className="flex-1 overflow-y-auto custom-scrollbar px-3 pb-4 space-y-3 pt-2">
         {/* ── Track summary ─────────────────────────────────────────────── */}
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-2.5 space-y-1.5">
-          <InfoRow label="Genesis" value={formatDatetime(track.start)} />
+          <InfoRow label={t.panel.genesis} value={f.datetime(track.start)} />
           <InfoRow
-            label="Genesis loc."
-            value={`${formatLat(track.genesis_lat)}, ${formatLon(track.genesis_lon)}`}
+            label={t.panel.genesisLoc}
+            value={`${f.lat(track.genesis_lat)}, ${f.lon(track.genesis_lon)}`}
           />
-          <InfoRow label="Region" value={track.genesis_region ?? "—"} highlight />
+          <InfoRow label={t.panel.region} value={track.genesis_region ? named(t.data.regions, track.genesis_region) : "—"} highlight />
           {originParts.length > 0 && (
-            <InfoRow label="Catalogue" value={originParts.join("; ")} />
+            <InfoRow label={t.panel.catalogue} value={originParts.join("; ")} />
           )}
-          <InfoRow label="Lysis" value={formatDatetime(track.end)} />
+          <InfoRow label={t.panel.lysis} value={f.datetime(track.end)} />
           <InfoRow
-            label="Lysis loc."
-            value={`${formatLat(track.lysis_lat)}, ${formatLon(track.lysis_lon)}`}
+            label={t.panel.lysisLoc}
+            value={`${f.lat(track.lysis_lat)}, ${f.lon(track.lysis_lon)}`}
           />
-          <InfoRow label="Duration" value={formatDuration(track.duration_h)} />
-          <InfoRow label="Genesis month" value={monthName(track.month)} />
+          <InfoRow label={t.panel.duration} value={f.duration(track.duration_h)} />
+          <InfoRow label={t.panel.genesisMonth} value={f.month(track.month)} />
           {track.cps_label && (
             <InfoRow
-              label="Structure (CPS)"
-              value={track.cps_seq ? `${track.cps_label} · ${track.cps_seq}` : track.cps_label}
+              label={t.panel.structure}
+              value={`${named(t.data.cpsLabels, track.cps_label)}${track.cps_seq ? ` · ${track.cps_seq}` : ""}`}
               highlight
             />
           )}
           {track.warm_seclusion && (
             <p className="text-[12px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-1 leading-tight">
-              A persistent hybrid run in this cyclone was rejected as a
-              Shapiro–Keyser warm seclusion rather than counted as subtropical.
+              {t.panel.warmSeclusion}
             </p>
           )}
         </div>
@@ -164,62 +159,47 @@ export default function TrackDetailPanel({
             flip the display selector to find out. The rank is computed from the
             active variable's thresholds — the same ones that colour the map. */}
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-2.5 space-y-1.5">
-          <p className="text-xs font-semibold text-gray-700 mb-1">Peak intensity</p>
+          <p className="text-xs font-semibold text-gray-700 mb-1">{t.panel.peak}</p>
 
           <InfoRow
-            label="Central relative vorticity"
-            value={formatVorticity(track.max_vor42)}
+            label={t.vars.max_vor42.label}
+            value={f.vorticity(track.max_vor42)}
             highlight={displayVariable === "vor42"}
           />
           <InfoRow
-            label="Wind 10 m"
-            value={formatDisplayValue(track.max_wind10, { unit: "m s⁻¹", decimals: 2 })}
+            label={t.vars.max_wind10.label}
+            value={f.value(track.max_wind10, { unit: "m s⁻¹", decimals: 2 })}
             highlight={displayVariable === "wind10"}
           />
           <InfoRow
-            label="Wind 100 m"
-            value={formatDisplayValue(track.max_wind100, { unit: "m s⁻¹", decimals: 2 })}
+            label={t.vars.max_wind100.label}
+            value={f.value(track.max_wind100, { unit: "m s⁻¹", decimals: 2 })}
             highlight={displayVariable === "wind100"}
           />
 
           {displayInfo && (
             <InfoRow
-              label={`Rank (${displayInfo.short_label.toLowerCase()})`}
-              value={
-                quantileRank(track[displayInfo.field], displayInfo.quantile_thresholds) ??
-                "—"
-              }
-              highlight={
-                quantileRank(track[displayInfo.field], displayInfo.quantile_thresholds) ===
-                  "top 5%" ||
-                quantileRank(track[displayInfo.field], displayInfo.quantile_thresholds) ===
-                  "top 10%"
-              }
+              label={t.panel.rank(t.vars[displayInfo.field].short.toLowerCase())}
+              value={rank ? t.rank[rank] : "—"}
+              highlight={rank === "top 5%" || rank === "top 10%"}
             />
           )}
 
           <p className="text-xs text-gray-400 mt-1 leading-tight">
-            Wind values are the largest quadrant maximum over the life cycle.
-            Ranked against all {(displayInfo?.n ?? 0).toLocaleString()} cyclones.
+            {t.panel.peakNote(f.int(displayInfo?.n ?? 0))}
           </p>
         </div>
 
         {/* ── Data availability (catalogue rebuild, front CM-04) ───────── */}
         {timesteps && (lecCount === 0 || phaseCount === 0 || track.old_id === undefined) && (
           <div className="bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-xs text-amber-900 space-y-1">
-            <p className="font-semibold">Data being rebuilt</p>
+            <p className="font-semibold">{t.panel.rebuilding}</p>
             {lecCount === 0 && (
-              <p>
-                Energetics (Lorenz Energy Cycle) are hidden while they are recomputed
-                with a corrected formula.
-              </p>
+              <p>{t.panel.noLec}</p>
             )}
-            {phaseCount === 0 && <p>CycloPhaser gave no life-cycle phases for this cyclone.</p>}
+            {phaseCount === 0 && <p>{t.panel.noPhases}</p>}
             {track.old_id === undefined && (
-              <p>
-                Wind and phase-space (CPS) data exist only for cyclones of the previous
-                catalogue; this cyclone is new to the monitor.
-              </p>
+              <p>{t.panel.noWindCps}</p>
             )}
           </div>
         )}
@@ -227,9 +207,9 @@ export default function TrackDetailPanel({
         {/* ── Phase legend ──────────────────────────────────────────────── */}
         {phaseCount > 0 && (
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-2.5">
-          <p className="text-xs font-semibold text-gray-700 mb-1.5">Lifecycle phases</p>
+          <p className="text-xs font-semibold text-gray-700 mb-1.5">{t.panel.phases}</p>
           <div className="flex flex-wrap gap-x-3 gap-y-1">
-            {Object.entries(PHASE_LABELS).map(([key, label]) => (
+            {Object.entries(t.phases).map(([key, label]) => (
               <div key={key} className="flex items-center gap-1">
                 <span
                   className="w-2.5 h-2.5 rounded-full flex-shrink-0"
@@ -246,7 +226,7 @@ export default function TrackDetailPanel({
         {timesteps && timesteps.length > 0 && !loading && (
           <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-2.5">
             <p className="text-xs font-semibold text-indigo-700 mb-2">
-              Central Vorticity Time Series
+              {t.panel.vorticitySeries}
             </p>
             <VorticityTimeSeries
               timesteps={timesteps}
@@ -260,7 +240,7 @@ export default function TrackDetailPanel({
         {loading && (
           <div className="flex items-center gap-2 text-xs text-gray-500 py-2">
             <div className="w-3 h-3 border border-blue-500 border-t-transparent rounded-full animate-spin" />
-            Loading timesteps…
+            {t.panel.loading}
           </div>
         )}
 
@@ -308,10 +288,10 @@ export default function TrackDetailPanel({
               className="w-full flex items-center justify-between px-3 py-2 text-left hover:bg-fuchsia-100 transition"
             >
               <span className="text-xs font-semibold text-fuchsia-800">
-                🌀 Cyclone Phase Space
+                {t.panel.cps}
               </span>
               <span className="text-fuchsia-600 text-xs">
-                {showCPS ? "▲ Hide" : "▼ Show"}
+                {showCPS ? t.panel.hide : t.panel.show}
               </span>
             </button>
 
@@ -325,16 +305,10 @@ export default function TrackDetailPanel({
                   />
                 </div>
                 <p className="text-[12px] text-fuchsia-700 leading-tight">
-                  {cpsCount} timesteps with phase-space parameters
-                  {cpsOriginalCount > 0 && (
-                    <>
-                      {" · "}
-                      <span className="font-medium">{cpsOriginalCount}</span> computed
-                      at the native 3-hourly step
-                    </>
+                  {t.panel.cpsCaption(
+                    f.int(cpsCount),
+                    cpsOriginalCount > 0 ? f.int(cpsOriginalCount) : null
                   )}
-                  . Hart (2003) framework; thresholds after de Souza et al. (2026).
-                  See the About page for the classification protocol and its caveats.
                 </p>
               </div>
             )}
@@ -349,10 +323,10 @@ export default function TrackDetailPanel({
               className="w-full flex items-center justify-between px-3 py-2 text-left hover:bg-blue-100 transition"
             >
               <span className="text-xs font-semibold text-blue-700">
-                📊 Lorenz Energy Cycle Charts
+                {t.panel.lecCharts}
               </span>
               <span className="text-blue-500 text-xs">
-                {showLECCharts ? "▲ Hide" : "▼ Show"}
+                {showLECCharts ? t.panel.hide : t.panel.show}
               </span>
             </button>
 
@@ -368,7 +342,7 @@ export default function TrackDetailPanel({
                         : "text-blue-500 hover:text-blue-700"
                     }`}
                   >
-                    Time Series
+                    {t.panel.lecSeries}
                   </button>
                   <button
                     onClick={() => setLecTab("boxdiagram")}
@@ -378,7 +352,7 @@ export default function TrackDetailPanel({
                         : "text-blue-500 hover:text-blue-700"
                     }`}
                   >
-                    Energy Box Diagram
+                    {t.panel.lecBox}
                   </button>
                 </div>
 
@@ -392,8 +366,7 @@ export default function TrackDetailPanel({
                 </div>
 
                 <p className="text-xs text-blue-600 leading-tight">
-                  LEC data from De Souza et al. (2025). Original 3-hourly resolution
-                  interpolated to 1-hourly. See About page for methodology.
+                  {t.panel.lecCaption}
                 </p>
               </div>
             )}
@@ -424,6 +397,7 @@ interface TimestepNavigatorProps {
 }
 
 function TimestepNavigator({ timesteps, selectedTimestep, onSelect, lecCount }: TimestepNavigatorProps) {
+  const { t, f } = useI18n();
   const n = timesteps.length;
 
   // Index of the currently selected timestep (-1 = none)
@@ -460,11 +434,11 @@ function TimestepNavigator({ timesteps, selectedTimestep, onSelect, lecCount }: 
       {/* ── Count row ───────────────────────────────────────────────── */}
       <div className="flex items-center justify-between text-xs text-gray-400">
         <span>
-          {n} timesteps
+          {t.steps.count(f.int(n))}
           {lecCount > 0 && (
             <>
               {" · "}
-              <span className="text-blue-600 font-medium">{lecCount}</span> with LEC
+              <span className="text-blue-600 font-medium">{lecCount}</span> {t.steps.withLec}
             </>
           )}
         </span>
@@ -485,8 +459,8 @@ function TimestepNavigator({ timesteps, selectedTimestep, onSelect, lecCount }: 
             disabled:opacity-30 disabled:cursor-not-allowed
             enabled:hover:bg-orange-50 enabled:hover:border-orange-300 enabled:active:bg-orange-100
             border-gray-300 text-gray-600 text-base leading-none"
-          title="Previous timestep"
-          aria-label="Previous timestep"
+          title={t.steps.prev}
+          aria-label={t.steps.prev}
         >
           ‹
         </button>
@@ -507,7 +481,7 @@ function TimestepNavigator({ timesteps, selectedTimestep, onSelect, lecCount }: 
                 "--thumb-color": thumbColor,
               } as React.CSSProperties
             }
-            aria-label="Timestep slider"
+            aria-label={t.steps.slider}
           />
         </div>
 
@@ -519,8 +493,8 @@ function TimestepNavigator({ timesteps, selectedTimestep, onSelect, lecCount }: 
             disabled:opacity-30 disabled:cursor-not-allowed
             enabled:hover:bg-orange-50 enabled:hover:border-orange-300 enabled:active:bg-orange-100
             border-gray-300 text-gray-600 text-base leading-none"
-          title="Next timestep"
-          aria-label="Next timestep"
+          title={t.steps.next}
+          aria-label={t.steps.next}
         >
           ›
         </button>
@@ -536,33 +510,33 @@ function TimestepNavigator({ timesteps, selectedTimestep, onSelect, lecCount }: 
                 style={{ background: selectedTimestep.phase ? PHASE_COLORS[selectedTimestep.phase] : "#94a3b8" }}
               />
               <span className="font-medium text-orange-800 truncate">
-                {selectedTimestep.phase ? PHASE_LABELS[selectedTimestep.phase] : "Phase not computed"}
+                {selectedTimestep.phase ? t.phases[selectedTimestep.phase] : t.steps.phaseMissing}
               </span>
               <span className="text-gray-500 flex-shrink-0">·</span>
               <span className="text-gray-600 font-mono text-[13px] flex-shrink-0">
-                {selectedTimestep.date.replace("T", " ").slice(0, 16)} UTC
+                {f.datetime(selectedTimestep.date)}
               </span>
             </div>
             <button
               onClick={() => onSelect(null)}
               className="ml-2 px-2 py-1 text-xs bg-orange-100 hover:bg-orange-200 text-orange-700 rounded transition flex-shrink-0"
-              title="Exit timestep view and return to track overview"
+              title={t.steps.backTip}
             >
-              ← Track
+              {t.steps.back}
             </button>
           </div>
           <div className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-0.5 text-xs text-gray-600">
-            <span>Lat: {formatLat(selectedTimestep.lat)}</span>
-            <span>Lon: {formatLon(selectedTimestep.lon)}</span>
-            <span>ζ: {selectedTimestep.vor42.toFixed(2)}</span>
+            <span>Lat: {f.lat(selectedTimestep.lat)}</span>
+            <span>Lon: {f.lon(selectedTimestep.lon)}</span>
+            <span>ζ: {f.num(selectedTimestep.vor42, 2)}</span>
             {selectedTimestep.Kz !== undefined && (
-              <span className="text-blue-600">LEC data available</span>
+              <span className="text-blue-600">{t.steps.lecAvailable}</span>
             )}
           </div>
         </div>
       ) : (
         <p className="text-[13px] text-gray-400 italic text-center">
-          Drag the slider or press › to select a timestep
+          {t.steps.hint}
         </p>
       )}
 
@@ -570,10 +544,10 @@ function TimestepNavigator({ timesteps, selectedTimestep, onSelect, lecCount }: 
       {lecCount > 0 && (
         <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-gray-400">
           <span className="flex items-center gap-1">
-            <span className="font-bold">●</span> LEC original (3-hourly)
+            <span className="font-bold">●</span> {t.steps.lecOriginal}
           </span>
           <span className="flex items-center gap-1">
-            <span className="font-bold">○</span> LEC interpolated
+            <span className="font-bold">○</span> {t.steps.lecInterpolated}
           </span>
         </div>
       )}
@@ -620,6 +594,7 @@ function WindSection({
   onMetricChange,
 }: WindSectionProps) {
   const metricData = entry ? (metric === "max" ? entry.max : entry.p99) : null;
+  const { t, f } = useI18n();
   const globalMax = globalMaxForMetric(metric);
   // Recomputed from the values; the source stores it as a label, and the two
   // agree exactly (verified over 74,242 timestep-metric comparisons).
@@ -635,7 +610,7 @@ function WindSection({
           <span
             className="inline-block border border-emerald-400 bg-emerald-200"
             style={{ width: 8, height: 8, borderRadius: shape === "circle" ? "50%" : 2 }}
-            title={`Shown on the map as ${shape === "circle" ? "circles" : "squares"}`}
+            title={t.wind.shownAs[shape]}
           />
         </span>
 
@@ -667,22 +642,20 @@ function WindSection({
       <div className="px-3 py-2 space-y-2">
         {/* Metric description */}
         <p className="text-[12px] text-emerald-700 leading-tight">
-          {metric === "max"
-            ? `Absolute maximum ${levelLabel.toLowerCase()} speed per quadrant (ERA5, Lagrangian).`
-            : `99th-percentile ${levelLabel.toLowerCase()} speed per quadrant (ERA5, Lagrangian).`}
+          {t.wind.desc[metric](levelLabel)}
         </p>
 
         {!selectedTimestep ? (
           <p className="text-xs text-gray-400 italic py-1">
-            Select a timestep to see wind data on the map and here.
+            {t.wind.select}
           </p>
         ) : !entry || (entry.max === null && entry.p99 === null) ? (
           <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-1.5">
-            No {levelLabel.toLowerCase()} data for this timestep.
+            {t.wind.noData(levelLabel)}
           </p>
         ) : !metricData ? (
           <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-1.5">
-            No {metric === "max" ? "max" : "P99"} data at this timestep.
+            {t.wind.noMetric(metric === "max" ? "max" : "P99")}
           </p>
         ) : (
           <>
@@ -693,7 +666,7 @@ function WindSection({
               {GRID_KEYS.map((qd) => {
                 const q: WindQArray | null = metricData[qd];
                 const isGlobal = gq === qd;
-                const geoLabel = QUADRANT_DISPLAY[qd] ?? qd;
+                const geoLabel = t.quadrants[QUADRANT_DISPLAY[qd]];
                 if (!q) {
                   return (
                     <div key={qd} className="bg-white border border-gray-200 rounded-md px-2 py-1.5 opacity-50">
@@ -727,14 +700,14 @@ function WindSection({
                       )}
                     </div>
                     <div className="text-[13px] font-semibold text-gray-900">
-                      {qVal.toFixed(2)} <span className="text-[11px] font-normal text-gray-500">m s⁻¹</span>
+                      {f.num(qVal, 2)} <span className="text-[11px] font-normal text-gray-500">m s⁻¹</span>
                     </div>
                     {qDist != null && (
-                      <div className="text-[11px] text-gray-500">dist: {qDist.toFixed(2)}°</div>
+                      <div className="text-[11px] text-gray-500">{t.wind.dist}: {f.num(qDist, 2)}°</div>
                     )}
                     {dLon != null && dLat != null && (
                       <div className="text-[11px] text-gray-400 leading-tight">
-                        Δ{dLon.toFixed(2)}°, Δ{dLat.toFixed(2)}°
+                        Δ{f.num(dLon, 2)}°, Δ{f.num(dLat, 2)}°
                       </div>
                     )}
                   </div>
@@ -745,12 +718,13 @@ function WindSection({
             {/* Global quad note */}
             {gq && (
               <p className="text-[12px] text-gray-500 leading-tight">
-                ★ Largest value in{" "}
-                <span className="font-semibold text-emerald-700">
-                  {QUADRANT_DISPLAY[gq] ?? gq}
-                </span>{" "}
-                quadrant. &ensp;Scale max: {globalMax.toFixed(1)} m s⁻¹
-                (dataset-wide, {levelLabel.toLowerCase()}).
+                {t.wind.largestIn(
+                  <span className="font-semibold text-emerald-700">
+                    {t.quadrants[QUADRANT_DISPLAY[gq]]}
+                  </span>,
+                  f.num(globalMax, 1),
+                  levelLabel
+                )}
               </p>
             )}
 
@@ -785,7 +759,7 @@ function MiniColorScale({ globalMax }: { globalMax: number }) {
               transform: i === 0 ? undefined : "translateX(-50%)",
             }}
           >
-            {i % 2 === 0 ? b.lower.toFixed(0) : ""}
+            {i % 2 === 0 ? String(b.lower) : ""}
           </span>
         ))}
       </div>
@@ -804,58 +778,59 @@ interface TimestepDetailProps {
 }
 
 function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) {
+  const { t, f } = useI18n();
   const hasEnergetics =
     ts.Az  !== undefined || ts.Ae  !== undefined ||
     ts.Kz  !== undefined || ts.Ke  !== undefined;
 
-  const fJ  = (v: number | undefined) => v !== undefined ? `${v.toFixed(0)} J m⁻²` : "—";
-  const fW  = (v: number | undefined) => v !== undefined ? `${v.toFixed(3)} W m⁻²` : "—";
+  const fJ  = (v: number | undefined) => v !== undefined ? `${f.num(v, 0)} J m⁻²` : "—";
+  const fW  = (v: number | undefined) => v !== undefined ? `${f.num(v, 3)} W m⁻²` : "—";
 
   // Wind at the active height, for the selected statistic.
   const metricData = entry ? (metric === "max" ? entry.max : entry.p99) : null;
-  const metricLabel = metric === "max" ? "Maximum" : "99th percentile";
+  const metricLabel = t.wind.metricLong[metric];
   const gq = globalQuadrant(metricData);
 
   // Format wind value
-  const fWind = (v: number | undefined) => v !== undefined ? `${v.toFixed(1)} m s⁻¹` : "—";
+  const fWind = (v: number | undefined) => v !== undefined ? `${f.num(v, 1)} m s⁻¹` : "—";
   // Distance is stored as angular distance in degrees, not km
-  const fDist = (v: number | undefined) => v !== undefined ? `${v.toFixed(2)}°` : "—";
-  const fDelta = (v: number | undefined) => v !== undefined ? `${v > 0 ? "+" : ""}${v.toFixed(2)}°` : "—";
+  const fDist = (v: number | undefined) => v !== undefined ? `${f.num(v, 2)}°` : "—";
+  const fDelta = (v: number | undefined) => v !== undefined ? `${v > 0 ? "+" : ""}${f.num(v, 2)}°` : "—";
 
   return (
     <div className="bg-white border border-orange-200 rounded-lg p-2.5 space-y-1.5 shadow-sm">
-      <p className="text-xs font-semibold text-orange-700 mb-1">Timestep detail</p>
-      <InfoRow label="Date / time" value={formatDatetime(ts.date)} />
-      <InfoRow label="Position" value={`${formatLat(ts.lat)}, ${formatLon(ts.lon)}`} />
-      <InfoRow label="Phase" value={ts.phase ? (PHASE_LABELS[ts.phase] ?? ts.phase) : "—"} highlight />
-      <InfoRow label="Central relative vorticity" value={formatVorticity(ts.vor42)} />
+      <p className="text-xs font-semibold text-orange-700 mb-1">{t.detail.title}</p>
+      <InfoRow label={t.detail.datetime} value={f.datetime(ts.date)} />
+      <InfoRow label={t.detail.position} value={`${f.lat(ts.lat)}, ${f.lon(ts.lon)}`} />
+      <InfoRow label={t.detail.phase} value={ts.phase ? (t.phases[ts.phase] ?? ts.phase) : "—"} highlight />
+      <InfoRow label={t.detail.vorticity} value={f.vorticity(ts.vor42)} />
 
       {/* ── Cyclone Phase Space at this timestep ───────────────────────── */}
       {ts.cps_B !== undefined && (
         <div className="pt-1.5 border-t border-gray-200">
           <p className="text-xs font-semibold text-fuchsia-700 mb-1.5">
-            🌀 Phase Space
+            {t.detail.phaseSpace}
             <span className="font-normal text-gray-400 ml-1">
-              {ts.cps_original ? "(computed)" : "(interpolated)"}
+              {ts.cps_original ? t.detail.computed : t.detail.interpolated}
             </span>
           </p>
           {ts.cps_class && (
-            <InfoRow label="Structure" value={ts.cps_class} highlight />
+            <InfoRow label={t.detail.structure} value={t.cpsStates[ts.cps_class] ?? ts.cps_class} highlight />
           )}
-          <InfoRow label="B — thickness asym." value={`${ts.cps_B.toFixed(1)} m`} />
+          <InfoRow label={t.detail.b} value={`${f.num(ts.cps_B, 1)} m`} />
           <InfoRow
-            label="VTL — lower thermal wind"
-            value={ts.cps_VTL !== undefined ? ts.cps_VTL.toFixed(1) : "—"}
+            label={t.detail.vtl}
+            value={ts.cps_VTL !== undefined ? f.num(ts.cps_VTL, 1) : "—"}
           />
           <InfoRow
-            label="VTU — upper thermal wind"
-            value={ts.cps_VTU !== undefined ? ts.cps_VTU.toFixed(1) : "—"}
+            label={t.detail.vtu}
+            value={ts.cps_VTU !== undefined ? f.num(ts.cps_VTU, 1) : "—"}
           />
           {ts.cps_size_km !== undefined && (
-            <InfoRow label="Radius" value={`${ts.cps_size_km.toFixed(0)} km`} />
+            <InfoRow label={t.detail.radius} value={`${f.num(ts.cps_size_km, 0)} km`} />
           )}
           {ts.cps_dir !== undefined && (
-            <InfoRow label="Motion direction" value={`${ts.cps_dir.toFixed(0)}°`} />
+            <InfoRow label={t.detail.motion} value={`${f.num(ts.cps_dir, 0)}°`} />
           )}
         </div>
       )}
@@ -866,7 +841,7 @@ function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) 
           🌬️ {levelLabel} ({metricLabel})
           {!metricData && (
             <span className="font-normal text-gray-400 ml-1">
-              — not available at this timestep
+              {t.detail.unavailable}
             </span>
           )}
         </p>
@@ -876,21 +851,21 @@ function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) 
             {/* Largest of the four quadrants at this timestep */}
             {(() => {
               const globalData = gq ? metricData[gq] : null;
-              const geoLabel = gq ? (QUADRANT_DISPLAY[gq] ?? gq) : null;
+              const geoLabel = gq ? t.quadrants[QUADRANT_DISPLAY[gq]] : null;
               if (!globalData || !geoLabel) {
-                return <InfoRow label="Largest value" value="— no data" />;
+                return <InfoRow label={t.detail.largest} value={t.detail.noData} />;
               }
               // Stored as offsets from the cyclone centre.
               const [dlon, dlat, val] = globalData;
               return (
                 <>
-                  <InfoRow label={`Largest value (${geoLabel})`} value={fWind(val ?? undefined)} />
+                  <InfoRow label={`${t.detail.largest} (${geoLabel})`} value={fWind(val ?? undefined)} />
                   <InfoRow
                     label="  Δlon, Δlat"
                     value={`${fDelta(dlon ?? undefined)}, ${fDelta(dlat ?? undefined)}`}
                   />
                   <InfoRow
-                    label="  Distance"
+                    label={`  ${t.detail.distance}`}
                     value={fDist(quadrantDistance(globalData) ?? undefined)}
                   />
                 </>
@@ -898,13 +873,13 @@ function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) 
             })()}
             
             {/* Per-quadrant values — GRID_KEYS gives geographic display order */}
-            <p className="text-xs text-gray-400 font-medium mt-1.5">By quadrant</p>
+            <p className="text-xs text-gray-400 font-medium mt-1.5">{t.detail.byQuadrant}</p>
             {GRID_KEYS.map((q) => {
               const qData = metricData[q];
               const isGlobal = gq === q;
-              const geoLabel = QUADRANT_DISPLAY[q] ?? q;
+              const geoLabel = t.quadrants[QUADRANT_DISPLAY[q]];
               if (!qData) {
-                return <InfoRow key={q} label={geoLabel} value="— no data" />;
+                return <InfoRow key={q} label={geoLabel} value={t.detail.noData} />;
               }
               const [dlon, dlat, val] = qData;
               return (
@@ -923,7 +898,7 @@ function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) 
                     value={`${fDelta(dlon ?? undefined)}, ${fDelta(dlat ?? undefined)}`}
                   />
                   <InfoRow
-                    label="  Distance"
+                    label={`  ${t.detail.distance}`}
                     value={fDist(quadrantDistance(qData) ?? undefined)}
                   />
                 </div>
@@ -932,7 +907,7 @@ function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) 
           </div>
         ) : (
           <p className="text-xs text-gray-400 italic">
-            No wind data available for this timestep.
+            {t.detail.noWind}
           </p>
         )}
       </div>
@@ -940,10 +915,10 @@ function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) 
       {/* ── All LEC terms ──────────────────────────────────────────────── */}
       <div className="pt-1.5 border-t border-gray-200">
         <p className="text-xs font-semibold text-gray-600 mb-1.5">
-          Lorenz Energy Cycle
+          {t.detail.lec}
           {!hasEnergetics && (
             <span className="font-normal text-gray-400 ml-1">
-              — not available at this timestep
+              {t.detail.unavailable}
             </span>
           )}
         </p>
@@ -951,37 +926,37 @@ function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) 
         {hasEnergetics ? (
           <div className="space-y-1">
             {/* Energy reservoirs (J m⁻²) */}
-            <p className="text-xs text-gray-400 font-medium mt-1">Energy reservoirs (J m⁻²)</p>
-            <InfoRow label="Az — Zonal APE"  value={fJ(ts.Az)} />
-            <InfoRow label="Ae — Eddy APE"   value={fJ(ts.Ae)} />
-            <InfoRow label="Kz — Zonal KE"   value={fJ(ts.Kz)} />
-            <InfoRow label="Ke — Eddy KE"    value={fJ(ts.Ke)} />
+            <p className="text-xs text-gray-400 font-medium mt-1">{t.detail.reservoirs}</p>
+            <InfoRow label={`Az — ${t.lec.names.Az}`}  value={fJ(ts.Az)} />
+            <InfoRow label={`Ae — ${t.lec.names.Ae}`}   value={fJ(ts.Ae)} />
+            <InfoRow label={`Kz — ${t.lec.names.Kz}`}   value={fJ(ts.Kz)} />
+            <InfoRow label={`Ke — ${t.lec.names.Ke}`}    value={fJ(ts.Ke)} />
             {/* Conversion terms (W m⁻²) */}
-            <p className="text-xs text-gray-400 font-medium mt-1.5">Conversions (W m⁻²)</p>
+            <p className="text-xs text-gray-400 font-medium mt-1.5">{t.detail.conversions}</p>
             <InfoRow label="Ca — Az→Ae"      value={fW(ts.Ca)} />
             <InfoRow label="Ce — Ae→Ke"      value={fW(ts.Ce)} />
             <InfoRow label="Ck — Ke→Kz (+)"  value={fW(ts.Ck)} />
             <InfoRow label="Cz — Az→Kz"      value={fW(ts.Cz)} />
             {/* Generation terms (W m⁻²) */}
-            <p className="text-xs text-gray-400 font-medium mt-1.5">Generation (W m⁻²)</p>
-            <InfoRow label="Gz — Zonal APE gen." value={fW(ts.Gz)} />
-            <InfoRow label="Ge — Eddy APE gen."  value={fW(ts.Ge)} />
+            <p className="text-xs text-gray-400 font-medium mt-1.5">{t.detail.generation}</p>
+            <InfoRow label={`Gz — ${t.lec.names.Gz}`} value={fW(ts.Gz)} />
+            <InfoRow label={`Ge — ${t.lec.names.Ge}`}  value={fW(ts.Ge)} />
             {/* Boundary fluxes (W m⁻²) */}
-            <p className="text-xs text-gray-400 font-medium mt-1.5">Boundary fluxes (W m⁻²)</p>
-            <InfoRow label="BAz — Az boundary" value={fW(ts.BAz)} />
-            <InfoRow label="BAe — Ae boundary" value={fW(ts.BAe)} />
-            <InfoRow label="BKz — Kz boundary" value={fW(ts.BKz)} />
-            <InfoRow label="BKe — Ke boundary" value={fW(ts.BKe)} />
+            <p className="text-xs text-gray-400 font-medium mt-1.5">{t.detail.boundary}</p>
+            <InfoRow label={`BAz — ${t.lec.names.BAz}`} value={fW(ts.BAz)} />
+            <InfoRow label={`BAe — ${t.lec.names.BAe}`} value={fW(ts.BAe)} />
+            <InfoRow label={`BKz — ${t.lec.names.BKz}`} value={fW(ts.BKz)} />
+            <InfoRow label={`BKe — ${t.lec.names.BKe}`} value={fW(ts.BKe)} />
             {/* Residual terms (W m⁻²) */}
-            <p className="text-xs text-gray-400 font-medium mt-1.5">Residuals (W m⁻²)</p>
-            <InfoRow label="RGz — Zonal APE res." value={fW(ts.RGz)} />
-            <InfoRow label="RGe — Eddy APE res."  value={fW(ts.RGe)} />
-            <InfoRow label="RKz — Zonal KE res."  value={fW(ts.RKz)} />
-            <InfoRow label="RKe — Eddy KE res."   value={fW(ts.RKe)} />
+            <p className="text-xs text-gray-400 font-medium mt-1.5">{t.detail.residuals}</p>
+            <InfoRow label={`RGz — ${t.lec.names.RGz}`} value={fW(ts.RGz)} />
+            <InfoRow label={`RGe — ${t.lec.names.RGe}`}  value={fW(ts.RGe)} />
+            <InfoRow label={`RKz — ${t.lec.names.RKz}`}  value={fW(ts.RKz)} />
+            <InfoRow label={`RKe — ${t.lec.names.RKe}`}   value={fW(ts.RKe)} />
           </div>
         ) : (
           <p className="text-xs text-gray-400 italic">
-            Select a timestep with a blue dot (solid = original, ring = interpolated) to see LEC diagnostics.
+            {t.detail.lecHint}
           </p>
         )}
       </div>
@@ -991,12 +966,8 @@ function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) 
 
 // ── Utility: info row ──────────────────────────────────────────────────────────
 // ── Satellite note: the images themselves are drawn on the map ────────────────
-const SAT_SOURCE: Record<string, string> = {
-  goes16: "GOES-16, 2018–2020",
-  gridsat_b1: "GridSat-B1, 1980–2017",
-};
-
 function SatelliteNote({ trackId, year }: { trackId: number; year: number }) {
+  const { t, f } = useI18n();
   const entries = useSatelliteEntries(trackId, year);
   if (entries === undefined || entries === null) return null;
   return (
@@ -1004,14 +975,16 @@ function SatelliteNote({ trackId, year }: { trackId: number; year: number }) {
       className="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-600"
       data-testid="satellite-note"
     >
-      <p className="font-semibold text-slate-700 mb-0.5">Satellite images</p>
+      <p className="font-semibold text-slate-700 mb-0.5">{t.sat.noteTitle}</p>
       {entries.length === 0 ? (
-        <p>No satellite image for this cyclone (images start in 1980).</p>
+        <p>{t.sat.noteNone}</p>
       ) : (
         <p>
-          {entries.length} image times ({SAT_SOURCE[entries[0].src] ?? entries[0].src}), at 00 and
-          12 UTC. They are the <span className="text-amber-500">★</span> on the track: click one to
-          see the image on the map; the map&apos;s top-right box changes the product.
+          {t.sat.note(
+            f.int(entries.length),
+            t.sat.sourcesShort[entries[0].src] ?? entries[0].src,
+            <span className="text-amber-500">★</span>
+          )}
         </p>
       )}
     </div>

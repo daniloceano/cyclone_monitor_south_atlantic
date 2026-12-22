@@ -37,18 +37,25 @@ import FilterPanel from "@/components/FilterPanel";
 import AvailableTracksList from "@/components/AvailableTracksList";
 import TrackDetailPanel from "@/components/TrackDetailPanel";
 import Header from "@/components/Header";
+import { useI18n } from "@/i18n";
 
 // Leaflet uses browser globals (window, document) — must be loaded client-side only.
 const CycloneMap = dynamic(() => import("@/components/CycloneMap"), {
   ssr: false,
-  loading: () => (
-    <div className="flex items-center justify-center h-full bg-gray-100">
-      <p className="text-gray-400 text-sm">Initialising map…</p>
-    </div>
-  ),
+  loading: () => <MapPlaceholder />,
 });
 
+function MapPlaceholder() {
+  const { t } = useI18n();
+  return (
+    <div className="flex items-center justify-center h-full bg-gray-100">
+      <p className="text-gray-400 text-sm">{t.page.initMap}</p>
+    </div>
+  );
+}
+
 export default function HomePage() {
+  const { t } = useI18n();
   // ── Data state ─────────────────────────────────────────────────────────────
   const [summaryData, setSummaryData] = useState<SummaryData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -204,7 +211,7 @@ export default function HomePage() {
       setTimesteps(detail?.timesteps ?? []);
       setWindYearData(windYear);
     } catch (err) {
-      setDetailError(err instanceof Error ? err.message : "Failed to load track details.");
+      setDetailError(err instanceof Error ? err.message : "");
     } finally {
       setDetailLoading(false);
     }
@@ -224,7 +231,7 @@ export default function HomePage() {
       <div className="flex items-center justify-center h-screen bg-gray-50">
         <div className="text-center">
           <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-gray-600 text-sm">Loading cyclone dataset…</p>
+          <p className="text-gray-600 text-sm">{t.page.loadingData}</p>
         </div>
       </div>
     );
@@ -234,12 +241,12 @@ export default function HomePage() {
     return (
       <div className="flex items-center justify-center h-screen bg-gray-50">
         <div className="max-w-sm text-center">
-          <p className="text-red-600 font-semibold mb-2">Failed to load data</p>
+          <p className="text-red-600 font-semibold mb-2">{t.page.loadFailed}</p>
           <p className="text-gray-600 text-sm">{loadError}</p>
           <p className="text-gray-400 text-xs mt-3">
-            Ensure you have run{" "}
-            <code className="bg-gray-200 px-1 rounded">npm run preprocess</code>{" "}
-            to generate the processed data files.
+            {t.page.preprocess(
+              <code className="bg-gray-200 px-1 rounded">npm run preprocess</code>
+            )}
           </p>
         </div>
       </div>
@@ -286,7 +293,7 @@ export default function HomePage() {
               onTimestepSelect={setSelectedTimestep}
               onClear={handleClearSelection}
               loading={detailLoading}
-              error={detailError}
+              error={detailError !== null ? `${t.page.detailFailed} ${detailError}`.trim() : null}
               displayVariable={displayVariable}
               displayInfo={displayInfo}
               windTrackData={windTrackData}
@@ -306,7 +313,7 @@ export default function HomePage() {
               role="status"
             >
               <span className="w-3 h-3 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-              Showing cyclones with genesis over South America; loading the full catalogue…
+              {t.page.partial}
             </div>
           )}
           <CycloneMap
