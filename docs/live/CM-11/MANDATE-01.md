@@ -51,6 +51,15 @@ PR #26 (map layer and `--era5` in the site data builder). Env on Swell: `sacat31
 
 ## Part B — after the run
 
+**Amended 2026-12-22 before Part B was executed** (agreed with CM-12; Part A unchanged):
+this Part B build is the **single preview of CM-10, CM-11 and CM-12**, so Danilo gives one
+acceptance and there is one publication. Before step 3: (a) CM-10's run must be finished
+and its Part B done (its `satellite_values_index.parquet` present and checked — see
+`docs/live/CM-10/RUN_01_REPORT.md`); if not, do steps 1–2 only, report, and stop;
+(b) the site clone's `main` must include CM-12's PR #31 ("Show satellite images and ERA5
+fields around every notable case"). The smoke test then has more checks: **all must
+pass** (8 at the time of writing).
+
 Check `python scripts/era5/make_era5_fields.py progress`: if the run has not finished,
 report its progress in two lines and stop.
 
@@ -75,17 +84,19 @@ report its progress in two lines and stop.
    ```
    Must exit 0 with no warnings. In `build_log.json`: `era5.files` = 8 × `era5.times`,
    `era5.times` = 61,389 (or the `plan` count), satellite counts and track counts unchanged
-   from the previous build (name it). Write `$OUT/MANIFEST.sha256.txt` (all files).
+   from the previous build (name it). `$OUT/data/sources.json` must contain `era5_fields`
+   and the `notable_*` entries (CM-12). Write `$OUT/MANIFEST.sha256.txt` (all files).
 4. **Mac preview with part of the data** (the Mac disk was nearly full: never copy the
    whole build). First `df -h` on the Mac; stop if the copy would leave less than 15 GB
    free. Copy (≤ 8 parallel connections, parts with sha256, as in CM-05/CM-10) only: every
    file outside `satellite/{ir,wv,tc}/`, `satellite_values/` and `era5/{field}/`, plus
-   `era5/meta.json`, `era5/*/2019/`, `era5/*/1997/`, and the satellite images **and**
-   value crops (if any) of 2019 and 1997. Destination outside Danilo's usual clone, e.g.
+   `era5/meta.json`, `era5/*/2019/`, `era5/*/1997/`, `era5/*/2004/` and `era5/*/2010/`
+   (CM-12 gallery: Catarina, Anita), and the satellite images **and** value crops (if
+   any) of 2019, 1997, 2004 and 2010. Destination outside Danilo's usual clone, e.g.
    `~/cm11_site_data/<same name as $OUT>/`. Preview as in CM-05 (temporary copy of
    `site/` at the same commit, data in `public/data`, `npm ci`, lint,
    `STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/monitor npm run build`,
-   `BASE_PATH=/monitor npm run test:smoke` **6/6**), served at
+   `BASE_PATH=/monitor npm run test:smoke`, every check passing), served at
    http://localhost:8765/monitor/ (stop only a preview server you started yourself).
 5. **Screenshots** (headless Chrome 1440×900, WebP < 500 kB) into
    `docs/live/CM-11/screens/`, base map visible: `10_surface_2019` (a 2019 cyclone at its
@@ -118,5 +129,5 @@ preview is ready at the local address (Part B).
 - [ ] Part A: space checked; tests pass; sample measured; gate passed; run started in `cm11era5`.
 - [ ] Part B: run finished, 0 failed groups; `check` and `verify` pass.
 - [ ] Site data built on Swell (exit 0, ERA5 files = 8 × times), manifest written.
-- [ ] Partial data on the Mac, verified; preview with lint, build and smoke 6/6; screenshots committed.
+- [ ] Partial data on the Mac, verified; preview with lint, build and every smoke check passing; screenshots committed.
 - [ ] `RUN_01_REPORT.md` and the TASKS line on `main`.
