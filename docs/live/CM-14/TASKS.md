@@ -29,8 +29,8 @@ CM-11 ends. CM-10, CM-11 and CM-12 are published together: this front stays out 
 |---|---|---|
 | Percentiles of wind and waves: whole year or by month | **decided 2026-12-22: both, by a button**; whole year is the default | Done in site PR #35. |
 | Rule that says which wind is the cyclone's | **decided 2026-12-22: as proposed** | Up to 1000 km from the centre; where two cyclones overlap, the nearest one. It holds about 98 % of the p95 excess of F3 above its far-away level, against about 74 % for 6° (667 km). |
-| Rule for waves | **decided 2026-12-22: within 1000 km of the centre, same time** ("option A" of the comparison figure), as an approximation for now; Danilo expects to need a better method later | Not the proposal, which was to trace the waves back: from the mean direction and the deep-water group speed of the peak period, a high wave is the cyclone's if up to 72 h before it was within 1000 km of the centre. F7. |
-| Fixed thresholds in m/s and m | asked 2026-12-22 | Danilo recalled about 15.6, 20 and 25 m/s for wind and the Navy's 2.5 m for storm surf, and asked for research (F8). Proposed: wind 14.4, 17.5, 20 and 25 m/s; waves 2.5, 3, 3.5 and 4 m. |
+| Rule for waves | **being confirmed**: Danilo chose "option A" as an approximation for now. In the figure A is "within 1000 km, same time" (built in PR #35); on the decision card the first option was tracing the waves back; Danilo expects to need a better method later | Trace the waves back: from the mean direction and the deep-water group speed of the peak period, a high wave is the cyclone's if up to 72 h before it was within 1000 km of the centre. F7. |
+| Fixed thresholds in m/s and m | **decided 2026-12-22: as proposed** (site PR #35) | Danilo recalled about 15.6, 20 and 25 m/s for wind and the Navy's 2.5 m for storm surf, and asked for research (F8). Proposed: wind 14.4, 17.5, 20 and 25 m/s; waves 2.5, 3, 3.5 and 4 m. |
 | SST reference period and warming trend | to ask | 1991–2020, trend kept; see F4. |
 
 ## Findings
