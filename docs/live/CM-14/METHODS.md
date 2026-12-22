@@ -30,7 +30,8 @@ projeto, sem norma. Cada um vale para um aviso ou uma operação, e ficar abaixo
 dizer que é seguro.
 
 **Que vento é do ciclone.** O que sopra a até 1000 km do centro. Onde dois ciclones do catálogo
-se cruzam, vale o mais próximo. A distância foi escolhida porque, em 2009, o excesso de ventos
+se cruzam, vale o mais próximo. A distância foi escolhida porque, numa
+amostra de 1979 a 2020, o excesso de ventos
 raros em volta dos ciclones quase desaparece perto dela.
 
 **Que ondas são do ciclone (aproximação).** As ondas viajam por dias, então a distância não
@@ -70,7 +71,8 @@ this project, not from a norm. Each one is for a warning or an operation, and be
 not mean it is safe.
 
 **Which wind is the cyclone's.** The wind within 1000 km of the centre. Where two cyclones of the
-catalogue overlap, the nearest one counts. The distance was chosen because, in 2009, the excess
+catalogue overlap, the nearest one counts. The distance was chosen because, in a
+sample of 1979 to 2020, the excess
 of rare wind around cyclones is almost gone near it.
 
 **Which waves are the cyclone's (an approximation).** Waves travel for days, so distance is not
