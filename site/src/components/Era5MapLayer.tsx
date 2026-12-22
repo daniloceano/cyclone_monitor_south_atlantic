@@ -49,6 +49,7 @@ import {
   windFrom,
 } from "@/lib/era5";
 import { useI18n } from "@/i18n";
+import Explain from "./Explain";
 import MapControl, { ControlCard } from "./MapControl";
 
 const MARGIN = 15; // degrees around the track
@@ -459,6 +460,7 @@ export default function Era5MapLayer({
               {layer && (
                 <>
                   <p className="text-[11px] font-medium">{t.era5.layers[layer.id].label}</p>
+                  <Explain key={layer.id} overlay topic={layer.id} className="my-1" />
                   <p className="text-[11px] tabular-nums text-slate-600">
                     {era5Time ? f.datetime(era5Time) : "—"}
                     {!selectedTimestep && ` ${t.era5.firstTime}`}

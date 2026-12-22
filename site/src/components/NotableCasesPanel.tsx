@@ -7,6 +7,7 @@
 
 import { CASE_STUDIES, NotableCase, NotableData, caseExtremes, classStyle } from "@/lib/notable";
 import { useI18n } from "@/i18n";
+import Explain from "./Explain";
 
 interface Props {
   data: NotableData | null;
@@ -32,6 +33,7 @@ export default function NotableCasesPanel(props: Props) {
     <div className="p-4" data-testid="case-list">
       <p className="text-sm text-gray-700 leading-relaxed">{t.intro}</p>
       <p className="mt-1 text-xs text-gray-500">{t.separate}</p>
+      <Explain topic="cases" className="mt-2" />
       <ul className="mt-3 divide-y divide-gray-100 border-y border-gray-100">
         {data.cases.map((c) => (
           <li key={c.id}>
@@ -99,6 +101,7 @@ function CaseDetail({
       </div>
 
       {text && <p className="text-gray-800 leading-relaxed">{text.text}</p>}
+      <Explain topic="cases" />
       {text?.debate && (
         <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
           <h3 className="text-xs font-semibold text-amber-900">{t.debate}</h3>

@@ -1,0 +1,76 @@
+import type { explain as en } from "../en/explain";
+
+/** "O que estou vendo?" em português; mesma forma de en/explain.tsx. */
+export const explain: typeof en = {
+  title: "O que estou vendo?",
+  topics: {
+    mapVorticity: [
+      "Cada linha é o caminho de um ciclone. A cor mostra a força com que o ar girava em volta do centro no momento mais forte: quanto mais escuro o azul, mais intenso o ciclone.",
+      "Essa medida se chama vorticidade relativa, a cerca de 1,5 km acima do mar. Ela não é a velocidade do vento.",
+      "Clique em uma linha para abrir o ciclone.",
+    ],
+    mapWind: [
+      "Cada linha é o caminho de um ciclone. A cor mostra o vento mais forte encontrado em volta dele durante a vida.",
+      "O vento mais forte costuma estar longe do centro, às vezes a centenas de quilômetros, então a linha não marca onde ventou.",
+      "Clique em uma linha para abrir o ciclone.",
+    ],
+    peak: [
+      "O momento mais forte deste ciclone, em três medidas: a força do giro do ar perto do centro (vorticidade) e o vento mais forte a 10 m e a 100 m da superfície. 100 m é mais ou menos a altura de uma turbina eólica.",
+      "“Entre os 5% mais intensos” quer dizer que ele foi mais forte que 95 em cada 100 ciclones do catálogo naquela medida.",
+    ],
+    phases: [
+      "Um ciclone nasce, ganha força, chega ao auge e enfraquece. As cores dividem a vida dele nessas etapas.",
+      "A divisão é feita por um método de computador que acompanha como o giro do ar muda no tempo. Alguns ciclones pulam uma etapa ou passam duas vezes por ela.",
+    ],
+    vorticity: [
+      "A curva mostra a força com que o ar girava em volta do centro, hora a hora. Quando sobe, o ciclone está ganhando força; quando desce, está enfraquecendo.",
+      "As cores do fundo são as etapas da vida. Clique na curva para ver o ciclone naquela hora no mapa.",
+    ],
+    ir: [
+      "O satélite mede o calor que sai do topo das nuvens, por isso funciona de dia e de noite. Quanto mais frio o topo, mais alta a nuvem.",
+      "Topos muito frios são nuvens altas de tempestade. Use a escala de cores deste quadro para ler a temperatura. Nuvens baixas e nevoeiro são quase tão quentes quanto o mar e mal aparecem.",
+      "No Hemisfério Sul as faixas de nuvens giram no sentido dos ponteiros do relógio em volta do centro.",
+    ],
+    wv: [
+      "O satélite enxerga o vapor d'água na parte média e alta da atmosfera, a uns 5 a 10 km de altura, mesmo onde não há nuvens. Valores mais frios indicam ar úmido ou nuvens altas; mais quentes, ar seco.",
+      "Uma faixa seca que se enrola para dentro do ciclone é comum em ciclones extratropicais intensos: é ar seco descendo de cima.",
+      "A imagem não mostra a umidade perto da superfície.",
+    ],
+    tc: [
+      "É parecido com o que nossos olhos veriam do espaço: nuvens brancas, mar azul, terra verde e marrom.",
+      "Precisa da luz do sol, por isso só existe às 12 UTC, 9 h da manhã em Brasília.",
+    ],
+    surface: [
+      "As linhas unem lugares com a mesma pressão do ar ao nível do mar. O ciclone está onde a pressão é mais baixa, dentro das linhas fechadas. Quanto mais juntas as linhas, mais forte o vento costuma ser.",
+      "As cores mostram a velocidade do vento a 10 m e as setas mostram para onde ele sopra. No Hemisfério Sul o vento gira no sentido dos ponteiros do relógio em volta do ciclone.",
+      "Estes campos vêm de uma reanálise (ERA5): um modelo do tempo corrigido com observações. Ela suaviza as rajadas mais fortes.",
+    ],
+    z500: [
+      "É a atmosfera a cerca de 5,5 km de altura. As linhas mostram a altura em que a pressão é 500 hPa: alturas menores indicam ar mais frio abaixo.",
+      "Onde as linhas se curvam em direção ao Equador há um cavado. Um ciclone extratropical costuma crescer quando há um cavado a oeste dele.",
+      "Quando o ciclone na superfície e a baixa aqui de cima ficam um sobre o outro, ele em geral já parou de crescer.",
+    ],
+    jet250: [
+      "É o vento a cerca de 10 km de altura, perto do nível em que voam os aviões comerciais. As faixas mais fortes são as correntes de jato.",
+      "O jato marca a fronteira entre o ar frio e o ar quente. Algumas posições perto do jato ajudam o ar a subir, e isso pode fortalecer o ciclone abaixo.",
+    ],
+    wind: [
+      "A área em volta do ciclone é dividida em quatro partes. Em cada uma, a marca mostra o vento mais forte e onde ele estava. É um ponto, não a área com vento forte.",
+      "“MAX” é o maior valor. “P99” deixa de fora o 1% de pontos com vento mais forte, por isso muda menos por causa de um único ponto isolado.",
+      "Os valores vêm de uma reanálise (ERA5) e não incluem rajadas.",
+    ],
+    cps: [
+      "Os dois gráficos mostram que tipo de ciclone é este, pela temperatura. O eixo horizontal diz se o centro é quente (direita) ou frio (esquerda) na parte baixa da atmosfera.",
+      "Ciclones extratropicais têm centro frio e vivem do contraste entre ar frio e ar quente. Os tropicais têm centro quente e vivem do calor do oceano. Os subtropicais ficam no meio.",
+      "Cada ponto é um momento. Entrar em uma área colorida por algumas horas não muda o tipo: só conta quando dura 36 horas ou mais.",
+    ],
+    lec: [
+      "Um ciclone transforma energia guardada em vento. Os gráficos acompanham essa energia: a “potencial” vem do contraste entre ar frio e ar quente; a “cinética” é a energia do vento.",
+      "Quando as conversões chamadas Ca e Ce são altas, o ciclone está se alimentando do contraste entre ar frio e ar quente, o modo comum dos ciclones extratropicais.",
+    ],
+    cases: [
+      "“Tropical”, “subtropical” e “extratropical” dizem de onde vem a energia do ciclone: do calor do oceano, de uma mistura ou do contraste entre ar frio e ar quente.",
+      "“Depressão” e “tempestade” dizem a força: chama-se tempestade quando o vento chega a cerca de 63 km/h (34 nós), e furacão a cerca de 119 km/h (64 nós), se for tropical.",
+    ],
+  },
+};

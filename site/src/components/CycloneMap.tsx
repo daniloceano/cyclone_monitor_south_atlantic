@@ -620,6 +620,7 @@ function IntensityLegend({
         below={{ color: COLOR_BELOW, label: t.map.belowP10 }}
         decimals={nd}
         caption={t.map.bands}
+        explain={info.field === "max_vor42" ? "mapVorticity" : "mapWind"}
       />
     </MapControl>
   );

@@ -59,6 +59,7 @@ import {
 import { isoMs } from "@/lib/useSatellite";
 import type { SatelliteView } from "@/lib/viewLink";
 import { Formatters, named, useI18n } from "@/i18n";
+import Explain from "./Explain";
 import MapControl, { ControlCard } from "./MapControl";
 
 const PRODUCTS: SatelliteProduct[] = ["ir", "wv", "tc"];
@@ -550,6 +551,8 @@ export default function SatelliteMapLayer({
               );
             })}
           </div>
+
+          <Explain key={product} overlay topic={product} className="mb-2" />
 
           {/* Image time with previous / next; stepping selects that timestep. */}
           <div className="flex items-center gap-1">
