@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| Waves of a cyclone (CM-14): **same rule as the wind** (within 1000 km of the centre, same time), as an approximation for now. | Danilo, 2026-12-22 ("option A" of the comparison figure): a better method will be needed later (IDEAS, better wave attribution). |
 | Wind of a cyclone (CM-14): the wind **within 1000 km of the centre**; where two cyclones overlap, the nearest one. | Danilo, decision card: the signal of the cyclone fades near that distance (CM-14 F3). |
 | Rare wind and waves (CM-14): compared with the **whole year (default) or with the same month, by a button**. | Danilo, decision card. The files for both are produced anyway. |
 | Explosive cyclones (CM-08): use the **pressure column of the track database** and flag the doubtful cyclones (a closed low at only one end of the 24 h). Revisit after the LEC run if needed. | Danilo, in conversation. A recalculation from ERA5 has one meaning everywhere but may take a neighbouring cyclone's low. |

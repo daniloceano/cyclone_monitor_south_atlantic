@@ -20,7 +20,7 @@ CM-11 ends. CM-10, CM-11 and CM-12 are published together: this front stays out 
 | T3 — Decisions with Danilo | in progress | See below. |
 | T4 — Run on Swell | ready, waits for the end of CM-11 | [MANDATE-01.md](MANDATE-01.md). It does not depend on T3: the fields and both kinds of percentile are produced in any case. |
 | T5 — Site layers (wind, waves, sea temperature) and texts in both languages | prototype done 2026-12-22 | Site PR [#35](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/35), draft: **not merged before the joint publication is accepted**. Seen with real 2009 fields and preliminary climatologies. |
-| T6 — Passage of the cyclone (strongest value and duration at each place) | wind done 2026-12-22 (PR #35); waves wait for the rule | The browser computes it from the same files, so nothing more is stored. Equal at every grid point to an independent Python calculation for one cyclone (20090012). CM-13 needs the same rule in Python for the whole catalogue. |
+| T6 — Passage of the cyclone (strongest value and duration at each place) | wind and waves done 2026-12-22 (PR #35) | The browser computes it from the same files, so nothing more is stored. Equal at every grid point to an independent Python calculation (wind: 20090012; waves: 20090012 and 20090910). CM-13 needs the same rule in Python for the whole catalogue. |
 | T7 — Visual acceptance and publication | to do | After the joint publication of CM-10, CM-11 and CM-12; to be agreed with CM-07 and CM-08. |
 
 ## Decisions with Danilo (one at a time)
@@ -29,7 +29,7 @@ CM-11 ends. CM-10, CM-11 and CM-12 are published together: this front stays out 
 |---|---|---|
 | Percentiles of wind and waves: whole year or by month | **decided 2026-12-22: both, by a button**; whole year is the default | Done in site PR #35. |
 | Rule that says which wind is the cyclone's | **decided 2026-12-22: as proposed** | Up to 1000 km from the centre; where two cyclones overlap, the nearest one. It holds about 98 % of the p95 excess of F3 above its far-away level, against about 74 % for 6° (667 km). |
-| Rule for waves | asked 2026-12-22 | Trace the waves back: from the mean direction and the deep-water group speed of the peak period, a high wave is the cyclone's if up to 72 h before it was within 1000 km of the centre. F7. |
+| Rule for waves | **decided 2026-12-22: within 1000 km of the centre, same time** ("option A" of the comparison figure), as an approximation for now; Danilo expects to need a better method later | Not the proposal, which was to trace the waves back: from the mean direction and the deep-water group speed of the peak period, a high wave is the cyclone's if up to 72 h before it was within 1000 km of the centre. F7. |
 | Fixed thresholds in m/s and m | to ask | They come from Danilo or the operators. |
 | SST reference period and warming trend | to ask | 1991–2020, trend kept; see F4. |
 
