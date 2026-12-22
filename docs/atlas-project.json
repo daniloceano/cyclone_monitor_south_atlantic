@@ -303,8 +303,8 @@
       "title": "CM-08 — Ciclones explosivos",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-08",
-      "summary": "Aberta em 22/12/2026: calculada para os 25 mil ciclones (critério de Lim e Simmonds 2002). Espera o Danilo decidir sobre 359 casos no limite; depois, comparação final com os artigos e site.",
-      "state": "waiting",
+      "summary": "Aberta em 22/12/2026: critério de Lim e Simmonds (2002), só com a pressão medida do mesmo jeito no início e no fim das 24 h. Falta a rodada final na Swell; tela do site em preparação.",
+      "state": "active",
       "since": "2026-12-22",
       "authorization": {
         "status": "granted",
