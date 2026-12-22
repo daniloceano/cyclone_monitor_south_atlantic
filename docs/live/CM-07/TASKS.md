@@ -43,6 +43,11 @@ neither. It must not delay the joint publication of CM-10, CM-11 and CM-12.
     the published table (2004-03-25 06 UTC). The CPS turns subtropical almost two days before the published
     "hybrid". From 2004-03-27 18 UTC, near the coast, it has no class at four times (cold lower core).
   - Akará: tropical in most of the published tropical period, and a day earlier.
+    This fits de Souza et al. (2026, Clim. Dyn. 64:94, read through a web summary): tropical from 02-17 06Z to 02-21 06Z,
+    shallow warm core from about 02-21 15Z. Here: tropical from 02-17 12Z to 02-20 12Z, except 02-18 12Z (−VTU = −15);
+    warm at both layers but no B at 02-21 00Z; subtropical at 02-21 12Z. Same thresholds and, by all signs, the same calculator
+    (Andres Rodriguez is a co-author; the plotting script names the Akará files). Differences: that script plots a
+    5-step running mean and a 3-hourly track is used; here no smoothing and the Navy's 12-hourly positions.
   - Iba: published tropical, CPS subtropical at all 8 times: warm below, but cold above (−VTU from −25 to −139).
   - Anita has no published class in the source; the CPS gives mostly subtropical.
 - **F3 — Sensitivity.** Moving the centre to the ERA5 pressure minimum (median 73 km away) keeps 87 % of the
