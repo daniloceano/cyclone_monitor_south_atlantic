@@ -19,7 +19,7 @@ them on the site (filter, and the cyclone panel with the hour of fastest deepeni
 | T4 — Calculation for the whole catalogue | done 2026-12-22, checked | [RUN_01_REPORT.md](RUN_01_REPORT.md): gate passed; 2,871 of 25,508 explosive, 995 of them with the pressure changing meaning; [explosive.csv.gz](explosive.csv.gz). Code: catalogue PR [#18](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/18). |
 | T4b — Flagged cyclones measured again, counts under published conventions | done 2026-12-22, checked | [RUN_02_REPORT.md](RUN_02_REPORT.md): 636 of the 995 flagged confirmed at the vorticity centre, 359 not; control counts match; [doubtful.csv.gz](doubtful.csv.gz). Mandate: [MANDATE-02.md](MANDATE-02.md). |
 | T4c — Danilo decides about the 359 not confirmed | done 2026-12-22 | They leave the class; only windows with the pressure measured in one way count. |
-| T4d — Final class on Swell | mandate ready 2026-12-22 | [MANDATE-03.md](MANDATE-03.md) |
+| T4d — Final class on Swell | run 2026-12-22, to be checked by the child | [RUN_03_REPORT.md](RUN_03_REPORT.md): gate passed; 2,570 of 25,508 explosive (10.1 %), 301 left the class; [explosive_final.csv.gz](explosive_final.csv.gz). Mandate: [MANDATE-03.md](MANDATE-03.md). |
 | T5 — Comparison with published climatologies and known cases | to do | |
 | T6 — Site, method note, sources | to do | |
 | T7 — Publication on MASTER, handoff | to do | |

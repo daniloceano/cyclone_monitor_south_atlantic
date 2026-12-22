@@ -61,15 +61,20 @@ Code: catalogue `main` with PR #16 (`scripts/era5/make_ocean_fields.py`), env `s
    All must say `"pass": true`.
 3. `climatology --store wind025` and `climatology --store waves` (percentiles for the whole
    year and each month) and `climatology --store sst` (daily mean 1991–2020). One at a time;
-   a few GB of memory each. The SST reference is a proposal still to be confirmed by Danilo;
-   it can be computed again without downloading.
-4. `$OUT/MANIFEST_ocean.sha256.txt` with the sha256 of `ocean_checks.json` and of
-   the `meta.json` files of the three stores and their climatologies.
-5. **Return the climatologies' small part** for the cloud conversation: copy
+   a few GB of memory each. The SST reference was decided by Danilo
+   on 2026-12-22.
+4. **Passage of each cyclone** (needs catalogue PR #21 on `main`; the points come from the
+   clone, read only): `passage --store wind025 --points data/processed/catalogue_points.parquet`,
+   then the same with `--store waves`. Without `--start` and `--end`. No download; in the cloud
+   2009 took half a minute per store. Report the printed lines: cyclones, those without any place,
+   and `times_missing` (expected only for times after the end of the stores, 2021-01-07 18 UTC).
+5. `$OUT/MANIFEST_ocean.sha256.txt` with the sha256 of `ocean_checks.json` and of
+   the `meta.json` files of the three stores, their climatologies and `passage/`.
+6. **Return the climatologies' small part** for the cloud conversation: copy
    `wind025/climatology/` and `waves/climatology/` (about 78 files, a few MB) into
    `docs/live/CM-14/climatology/` only if the total is ≤ 15 MB; otherwise only the `_00`
    (whole year) files.
-6. `du -sh` and number of files of each store, for the publication.
+7. `du -sh` and number of files of each store, for the publication.
 
 ## Do not
 
