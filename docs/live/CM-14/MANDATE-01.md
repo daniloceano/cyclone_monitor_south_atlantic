@@ -61,8 +61,8 @@ Code: catalogue `main` with PR #16 (`scripts/era5/make_ocean_fields.py`), env `s
    All must say `"pass": true`.
 3. `climatology --store wind025` and `climatology --store waves` (percentiles for the whole
    year and each month) and `climatology --store sst` (daily mean 1991–2020). One at a time;
-   a few GB of memory each. The SST reference is a proposal still to be confirmed by Danilo;
-   it can be computed again without downloading.
+   a few GB of memory each. The SST reference was decided by Danilo
+   on 2026-12-22.
 4. **Passage of each cyclone** (needs catalogue PR #21 on `main`; the points come from the
    clone, read only): `passage --store wind025 --points data/processed/catalogue_points.parquet`,
    then the same with `--store waves`. Without `--start` and `--end`. No download; in the cloud

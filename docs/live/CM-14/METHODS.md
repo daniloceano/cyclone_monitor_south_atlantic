@@ -2,8 +2,7 @@
 
 Draft text in Portuguese and English about wind, waves and sea temperature, to be edited when
 the page is made (CM-13). Technical detail and references: the catalogue's
-`docs/ocean-fields.md`; sources of the fixed limits: [TASKS.md](TASKS.md), F8. Items marked
-**[a confirmar]** / **[to confirm]** wait for Danilo or for the full run.
+`docs/ocean-fields.md`; sources of the fixed limits: [TASKS.md](TASKS.md), F8.
 
 ## Português
 
@@ -42,7 +41,7 @@ de outro sistema. Um método melhor está previsto.
 
 **Duração.** Contada em passos de 6 horas: picos curtos entre dois horários não aparecem.
 
-**Temperatura do mar.** "Normal" é a média da mesma época do ano em 1991–2020 **[a confirmar]**.
+**Temperatura do mar.** "Normal" é a média da mesma época do ano em 1991–2020.
 O aquecimento do período não é descontado, então anos antigos tendem a parecer mais frios. O
 detalhe destes dados mudou ao longo dos anos (1995, 2007/2008, 2013 e 2018/2019): manchas
 pequenas de décadas diferentes não devem ser comparadas. O mapa mostra que mar e ciclone
@@ -83,7 +82,7 @@ sea at that point, and can include waves of another system. A better method is p
 
 **Duration.** Counted in steps of 6 hours: short peaks between two times are missed.
 
-**Sea temperature.** "Normal" is the mean of the same time of year in 1991–2020 **[to confirm]**.
+**Sea temperature.** "Normal" is the mean of the same time of year in 1991–2020.
 The warming of the period is not removed, so early years tend to look colder. The detail of these
 data changed over the years (1995, 2007/2008, 2013 and 2018/2019): small patches from different
 decades should not be compared. The map shows that sea and cyclone coincided, not that one caused
