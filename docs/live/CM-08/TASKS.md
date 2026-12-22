@@ -21,8 +21,8 @@ them on the site (filter, and the cyclone panel with the hour of fastest deepeni
 | T4c — Danilo decides about the 359 not confirmed | done 2026-12-22 | They leave the class; only windows with the pressure measured in one way count. |
 | T4d — Final class on Swell | done 2026-12-22, checked | [RUN_03_REPORT.md](RUN_03_REPORT.md): gate passed; 2,570 of 25,508 explosive (10.1 %), 301 left the class; [explosive_final.csv.gz](explosive_final.csv.gz). Mandate: [MANDATE-03.md](MANDATE-03.md). |
 | T5 — Comparison with published climatologies and known cases | done 2026-12-22, positions to confirm | F9, F10. |
-| T6 — Site, method note, sources | done 2026-12-22, waits for Danilo's look | PR [#36](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/36), with the final data. **Merge only after the joint publication of CM-10, CM-11 and CM-12.** |
-| T7 — Publication on MASTER, handoff | to do | Together with CM-07 and CM-14, after the joint publication. |
+| T6 — Site, method note, sources | done 2026-12-22, look approved by Danilo | PR [#36](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/36), with the final data. **Merge only after the joint publication of CM-10, CM-11 and CM-12.** |
+| T7 — Publication on MASTER, handoff | to do | Together with CM-07 and CM-14, after the joint publication. Also confirm the positions of the candidates of F10. |
 
 ## Findings
 
