@@ -30,7 +30,7 @@ CM-11 ends. CM-10, CM-11 and CM-12 are published together: this front stays out 
 | Percentiles of wind and waves: whole year or by month | **decided 2026-12-22: both, by a button**; whole year is the default | Done in site PR #35. |
 | Rule that says which wind is the cyclone's | **decided 2026-12-22: as proposed** | Up to 1000 km from the centre; where two cyclones overlap, the nearest one. It holds about 98 % of the p95 excess of F3 above its far-away level, against about 74 % for 6° (667 km). |
 | Rule for waves | **decided 2026-12-22: within 1000 km of the centre, same time** ("option A" of the comparison figure), as an approximation for now; Danilo expects to need a better method later | Not the proposal, which was to trace the waves back: from the mean direction and the deep-water group speed of the peak period, a high wave is the cyclone's if up to 72 h before it was within 1000 km of the centre. F7. |
-| Fixed thresholds in m/s and m | to ask | They come from Danilo or the operators. |
+| Fixed thresholds in m/s and m | asked 2026-12-22 | Danilo recalled about 15.6, 20 and 25 m/s for wind and the Navy's 2.5 m for storm surf, and asked for research (F8). Proposed: wind 14.4, 17.5, 20 and 25 m/s; waves 2.5, 3, 3.5 and 4 m. |
 | SST reference period and warming trend | to ask | 1991–2020, trend kept; see F4. |
 
 ## Findings
@@ -106,6 +106,25 @@ Sea points (0.5°) with waves beyond p95 attributed to the cyclone, by rule: sam
 Limits of tracing: peak period and mean direction describe the whole sea, not one wave train;
 land in the way is not checked; other cyclones are not removed (for 20090910 a patch near
 South Africa may be another system's).
+
+### F8 — Fixed limits found in public sources (consulted 2026-12-22)
+
+| Limit | What it is for | Source |
+|---|---|---|
+| Wind 27 kt (13.9 m/s), waves 2.7 m | transfer of people by vessel or basket at oil platforms | [NR-37](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/ctpp-nrs/nr-37-atualizada-2023.pdf), 37.11 |
+| Wind 28 kt (14.4 m/s), Hs 3 m | Navy bad weather warning, coastal areas | [NORMAM-701](https://assets.marinha.mil.br/sites/default/files/atos-normativos/dhn/normam/normam-701.pdf), 2.2 b |
+| Wind 34 kt (17.5 m/s), Hs 4 m | the same, ocean areas | same |
+| Hs 2.5 m reaching the coast from a favourable direction | Navy storm surf warning | same |
+| Wind 20 m/s, Hs 3.5 m | upper limit for offloading to a shuttle tanker, adopted in a USP/Transpetro study | [Tannuri et al.](https://repositorio.usp.br/bitstreams/9861ae73-7d64-44fa-b40d-34365a23b7e8), citing Sphaier et al. (2009) |
+| Wind 40 kt (20.6 m/s), Hs 4.5 m to connect; 50 kt (25.7 m/s), 5.5 m to load | shuttle tankers with bow loading, not Brazil | [TransNav](https://www.transnav.eu/html,1625.html) |
+
+- 20 m/s has a direct source; 25 m/s is only close to the 50 kt above; none was found for 15.6 m/s.
+- The Navy's [web page](https://www.marinha.mil.br/chm/node/70980) still gives 28 kt and 3 m
+  without separating coast and ocean; the norm (2023 edition) separates them.
+- Read through an automatic page reader, not in the original PDFs: check the wording before
+  the site cites them. Current internal limits of Petrobras were not found.
+- These are limits of specific operations and warnings, not a universal limit of danger. ERA5
+  underestimates peaks and has no gusts, so a place below a limit on the map may have passed it.
 
 ## Small decisions taken by the child (reversible)
 
