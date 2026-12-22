@@ -42,14 +42,31 @@ const PAD_B = 24;
 const PLOT_W = W - PAD_L - PAD_R;
 const PLOT_H = PANEL_H - PAD_T - PAD_B;
 
+/** What the diagram needs of a time: catalogue timesteps and notable cases both fit. */
+export type PhasePoint = Pick<Timestep, "date" | "cps_B" | "cps_VTL" | "cps_VTU" | "cps_class" | "cps_original">;
+
+/** Legend and tooltip wording that depends on the data shown. */
+export interface PhaseLabels {
+  filled: string;
+  open: string;
+  first: string;
+  last: string;
+  tipFilled: string;
+  tipOpen: string;
+  note: React.ReactNode;
+}
+
 interface HartPhaseDiagramProps {
-  timesteps: Timestep[];
-  selectedTimestep?: Timestep | null;
-  onTimestepSelect?: (ts: Timestep) => void;
+  timesteps: PhasePoint[];
+  selectedTimestep?: Pick<PhasePoint, "date"> | null;
+  /** Receives the element of `timesteps` that was clicked. */
+  onTimestepSelect?: (ts: PhasePoint) => void;
+  /** Default: the wording of the catalogue's cyclones. */
+  labels?: PhaseLabels;
 }
 
 interface Pt {
-  ts: Timestep;
+  ts: PhasePoint;
   b: number;
   vtl: number;
   vtu: number;
@@ -61,8 +78,18 @@ export default function HartPhaseDiagram({
   timesteps,
   selectedTimestep,
   onTimestepSelect,
+  labels,
 }: HartPhaseDiagramProps) {
   const { t } = useI18n();
+  const text: PhaseLabels = labels ?? {
+    filled: t.hart.computed,
+    open: t.hart.interpolated,
+    first: t.hart.genesis,
+    last: t.hart.lysis,
+    tipFilled: t.detail.computed,
+    tipOpen: t.detail.interpolated,
+    note: t.hart.note,
+  };
   const pts: Pt[] = useMemo(
     () =>
       timesteps
@@ -123,6 +150,7 @@ export default function HartPhaseDiagram({
           { y1: bDomain[0], y2: 10, x1: 0, x2: vtlDomain[1], color: "#dc2626", label: "TC" },
         ]}
         guides={{ x: [0], y: [0, 10, -25, 25] }}
+        tips={text}
       />
 
       <Panel
@@ -145,6 +173,7 @@ export default function HartPhaseDiagram({
           { y1: vtuDomain[0], y2: 0, x1: vtlDomain[0], x2: 0, color: "#2563eb", label: "EC" },
         ]}
         guides={{ x: [0], y: [0, -10] }}
+        tips={text}
       />
 
       {/* ── Legend ───────────────────────────────────────────────────────── */}
@@ -160,13 +189,13 @@ export default function HartPhaseDiagram({
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-x-3 text-[11px] text-gray-400">
-        <span>{t.hart.computed}</span>
-        <span>{t.hart.interpolated}</span>
-        <span>{t.hart.genesis}</span>
-        <span>{t.hart.lysis}</span>
+        <span>{text.filled}</span>
+        <span>{text.open}</span>
+        <span>{text.first}</span>
+        <span>{text.last}</span>
       </div>
       <p className="text-[11px] text-gray-400 leading-tight">
-        {t.hart.note}
+        {text.note}
       </p>
     </div>
   );
@@ -201,9 +230,10 @@ interface PanelProps {
   xOfPt: (p: Pt) => number;
   yOfPt: (p: Pt) => number;
   selIdx: number;
-  onSelect?: (ts: Timestep) => void;
+  onSelect?: (ts: PhasePoint) => void;
   bands: Band[];
   guides: { x: number[]; y: number[] };
+  tips: Pick<PhaseLabels, "tipFilled" | "tipOpen">;
 }
 
 function Panel({
@@ -219,6 +249,7 @@ function Panel({
   onSelect,
   bands,
   guides,
+  tips,
 }: PanelProps) {
   const { t, f } = useI18n();
   const sx = (v: number) =>
@@ -322,7 +353,7 @@ function Panel({
               <title>
                 {`${f.datetime(p.ts.date)} · ${t.cpsStates[p.ts.cps_class ?? "unclassified"]}\n` +
                   `B = ${f.num(p.b, 1)} m\nVTL = ${f.num(p.vtl, 1)}\nVTU = ${f.num(p.vtu, 1)}\n` +
-                  (p.original ? t.detail.computed : t.detail.interpolated)}
+                  (p.original ? tips.tipFilled : tips.tipOpen)}
               </title>
             </circle>
           );
