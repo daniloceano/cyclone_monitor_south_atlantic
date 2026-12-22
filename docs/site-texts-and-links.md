@@ -15,3 +15,26 @@ The site is in Portuguese and English (front CM-12).
 - **Names that come from data files** (regions, CPS groups, satellite legends) stay in English in
   the data; the Portuguese names are in `ui.data` and unknown names show as stored.
 - **Scientific content changes in both languages together.** Bibliographic data is not translated.
+
+## Direct link
+
+The address holds what is on screen: cyclone, time, layers, filters, search and language. The keys
+are listed at the top of `site/src/lib/viewLink.ts`; defaults are left out. Everything is in the
+query string, so the static export needs no server rule. Changing the meaning of a key breaks links
+already shared: add a new key instead.
+
+## Play of the life cycle
+
+`site/src/components/LifeCyclePlayer.tsx` moves the selected time in 3-hour stops (3, 6 or 12 h of
+life per second). A step waits for the satellite image and the ERA5 field on screen, for at most
+4 s, so downloads never pile up.
+
+## Search by date and place
+
+`site/src/lib/search.ts`. A cyclone matches when it was active in the dates **and** its centre passed
+within the chosen distance of the place at some point of its life. The interface states this rule.
+
+## Phones and projectors
+
+Below 768 px the map stays on top and the panel scrolls under it; map cards start closed. The **A+**
+button enlarges every text around the map (class `ui-scale`), not the map itself.

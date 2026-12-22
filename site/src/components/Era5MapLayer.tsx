@@ -49,7 +49,7 @@ import {
   windFrom,
 } from "@/lib/era5";
 import { useI18n } from "@/i18n";
-import MapControl from "./MapControl";
+import MapControl, { ControlCard } from "./MapControl";
 
 const MARGIN = 15; // degrees around the track
 const MERC_LIMIT = 85;
@@ -66,8 +66,7 @@ const hexRgb = (h: string): [number, number, number] => [
 ];
 const PALETTE_RGB = WIND_PALETTE.map(hexRgb);
 
-// The chosen layer and switches are kept when another cyclone is opened.
-let lastLayer: Era5LayerId | "off" = "off";
+// The switches are kept when another cyclone is opened.
 let lastShow = { shade: true, contours: true, arrows: true };
 let lastOpacity = 0.7;
 
@@ -234,26 +233,37 @@ interface Props {
   /** Drawing longitudes of the timesteps (continuous across ±180°). */
   drawLons: number[];
   selectedTimestep: Timestep | null;
+  /** Layer drawn, held by the page (it is part of the direct link). */
+  layerId: Era5LayerId | "off";
+  onLayerChange: (l: Era5LayerId | "off") => void;
+  /** True while the field of the current time is being fetched or drawn. */
+  onBusyChange: (busy: boolean) => void;
 }
 
-export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTimestep }: Props) {
+export default function Era5MapLayer({
+  trackId,
+  timesteps,
+  drawLons,
+  selectedTimestep,
+  layerId,
+  onLayerChange,
+  onBusyChange,
+}: Props) {
   const { t, f } = useI18n();
   const map = useMap();
   const [meta, setMeta] = useState<Era5Meta | null | undefined>(undefined);
-  const [layerId, setLayerId] = useState<Era5LayerId | "off">(lastLayer);
   const [show, setShow] = useState(lastShow);
   const [opacity, setOpacity] = useState(lastOpacity);
   const [fields, setFields] = useState<Fields | null>(null);
   const [failed, setFailed] = useState(false);
-  const [overlay, setOverlay] = useState<{ url: string; box: Box } | null>(null);
+  const [overlay, setOverlay] = useState<{ url: string; box: Box; key: string } | null>(null);
   const [zoom, setZoom] = useState(map.getZoom());
   const [hover, setHover] = useState<{ x: number; y: number; text: string } | null>(null);
 
   useEffect(() => {
-    lastLayer = layerId;
     lastShow = show;
     lastOpacity = opacity;
-  }, [layerId, show, opacity]);
+  }, [show, opacity]);
 
   useEffect(() => {
     let alive = true;
@@ -358,12 +368,19 @@ export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTim
 
   // Draw (again) when the fields, the layer, the switches or the zoom change.
   const current = fields && layer && era5Time && fields.key === `${layer.id}/${stampOf(era5Time)}` ? fields : null;
+  const wantedKey = meta && layer && era5Time ? `${layer.id}/${stampOf(era5Time)}` : null;
+  const busy = wantedKey !== null && !failed && overlay?.key !== wantedKey;
+  useEffect(() => {
+    onBusyChange(busy);
+    return () => onBusyChange(false);
+  }, [busy, onBusyChange]);
   const urlRef = useRef<string | null>(null);
   useEffect(() => {
-    if (!current || !layer || !box) {
+    if (!layer || !box || !era5Time) {
       setOverlay(null);
       return;
     }
+    if (!current) return; // the previous field stays until the next one is drawn
     const nw = map.project([box.north, box.west], zoom);
     const se = map.project([box.south, box.east], zoom);
     const scale = Math.min(1, MAX_PX / Math.max(se.x - nw.x, se.y - nw.y));
@@ -378,13 +395,13 @@ export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTim
         }
         if (urlRef.current) URL.revokeObjectURL(urlRef.current);
         urlRef.current = url;
-        setOverlay({ url, box });
+        setOverlay({ url, box, key: current.key });
       })
       .catch(() => alive && setFailed(true));
     return () => {
       alive = false;
     };
-  }, [current, layer, box, zoom, show, map]);
+  }, [current, layer, box, era5Time, zoom, show, map]);
 
   useEffect(
     () => () => {
@@ -414,14 +431,7 @@ export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTim
       </Pane>
 
       <MapControl position="topleft">
-        <div
-          className="bg-white/95 rounded-lg shadow-md border border-slate-200 p-2.5 w-64 text-slate-700"
-          data-testid="era5-control"
-        >
-          <div className="flex items-baseline justify-between gap-2 mb-1.5">
-            <p className="text-xs font-semibold">{t.era5.title}</p>
-            <p className="text-[10px] text-slate-500">{t.era5.grid}</p>
-          </div>
+        <ControlCard title={t.era5.title} note={t.era5.grid} className="w-64" testId="era5-control">
           {meta === null ? (
             <p className="text-[10px] text-slate-500 leading-snug">
               {t.era5.none}
@@ -432,7 +442,7 @@ export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTim
                 {(["off", ...ERA5_LAYERS.map((l) => l.id)] as const).map((id) => (
                   <button
                     key={id}
-                    onClick={() => setLayerId(id)}
+                    onClick={() => onLayerChange(id)}
                     title={id === "off" ? t.era5.offTip : t.era5.layers[id].label}
                     className={`text-[11px] px-1 py-1 rounded border whitespace-nowrap transition-colors ${
                       layerId === id
@@ -544,7 +554,7 @@ export default function Era5MapLayer({ trackId, timesteps, drawLons, selectedTim
               )}
             </>
           )}
-        </div>
+        </ControlCard>
       </MapControl>
 
       {hover &&

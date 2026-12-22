@@ -55,11 +55,12 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import React, { useLayoutEffect, useRef, useCallback, useMemo } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useCallback, useMemo } from "react";
 import {
   MapContainer,
   TileLayer,
   Polyline,
+  Circle,
   CircleMarker,
   Marker,
   useMap,
@@ -92,6 +93,8 @@ import WindMapOverlay, { WindLegend } from "./WindMapOverlay";
 import { markerShapeFor } from "@/lib/windQuadrants";
 import SatelliteMapLayer from "./SatelliteMapLayer";
 import Era5MapLayer from "./Era5MapLayer";
+import type { Era5LayerId } from "@/lib/era5";
+import type { SatelliteView } from "@/lib/viewLink";
 import { useSatelliteEntries, useSatelliteLegend } from "@/lib/useSatellite";
 
 // Fix Leaflet's default icon paths broken by webpack. The marker images are
@@ -127,6 +130,19 @@ interface CycloneMapProps {
   // Basin overlay — all optional
   basinCollection: BasinCollection | null;
   selectedBasins: string[];
+  // Layers of the selected cyclone; their state belongs to the page (direct link)
+  satellite: SatelliteView;
+  onSatelliteChange: (v: SatelliteView) => void;
+  era5Layer: Era5LayerId | "off";
+  onEra5LayerChange: (l: Era5LayerId | "off") => void;
+  onSatelliteBusy: (busy: boolean) => void;
+  onEra5Busy: (busy: boolean) => void;
+  /** Changes when the map should fit the whole selected track (link, list). */
+  fitKey: string | null;
+  /** While true (play), the map moves to keep the selected time in view. */
+  follow: boolean;
+  /** Place of the search, drawn as a circle. */
+  searchArea: { lat: number; lon: number; km: number } | null;
 }
 
 // ── Star icon for timesteps with a satellite image ─────────────────────────────
@@ -183,6 +199,15 @@ export default function CycloneMap({
   windMetric,
   basinCollection,
   selectedBasins,
+  satellite,
+  onSatelliteChange,
+  era5Layer,
+  onEra5LayerChange,
+  onSatelliteBusy,
+  onEra5Busy,
+  fitKey,
+  follow,
+  searchArea,
 }: CycloneMapProps) {
   const { t } = useI18n();
   const thresholds = displayInfo?.quantile_thresholds ?? null;
@@ -449,6 +474,9 @@ export default function CycloneMap({
             drawLons={drawLons}
             selectedTimestep={selectedTimestep}
             onTimestepSelect={onTimestepSelect}
+            view={satellite}
+            onViewChange={onSatelliteChange}
+            onBusyChange={onSatelliteBusy}
           />
         )}
 
@@ -459,6 +487,9 @@ export default function CycloneMap({
             timesteps={timesteps}
             drawLons={drawLons}
             selectedTimestep={selectedTimestep}
+            layerId={era5Layer}
+            onLayerChange={onEra5LayerChange}
+            onBusyChange={onEra5Busy}
           />
         )}
 
@@ -501,6 +532,19 @@ export default function CycloneMap({
             interactive layers. */}
         <PanePointerEvents name="timestep-markers" enabled={selectedTrack !== null} />
         <PanePointerEvents name="wind-markers" enabled={selectedTimestep !== null} />
+
+        {/* ── Place of the search ──────────────────────────────────────────── */}
+        {searchArea && !selectedTrack && (
+          <Circle
+            center={[searchArea.lat, searchArea.lon]}
+            radius={searchArea.km * 1000}
+            pathOptions={{ color: "#b91c1c", weight: 2, dashArray: "6 4", fill: false, interactive: false }}
+          />
+        )}
+
+        <MapView track={selectedTrack} fitKey={fitKey} follow={follow}
+          position={selectedTimestep ? [selectedTimestep.lat, selectedDrawLon] : null}
+        />
 
         {/* ── Map event handler (click on ocean clears selection) ─────────── */}
         <MapClickHandler onClear={onClearSelection} hasSelection={selectedTrack !== null} />
@@ -655,6 +699,50 @@ function PanePointerEvents({ name, enabled }: { name: string; enabled: boolean }
     const pane = map.getPane(name);
     if (pane) pane.style.pointerEvents = enabled ? "" : "none";
   }, [map, name, enabled]);
+  return null;
+}
+
+// ── Movements of the map asked for by the page ────────────────────────────────
+/**
+ * Fits the whole track when `fitKey` changes, keeps the selected position in view while
+ * `follow` is on, and tells Leaflet when its container changes size.
+ */
+function MapView({
+  track,
+  fitKey,
+  follow,
+  position,
+}: {
+  track: TrackSummary | null;
+  fitKey: string | null;
+  follow: boolean;
+  position: [number, number] | null;
+}) {
+  const map = useMap();
+
+  useEffect(() => {
+    const observer = new ResizeObserver(() => map.invalidateSize());
+    observer.observe(map.getContainer());
+    return () => observer.disconnect();
+  }, [map]);
+
+  useEffect(() => {
+    if (!fitKey || !track) return;
+    map.invalidateSize();
+    map.fitBounds(L.latLngBounds(toLeafletPath(track.coords)), { padding: [50, 50], maxZoom: 6 });
+    // Only a new request moves the map, not a re-render of the same track.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, fitKey]);
+
+  const lat = position?.[0];
+  const lon = position?.[1];
+  useEffect(() => {
+    if (!follow || lat === undefined || lon === undefined) return;
+    if (!map.getBounds().pad(-0.2).contains([lat, lon])) {
+      map.panTo([lat, lon], { animate: true, duration: 0.4 });
+    }
+  }, [map, follow, lat, lon]);
+
   return null;
 }
 
