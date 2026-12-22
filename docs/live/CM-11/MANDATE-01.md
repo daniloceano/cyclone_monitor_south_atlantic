@@ -56,8 +56,8 @@ this Part B build is the **single preview of CM-10, CM-11 and CM-12**, so Danilo
 acceptance and there is one publication. Before step 3: (a) CM-10's run must be finished
 and its Part B done (its `satellite_values_index.parquet` present and checked — see
 `docs/live/CM-10/RUN_01_REPORT.md`); if not, do steps 1–2 only, report, and stop;
-(b) the site clone's `main` must include CM-12's PR #31 ("Show satellite images and ERA5
-fields around every notable case"). The smoke test then has more checks: **all must
+(b) the site clone's `main` must include CM-12's PRs #31 and #33 (the gallery brings its
+own 0.25° ERA5 files in the site repository). The smoke test then has more checks: **all must
 pass** (8 at the time of writing).
 
 Check `python scripts/era5/make_era5_fields.py progress`: if the run has not finished,
@@ -90,9 +90,8 @@ report its progress in two lines and stop.
    whole build). First `df -h` on the Mac; stop if the copy would leave less than 15 GB
    free. Copy (≤ 8 parallel connections, parts with sha256, as in CM-05/CM-10) only: every
    file outside `satellite/{ir,wv,tc}/`, `satellite_values/` and `era5/{field}/`, plus
-   `era5/meta.json`, `era5/*/2019/`, `era5/*/1997/`, `era5/*/2004/` and `era5/*/2010/`
-   (CM-12 gallery: Catarina, Anita), and the satellite images **and** value crops (if
-   any) of 2019, 1997, 2004 and 2010. Destination outside Danilo's usual clone, e.g.
+   `era5/meta.json`, `era5/*/2019/`, and `era5/*/1997/`, and the satellite images **and** value crops (if
+   any) of 2019 and 1997 (the CM-12 gallery needs nothing from Swell). Destination outside Danilo's usual clone, e.g.
    `~/cm11_site_data/<same name as $OUT>/`. Preview as in CM-05 (temporary copy of
    `site/` at the same commit, data in `public/data`, `npm ci`, lint,
    `STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/monitor npm run build`,
