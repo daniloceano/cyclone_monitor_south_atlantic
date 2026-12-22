@@ -17,6 +17,7 @@ them on the site (filter, and the cyclone panel with the hour of fastest deepeni
 | T3 — Danilo chooses the criterion | done 2026-12-22 | Relative (Lim and Simmonds 2002); the classic rate is kept in the data. |
 | T3b — Danilo chooses the pressure: column or recalculated | done 2026-12-22 | Column of the database, with the doubtful cyclones flagged (F1, F4, F5). After the LEC run, see with Danilo whether anything should change. |
 | T4 — Calculation for the whole catalogue | run 2026-12-22, to be checked by the child | [RUN_01_REPORT.md](RUN_01_REPORT.md): gate passed; 2,871 of 25,508 explosive, 995 of them with the pressure changing meaning; [explosive.csv.gz](explosive.csv.gz). Code: catalogue PR [#18](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/18). |
+| T4b — Flagged cyclones measured again, counts under published conventions | mandate ready 2026-12-22 | [MANDATE-02.md](MANDATE-02.md) |
 | T5 — Comparison with published climatologies and known cases | to do | |
 | T6 — Site, method note, sources | to do | |
 | T7 — Publication on MASTER, handoff | to do | |
@@ -39,6 +40,10 @@ Details, sources and limits: `docs/explosive.md` in the catalogue repository.
   vorticity centre: 71; 54 are marked by all three, and 67 by both of the first two. In 10 of the 87 the pressure changes meaning between the start and
   the end of the fastest 24 h; 2 of these 10 are also marked with the lowest value within 5°, 7 with the vorticity centre.
   Computed from the files of `compare_criteria.py` with a throwaway script; to be part of the product's code.
+- **F6 — The full run marks 2,871 cyclones (11.3 %), 995 of them flagged (35 %).** The test had 11 % because its search finds closed lows more often than
+  the database does. The flag alone does not mean a wrong class: 343 flagged cyclones have a rate of 1.3 or more. Mandate 02 measures them again.
+- **F7 — The number is high against published ones** (about 68 a year here; Lim and Simmonds 26 a year in the whole hemisphere with coarse data
+  and windows from 00 UTC; Andrade et al. 271 and 299 in 2010–2020 in their box, 436 here). To explain in T5 before it goes to the site.
 
 ## Open points
 
