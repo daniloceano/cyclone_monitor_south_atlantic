@@ -412,10 +412,10 @@
     },
     {
       "id": "cyclone-monitor/CM-13",
-      "title": "CM-13 — Onde e quando",
+      "title": "CM-13 — Mapas e estatísticas",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-13",
-      "summary": "Proposta: mapas de frequência por mês e estação, clique num ponto e atalhos de pesquisa.",
+      "summary": "Proposta: aba com densidade de trajetórias e estatísticas por filtro, About com dados e métodos, atalhos de pesquisa.",
       "state": "not-opened"
     },
     {

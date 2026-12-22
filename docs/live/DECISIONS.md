@@ -17,6 +17,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 | Open front **CM-12 — Classroom and sharing**: Portuguese/English, play button, gallery of notable cases, plain explanations, direct link, search by date and place. Runs in parallel with CM-06, CM-10 and CM-11. | Danilo agreed with the mother's proposal. Audiences: teaching, research support, outreach. No large data. |
 | Notable cases come from Danilo's compilation of named and tropical systems, citing the primary sources (mostly Brazilian Navy). | The TRACK catalogue was built for extratropical cyclones and has few notable cases. |
 | Show wind as a **field**, not only the point of maximum wind. Thresholds for an extreme-wind view are still open (I-28). | Danilo finds the field more informative; feasibility to be assessed. |
+| ERA5 fields of the notable cases at **0.25°** instead of ~0.7° (CM-12). | Avoids the extra smoothing; few cases, little data. ERA5 itself still weakens small systems. |
 
 ## 2026-12-21
 
