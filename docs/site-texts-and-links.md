@@ -38,3 +38,12 @@ within the chosen distance of the place at some point of its life. The interface
 
 Below 768 px the map stays on top and the panel scrolls under it; map cards start closed. The **A+**
 button enlarges every text around the map (class `ui-scale`), not the map itself.
+
+## Gallery of notable cyclones
+
+Named cyclones with published positions (`data/notable/`, built by
+`scripts/build_notable_cases.py`; sources `notable_*` in `data/metadata/sources.json`). It is a
+separate set: never link a case to a catalogue ID without evidence. Positions, winds and classes are
+shown as published, joined by a dashed line with nothing interpolated. The button to the catalogue
+only fills the search by date and place. Case texts are in `site/src/i18n/{en,pt}/cases.tsx`.
+To add a case: register the source first, then add its rows, its texts in both languages, and rebuild.

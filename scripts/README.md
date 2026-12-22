@@ -30,6 +30,7 @@ scripts/
 ├── build_site_data_from_catalogue.py  catalogue build → every site file (since CM-04)
 ├── generate_wind_json.py              base → wind/{year}.json, wind/meta.json
 ├── process_sedimentary_basins.py      basin shapefiles → basins.geojson
+├── build_notable_cases.py             data/notable/ → site/public/notable/cases.json (gallery)
 └── compute_basin_intersections.py     tracks × basins → basin_intersections.json
 ```
 

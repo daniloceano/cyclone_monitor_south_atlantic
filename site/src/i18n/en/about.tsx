@@ -101,6 +101,17 @@ export const about = {
         </>
       ),
     },
+    notable: {
+      title: "Notable cases",
+      lead: (
+        <>
+          The gallery shows named cyclones with the positions, winds, pressures and classes published
+          by the Brazilian Navy, by McTaggart-Cowan et al. (2006) for Catarina and by IBTrACS for
+          Anita. Values are not changed or interpolated. It is a separate set: no case is linked to a
+          cyclone of the catalogue.
+        </>
+      ),
+    },
   },
   /** Label of each registry entry inside its group. */
   entries: {
@@ -119,6 +130,9 @@ export const about = {
     era5: "Reanalysis",
     era5_fields: "ERA5 fields on the map",
     sedimentary_basins: "Sedimentary basins",
+    notable_navy: "17 cases, from Arani to Biguá",
+    notable_catarina: "Catarina",
+    notable_ibtracs: "Anita",
   } as Record<string, string>,
 
   catalogue: {

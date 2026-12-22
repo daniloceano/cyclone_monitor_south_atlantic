@@ -11,6 +11,7 @@
  *   b, bm, bh                basins, basin mode, wind height
  *   sat, era                 satellite product ("off" = hidden), ERA5 layer
  *   d, p, km                 search: dates "from..to", place key or "lat,lon", radius
+ *   g                        gallery of notable cyclones: case id, or "all" for the list
  *   lang                     language (see src/i18n)
  *
  * Defaults are left out. The site opens filtered to genesis over South America, so a
@@ -50,6 +51,8 @@ export interface ViewState {
   satellite: SatelliteView;
   era5: Era5LayerId | "off";
   search: SearchState;
+  /** Gallery: case id, "all" for its list, null when the catalogue is open. */
+  gallery: string | null;
 }
 
 export const DEFAULT_SATELLITE: SatelliteView = { product: "ir", visible: true };
@@ -117,6 +120,7 @@ export function parseViewLink(search: string): ViewState {
     },
     era5: oneOf<Era5LayerId | "off">(q.get("era"), ["surface", "z500", "jet250", "off"], "off"),
     search: parseSearch(q),
+    gallery: /^[a-z]+$/.test(q.get("g") ?? "") ? q.get("g") : null,
   };
 }
 
@@ -130,8 +134,9 @@ export function viewQuery(view: ViewState, defaultRegions: string[], lang: strin
     if (v !== null && v !== undefined && v !== "") q.set(k, String(v));
   };
   const { filters: f, basin: b, search: s } = view;
+  put("g", view.gallery);
   put("c", view.cyclone);
-  if (view.cyclone !== null) put("t", view.time);
+  if (view.cyclone !== null || view.gallery !== null) put("t", view.time);
   if (view.variable !== "vor42") put("v", view.variable);
   if (view.windMetric !== "max") put("wm", view.windMetric);
   put("y", f.years.join(SEP));

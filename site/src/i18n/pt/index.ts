@@ -1,6 +1,7 @@
 import type { en } from "../en";
 import { about } from "./about";
+import { cases } from "./cases";
 import { ui } from "./ui";
 
 /** Todos os grupos de texto do site em português, na mesma forma do inglês. */
-export const pt: typeof en = { about, ui };
+export const pt: typeof en = { about, cases, ui };

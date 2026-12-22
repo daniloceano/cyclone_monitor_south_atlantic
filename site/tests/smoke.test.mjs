@@ -182,3 +182,21 @@ test("satellite value crops inflate to the encoded size", async () => {
     }
   }
 });
+
+// Gallery of notable cyclones (CM-12): the file exists, every case cites a source and
+// has a text in both languages.
+test("gallery of notable cyclones is complete", async () => {
+  const res = await get(`${BASE}/notable/cases.json`);
+  assert.equal(res.status, 200);
+  const { sources, cases } = JSON.parse(res.body);
+  assert.ok(cases.length > 0);
+  const { readFileSync } = await import("node:fs");
+  for (const c of cases) {
+    assert.ok(sources[c.source], `${c.id}: no source`);
+    assert.ok(c.points.length > 1, `${c.id}: no positions`);
+    for (const lang of ["en", "pt"]) {
+      const texts = readFileSync(new URL(`../src/i18n/${lang}/cases.tsx`, import.meta.url), "utf8");
+      assert.ok(texts.includes(`\n    ${c.id}: {`), `${c.id}: no text in ${lang}`);
+    }
+  }
+});

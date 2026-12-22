@@ -1,0 +1,154 @@
+[
+ {
+  "id": "catarina",
+  "name": "Catarina",
+  "year": 2004,
+  "source": "notable_catarina",
+  "url": "https://texmex.mit.edu/pub/emanuel/PAPERS/cowan_etal_2006.pdf",
+  "locator": "Table 1, p. 3034 (analysis by R. Edson)"
+ },
+ {
+  "id": "anita",
+  "name": "Anita",
+  "year": 2010,
+  "source": "notable_ibtracs",
+  "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.SA.list.v04r01.csv",
+  "locator": "SID 2010067S25317, USA/ATCF columns"
+ },
+ {
+  "id": "arani",
+  "name": "Arani",
+  "year": 2011,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_arani.pdf",
+  "locator": "Table 1, PDF page 3"
+ },
+ {
+  "id": "bapo",
+  "name": "Bapo",
+  "year": 2015,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_bapo.pdf",
+  "locator": "Table 1, PDF page 3"
+ },
+ {
+  "id": "cari",
+  "name": "Cari",
+  "year": 2015,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_cari.pdf",
+  "locator": "Table 1, PDF page 3"
+ },
+ {
+  "id": "deni",
+  "name": "Deni",
+  "year": 2016,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_deni.pdf",
+  "locator": "Table 1, PDF page 2"
+ },
+ {
+  "id": "ecai",
+  "name": "Eçaí",
+  "year": 2016,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_ecai.pdf",
+  "locator": "Table 1, PDF page 3"
+ },
+ {
+  "id": "guara",
+  "name": "Guará",
+  "year": 2017,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_guara.pdf",
+  "locator": "Table 1, PDF page 3"
+ },
+ {
+  "id": "iba",
+  "name": "Iba",
+  "year": 2019,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_iba.pdf",
+  "locator": "Table 2, PDF page 5"
+ },
+ {
+  "id": "jaguar",
+  "name": "Jaguar",
+  "year": 2019,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_jaguar.pdf",
+  "locator": "Table 1, PDF page 3"
+ },
+ {
+  "id": "kurumi",
+  "name": "Kurumí",
+  "year": 2020,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_kurumi.pdf",
+  "locator": "Table 1, PDF page 3"
+ },
+ {
+  "id": "mani",
+  "name": "Mani",
+  "year": 2020,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_mani.pdf",
+  "locator": "Table 1, PDF page 3"
+ },
+ {
+  "id": "oquira",
+  "name": "Oquira",
+  "year": 2020,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_oquira.pdf",
+  "locator": "Table 1, PDF page 3"
+ },
+ {
+  "id": "potira",
+  "name": "Potira",
+  "year": 2021,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_potira.pdf",
+  "locator": "Table 1, PDF page 3"
+ },
+ {
+  "id": "raoni",
+  "name": "Raoni",
+  "year": 2021,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_raoni.pdf",
+  "locator": "Table 1, PDF page 3"
+ },
+ {
+  "id": "uba",
+  "name": "Ubá",
+  "year": 2021,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_uba.pdf",
+  "locator": "Table 1, PDF page 3"
+ },
+ {
+  "id": "yakecan",
+  "name": "Yakecan",
+  "year": 2022,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/arquivos/relatorio_pos_evento_yakecan.pdf",
+  "locator": "Table 1, PDF page 3"
+ },
+ {
+  "id": "akara",
+  "name": "Akará",
+  "year": 2024,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/u1894/relatorio_pos_evento_akara.pdf",
+  "locator": "Table 1, PDF page 4"
+ },
+ {
+  "id": "bigua",
+  "name": "Biguá",
+  "year": 2024,
+  "source": "notable_navy",
+  "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/ciclones/relat%C3%B3rio_pos_evento_bigu%C3%A1.pdf",
+  "locator": "Table 1, PDF page 3"
+ }
+]
