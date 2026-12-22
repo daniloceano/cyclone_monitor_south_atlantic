@@ -12,10 +12,31 @@ them on the site (filter, and the cyclone panel with the hour of fastest deepeni
 
 | Task | State | Notes |
 |---|---|---|
-| T1 — Meaning of the `mslp` and `wind10` columns | in progress | |
-| T2 — Published criteria, with the number of cyclones each one marks | in progress | |
-| T3 — Danilo chooses the criterion | to do | |
+| T1 — Meaning of the `mslp` and `wind10` columns | done 2026-12-22, small sample | F1, F2. To repeat on a larger sample in the Swell mandate. |
+| T2 — Published criteria, with the number of cyclones each one marks | done 2026-12-22, on four years | F3. |
+| T3 — Danilo chooses the criterion | waiting for Danilo since 2026-12-22 | Decision card: relative (recommended), classic, or both shown. |
 | T4 — Calculation for the whole catalogue | to do | |
 | T5 — Comparison with published climatologies and known cases | to do | |
 | T6 — Site, method note, sources | to do | |
 | T7 — Publication on MASTER, handoff | to do | |
+
+## Findings
+
+Details, sources and limits: `docs/explosive.md` in the catalogue repository.
+
+- **F1 — The pressure column has two meanings.** With a position, it is the pressure at a minimum near the centre. With −999, it is
+  the pressure at the vorticity centre, because no closed low was found. The minimum is 2.5 hPa lower (median, 5.4 at most), so a cyclone
+  that gains a closed low within the 24 h seems to deepen more than it did. Checked on 214 points of four tracks.
+- **F2 — `wind10` is the highest 10 m wind within 6° of the centre**, for every hour of every cyclone (IDEAS I-36).
+- **F3 — The criterion halves the number.** 638 cyclones of 1985, 1995, 2005 and 2015 in the previous catalogue: classic
+  (Sanders and Gyakum 1980) marks 162 (25 %), relative to the climatological pressure (Lim and Simmonds 2002) 87 (14 %), both 81. Using only
+  closed lows gives 140 and 79. Not to be extended to the 25 thousand cyclones: most form in other regions.
+- **F4 — Recalculating the pressure is cheap.** About 2.2 MB per hour of ERA5, i.e. about 135 GB every 6 h or 270 GB every 3 h, nothing
+  stored. The cloud session read about 15 GB in one minute; Swell would take about 1 or 2 h at the 50 MB/s seen in CM-06. The relative
+  criterion needs a pressure climatology in any case, which costs a few GB.
+
+## Open points
+
+- After T3: use the column as it is, or recalculate the pressure with one meaning for every hour (F1, F4).
+- Read Sanders and Gyakum (1980) and the exact rule of Allen et al. (2010) in the originals: not reachable from this session.
+- Whether a pressure minimum can belong to a neighbouring cyclone was not tested.
