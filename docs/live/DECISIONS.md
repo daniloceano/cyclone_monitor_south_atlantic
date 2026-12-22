@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| Explosive cyclones (CM-08): **relative criterion** (Lim and Simmonds 2002): 24 h fall of the central pressure minus the climatological pressure of the place, adjusted by latitude, 1 bergeron or more. The classic rate (Sanders and Gyakum 1980) is kept in the data. | Danilo, decision card: half of the cyclones marked by the classic criterion in the test (81 of 162) do not pass once the climatological pressure is discounted. |
 | CPS of the 19 notable cases on the site (CM-07, PR #34): **look approved** — CPS class beside the published class, phase diagram per case, no single type for the cyclone. Publication comes after the joint one of CM-10, CM-11 and CM-12. | Danilo, on the image of Catarina, Iba and Akará. |
 | CPS (CM-07): **method approved** for the 19 notable cases and the catalogue: 500 km radius, centre at the track position, motion from the previous position, thresholds of the previous data, computed every 3 h, running mean of 3 times. | Danilo, decision card: it reproduces the values and dates of the Akará article with the same thresholds. |
 | CPS (CM-07): **centred running mean of 3 times** of B, −VTL and −VTU as the standard for every CPS; 5 times tested as a precaution. | Danilo: it is what the Akará article used. Test in [CM-07/TASKS.md](CM-07/TASKS.md), F5. |

@@ -14,7 +14,8 @@ them on the site (filter, and the cyclone panel with the hour of fastest deepeni
 |---|---|---|
 | T1 — Meaning of the `mslp` and `wind10` columns | done 2026-12-22, small sample | F1, F2. To repeat on a larger sample in the Swell mandate. |
 | T2 — Published criteria, with the number of cyclones each one marks | done 2026-12-22, on four years | F3. |
-| T3 — Danilo chooses the criterion | waiting for Danilo since 2026-12-22 | Decision card: relative (recommended), classic, or both shown. |
+| T3 — Danilo chooses the criterion | done 2026-12-22 | Relative (Lim and Simmonds 2002); the classic rate is kept in the data. |
+| T3b — Danilo chooses the pressure: column or recalculated | waiting for Danilo since 2026-12-22 | F1, F4, F5. |
 | T4 — Calculation for the whole catalogue | to do | |
 | T5 — Comparison with published climatologies and known cases | to do | |
 | T6 — Site, method note, sources | to do | |
@@ -34,6 +35,10 @@ Details, sources and limits: `docs/explosive.md` in the catalogue repository.
 - **F4 — Recalculating the pressure is cheap.** About 2.2 MB per hour of ERA5, i.e. about 135 GB every 6 h or 270 GB every 3 h, nothing
   stored. The cloud session read about 15 GB in one minute; Swell would take about 1 or 2 h at the 50 MB/s seen in CM-06. The relative
   criterion needs a pressure climatology in any case, which costs a few GB.
+- **F5 — Effect of the pressure used, relative criterion, same 638 cyclones.** Like the column: 87 marked; lowest value within 5°: 73;
+  vorticity centre: 71; 54 are marked by all three, and 67 by both of the first two. In 10 of the 87 the pressure changes meaning between the start and
+  the end of the fastest 24 h; 2 of these 10 are also marked with the lowest value within 5°, 7 with the vorticity centre.
+  Computed from the files of `compare_criteria.py` with a throwaway script; to be part of the product's code.
 
 ## Open points
 
