@@ -522,6 +522,12 @@ export const ui: UiMessages = {
     common: "comum aqui",
     stronger: (p) => `acima de ${p}% dos horários aqui`,
     rarest: (p) => `entre os ${p}% mais altos deste lugar`,
+    passage: "Passagem",
+    wholeLife: "Toda a vida do ciclone",
+    passageModes: { max: "vento mais forte", hours: "horas de vento raro" },
+    passageAt: (max, h) => `até ${max} m/s · ${h} h de vento raro`,
+    hoursUnit: "horas entre os 5% mais fortes do lugar no ano, em passos de 6 h",
+    passageNote: "Só o vento a até 1000 km do centro. Onde dois ciclones se cruzam, vale o mais próximo.",
     compareWith: "Comparar com:",
     reference: { compared: "ano todo", month: "este mês" },
     rarityNote: {

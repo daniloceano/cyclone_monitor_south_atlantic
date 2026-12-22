@@ -21,7 +21,13 @@ export type OceanLayerId = "wind" | "waves" | "sst";
  * for wind and waves, with the same month ("month"; Danilo, 2026-12-22: both, by a button).
  * The sea temperature is always compared with the same time of year.
  */
-export type OceanMode = "value" | "compared" | "month";
+export type OceanMode = "value" | "compared" | "month" | PassageMode;
+/** Whole passage of the cyclone (lib/passage.ts), wind only: strongest value, hours beyond p95. */
+export type PassageMode = "max" | "hours";
+export const isPassage = (m: OceanMode): m is PassageMode => m === "max" || m === "hours";
+/** The mode a layer can really show: the passage exists only for the wind. */
+export const modeFor = (layer: OceanLayerId, m: OceanMode): OceanMode =>
+  isPassage(m) && layer !== "wind" ? "value" : m;
 
 /** Discrete scale: colours[i] fills edges[i] ≤ v < edges[i + 1]; the last is open-ended. */
 export interface Scale {
@@ -72,6 +78,13 @@ export const ANOMALY: Scale = {
   edges: [-3, -2, -1, -0.5, 0.5, 1, 2, 3],
   colors: ["#3f7fbf", "#7fb0d9", "#c3dcee", "", "#f9d3bd", "#ee9f7c", "#d6604d", "#a01c2c"],
   below: "#1f4e94",
+};
+
+/** Hours with rare wind (steps of 6 h). */
+export const HOURS: Scale = {
+  edges: [6, 12, 18, 24, 36, 48],
+  colors: ["#fde8a6", "#fdbb5c", "#f07f3c", "#cf3a2c", "#8c1330", "#4a0a3a"],
+  below: null,
 };
 
 /** Colour of a value, or null when nothing is drawn. */

@@ -498,6 +498,12 @@ export const ui = {
     common: "common here",
     stronger: (p: number) => `above ${p}% of the times here`,
     rarest: (p: number) => `among the highest ${p}% at this place`,
+    passage: "Passage",
+    wholeLife: "Whole life of the cyclone",
+    passageModes: { max: "strongest wind", hours: "hours of rare wind" },
+    passageAt: (max: string, h: string) => `up to ${max} m/s · ${h} h of rare wind`,
+    hoursUnit: "hours among the strongest 5% of the year at the place, in steps of 6 h",
+    passageNote: "Only wind within 1000 km of the centre. Where two cyclones overlap, the nearest one counts.",
     compareWith: "Compare with:",
     reference: { compared: "whole year", month: "this month" },
     rarityNote: {

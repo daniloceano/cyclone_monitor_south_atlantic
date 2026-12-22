@@ -520,6 +520,7 @@ export default function CycloneMap({
         {/* ── Wind at 0.25°, waves and sea temperature (front CM-14) ────────── */}
         {selectedTrack && timesteps && timesteps.length > 0 && drawLons && (
           <OceanMapLayer
+            trackId={selectedTrack.id}
             timesteps={timesteps}
             drawLons={drawLons}
             selectedTimestep={selectedTimestep}

@@ -27,17 +27,21 @@ import {
 } from "@/lib/era5";
 import {
   ANOMALY,
+  HOURS,
   OCEAN_LAYERS,
   OceanLayer,
   OceanMode,
   PERCENTILES,
   RARITY_COLORS,
   Scale,
+  isPassage,
   loadUsual,
+  modeFor,
   rarity,
   sampleSea,
   scaleColor,
 } from "@/lib/ocean";
+import { Passage, loadPassage } from "@/lib/passage";
 import { useI18n } from "@/i18n";
 import Explain from "./Explain";
 import MapControl, { ControlCard } from "./MapControl";
@@ -66,6 +70,8 @@ interface Fields {
   from: ((lat: number, lon: number) => number) | null;
   /** Peak period, waves only. */
   period: Era5Grid | null;
+  /** The whole passage; `value` is then what the colours show. */
+  passage: Passage | null;
 }
 
 const nearest = (g: Era5Grid, lat: number, lon: number) => {
@@ -75,7 +81,14 @@ const nearest = (g: Era5Grid, lat: number, lon: number) => {
   return r < 0 || r >= g.rows || c >= g.cols ? NaN : g.values[r * g.cols + c];
 };
 
-async function loadFields(layer: OceanLayer, mode: OceanMode, meta: Era5Meta, iso: string, key: string): Promise<Fields> {
+async function loadFields(
+  layer: OceanLayer, mode: OceanMode, meta: Era5Meta, iso: string, key: string, trackId: number | string, track: Point[]
+): Promise<Fields> {
+  if (isPassage(mode)) {
+    const usual = await loadUsual(layer, meta, iso, "compared");
+    const passage = await loadPassage(layer, meta, usual[1], trackId, track);
+    return { key, layer, mode, value: passage[mode], usual, from: null, period: null, passage };
+  }
   const stamp = stampOf(iso);
   const [value, usual, extra] = await Promise.all([
     loadEra5Grid(layer.store, meta, layer.field, stamp),
@@ -91,14 +104,15 @@ async function loadFields(layer: OceanLayer, mode: OceanMode, meta: Era5Meta, is
   let from: Fields["from"] = null;
   if (extra && layer.id === "waves") from = (lat, lon) => nearest(extra[0], lat, lon);
   if (extra && layer.id === "wind") from = (lat, lon) => windFrom(sample(extra[0], lat, lon), sample(extra[1], lat, lon));
-  return { key, layer, mode, value, usual, from, period: layer.id === "waves" && extra ? extra[1] : null };
+  return { key, layer, mode, value, usual, from, period: layer.id === "waves" && extra ? extra[1] : null, passage: null };
 }
 
 /** What the colours show at a place: the colour, or null. */
 function colourAt(f: Fields, lat: number, lon: number): string | null {
-  const v = sampleSea(f.value, lat, lon);
+  const v = f.mode === "hours" ? nearest(f.value, lat, lon) : sampleSea(f.value, lat, lon);
   if (Number.isNaN(v)) return null;
-  if (f.mode === "value") return scaleColor(v, f.layer.value);
+  if (f.mode === "hours") return scaleColor(v, HOURS);
+  if (f.mode === "value" || f.mode === "max") return scaleColor(v, f.layer.value);
   if (f.layer.id === "sst") return scaleColor(v - sampleSea(f.usual[0], lat, lon), ANOMALY);
   const n = rarity(v, f.usual, lat, lon);
   return n ? RARITY_COLORS[n - 1] : null;
@@ -172,12 +186,16 @@ async function draw(f: Fields, box: Box, W: number, H: number, arrows: boolean):
   return URL.createObjectURL(blob);
 }
 
+/** The button a mode belongs to. */
+const family = (m: OceanMode) => (isPassage(m) ? "max" : m === "month" ? "compared" : m);
+
 type Point = Pick<Timestep, "date" | "lat" | "lon">;
 
 let lastOpacity = 0.75;
 let lastArrows = true;
 
 interface Props {
+  trackId: number | string;
   timesteps: Point[];
   /** Drawing longitudes of the timesteps (continuous across ±180°). */
   drawLons: number[];
@@ -191,7 +209,7 @@ interface Props {
 }
 
 export default function OceanMapLayer({
-  timesteps, drawLons, selectedTimestep, layerId, onLayerChange, mode, onModeChange, onBusyChange,
+  trackId, timesteps, drawLons, selectedTimestep, layerId, onLayerChange, mode: wantedMode, onModeChange, onBusyChange,
 }: Props) {
   const { t, f: fmt } = useI18n();
   const o = t.ocean;
@@ -222,6 +240,8 @@ export default function OceanMapLayer({
 
   const available = OCEAN_LAYERS.filter((l) => metas?.[l.id]);
   const layer = available.find((l) => l.id === layerId) ?? null;
+  const mode = layer ? modeFor(layer.id, wantedMode) : wantedMode;
+  const passage = isPassage(mode);
   const meta = layer ? (metas?.[layer.id] ?? null) : null;
 
   // The whole track plus a margin, inside the region the store keeps.
@@ -229,29 +249,33 @@ export default function OceanMapLayer({
     if (!timesteps.length || !meta) return null;
     const lats = timesteps.map((p) => p.lat);
     const g = meta.grid;
+    // 1000 km (9°) of the passage is wider in longitude at high latitudes.
+    const lonMargin = Math.max(MARGIN, 9.5 / Math.cos((Math.min(70, Math.max(...lats.map(Math.abs))) * Math.PI) / 180));
     const b = {
       south: Math.max(Math.min(...lats) - MARGIN, g.lat_last),
       north: Math.min(Math.max(...lats) + MARGIN, g.lat_first),
-      west: Math.max(Math.min(...drawLons) - MARGIN, g.lon_first),
-      east: Math.min(Math.max(...drawLons) + MARGIN, g.lon_first + (g.cols - 1) * g.dlon),
+      west: Math.max(Math.min(...drawLons) - lonMargin, g.lon_first),
+      east: Math.min(Math.max(...drawLons) + lonMargin, g.lon_first + (g.cols - 1) * g.dlon),
     };
     return b.south < b.north && b.west < b.east ? b : null;
   }, [timesteps, drawLons, meta]);
 
   const ref = selectedTimestep ?? timesteps[0] ?? null;
   const time = meta && ref ? nearestEra5Time(ref.date, meta) : null;
-  const key = layer && time ? `${layer.id}/${mode}/${stampOf(time)}` : null;
+  // The passage is one map for the whole life: it does not change with the timestep.
+  const key = layer && time ? `${layer.id}/${mode}/${passage ? trackId : stampOf(time)}` : null;
+  const at = passage ? (timesteps[0]?.date ?? null) : time;
 
   useEffect(() => {
-    if (!meta || !layer || !time || !key) return;
+    if (!meta || !layer || !at || !key) return;
     let alive = true;
-    loadFields(layer, mode, meta, time, key)
+    loadFields(layer, mode, meta, at, key, trackId, timesteps)
       .then((x) => alive && setFields(x))
       .catch(() => alive && setFailed(key));
     return () => {
       alive = false;
     };
-  }, [meta, layer, mode, time, key]);
+  }, [meta, layer, mode, at, key, trackId, timesteps]);
 
   const current = fields && fields.key === key ? fields : null;
   const busy = key !== null && box !== null && failed !== key && overlay?.key !== key;
@@ -291,6 +315,10 @@ export default function OceanMapLayer({
   const describe = (x: Fields, lat: number, lon: number): string | null => {
     const v = sampleSea(x.value, lat, lon);
     if (Number.isNaN(v)) return null;
+    if (x.passage) {
+      const h = nearest(x.passage.hours, lat, lon);
+      return o.passageAt(fmt.num(sampleSea(x.passage.max, lat, lon), 1), Number.isNaN(h) ? "0" : fmt.num(h, 0));
+    }
     const parts = [`${fmt.num(v, x.layer.decimals)} ${x.layer.unit}`];
     const d = x.from ? x.from(lat, lon) : NaN;
     if (!Number.isNaN(d)) parts[0] += ` ${o.from(t.compass[compass(d)])}`;
@@ -325,7 +353,7 @@ export default function OceanMapLayer({
 
   if (!available.length) return null; // a build without these fields
 
-  const scale: Scale | null = layer && (mode === "value" ? layer.value : layer.id === "sst" ? ANOMALY : null);
+  const scale: Scale | null = layer && (mode === "hours" ? HOURS : mode === "value" || mode === "max" ? layer.value : layer.id === "sst" ? ANOMALY : null);
   const swatches =
     layer && !scale
       ? PERCENTILES.map((p, i) => ({ colour: RARITY_COLORS[i] as string, label: o.rarest(100 - p) }))
@@ -368,28 +396,45 @@ export default function OceanMapLayer({
           </div>
           {layer && meta && (
             <>
-              <div className="grid grid-cols-2 gap-1 mb-1.5">
-                {(["value", "compared"] as const).map((m) => (
+              <div className={`grid gap-1 mb-1.5 ${layer.id === "wind" ? "grid-cols-3" : "grid-cols-2"}`}>
+                {(["value", "compared", ...(layer.id === "wind" ? (["max"] as const) : [])] as const).map((m) => (
                   <button
                     key={m}
-                    onClick={() => (m === "value" || mode === "value") && onModeChange(m)}
+                    onClick={() => family(mode) !== m && onModeChange(m)}
                     className={`text-[11px] px-1 py-0.5 rounded border ${
-                      (mode === "value") === (m === "value") ? "bg-blue-50 text-blue-800 border-blue-400 font-medium" : "bg-white text-slate-600 border-slate-300"
+                      family(mode) === m ? "bg-blue-50 text-blue-800 border-blue-400 font-medium" : "bg-white text-slate-600 border-slate-300"
                     }`}
                     data-testid={`ocean-mode-${m}`}
                   >
-                    {o.layers[layer.id][m]}
+                    {m === "max" ? o.passage : o.layers[layer.id][m]}
                   </button>
                 ))}
               </div>
               <p className="text-[11px] font-medium">{o.layers[layer.id].label}</p>
               <Explain key={layer.id} overlay topic={layer.id === "wind" ? "windField" : layer.id} className="my-1" />
               <p className="text-[11px] tabular-nums text-slate-600">
-                {time ? fmt.datetime(time) : t.era5.outside}
+                {passage ? o.wholeLife : time ? fmt.datetime(time) : t.era5.outside}
                 {time && layer.id === "sst" && ` ${o.daily}`}
               </p>
               {!box && <p className="text-[10px] text-amber-700">{o.outsideRegion}</p>}
               {failed === key && key && <p className="text-[10px] text-amber-700">{t.era5.failed}</p>}
+              {passage && (
+                <div className="flex items-center gap-2 pt-1 text-[10px] text-slate-600">
+                  {(["max", "hours"] as const).map((m) => (
+                    <label key={m} className="flex items-center gap-1">
+                      <input
+                        type="radio"
+                        name="ocean-passage"
+                        checked={mode === m}
+                        onChange={() => onModeChange(m)}
+                        data-testid={`ocean-passage-${m}`}
+                      />
+                      {o.passageModes[m]}
+                    </label>
+                  ))}
+                </div>
+              )}
+              {busy && passage && <p className="text-[10px] text-slate-500">{t.loading}</p>}
               {scale && (
                 <div className="mt-1.5" data-testid="ocean-legend">
                   <div className="flex">
@@ -412,7 +457,7 @@ export default function OceanMapLayer({
                     ))}
                   </div>
                   <p className="text-[10px] text-slate-500">
-                    {layer.unit}
+                    {mode === "hours" ? o.hoursUnit : layer.unit}
                     {layer.id === "sst" && mode !== "value" && ` · ${o.anomalyNote}`}
                   </p>
                 </div>
@@ -444,7 +489,7 @@ export default function OceanMapLayer({
                 </div>
               )}
               <div className="mt-1.5 flex items-center gap-2 text-[10px] text-slate-600">
-                {layer.id !== "sst" && (
+                {layer.id !== "sst" && !passage && (
                   <label className="flex items-center gap-1">
                     <input type="checkbox" checked={arrows} onChange={(e) => setArrows(e.target.checked)} />
                     {t.era5.toggles.arrows}
@@ -463,7 +508,7 @@ export default function OceanMapLayer({
                   />
                 </label>
               </div>
-              <p className="mt-1 text-[10px] text-slate-500 leading-snug">{o.layers[layer.id].note}</p>
+              <p className="mt-1 text-[10px] text-slate-500 leading-snug">{passage ? o.passageNote : o.layers[layer.id].note}</p>
             </>
           )}
           {!layer && <p className="text-[10px] text-slate-500 leading-snug">{o.intro}</p>}
