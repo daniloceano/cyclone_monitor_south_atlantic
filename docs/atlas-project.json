@@ -476,6 +476,14 @@
           "at": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "cyclone-monitor/CM-15",
+      "title": "CM-15 — Dados na STO",
+      "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
+      "mission": "CM-15",
+      "summary": "Autorizada, abre depois da publicação conjunta da CM-10, CM-11 e CM-12: mudança dos dados para a área de armazenamento.",
+      "state": "not-opened"
     }
   ]
 }

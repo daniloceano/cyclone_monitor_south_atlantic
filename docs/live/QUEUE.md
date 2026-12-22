@@ -6,7 +6,7 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-22 (CM-08 and CM-14 authorised; CM-13 moved to the end)._
+_Last updated: 2026-12-22 (CM-15 authorised, opens after the joint publication)._
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
@@ -54,6 +54,7 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 |---|---|---|---|---|
 | CM-12 | Classroom and sharing (I-24, I-25, search of I-27, I-30) | `active` (opened 2026-12-22; parallel, no Swell run) | 2026-12-22 | [CM-12/](CM-12/) |
 | CM-14 | Extreme-wind field, waves and sea surface temperature (I-28, I-29, I-32) | `active` (opened 2026-12-22; large run after CM-11, without delaying CM-06) | 2026-12-22 | [CM-14/](CM-14/) |
+| CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `not-opened` (authorised 2026-12-22; opens after the joint publication of CM-10, CM-11 and CM-12) | — | — |
 | CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `not-opened` (last in the queue: after CM-06, CM-07, CM-08 and CM-14) | — | — |
 
 ### Follow-ups from CM-04 (not fronts)

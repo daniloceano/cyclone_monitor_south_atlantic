@@ -27,6 +27,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 | **CM-13 — Maps and statistics goes to the end of the queue**, after every front that downloads or computes data (CM-06, CM-07, CM-08, CM-14). | Danilo: the statistics are then computed only once. |
 | Wind and waves (CM-14) cover **the whole South Atlantic**. | Danilo: useful beyond this site. |
 | Project data move to the storage area **`/p1-sto-swell/danilocs`**, made for keeping data. New large products (CM-14, CM-07) are written there from the start; runs already going (CM-06, CM-10, CM-11) finish where they are and move later. ERA5 already in that area is checked for reuse first (variables, period, grid, domain, origin). | Danilo's proposal: frees Swell. Order by the mother: moving a running job would risk it. Originals are deleted only after a verified copy and Danilo's explicit ok. |
+| Front **CM-15 — Data on the storage area** authorised, to open right after the joint publication of CM-10, CM-11 and CM-12. | Danilo, message to the mother. Deleting originals still needs his specific ok. |
 
 ## 2026-12-21
 
