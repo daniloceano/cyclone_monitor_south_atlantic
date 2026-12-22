@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| Wind of a cyclone (CM-14): the wind **within 1000 km of the centre**; where two cyclones overlap, the nearest one. | Danilo, decision card: the signal of the cyclone fades near that distance (CM-14 F3). |
 | Rare wind and waves (CM-14): compared with the **whole year (default) or with the same month, by a button**. | Danilo, decision card. The files for both are produced anyway. |
 | Explosive cyclones (CM-08): use the **pressure column of the track database** and flag the doubtful cyclones (a closed low at only one end of the 24 h). Revisit after the LEC run if needed. | Danilo, in conversation. A recalculation from ERA5 has one meaning everywhere but may take a neighbouring cyclone's low. |
 | Explosive cyclones (CM-08): **relative criterion** (Lim and Simmonds 2002): 24 h fall of the central pressure minus the climatological pressure of the place, adjusted by latitude, 1 bergeron or more. The classic rate (Sanders and Gyakum 1980) is kept in the data. | Danilo, decision card: half of the cyclones marked by the classic criterion in the test (81 of 162) do not pass once the climatological pressure is discounted. |
