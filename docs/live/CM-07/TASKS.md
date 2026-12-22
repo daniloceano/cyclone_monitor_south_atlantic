@@ -1,0 +1,64 @@
+# CM-07 — CPS for all cyclones
+
+Opened 2026-12-22 with Danilo's authorisation ([DECISIONS.md](../DECISIONS.md)); opening
+prompt from the mother conversation. Rules: [AGENTS.md](../../../AGENTS.md).
+
+**Goal:** the Cyclone Phase Space (Hart 2003: B, −VTL, −VTU) of the 19 notable cyclones and of the
+whole catalogue, checked on known cases and satellite, and shown on the site.
+**Out of scope:** LEC, explosive cyclones (CM-08), maps and statistics (CM-13), wind, waves and
+SST (CM-14), real time.
+**Limits:** CM-06 has priority on Swell and uses the CDS keys until about 2026-12-28; this front uses
+neither. It must not delay the joint publication of CM-10, CM-11 and CM-12.
+
+## Tasks
+
+| Task | State | Notes |
+|---|---|---|
+| T1 — Find the code of the previous CPS | done 2026-12-22 | It is on GitHub (`paper_energy_patterns`, private): no mandate needed. |
+| T2 — Reproduce previous values | done 2026-12-22 | F1. Catalogue PR [#11](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/11). |
+| T3 — CPS of the 19 notable cases | done 2026-12-22 | F2, F3; [values](cps_notable_times.csv), [figure](comparison_19_cases.png). ERA5 read in the cloud, about 13 GB. |
+| T4 — Danilo validates the method | waiting | Proposal below. |
+| T5 — CPS of the notable cases on the site | to do, after T4 | Published class and CPS side by side, kept apart. Not part of the joint publication. |
+| T6 — Mandate for Swell: sample, gate, resumable run | to do, after T4 and CM-06 | See "Step 2". |
+| T7 — Product, checks with Danilo, site, publication, handoff | to do | |
+
+## Proposal for T4
+
+1. Keep the protocol of the previous data (levels, 500 km, motion from the previous position, thresholds),
+   with the new code: it gives the same values and avoids the one-hour defect.
+2. Centre = published position for the notable cases, track position for the catalogue.
+3. Notable cases: show the class of each time only, and give the cyclone no type: several cases are too short
+   for the 36 h rule.
+
+## Findings
+
+- **F1 — The previous CPS is reproduced; part of it used the wrong hour.** Of 72 sampled times, 50 are equal,
+  21 are equal with the ERA5 field one hour before or after (21 of the 29 sampled times before 1994, none of
+  43 later), and 1 differs in B by 0.25 m because the previous box cut the circle at 73° S. How much this
+  changes the previous class of each cyclone was not measured. The previous CPS is also used in
+  `paper_energy_patterns`: Danilo should know. Details: catalogue `docs/cps.md`.
+- **F2 — The 19 cases.** 123 times have both a published class and a CPS class; they agree in 82 (hybrid counted as
+  subtropical). Published subtropical: 54 of 74. Published tropical: 15 of 28, and the misses are mostly Iba.
+  - Catarina: extratropical, then subtropical, then tropical; the tropical class starts at the same time as in
+    the published table (2004-03-25 06 UTC). The CPS turns subtropical almost two days before the published
+    "hybrid". From 2004-03-27 18 UTC, near the coast, it has no class at four times (cold lower core).
+  - Akará: tropical in most of the published tropical period, and a day earlier.
+  - Iba: published tropical, CPS subtropical at all 8 times: warm below, but cold above (−VTU from −25 to −139).
+  - Anita has no published class in the source; the CPS gives mostly subtropical.
+- **F3 — Sensitivity.** Moving the centre to the ERA5 pressure minimum (median 73 km away) keeps 87 % of the
+  classes; taking the motion from the previous to the next position keeps 99 %; a 300 km radius keeps only
+  66 % and gives more tropical classes. The radius is the choice that matters.
+- **F4 — Gaps.** 23 of 165 times have no B: the first position of each case (19) and 4 times with a
+  repeated position (Iba, Potira, Ubá, Akará).
+
+## Step 2 — notes for the mandate
+
+- One global hour of geopotential is about 80 MB. The previous series started at the genesis hour of each
+  cyclone, which spreads over all 24 hours; fixed 3-hourly times (00, 03, … UTC) need about 123,000 fields for
+  1979–2020, roughly 10 TB, a third of an hourly read. To confirm on a sample.
+- Reuse the reading design of CM-06. Include the cyclones that cross the antimeridian (the code handles it).
+
+## What did not work
+
+- Comparison with the existing package CPyS (S. Bourdin, GPLv3): the download of its source was blocked in this
+  session and was not pursued. The protocol is checked against the previous calculator's values instead.

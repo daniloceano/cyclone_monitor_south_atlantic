@@ -278,8 +278,25 @@
       "title": "CM-07 — CPS para todos",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-07",
-      "summary": "Autorizada, ainda não aberta: método testado nos 19 casos notórios; depois, todos os ciclones na Swell.",
-      "state": "not-opened"
+      "summary": "Aberta em 22/12/2026: o método do CPS antigo foi reproduzido e testado nos 19 casos notórios; falta o Danilo validar o método. Depois, todos os ciclones na Swell, quando o LEC terminar.",
+      "state": "waiting",
+      "since": "2026-12-22",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-22",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Abertura da CM-07 (método e 19 casos na nuvem; depois catálogo completo na Swell, após o LEC; site e publicação no MASTER com aceite)"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-07/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-07/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "cyclone-monitor/CM-08",

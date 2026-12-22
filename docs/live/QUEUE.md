@@ -6,7 +6,7 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-22 (CM-07 authorised; CM-13 and CM-14 proposed)._
+_Last updated: 2026-12-22 (CM-07 opened; CM-13 and CM-14 proposed)._
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
@@ -38,7 +38,7 @@ validation. Each front ends with results Danilo can check on the site.
 | CM-04 | Full Gramcianinov database in the new catalogue repository | `done` 2026-12-17 (accepted by Danilo; [handoff](CM-04/HANDOFF.md)). Follow-ups: Zenodo DOI of the updated database, first catalogue release + DOI, GitLab mirror | 2026-12-15 | [CM-04/](CM-04/) |
 | CM-05 | Life cycle (CycloPhaser) and satellite imagery | `done` 2026-12-21 (accepted by Danilo; [handoff](CM-05/HANDOFF.md)); published on MASTER with CM-09 | 2026-12-17 | [CM-05/](CM-05/) |
 | CM-06 | LEC with the corrected formula | `active` (opened 2026-12-21; first, uses all CDS keys) | 2026-12-21 | [CM-06/](CM-06/) |
-| CM-07 | CPS for all cyclones and the 19 notable cases (I-33), checked on cases and satellite | `not-opened` (authorised 2026-12-22; full run on Swell after CM-06) | — | — |
+| CM-07 | CPS for all cyclones and the 19 notable cases (I-33), checked on cases and satellite | `waiting` (opened 2026-12-22; method tested, waiting for Danilo's validation; full run on Swell after CM-06) | 2026-12-22 | [CM-07/](CM-07/) |
 | CM-08 | Explosive cyclones | `not-opened` (after CM-04) | — | — |
 | CM-10 | Satellite as data (brightness temperature coloured in the browser) | `active` (opened 2026-12-21) | 2026-12-21 | [CM-10/](CM-10/) |
 | CM-11 | Regional ERA5 fields for the site (on-demand per cyclone) | `active` (opened 2026-12-21; parallel, no CDS keys) | 2026-12-21 | [CM-11/](CM-11/) |
