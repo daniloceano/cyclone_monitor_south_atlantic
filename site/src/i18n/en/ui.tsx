@@ -481,6 +481,25 @@ export const ui = {
     ),
   },
 
+  ocean: {
+    title: "Strong wind, waves and sea",
+    intro: "Detailed wind, waves and sea temperature around this cyclone.",
+    layers: {
+      wind: { short: "Wind", label: "10 m wind, at 0.25°", value: "Speed", compared: "What is rare", note: "Mean wind, without gusts. More detailed than in the Surface layer (0.7°), so the values differ. ERA5 tends to underestimate peaks." },
+      waves: { short: "Waves", label: "Significant wave height", value: "Height", compared: "What is rare", note: "Arrows: where the waves travel to. High waves may come from another system, far from here." },
+      sst: { short: "Sea", label: "Sea surface temperature", value: "Temperature", compared: "Departure from normal", note: "Shows how the sea was, not that it caused the cyclone or was changed by it." },
+    },
+    daily: "(one value per day)",
+    outsideRegion: "This track is outside the region of these fields.",
+    from: (dir: string) => `from ${dir}`,
+    period: (s: string) => `peak period ${s} s`,
+    anomaly: (v: string) => `${v} °C from normal`,
+    anomalyNote: "normal = mean of this time of year in 1991–2020",
+    common: "common here",
+    stronger: (p: number) => `above ${p}% of the times here`,
+    rarest: (p: number) => `among the highest ${p}% at this place`,
+    rarityNote: "Compared with all the times from 1979 to 2020 at each place.",
+  },
   era5: {
     title: "ERA5 fields",
     grid: "0.7° · every 6 h",

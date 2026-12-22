@@ -8,7 +8,7 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-22 15:44:48._
+_Generated 2026-12-22 18:43:10._
 
 ## South Atlantic Cyclone Catalogue
 
@@ -379,6 +379,32 @@ ERA5 fields shown around the cyclone on the site (front CM-11): one regional sto
 - Packed as int16 (value = offset + step x code; steps 0.1 hPa, 1 m, 0.1 m s-1; error <= step / 2), row differences, gzip (format i16-delta-gzip/1, docs/era5.md)
 - Site (CM-11): era5/{field}/{YYYY}/{YYYYMMDDHH}.i16.gz linked from the catalogue build with era5/meta.json; the browser fetches only the 6-hourly times of the open cyclone (nearest time to the selected timestep, at most 3 h away), samples the grid bilinearly for drawing in Web Mercator, shades wind speed in discrete bands of the site's wind palette, draws pressure (4 hPa) and 500 hPa height (6 dam) contours and wind arrows (display only, values unchanged)
 - Gallery (CM-12), read on 2026-12-22 by scripts/build_notable_layers.py -> site/public/notable/era5/: all 19 cases from ar/full_37-1h-0p25deg-chunk-1.zarr-v3 of the same bucket (ERA5 0.25 deg, hourly, final data to 2026-09-30), no regridding; same fields, units and packing; region 62 S - 5 N, 75 W - 0, no data further than 18 deg from the positions of the case
+
+## ERA5 hourly data on single levels: 10 m wind speed, waves and sea surface temperature, 0.25 deg — ARCO-ERA5 copy (Google Cloud public dataset)
+
+**Authors:** Hersbach, H.; Bell, B.; Berrisford, P.; et al. (ECMWF / Copernicus Climate Change Service) (2020)  
+**Repository:** Google Cloud public dataset gcp-public-data-arco-era5 (anonymous HTTPS at storage.googleapis.com): wind speed and SST from ar/1959-2022-6h-1440x721.zarr, waves from ar/full_37-1h-0p25deg-chunk-1.zarr-v3  
+**Version:** 6-hourly store: 1959-01-01 to 2021-12-31; hourly store as read on 2026-12-22 (attributes: last_updated 2026-12-22, valid_time 1940-01-01 to 2026-09-30)  
+**Licence:** ERA5: Licence to use Copernicus Products, replaced for Climate Data Store products by CC-BY 4.0 on 2025-07-02 (ECMWF forum notice); ARCO-ERA5 README: use under the Copernicus licence terms, acknowledge C3S and cite ARCO-ERA5 and ERA5. Required notice: 'Contains modified Copernicus Climate Change Service information [year]. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.'  
+**DOI:** [10.1002/qj.3803](https://doi.org/10.1002/qj.3803)  
+
+Extreme wind, waves and sea surface temperature around the cyclone (front CM-14).
+
+**Monitor variables from this source**
+
+- `10m_wind_speed (m s-1) -> ws10`
+- `significant_height_of_combined_wind_waves_and_swell (m) -> hs`
+- `peak_wave_period (s) -> tp`
+- `mean_wave_direction (degrees, coming from) -> mwd`
+- `sea_surface_temperature (K) -> sst (degC, K - 273.15)`
+
+**Local transformations**
+
+- Whole days of the catalogue's time range; wind and waves every 6 h, SST at 12 UTC
+- Region 20 N - 75 S, 100 W - 40 E. Wind and SST at 0.25 deg; waves at 0.5 deg (every second point of the 0.25 deg copy, whose other points are interpolated from these)
+- Packed as int16 (steps 0.1 m s-1, 0.05 m, 0.1 s, 2 deg, 0.05 degC; error <= step / 2), row differences, gzip (format i16-delta-gzip/1)
+- Climatologies computed from the packed values: percentiles 90, 95 and 99 of ws10 and hs (whole year and each month); daily mean SST of a reference period (docs/ocean-fields.md)
+- Site (CM-14): the browser fetches only the times of the open cyclone, samples the grid bilinearly (nearest point beside the coast) and shades the value, or the value compared with the climatology: percentile bands for wind and waves, difference from the daily mean for the sea temperature (display only, values unchanged)
 
 ## Brazilian offshore sedimentary basins
 

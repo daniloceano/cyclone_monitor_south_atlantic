@@ -505,6 +505,25 @@ export const ui: UiMessages = {
     ),
   },
 
+  ocean: {
+    title: "Vento forte, ondas e mar",
+    intro: "Vento detalhado, ondas e temperatura do mar em torno deste ciclone.",
+    layers: {
+      wind: { short: "Vento", label: "Vento a 10 m, em 0,25°", value: "Velocidade", compared: "O que é raro", note: "Vento médio, sem rajadas. Mais detalhado que o da camada Superfície (0,7°), por isso os valores não são iguais. O ERA5 costuma subestimar os picos." },
+      waves: { short: "Ondas", label: "Altura significativa das ondas", value: "Altura", compared: "O que é raro", note: "Setas: para onde as ondas vão. Ondas altas podem vir de outro sistema, longe daqui." },
+      sst: { short: "Mar", label: "Temperatura da superfície do mar", value: "Temperatura", compared: "Diferença do normal", note: "Mostra como estava o mar, não que ele causou ou sofreu o efeito do ciclone." },
+    },
+    daily: "(um valor por dia)",
+    outsideRegion: "Esta trajetória está fora da região destes campos.",
+    from: (dir) => `de ${dir}`,
+    period: (s) => `período de pico ${s} s`,
+    anomaly: (v) => `${v} °C em relação ao normal`,
+    anomalyNote: "normal = média desta época em 1991–2020",
+    common: "comum aqui",
+    stronger: (p) => `acima de ${p}% dos horários aqui`,
+    rarest: (p) => `entre os ${p}% mais altos deste lugar`,
+    rarityNote: "Comparado com todos os horários de 1979 a 2020 em cada lugar.",
+  },
   era5: {
     title: "Campos do ERA5",
     grid: "0,7° · 6 em 6 h",

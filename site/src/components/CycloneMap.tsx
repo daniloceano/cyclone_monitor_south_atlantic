@@ -93,8 +93,10 @@ import WindMapOverlay, { WindLegend } from "./WindMapOverlay";
 import { markerShapeFor } from "@/lib/windQuadrants";
 import SatelliteMapLayer from "./SatelliteMapLayer";
 import Era5MapLayer from "./Era5MapLayer";
+import OceanMapLayer from "./OceanMapLayer";
 import NotableCasesLayer, { GalleryView, galleryPath } from "./NotableCasesLayer";
-import type { Era5LayerId } from "@/lib/era5";
+import type { FieldLayerId } from "@/lib/era5";
+import type { OceanMode } from "@/lib/ocean";
 import type { SatelliteView } from "@/lib/viewLink";
 import { useNotableSatellite, useSatelliteEntries, useSatelliteLegend } from "@/lib/useSatellite";
 
@@ -134,8 +136,12 @@ interface CycloneMapProps {
   // Layers of the selected cyclone; their state belongs to the page (direct link)
   satellite: SatelliteView;
   onSatelliteChange: (v: SatelliteView) => void;
-  era5Layer: Era5LayerId | "off";
-  onEra5LayerChange: (l: Era5LayerId | "off") => void;
+  era5Layer: FieldLayerId | "off";
+  onEra5LayerChange: (l: FieldLayerId | "off") => void;
+  /** Wind, wave and sea temperature layers: the value, or compared with the usual. */
+  oceanMode: OceanMode;
+  onOceanModeChange: (m: OceanMode) => void;
+  onOceanBusy: (busy: boolean) => void;
   onSatelliteBusy: (busy: boolean) => void;
   onEra5Busy: (busy: boolean) => void;
   /** Changes when the map should fit the whole selected track (link, list). */
@@ -206,6 +212,9 @@ export default function CycloneMap({
   onSatelliteChange,
   era5Layer,
   onEra5LayerChange,
+  oceanMode,
+  onOceanModeChange,
+  onOceanBusy,
   onSatelliteBusy,
   onEra5Busy,
   fitKey,
@@ -505,6 +514,20 @@ export default function CycloneMap({
             layerId={era5Layer}
             onLayerChange={onEra5LayerChange}
             onBusyChange={onEra5Busy}
+          />
+        )}
+
+        {/* ── Wind at 0.25°, waves and sea temperature (front CM-14) ────────── */}
+        {selectedTrack && timesteps && timesteps.length > 0 && drawLons && (
+          <OceanMapLayer
+            timesteps={timesteps}
+            drawLons={drawLons}
+            selectedTimestep={selectedTimestep}
+            layerId={era5Layer}
+            onLayerChange={onEra5LayerChange}
+            mode={oceanMode}
+            onModeChange={onOceanModeChange}
+            onBusyChange={onOceanBusy}
           />
         )}
 

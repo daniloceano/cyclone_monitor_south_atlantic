@@ -56,6 +56,21 @@ export const explain = {
       "This is the wind about 10 km up, near the height at which airliners fly. The strongest strips are the jet streams.",
       "The jet marks the boundary between cold and warm air. Some positions near the jet help the air to rise, and this can strengthen the cyclone below.",
     ],
+    windField: [
+      "The colours show the wind speed at 10 m above the surface at each place, and the arrows show where it blows to.",
+      "In “What is rare”, each place is compared with itself: the darkest colour marks wind that happens there only 1% of the time. A wind of 13 m/s is rare off São Paulo and common in the ocean further south.",
+      "The values come from a reanalysis (ERA5): they are means, without gusts, and are usually below the real peak, above all in small cyclones.",
+    ],
+    waves: [
+      "Significant height is the mean of the highest third of the waves. Single waves can be close to twice as high.",
+      "The peak period is the time between two crests of the waves with most energy. Long periods mean waves that travelled from far away.",
+      "The wind of a cyclone makes waves that travel for days. So the sea can be high far from the centre, or after the cyclone has gone.",
+    ],
+    sst: [
+      "This is the temperature of the water at the surface, one value per day. Off Argentina and southern Brazil a cold and a warm current meet, and the temperature changes a lot in a few kilometres.",
+      "“Departure from normal” compares the day with the mean of the same time of year: red is warmer than normal, blue is colder.",
+      "The map shows that two things happened together, not that one caused the other. The detail of these data changed over the years, so small patches from different decades should not be compared.",
+    ],
     wind: [
       "The area around the cyclone is split into four parts. In each one, the mark shows the strongest wind and where it was. It is one point, not the area with strong wind.",
       "“MAX” is the strongest value. “P99” leaves out the strongest 1% of the points, so it changes less because of a single isolated point.",

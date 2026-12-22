@@ -1,0 +1,471 @@
+"use client";
+
+/**
+ * Wind at 0.25°, waves and sea surface temperature around the open cyclone (front CM-14).
+ *
+ * Data and scales: lib/ocean.ts. One field is shown at a time on the map, so this control
+ * shares its selection with the ERA5 one. The window, the time shown (nearest to the
+ * selected timestep) and the drawing follow Era5MapLayer. Arrows: direction of the 10 m
+ * wind from the 0.7° store, or where the waves travel to.
+ */
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { ImageOverlay, Pane, useMap, useMapEvents } from "react-leaflet";
+import type { Timestep } from "@/types/cyclone";
+import {
+  Era5Grid,
+  Era5Meta,
+  FieldLayerId,
+  compass,
+  loadEra5Grid,
+  loadEra5Meta,
+  nearestEra5Time,
+  sample,
+  stampOf,
+  windFrom,
+} from "@/lib/era5";
+import {
+  ANOMALY,
+  OCEAN_LAYERS,
+  OceanLayer,
+  OceanMode,
+  PERCENTILES,
+  RARITY_COLORS,
+  Scale,
+  loadUsual,
+  rarity,
+  sampleSea,
+  scaleColor,
+} from "@/lib/ocean";
+import { useI18n } from "@/i18n";
+import Explain from "./Explain";
+import MapControl, { ControlCard } from "./MapControl";
+
+const MARGIN = 15; // degrees around the track
+const MAX_PX = 1500;
+const ARROW_PX = 44;
+
+const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+const mercLat = (y: number) => ((2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180) / Math.PI;
+
+interface Box {
+  south: number;
+  north: number;
+  west: number;
+  east: number;
+}
+
+interface Fields {
+  key: string;
+  layer: OceanLayer;
+  mode: OceanMode;
+  value: Era5Grid;
+  usual: Era5Grid[];
+  /** Direction something comes FROM (degrees) at a place, or NaN. */
+  from: ((lat: number, lon: number) => number) | null;
+  /** Peak period, waves only. */
+  period: Era5Grid | null;
+}
+
+const nearest = (g: Era5Grid, lat: number, lon: number) => {
+  // Directions cannot be averaged as numbers: nearest point.
+  const r = Math.round((lat - g.latFirst) / g.dlat);
+  const c = Math.round(((((lon - g.lonFirst) % 360) + 360) % 360) / g.dlon);
+  return r < 0 || r >= g.rows || c >= g.cols ? NaN : g.values[r * g.cols + c];
+};
+
+async function loadFields(layer: OceanLayer, mode: OceanMode, meta: Era5Meta, iso: string, key: string): Promise<Fields> {
+  const stamp = stampOf(iso);
+  const [value, usual, extra] = await Promise.all([
+    loadEra5Grid(layer.store, meta, layer.field, stamp),
+    loadUsual(layer, meta, iso),
+    layer.id === "waves"
+      ? Promise.all(["mwd", "tp"].map((f) => loadEra5Grid(layer.store, meta, f, stamp)))
+      : layer.id === "wind"
+        ? loadEra5Meta("main")
+            .then((m) => (m ? Promise.all(["u10", "v10"].map((f) => loadEra5Grid("main", m, f, stamp))) : null))
+            .catch(() => null) // the wind is still shown, without arrows
+        : null,
+  ]);
+  let from: Fields["from"] = null;
+  if (extra && layer.id === "waves") from = (lat, lon) => nearest(extra[0], lat, lon);
+  if (extra && layer.id === "wind") from = (lat, lon) => windFrom(sample(extra[0], lat, lon), sample(extra[1], lat, lon));
+  return { key, layer, mode, value, usual, from, period: layer.id === "waves" && extra ? extra[1] : null };
+}
+
+/** What the colours show at a place: the colour, or null. */
+function colourAt(f: Fields, lat: number, lon: number): string | null {
+  const v = sampleSea(f.value, lat, lon);
+  if (Number.isNaN(v)) return null;
+  if (f.mode === "value") return scaleColor(v, f.layer.value);
+  if (f.layer.id === "sst") return scaleColor(v - sampleSea(f.usual[0], lat, lon), ANOMALY);
+  const n = rarity(v, f.usual, lat, lon);
+  return n ? RARITY_COLORS[n - 1] : null;
+}
+
+async function draw(f: Fields, box: Box, W: number, H: number, arrows: boolean): Promise<string> {
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no 2d context");
+  const yN = mercY(box.north);
+  const yS = mercY(box.south);
+  const latAt = (y: number) => mercLat(yN - (y / H) * (yN - yS));
+  const lonAt = (x: number) => box.west + (x / W) * (box.east - box.west);
+
+  // Colours at half the resolution (four grids are sampled per point), enlarged without blur.
+  const small = document.createElement("canvas");
+  const w = (small.width = Math.ceil(W / 2));
+  const h = (small.height = Math.ceil(H / 2));
+  const sctx = small.getContext("2d");
+  if (!sctx) throw new Error("no 2d context");
+  const img = sctx.createImageData(w, h);
+  const rgb = new Map<string, [number, number, number]>();
+  for (let r = 0; r < h; r++) {
+    const lat = latAt(((r + 0.5) * H) / h);
+    for (let c = 0; c < w; c++) {
+      const colour = colourAt(f, lat, lonAt(((c + 0.5) * W) / w));
+      if (!colour) continue;
+      let p = rgb.get(colour);
+      if (!p) {
+        p = [1, 3, 5].map((k) => parseInt(colour.slice(k, k + 2), 16)) as [number, number, number];
+        rgb.set(colour, p);
+      }
+      img.data.set([p[0], p[1], p[2], 255], (r * w + c) * 4);
+    }
+  }
+  sctx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(small, 0, 0, W, H);
+
+  if (arrows && f.from) {
+    ctx.strokeStyle = ctx.fillStyle = "rgba(30, 41, 59, 0.85)";
+    ctx.lineWidth = 1.3;
+    const len = ARROW_PX * 0.5;
+    for (let y = ARROW_PX / 2; y < H; y += ARROW_PX) {
+      for (let x = ARROW_PX / 2; x < W; x += ARROW_PX) {
+        const lat = latAt(y);
+        const lon = lonAt(x);
+        const d = f.from(lat, lon);
+        if (Number.isNaN(d) || Number.isNaN(sampleSea(f.value, lat, lon))) continue;
+        // From d means towards d + 180; canvas y grows southwards.
+        const a = Math.atan2(Math.cos((d * Math.PI) / 180), -Math.sin((d * Math.PI) / 180));
+        const x1 = x + (Math.cos(a) * len) / 2;
+        const y1 = y + (Math.sin(a) * len) / 2;
+        ctx.beginPath();
+        ctx.moveTo(x - (Math.cos(a) * len) / 2, y - (Math.sin(a) * len) / 2);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1 - 6 * Math.cos(a - 0.45), y1 - 6 * Math.sin(a - 0.45));
+        ctx.lineTo(x1 - 6 * Math.cos(a + 0.45), y1 - 6 * Math.sin(a + 0.45));
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+  }
+  const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, "image/png"));
+  if (!blob) throw new Error("canvas export failed");
+  return URL.createObjectURL(blob);
+}
+
+type Point = Pick<Timestep, "date" | "lat" | "lon">;
+
+let lastOpacity = 0.75;
+let lastArrows = true;
+
+interface Props {
+  timesteps: Point[];
+  /** Drawing longitudes of the timesteps (continuous across ±180°). */
+  drawLons: number[];
+  selectedTimestep: Point | null;
+  /** The field on the map, shared with the ERA5 control. */
+  layerId: FieldLayerId | "off";
+  onLayerChange: (l: FieldLayerId | "off") => void;
+  mode: OceanMode;
+  onModeChange: (m: OceanMode) => void;
+  onBusyChange: (busy: boolean) => void;
+}
+
+export default function OceanMapLayer({
+  timesteps, drawLons, selectedTimestep, layerId, onLayerChange, mode, onModeChange, onBusyChange,
+}: Props) {
+  const { t, f: fmt } = useI18n();
+  const o = t.ocean;
+  const map = useMap();
+  const [metas, setMetas] = useState<Partial<Record<string, Era5Meta>> | null>(null);
+  const [fields, setFields] = useState<Fields | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
+  const [overlay, setOverlay] = useState<{ url: string; box: Box; key: string } | null>(null);
+  const [zoom, setZoom] = useState(map.getZoom());
+  const [hover, setHover] = useState<{ x: number; y: number; text: string } | null>(null);
+  const [opacity, setOpacity] = useState(lastOpacity);
+  const [arrows, setArrows] = useState(lastArrows);
+
+  useEffect(() => {
+    lastOpacity = opacity;
+    lastArrows = arrows;
+  }, [opacity, arrows]);
+
+  useEffect(() => {
+    let alive = true;
+    Promise.all(OCEAN_LAYERS.map((l) => loadEra5Meta(l.store))).then((all) => {
+      if (alive) setMetas(Object.fromEntries(OCEAN_LAYERS.flatMap((l, i) => (all[i] ? [[l.id, all[i]]] : []))));
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const available = OCEAN_LAYERS.filter((l) => metas?.[l.id]);
+  const layer = available.find((l) => l.id === layerId) ?? null;
+  const meta = layer ? (metas?.[layer.id] ?? null) : null;
+
+  // The whole track plus a margin, inside the region the store keeps.
+  const box = useMemo<Box | null>(() => {
+    if (!timesteps.length || !meta) return null;
+    const lats = timesteps.map((p) => p.lat);
+    const g = meta.grid;
+    const b = {
+      south: Math.max(Math.min(...lats) - MARGIN, g.lat_last),
+      north: Math.min(Math.max(...lats) + MARGIN, g.lat_first),
+      west: Math.max(Math.min(...drawLons) - MARGIN, g.lon_first),
+      east: Math.min(Math.max(...drawLons) + MARGIN, g.lon_first + (g.cols - 1) * g.dlon),
+    };
+    return b.south < b.north && b.west < b.east ? b : null;
+  }, [timesteps, drawLons, meta]);
+
+  const ref = selectedTimestep ?? timesteps[0] ?? null;
+  const time = meta && ref ? nearestEra5Time(ref.date, meta) : null;
+  const key = layer && time ? `${layer.id}/${mode}/${stampOf(time)}` : null;
+
+  useEffect(() => {
+    if (!meta || !layer || !time || !key) return;
+    let alive = true;
+    loadFields(layer, mode, meta, time, key)
+      .then((x) => alive && setFields(x))
+      .catch(() => alive && setFailed(key));
+    return () => {
+      alive = false;
+    };
+  }, [meta, layer, mode, time, key]);
+
+  const current = fields && fields.key === key ? fields : null;
+  const busy = key !== null && box !== null && failed !== key && overlay?.key !== key;
+  useEffect(() => {
+    onBusyChange(busy);
+    return () => onBusyChange(false);
+  }, [busy, onBusyChange]);
+
+  const urlRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!current || !box) return; // the previous field stays until the next one is drawn
+    const nw = map.project([box.north, box.west], zoom);
+    const se = map.project([box.south, box.east], zoom);
+    const scale = Math.min(1, MAX_PX / Math.max(se.x - nw.x, se.y - nw.y));
+    const W = Math.max(64, Math.round((se.x - nw.x) * scale));
+    const H = Math.max(64, Math.round((se.y - nw.y) * scale));
+    let alive = true;
+    draw(current, box, W, H, arrows)
+      .then((url) => {
+        if (!alive) return URL.revokeObjectURL(url);
+        if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+        urlRef.current = url;
+        setOverlay({ url, box, key: current.key });
+      })
+      .catch(() => alive && setFailed(current.key));
+    return () => {
+      alive = false;
+    };
+  }, [current, box, zoom, arrows, map]);
+  useEffect(
+    () => () => {
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    },
+    []
+  );
+
+  const describe = (x: Fields, lat: number, lon: number): string | null => {
+    const v = sampleSea(x.value, lat, lon);
+    if (Number.isNaN(v)) return null;
+    const parts = [`${fmt.num(v, x.layer.decimals)} ${x.layer.unit}`];
+    const d = x.from ? x.from(lat, lon) : NaN;
+    if (!Number.isNaN(d)) parts[0] += ` ${o.from(t.compass[compass(d)])}`;
+    if (x.period) {
+      const p = sampleSea(x.period, lat, lon);
+      if (!Number.isNaN(p)) parts.push(o.period(fmt.num(p, 0)));
+    }
+    if (x.layer.id === "sst") {
+      const a = v - sampleSea(x.usual[0], lat, lon);
+      if (!Number.isNaN(a)) parts.push(o.anomaly(`${a >= 0 ? "+" : "−"}${fmt.num(Math.abs(a), 1)}`));
+    } else {
+      const n = rarity(v, x.usual, lat, lon);
+      parts.push(n ? o.stronger(PERCENTILES[n - 1]) : o.common);
+    }
+    return parts.join(" · ");
+  };
+
+  useMapEvents({
+    zoomend() {
+      setZoom(map.getZoom());
+    },
+    mousemove(e) {
+      const { lat, lng } = e.latlng;
+      const inside = box && lat >= box.south && lat <= box.north && lng >= box.west && lng <= box.east;
+      const text = layer && current && inside ? describe(current, lat, lng) : null;
+      setHover(text ? { x: e.containerPoint.x, y: e.containerPoint.y, text } : null);
+    },
+    mouseout() {
+      setHover(null);
+    },
+  });
+
+  if (!available.length) return null; // a build without these fields
+
+  const scale: Scale | null = layer && (mode === "value" ? layer.value : layer.id === "sst" ? ANOMALY : null);
+  const swatches =
+    layer && !scale
+      ? PERCENTILES.map((p, i) => ({ colour: RARITY_COLORS[i] as string, label: o.rarest(100 - p) }))
+      : [];
+
+  return (
+    <>
+      <Pane name="ocean" style={{ zIndex: 456, pointerEvents: "none" }}>
+        {layer && box && overlay && (
+          <ImageOverlay
+            url={overlay.url}
+            bounds={[
+              [overlay.box.south, overlay.box.west],
+              [overlay.box.north, overlay.box.east],
+            ]}
+            opacity={opacity}
+            pane="ocean"
+          />
+        )}
+      </Pane>
+
+      <MapControl position="topleft">
+        <ControlCard title={o.title} note="ERA5" className="w-64" testId="ocean-control">
+          <div className="grid grid-cols-4 gap-1 mb-1.5">
+            {(["off", ...available.map((l) => l.id)] as const).map((id) => {
+              const on = id === "off" ? layer === null : layer?.id === id;
+              return (
+                <button
+                  key={id}
+                  onClick={() => (id !== "off" || layer) && onLayerChange(id)}
+                  className={`text-[11px] px-1 py-1 rounded border whitespace-nowrap transition-colors ${
+                    on ? "bg-slate-700 text-white border-slate-700" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
+                  }`}
+                  data-testid={`ocean-layer-${id}`}
+                >
+                  {id === "off" ? t.era5.off : o.layers[id].short}
+                </button>
+              );
+            })}
+          </div>
+          {layer && meta && (
+            <>
+              <div className="grid grid-cols-2 gap-1 mb-1.5">
+                {(["value", "compared"] as const).map((m) => (
+                  <button
+                    key={m}
+                    onClick={() => onModeChange(m)}
+                    className={`text-[11px] px-1 py-0.5 rounded border ${
+                      mode === m ? "bg-blue-50 text-blue-800 border-blue-400 font-medium" : "bg-white text-slate-600 border-slate-300"
+                    }`}
+                    data-testid={`ocean-mode-${m}`}
+                  >
+                    {o.layers[layer.id][m]}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[11px] font-medium">{o.layers[layer.id].label}</p>
+              <Explain key={layer.id} overlay topic={layer.id === "wind" ? "windField" : layer.id} className="my-1" />
+              <p className="text-[11px] tabular-nums text-slate-600">
+                {time ? fmt.datetime(time) : t.era5.outside}
+                {time && layer.id === "sst" && ` ${o.daily}`}
+              </p>
+              {!box && <p className="text-[10px] text-amber-700">{o.outsideRegion}</p>}
+              {failed === key && key && <p className="text-[10px] text-amber-700">{t.era5.failed}</p>}
+              {scale && (
+                <div className="mt-1.5" data-testid="ocean-legend">
+                  <div className="flex">
+                    {[scale.below, ...scale.colors].map((c, i) =>
+                      i === 0 && c === null ? null : (
+                        <span
+                          key={i}
+                          className="h-2.5 flex-1 border-y border-slate-300"
+                          style={{ background: c || "transparent" }}
+                        />
+                      )
+                    )}
+                  </div>
+                  <div className="flex text-[9px] tabular-nums text-slate-600">
+                    {scale.below !== null && <span className="flex-1" />}
+                    {scale.edges.map((e) => (
+                      <span key={e} className="flex-1">
+                        <span className="inline-block -translate-x-1/2">{fmt.num(e, Number.isInteger(e) ? 0 : 1)}</span>
+                      </span>
+                    ))}
+                  </div>
+                  <p className="text-[10px] text-slate-500">
+                    {layer.unit}
+                    {layer.id === "sst" && mode === "compared" && ` · ${o.anomalyNote}`}
+                  </p>
+                </div>
+              )}
+              {swatches.length > 0 && (
+                <div className="mt-1.5 space-y-0.5" data-testid="ocean-legend">
+                  {swatches.map((s) => (
+                    <p key={s.colour} className="flex items-center gap-1.5 text-[10px] text-slate-600">
+                      <span className="w-4 h-2.5 border border-slate-300" style={{ background: s.colour }} />
+                      {s.label}
+                    </p>
+                  ))}
+                  <p className="text-[10px] text-slate-500">{o.rarityNote}</p>
+                </div>
+              )}
+              <div className="mt-1.5 flex items-center gap-2 text-[10px] text-slate-600">
+                {layer.id !== "sst" && (
+                  <label className="flex items-center gap-1">
+                    <input type="checkbox" checked={arrows} onChange={(e) => setArrows(e.target.checked)} />
+                    {t.era5.toggles.arrows}
+                  </label>
+                )}
+                <label className="flex items-center gap-1 flex-1">
+                  {t.era5.opacity}
+                  <input
+                    type="range"
+                    min={0.2}
+                    max={1}
+                    step={0.05}
+                    value={opacity}
+                    onChange={(e) => setOpacity(Number(e.target.value))}
+                    className="flex-1 min-w-0"
+                  />
+                </label>
+              </div>
+              <p className="mt-1 text-[10px] text-slate-500 leading-snug">{o.layers[layer.id].note}</p>
+            </>
+          )}
+          {!layer && <p className="text-[10px] text-slate-500 leading-snug">{o.intro}</p>}
+        </ControlCard>
+      </MapControl>
+
+      {hover &&
+        createPortal(
+          <div
+            className="absolute z-[1000] pointer-events-none bg-white/90 text-slate-800 text-[11px] tabular-nums px-1.5 py-0.5 rounded shadow border border-slate-300 whitespace-nowrap"
+            style={{ left: hover.x + 14, top: hover.y - 26 }}
+            data-testid="ocean-value"
+          >
+            {hover.text}
+          </div>,
+          map.getContainer()
+        )}
+    </>
+  );
+}

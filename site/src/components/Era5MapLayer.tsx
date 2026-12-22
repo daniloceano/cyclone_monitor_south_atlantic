@@ -34,7 +34,7 @@ import { WIND_PALETTE } from "@/lib/colors";
 import {
   ERA5_LAYERS,
   Era5Grid,
-  Era5LayerId,
+  FieldLayerId,
   Era5Meta,
   Era5Store,
   compass,
@@ -242,8 +242,8 @@ interface Props {
   drawLons: number[];
   selectedTimestep: Era5Point | null;
   /** Layer drawn, held by the page (it is part of the direct link). */
-  layerId: Era5LayerId | "off";
-  onLayerChange: (l: Era5LayerId | "off") => void;
+  layerId: FieldLayerId | "off";
+  onLayerChange: (l: FieldLayerId | "off") => void;
   /** True while the field of the current time is being fetched or drawn. */
   onBusyChange: (busy: boolean) => void;
 }

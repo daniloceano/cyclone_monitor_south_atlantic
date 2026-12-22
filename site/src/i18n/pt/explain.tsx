@@ -54,6 +54,21 @@ export const explain: typeof en = {
       "É o vento a cerca de 10 km de altura, perto do nível em que voam os aviões comerciais. As faixas mais fortes são as correntes de jato.",
       "O jato marca a fronteira entre o ar frio e o ar quente. Algumas posições perto do jato ajudam o ar a subir, e isso pode fortalecer o ciclone abaixo.",
     ],
+    windField: [
+      "As cores mostram a velocidade do vento a 10 m de altura em cada lugar, e as setas, para onde ele sopra.",
+      "Em “O que é raro”, cada lugar é comparado com ele mesmo: a cor mais escura marca vento que só acontece ali em 1% do tempo. Um vento de 13 m/s é raro na costa de São Paulo e comum no oceano mais ao sul.",
+      "Os valores vêm de uma reanálise (ERA5): são médias, sem rajadas, e costumam ficar abaixo do pico real, sobretudo em ciclones pequenos.",
+    ],
+    waves: [
+      "A altura significativa é a média do terço mais alto das ondas. Ondas isoladas podem chegar perto do dobro.",
+      "O período de pico é o tempo entre duas cristas das ondas com mais energia. Períodos longos indicam ondas que viajaram de longe.",
+      "O vento de um ciclone cria ondas que seguem viagem por dias. Por isso pode haver mar alto longe do centro, ou depois que o ciclone já passou.",
+    ],
+    sst: [
+      "É a temperatura da água na superfície, um valor por dia. Na costa da Argentina e do sul do Brasil, uma corrente fria e uma quente se encontram, e a temperatura muda muito em poucos quilômetros.",
+      "“Diferença do normal” compara o dia com a média da mesma época do ano: vermelho é mais quente que o normal, azul é mais frio.",
+      "O mapa mostra que as duas coisas aconteceram juntas, não que uma causou a outra. O detalhe destes dados mudou ao longo dos anos: manchas pequenas de décadas diferentes não devem ser comparadas.",
+    ],
     wind: [
       "A área em volta do ciclone é dividida em quatro partes. Em cada uma, a marca mostra o vento mais forte e onde ele estava. É um ponto, não a área com vento forte.",
       "“MAX” é o maior valor. “P99” deixa de fora o 1% de pontos com vento mais forte, por isso muda menos por causa de um único ponto isolado.",
