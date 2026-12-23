@@ -127,7 +127,7 @@
       "read_gb": 123,
       "expected_gb": 7.1,
       "reported_in": "docs/live/CM-14/TASKS.md",
-      "waiting_for": "fim da CM-11",
+      "waiting_for": "decisão: usar o vento ERA5 que já está no Swell ou baixar",
       "paths": [
         "{ocean}/wind025"
       ]
@@ -140,7 +140,7 @@
       "read_gb": 222,
       "expected_gb": 2.7,
       "reported_in": "docs/live/CM-14/TASKS.md",
-      "waiting_for": "fim da CM-11",
+      "waiting_for": "decisão sobre o tempo da rodada (CM-14, RUN_01_REPORT)",
       "paths": [
         "{ocean}/waves"
       ]
@@ -153,7 +153,7 @@
       "read_gb": 15,
       "expected_gb": 1.1,
       "reported_in": "docs/live/CM-14/TASKS.md",
-      "waiting_for": "fim da CM-11",
+      "waiting_for": "decisão sobre o tempo da rodada (CM-14, RUN_01_REPORT)",
       "paths": [
         "{ocean}/sst"
       ]
