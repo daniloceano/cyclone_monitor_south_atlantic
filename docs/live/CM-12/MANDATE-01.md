@@ -1,8 +1,13 @@
 # CM-12 — Mandate 01: joint publication of CM-10, CM-11 and CM-12 on MASTER
 
-**Status: written, waits for Danilo's visual acceptance of the joint preview** (CM-11's Part B,
-http://localhost:8766/monitor/). Do not run it before he hands it over: **handing it over is the
-authorisation to publish**.
+**Status: authorised.** Danilo accepted the joint preview on 2026-12-23 ("Aceito, pode publicar", decision
+card in the CM-11 conversation).
+
+**Gallery sources: PENDING.** Danilo was asked separately whether the gallery is published with its three
+cited sources (Navy, AMS article for Catarina, IBTrACS). Steps 1 and 2 do not depend on it: start now.
+**Before step 3**, `git pull` and read this paragraph again. If it still says PENDING, ask Danilo in this
+session and record the answer here; without an answer, do not publish. If the answer removes cases or the
+whole gallery, stop before step 3: CM-12 changes the code first and names the new commit here.
 
 For **Claude Code on Danilo's Mac**. One publication for three fronts: satellite as data (CM-10),
 ERA5 fields (CM-11), classroom and sharing (CM-12). Scope is only what is written here. Rules:
