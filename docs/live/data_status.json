@@ -123,10 +123,10 @@
       "id": "wind_025",
       "name": "Vento a 10 m em 0,25°",
       "front": "CM-14",
-      "state": "running",
+      "state": "done",
       "expected_gb": 7.1,
+      "reported_gb": 7.1,
       "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
-      "expected_end": "23/12 por volta das 9h",
       "paths": [
         "{ocean}/wind025"
       ]
@@ -139,7 +139,7 @@
       "read_gb": 222,
       "expected_gb": 2.7,
       "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
-      "expected_end": "entre 25/12 de madrugada e 25/12 à noite",
+      "expected_end": "24/12 por volta das 22h",
       "paths": [
         "{ocean}/waves"
       ]
@@ -152,7 +152,7 @@
       "read_gb": 15,
       "expected_gb": 1.1,
       "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
-      "expected_end": "23/12 por volta das 10h",
+      "expected_end": "terminou, falta conferir",
       "paths": [
         "{ocean}/sst"
       ]

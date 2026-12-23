@@ -203,6 +203,86 @@ after the sea temperature.
   they read at the 1.5 MB/s seen now): between 2026-12-25 06:00 and 2026-12-26 02:30 UTC.
 - Wind, at 10:50: 57,460 of 61,392 times, 0 failed, end about 11:30 UTC.
 
-## Part B
+## Part B — wind (`wind025`), 2026-12-23: done, all checks pass
 
-Not started.
+Only the wind. The sea temperature run ended at 13:12 UTC (exit 0) and is **not checked yet**;
+the waves run was not touched. Commands one at a time in `tmux` session `cm14windB`, 13:50 to
+15:20 UTC; log `/home/danilocs/cm14_tmp/partb_wind.log`, commands in `partb_wind.sh` beside it.
+`verify` read 30 fields from the public copy while the waves were downloading.
+
+### 1. Run
+
+61,392 of 61,392 times, 0 failed; 02:10:18 to 11:21:34 UTC (9 h 11 min), exit 0.
+
+### 2. Checks (`$OUT/ocean_checks.json`)
+
+| Check | Result |
+|---|---|
+| `check` | **pass**: 61,392 files, 7.13 GB, 2,000 times decoded, 0 missing, 0 bad, 0 clipped, no point without data |
+| `verify --n-times 30 --tolerance 0.01` | **pass**: largest difference 0.0506 m/s (allowed 0.06 = 0.05 of rounding + 0.01) |
+
+### 3. Climatology
+
+Percentiles 90, 95 and 99 for the whole year and each month, 1979–2020, 61,364 times; 39 files
+and `meta.json`. In every file set p90 ≤ p95 ≤ p99 at all points; values from 0.8 to 29.7 m/s.
+Whole-year values beside the preliminary ones of [TASKS.md](TASKS.md) F5, whose exact points are
+not recorded, so the places are only approximately the same:
+
+| Place (point used here) | p90 / p95 / p99 (m/s) | Preliminary |
+|---|---|---|
+| Santos basin (25° S 44° W) | 9.9 / 10.9 / 12.6 | 10.3 / 11.2 / 12.7 |
+| Rio Grande do Sul shelf (32.5° S 51° W) | 11.0 / 12.2 / 14.7 | 11.8 / 13.1 / 15.7 |
+| Open ocean (40° S 30° W) | 14.2 / 15.5 / 18.0 | about 14 / 15.5 / 18 |
+
+### 4. Passage of each cyclone
+
+42 files, one per year of genesis (1979–2020): **25,508 cyclones, 0 without any place**,
+488,896,232 places, `times_missing` empty in every year. The line of each year is in the log.
+
+### 5. Manifest
+
+`$OUT/MANIFEST_ocean.sha256.txt`, wind only for now:
+
+```
+e1d3c56d7a7f5dec58863b669f2342304040264d11ba458fe6a38225815dda31  ocean_checks.json
+2cc037598fc5ef067a13cb4c800669b00127c8c649e77e0c2ee1da03f7d50701  wind025/meta.json
+97114f5ab9c90c4b016e7cc4c0a4cabdf456e5b518c39ee61b055796ef78b6de  wind025/climatology/meta.json
+d13721d41e4b7c477f57a07dac4e008da9dbb500f811eec8cbb79082e65b94a5  passage/wind025/meta.json
+```
+
+`ocean_checks.json` changes when the other stores are checked, so the manifest must be made again
+then.
+
+### 6. Climatology returned
+
+[`climatology/wind025/`](climatology/wind025/): 40 files, 3.5 MB, sha256 equal to Swell's.
+
+### 7. Sizes
+
+| Folder in `$OUT` | Files | Bytes |
+|---|---|---|
+| `wind025/ws10/` | 61,392 | 7,127,855,043 |
+| `wind025/climatology/` | 40 | 3,522,010 |
+| `wind025/` (with `meta.json`) | 61,433 | 7,131,378,081 |
+| `passage/wind025/` | 43 | 1,141,282,452 |
+
+Bytes include the folder entries.
+
+### LEC rate with the waves running
+
+| At (UTC) | Last 60 min | Last 30 min |
+|---|---|---|
+| 13:50 | 13.8 | 14.2 |
+| 22:50 | 15.8 | 16.0 |
+
+At 13:50, before these checks started, it was 14 % below 16 over the hour, close to the 15 %
+limit; at 22:50 it was back to normal.
+
+### Still to do
+
+Part B of `sst` (its run has ended) and of `waves` (16,600 of 61,392 times at 22:50 UTC, 0
+failed, projected end about 2026-12-25 01:00 UTC).
+
+### What failed
+
+Nothing in the wind.
