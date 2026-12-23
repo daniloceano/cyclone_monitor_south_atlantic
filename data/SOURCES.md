@@ -401,6 +401,7 @@ Extreme wind, waves and sea surface temperature around the cyclone (front CM-14)
 **Local transformations**
 
 - Whole days of the catalogue's time range; wind and waves every 6 h, SST at 12 UTC
+- Wind speed made from the monthly CDS files of u10 and v10 already on Swell (reanalysis-era5-single-levels, same grid), sqrt(u10^2 + v10^2), and compared with the ARCO-ERA5 copy (catalogue registry: era5_cds_hourly_wind_swell)
 - Region 20 N - 75 S, 100 W - 40 E. Wind and SST at 0.25 deg; waves at 0.5 deg (every second point of the 0.25 deg copy, whose other points are interpolated from these)
 - Packed as int16 (steps 0.1 m s-1, 0.05 m, 0.1 s, 2 deg, 0.05 degC; error <= step / 2), row differences, gzip (format i16-delta-gzip/1)
 - Climatologies computed from the packed values: percentiles 90, 95 and 99 of ws10 and hs (whole year and each month); daily mean SST of a reference period (docs/ocean-fields.md)
