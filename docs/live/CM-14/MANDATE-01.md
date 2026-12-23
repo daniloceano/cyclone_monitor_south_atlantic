@@ -5,6 +5,9 @@ what is written here. Rules: this repository's `AGENTS.md` and the catalogue's. 
 [TASKS.md](TASKS.md) and the catalogue's `docs/ocean-fields.md`. No CDS key. Nothing is
 published on MASTER and no site data are built.
 
+**State 2026-12-23:** the condition below is met: the CM-11 run ended and steps 1 and 2 of its
+Part B passed ([report](../CM-11/RUN_01_REPORT.md)). Part A can start.
+
 **When.** Part A, from step 1, only after the CM-11 run (`tmux` session `cm11era5`) has ended and its
 Part B checks (steps 1 and 2 of its mandate) have passed. If it is still running, say so in
 two lines and stop. CM-06 (LEC) has priority: never stop or slow its jobs.
@@ -43,7 +46,8 @@ Code: catalogue `main` with PR #16 (`scripts/era5/make_ocean_fields.py`), env `s
 4. `python scripts/era5/make_ocean_fields.py plan`, then for each store
    (`wind025`, `waves`, `sst`):
    `python scripts/era5/make_ocean_fields.py sample --store <store> --n-times 24 --conns 1 --max-mb-s 8`.
-   **Gate:** `verify.pass` true, `clipped` 0, projected total ≤ 20 GB kept and ≤ 48 h. If
+   **Gate:** `verify.pass` true, `clipped` 0, projected total ≤ 20 GB kept and ≤ 72 h
+   (raised from 48 h on 2026-12-23: Swell was loaded and the CM-11 checks read at 2 MB/s). If
    not, stop and report.
 5. **Run**, detached in `tmux` session `cm14ocean`:
    `python scripts/era5/make_ocean_fields.py run --conns 2 --max-mb-s 8 2>&1 | tee -a /home/danilocs/cm14_tmp/ocean_run.log`
