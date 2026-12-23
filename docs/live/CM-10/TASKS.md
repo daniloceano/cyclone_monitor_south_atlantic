@@ -49,6 +49,20 @@ Swell) needs Danilo's explicit ok after the acceptance.
   conversion re-reads the archives (≈ 0.34 TB read and discarded, ≈ 1 day on Swell, as in
   CM-05), using the GOES scan recorded in the CM-05 index.
 
+### F2 — Values run results (2026-12-23, [RUN_01_REPORT.md](RUN_01_REPORT.md))
+
+- 29,974 times, 0 failed; 366,763 value crops, 20.6 GB; `check` and `verify` (60 crops,
+  max error 0.3248 K) pass. 5 GridSat crops that CM-05 listed as `ok` are `no_data` now:
+  their CM-05 WebP images were empty (only coastlines and grid), so the new status is right.
+- **Saturated pixels:** 5,808 GridSat crops (none GOES) have pixels beyond −110…+55 °C,
+  stored at the range ends; 42 have minima below −150 °C, which look like GridSat
+  artefacts (the source's own values, not changed). Child's decision (reversible): no flag
+  per crop; the site shows a pixel at a range end as "≤ −110 °C" / "≥ +55 °C", so a clipped
+  value is never presented as exact (site PR below).
+- About: the group that lists the satellite sources is now titled "Lifecycle phases,
+  satellite and underlying reanalysis" (pt: "Fases do ciclo de vida, satélite e reanálise
+  de base").
+
 ## Small decisions taken by the child (reversible)
 
 - 2026-12-21: format above; 512 × 512 kept; GOES values = 2 × 2 mean of the 1024 nearest
