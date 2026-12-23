@@ -168,10 +168,40 @@ all times. Result in `$OUT/ocean_checks.json`, `wind025` → `compare_local`.
 
 At most 4 % lower, within the 15 % allowed: the run goes on.
 
-### State of Part A2
+## Part A2 — 2026-12-23: sea temperature and waves started
 
-Not started when this was written: there is no `cm14ocean` session on Swell. It was not part of
-this execution.
+### Run
+
+- Started 2026-12-23 10:17:51 UTC in `tmux` session `cm14ocean`, beside the wind run
+  (`cm14wind`): `sst` first, then `waves`, `--conns 2 --max-mb-s 8`, always with `--store`.
+  Log `/home/danilocs/cm14_tmp/ocean_run.log`, command in `/home/danilocs/cm14_tmp/ocean_run.sh`.
+- The catalogue clone was not pulled; it was already at `57ac9e8` (Part A3).
+
+| At | `sst` times done (of 15,348) | Failed | MB/s | `eta_hours` |
+|---|---|---|---|---|
+| 10:20:50 | 200 | 0 | 1.1 | 3.74 |
+| 10:23:04 | 400 | 0 | 1.2 | 3.23 |
+| 10:25:41 | 600 | 0 | 1.2 | 3.20 |
+| 10:49:54 | 3,000 | 0 | 1.5 | 2.20 |
+
+### LEC rate
+
+| | Times per minute, last 60 min | last 30 min | last 10 min |
+|---|---|---|---|
+| Before (10:17) | 15.6 | 15.5 | 15.7 |
+| 32 minutes after the start (10:50) | 15.2 | 14.9 | 14.6 |
+
+Against the 16 of the mandate: 7 % lower over the last 30 minutes, 9 % over the last 10, within
+the 15 % allowed (13.6), so the run goes on with 2 connections. The last three periods of 10
+minutes were 15.4, 14.8 and 14.6. The rate **was not measured with the waves**, which start only
+after the sea temperature.
+
+### Projected end
+
+- Sea temperature: 2026-12-23, about 13:00 UTC (10:00 in Brasília).
+- Waves: no measurement of this run yet. From 61 h (yesterday's sample) down to about 41 h (if
+  they read at the 1.5 MB/s seen now): between 2026-12-25 06:00 and 2026-12-26 02:30 UTC.
+- Wind, at 10:50: 57,460 of 61,392 times, 0 failed, end about 11:30 UTC.
 
 ## Part B
 

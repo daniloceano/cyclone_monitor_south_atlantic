@@ -135,11 +135,11 @@
       "id": "waves",
       "name": "Ondas (altura, período e direção)",
       "front": "CM-14",
-      "state": "waiting",
+      "state": "running",
       "read_gb": 222,
       "expected_gb": 2.7,
-      "reported_in": "docs/live/CM-14/TASKS.md",
-      "waiting_for": "início da Parte A2 do mandato CM-14/01",
+      "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
+      "expected_end": "entre 25/12 de madrugada e 25/12 à noite",
       "paths": [
         "{ocean}/waves"
       ]
@@ -148,11 +148,11 @@
       "id": "sst",
       "name": "Temperatura do mar, diária, 0,25°",
       "front": "CM-14",
-      "state": "waiting",
+      "state": "running",
       "read_gb": 15,
       "expected_gb": 1.1,
-      "reported_in": "docs/live/CM-14/TASKS.md",
-      "waiting_for": "início da Parte A2 do mandato CM-14/01",
+      "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
+      "expected_end": "23/12 por volta das 10h",
       "paths": [
         "{ocean}/sst"
       ]
