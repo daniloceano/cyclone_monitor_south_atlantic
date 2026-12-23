@@ -3,11 +3,8 @@
 **Status: authorised.** Danilo accepted the joint preview on 2026-12-23 ("Aceito, pode publicar", decision
 card in the CM-11 conversation).
 
-**Gallery sources: PENDING.** Danilo was asked separately whether the gallery is published with its three
-cited sources (Navy, AMS article for Catarina, IBTrACS). Steps 1 and 2 do not depend on it: start now.
-**Before step 3**, `git pull` and read this paragraph again. If it still says PENDING, ask Danilo in this
-session and record the answer here; without an answer, do not publish. If the answer removes cases or the
-whole gallery, stop before step 3: CM-12 changes the code first and names the new commit here.
+**Gallery sources: approved.** On 2026-12-23 Danilo chose "Sim, publicar com citação": all 19 cases are
+published, with only positions, winds, pressures and classes, and the source cited in each case.
 
 For **Claude Code on Danilo's Mac**. One publication for three fronts: satellite as data (CM-10),
 ERA5 fields (CM-11), classroom and sharing (CM-12). Scope is only what is written here. Rules:

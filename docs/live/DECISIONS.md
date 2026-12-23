@@ -10,6 +10,13 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 |---|---|---|
 | _(none at the moment)_ | | |
 
+## 2026-12-23
+
+| Decision | Rationale |
+|---|---|
+| Joint preview of CM-10, CM-11 and CM-12 accepted; publish the three together on MASTER ([mandate](CM-12/MANDATE-01.md)). | One upload and one check instead of three. |
+| Publish the gallery with all 19 notable cases, citing the source in each: Navy (CC BY-ND 3.0), AMS article (Catarina), IBTrACS (Anita, no formal licence). | Only data (positions, winds, pressures, classes) are used, with citation; Danilo chose this knowing the conditions of use. |
+
 ## 2026-12-22
 
 | Decision | Rationale |
