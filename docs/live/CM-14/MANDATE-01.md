@@ -79,11 +79,38 @@ are accepted** for the rest. This replaces step 5 of Part A; do not repeat steps
    again; if it is still that low, stop it and report.
 4. Add to the report: start, first `progress` lines, LEC rate, projected end. Stop.
 
+## Part A3 — wind from the files already on Swell (added 2026-12-23)
+
+Needs catalogue PR #22 on `main`. It can run beside Part A2 and downloads only the few times
+used for the comparison. The files in `/p1-sto-swell/danilocs/ERA5_data_POM_init/` are **read
+only**.
+
+1. `git pull` of this repository and of the catalogue clone (look at what changes first, as in step 2 of
+   Part A; the sea temperature or wave run already going keeps the code it has loaded, and the
+   new code is compatible with it). `python -c "import h5py"` must work in `sacat312`;
+   `pytest -q tests/test_local_wind.py` must pass.
+2. Write the path of the monthly files as a template with `{var}` (`u10`, `v10`), `{year}` and
+   `{month:02d}`, in single quotes, and check it against the names in
+   `era5_hourly_data_historical/`. If the names cannot be written this way, stop and report them.
+3. **Compare with the public copy:**
+   `python scripts/era5/make_ocean_fields.py wind-local --wind-files '<template>' --compare 24 --processed $OUT --start 1979-01-01 --end 2021-01-07`.
+   **Gate:** `"pass": true` (largest difference ≤ 0.01 m/s, same points without data). If not,
+   stop and report the table; do not change the tolerance.
+4. **Run**, in `tmux` session `cm14wind`: the same command without `--compare 24`, with
+   `2>&1 | tee -a /home/danilocs/cm14_tmp/wind_run.log`. One process. After five months, use the
+   `eta_hours` of `progress`: more than 24 h, stop and report. It skips the times already done if
+   started again.
+5. LEC rate 30 minutes later, as in Part A2; if it fell by more than 15 %, stop `cm14wind` and
+   start it again when Part A2 has ended.
+6. Report: template, comparison table, first `progress` lines, projected end, LEC rate. Stop.
+
 ## Part B — after the run
 
-1. `progress`; if `failed` is not 0 in any store, `run` once more. If times are still
+1. `progress`; if `failed` is not 0 in any store, `run --store <store>` once more (`wind025`:
+   `wind-local` again, never `run`). If times are still
    missing after that, report them and stop.
-2. For each store: `check --store <store>` and `verify --store <store> --n-times 30 --max-mb-s 8`.
+2. For each store: `check --store <store>` and `verify --store <store> --n-times 30 --max-mb-s 8`
+   (for `wind025` add `--tolerance 0.01`).
    All must say `"pass": true`.
 3. `climatology --store wind025` and `climatology --store waves` (percentiles for the whole
    year and each month) and `climatology --store sst` (daily mean 1991–2020). One at a time;
