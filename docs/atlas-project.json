@@ -2,7 +2,7 @@
   "format": "atlas-project/1",
   "initiative": "cyclone-monitor",
   "objective": "monitor-ciclones",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "items": [
     {
       "id": "cyclone-monitor/CM-01",
@@ -399,8 +399,8 @@
       "title": "CM-11 — Campos do ERA5 no site",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-11",
-      "summary": "Aberta em 21/12/2026: um único recorte compacto do ERA5 (Hemisfério Sul, 6 em 6 h, 1979–2021) lido pelo navegador só nos horários do ciclone aberto; pressão e vento em superfície, 500 hPa e jatos em 250 hPa. Sem chaves do CDS.",
-      "state": "active",
+      "summary": "Recorte do ERA5 pronto e conferido na Swell (61.389 horários, 26,45 GB). Prévia conjunta CM-10 + CM-11 + CM-12 no Mac do Danilo (23/12/2026), aguardando o aceite visual; depois, publicação conjunta no MASTER.",
+      "state": "waiting",
       "since": "2026-12-21",
       "authorization": {
         "status": "granted",
@@ -416,6 +416,13 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-11/TASKS.md",
           "summary": "Tarefas da frente",
           "at": "2026-12-21"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-11/RUN_01_REPORT.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-11/RUN_01_REPORT.md",
+          "summary": "Rodada, conferências, dados do site e prévia",
+          "at": "2026-12-23"
         }
       ]
     },
