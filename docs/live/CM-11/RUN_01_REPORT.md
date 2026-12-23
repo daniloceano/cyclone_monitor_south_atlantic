@@ -139,3 +139,111 @@ redone).
 
 Nothing. Swell was shared throughout with CM-06 (tmux `lec-catalogue`, `lec-arco`); no job
 of theirs was touched.
+
+## Part B, steps 3–6 — 2026-12-23 (UTC), under Amendment 2
+
+Both of the amendment's conditions were met: CM-10's Part B was done (build `2026-12-23-cm10`,
+see [CM-10's report](../CM-10/RUN_01_REPORT.md)), and site `main` included PRs #31 and #33.
+Steps 1–2 were not redone.
+
+### 3. Site data on Swell
+
+- Site clone `/home/danilocs/cyclone_monitor_site_repo/` on `main` at **`b8ee97b`** (after
+  `git pull`; includes PR #26, #31, #33 and #37). Env `sacat312`.
+- `OUT=/home/danilocs/cyclone_monitor_site_data/2026-12-23-cm11`, built with the mandate's
+  two commands (`--catalogue`, `--satellite` and `--era5` all pointing at the catalogue's
+  `data/processed`). **Both exit 0** (logs `/home/danilocs/cm11_tmp/partB/build.log`,
+  `basins.log`); `build_log.json` has empty `problems` and `warnings`. The stdout log has only
+  the NumPy `DeprecationWarning` (generic timedelta unit) that the CM-05 and CM-10 builds also had.
+- `build_log.json`, compared with the previous build **`2026-12-23-cm10`**:
+
+| Check | Value | Expected |
+|---|---:|---|
+| `era5.times` | 61,389 (1979-01-01T00 → 2021-01-07T00) | = `plan` ✓ |
+| `era5.files` | 491,112 (all hard links) | 8 × 61,389 = 491,112 ✓ |
+| `era5.bytes` | 26,448,856,465 | = store without `meta.json` ✓ |
+| `satellite` block (images 372,268, value files 366,763, value bytes 20,555,620,554, …) | identical to `2026-12-23-cm10` | ✓ |
+| `counts` (tracks 25,508, points 2,468,485, …) | identical to `2026-12-23-cm10` | ✓ |
+| `inputs` hashes | identical to `2026-12-23-cm10` | ✓ |
+
+- `$OUT/data/sources.json` contains `era5_fields` and `notable_navy`, `notable_catarina`,
+  `notable_ibtracs` ✓.
+- `$OUT/MANIFEST.sha256.txt`: **1,230,279 files** (all of `data/`), sorted by path.
+- Against `2026-12-23-cm10`, outside `era5/` only **7 files differ** (18,435,489 bytes) and
+  none is missing: `SOURCES.md`, `basin_intersections.json`, `build_log.json`,
+  `catalogue_stats.json`, `summary.json`, `summary_south_america.json`, `wind/meta.json`. All
+  except `build_log.json` differ only in their "generated" timestamp. `sources.json` is
+  unchanged (it already had `era5_fields`).
+
+### 4. Mac copy and preview
+
+- Mac before: 14.0 GB free; the new data is ≈ 1.26 GB, so the 10 GB floor was safe.
+- **No duplicate copy:** `~/cm11_site_data/2026-12-23-cm11/data/` was made as **hard links**
+  of CM-10's verified copy (`pax -rwl`, the macOS equivalent of `cp -al`; 37,386 files, no
+  space used). In the **new** tree only, the 7 changed files were unlinked and then
+  replaced. CM-10's folder was not changed: its `summary.json` still has its own inode, and
+  its link count fell from 4 to 3. CM-10's 1980 value crop is kept.
+- Added from Swell: the 7 JSON + `era5/meta.json` (1 stream), then `era5/{8 fields}/2019/`
+  and `era5/{8 fields}/1997/` (8 parallel streams, one per field; tar over ssh, no parts
+  stored). **23,368 files, 1,279,508,077 bytes, 508 s, every stream exit 0.**
+- **Verification:** all 23,368 new files match the Swell manifest (sha256), and so does the
+  **whole new tree, 60,747 files, 0 failures**. Lists and checks are in
+  `~/cm11_site_data/_transfer/`.
+- Preview: a temporary copy of `site/` at `b8ee97b` (the same commit as the Swell build) in
+  the session scratch folder. During the build, `public/data` held hard links of everything
+  except the big folders, so Next did not copy 3.3 GB. After the build, `out/data` was
+  replaced by a hard-link tree of the full copy. Mac after everything: ≈ 14.0 GB free
+  (≥ 10 GB floor ✓).
+
+| Step | Result |
+|---|---|
+| `npm ci` | ok (401 packages) |
+| `npm run lint` | no issues |
+| `STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/monitor npm run build` | ok (`/` 24.1 kB, `/about` 6.43 kB, shared JS 104 kB) |
+| `BASE_PATH=/monitor npm run test:smoke` | **8 / 8 pass** (includes the CM-10 satellite-value check and the CM-12 gallery checks) |
+
+- **Served at http://localhost:8766/monitor/** (`python3 -m http.server 8766 --bind
+  127.0.0.1`, PID 77330, on a `monitor` link to `out/`). It runs until the Mac restarts or
+  the process is stopped. CM-10's server on 8765 (PID 68492) was left running. Only 2019 and
+  1997 have satellite images and values (plus the 1980 test crop) and ERA5 fields; other
+  years show neither. The screenshot runs got no HTTP error responses.
+
+### 5. Screenshots
+
+Headless Chrome 1440×900 (Playwright, system Chrome), WebP, all ≤ 166 kB, in
+[`screens/`](screens/). The pointer is about 1° from the track position, so the position
+marker stays visible; the value label is the one the site draws.
+
+| File | What | Readout |
+|---|---|---|
+| [`10_surface_2019`](screens/10_surface_2019.webp) | 20190612, 2019-09-10 12 UTC (mature, 41.2° S 43.0° W), Surface, zoomed one step on the cyclone | 18.1 m/s from NW · 992.3 hPa |
+| [`11_500hpa_2019`](screens/11_500hpa_2019.webp) | same, 500 hPa | 48.4 m/s from NW · 562.7 dam |
+| [`12_250hpa_2019`](screens/12_250hpa_2019.webp) | same, 250 hPa (jet) | 64.0 m/s from W |
+| [`13_surface_with_satellite_2019`](screens/13_surface_with_satellite_2019.webp) | same time, GOES-16 Infrared (same time as ERA5), Surface with Colours off: isobars and arrows over the image | 18.0 m/s from NW · 992.1 hPa and 8.2 °C (281.4 K) |
+| [`14_surface_1997`](screens/14_surface_1997.webp) | 19970361, 1997-06-15 00 UTC (mature, 36.0° S 57.9° W, Río de la Plata), Surface | 6.8 m/s from SW · 990.0 hPa |
+| [`15_gallery_catarina_era5`](screens/15_gallery_catarina_era5.webp) | CM-12 gallery, Catarina, 2004-03-27 12 UTC (H1, 972 hPa published), ERA5 0.25° Surface | 3.1 m/s from N · 1008.5 hPa (agrees with the gallery's note that ERA5 gives ≈ 1007 hPa) |
+
+The ERA5 low is where the track puts the cyclone, in both 2019 (984 hPa centre) and 1997
+(≈ 990 hPa centre).
+
+### 6. Sizes for publishing (`$OUT/data`, apparent sizes)
+
+| Part | Files | Bytes |
+|---|---:|---:|
+| ERA5 store `era5/` (with `meta.json`) | 491,113 | 26,448,859,736 (26.4 GB) |
+| Satellite value crops `satellite_values/` | 366,763 | 20,555,620,554 (20.6 GB) |
+| Satellite WebP images `satellite/**/*.webp` | 372,268 | 6,913,435,314 (6.9 GB) |
+| JSON and others | 135 | 622,424,676 (0.6 GB) |
+| **Total** | **1,230,279** | **54,540,340,280 (54.5 GB)** |
+
+- **New compared with the CM-10 build:** `era5/` plus the 7 changed JSON =
+  491,120 files, **26,467,295,225 bytes (26.5 GB)**.
+- For the joint publication (CM-12): MASTER already holds the CM-05 WebP images, so a
+  sync into the existing tree uploads ≈ value crops + ERA5 + JSON ≈ **47.6 GB** (≈ 858,000
+  files). MASTER was not contacted.
+
+### What failed (steps 3–6)
+
+Nothing. Small deviations: the Mac hard-link tree was made with `pax -rwl` because macOS
+`cp` has no `-l`. Two harmless script slips were fixed and rerun: a `comm` comparison
+replaced by a path-keyed one, and an ambiguous "Colours" selector.
