@@ -10,6 +10,12 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 |---|---|---|
 | _(none at the moment)_ | | |
 
+## 2026-12-23
+
+| Decision | Rationale |
+|---|---|
+| **CM-11 validated and closed**; joint preview of CM-10 + CM-11 + CM-12 (build `2026-12-23-cm11`) accepted, **publication on MASTER authorised** as one joint publication (mandate written by CM-12; ≈ 47.6 GB to send, MASTER space checked first). | Danilo, decision card in the CM-11 thread, after the Mac preview (`CM-11/RUN_01_REPORT.md`, screens 10–15). |
+
 ## 2026-12-22
 
 | Decision | Rationale |
