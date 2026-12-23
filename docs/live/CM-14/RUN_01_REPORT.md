@@ -96,7 +96,7 @@ the same time, so the rate may differ later.
 
 Not done.
 
-### Decisions needed
+### Decisions needed (settled the same day: Parts A2 and A3 of the mandate)
 
 1. **Wind:** make `wind025` from the files on Swell (new code and provenance entry), or download
    it as planned (123 GB)?
@@ -108,6 +108,70 @@ Not done.
 - Samples: `/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed/ocean_sample/`
   (4.4 MB, kept).
 - Logs: `/home/danilocs/cm14_tmp/` (`plan.txt`, `sample_*.log`, `sample_waves_conns1.json`).
+
+## Part A3 — 2026-12-23: comparison passed, wind run started
+
+### Step 1 — Code
+
+Catalogue clone `b40b8b0` → `57ac9e8` (PR #22). No job was running from the clone, and the pull
+changed only CM-14 files. `h5py` 3.16.0; `tests/test_local_wind.py`: 5 passed.
+
+### Step 2 — Template
+
+`/p1-sto-swell/danilocs/ERA5_data_POM_init/era5_hourly_data_historical/{var}_{year}_{month:02d}_hourly.nc`
+
+All 1,010 files it needs exist (`u10` and `v10`, 1979-01 to 2021-01). They are only read.
+
+### Step 3 — Comparison with the public copy (24 times over the period)
+
+**Gate passed:** largest difference **0.00061 m/s** (allowed 0.01), points without data equal at
+all times. Result in `$OUT/ocean_checks.json`, `wind025` → `compare_local`.
+
+| Time (UTC) | Max (m/s) | Mean (m/s) | | Time (UTC) | Max (m/s) | Mean (m/s) |
+|---|---|---|---|---|---|---|
+| 1979-01-01 00 | 0.00054 | 0.000186 | | 2000-12-03 12 | 0.00049 | 0.000170 |
+| 1980-10-29 06 | 0.00049 | 0.000173 | | 2002-10-01 18 | 0.00061 | 0.000211 |
+| 1982-08-27 12 | 0.00050 | 0.000173 | | 2004-07-30 00 | 0.00055 | 0.000192 |
+| 1984-06-25 00 | 0.00052 | 0.000179 | | 2006-05-28 12 | 0.00052 | 0.000178 |
+| 1986-04-23 06 | 0.00050 | 0.000172 | | 2008-03-25 18 | 0.00050 | 0.000173 |
+| 1988-02-19 12 | 0.00050 | 0.000173 | | 2010-01-22 00 | 0.00055 | 0.000191 |
+| 1989-12-17 18 | 0.00056 | 0.000195 | | 2011-11-20 06 | 0.00049 | 0.000170 |
+| 1991-10-16 00 | 0.00058 | 0.000199 | | 2013-09-17 12 | 0.00058 | 0.000202 |
+| 1993-08-13 06 | 0.00057 | 0.000197 | | 2015-07-16 18 | 0.00060 | 0.000209 |
+| 1995-06-11 18 | 0.00048 | 0.000168 | | 2017-05-14 06 | 0.00050 | 0.000172 |
+| 1997-04-09 00 | 0.00055 | 0.000191 | | 2019-03-12 12 | 0.00057 | 0.000196 |
+| 1999-02-05 06 | 0.00053 | 0.000181 | | 2021-01-07 18 | 0.00049 | 0.000168 |
+
+### Step 4 — Run
+
+- Started 2026-12-23 02:10:18 in `tmux` session `cm14wind`, one process; log
+  `/home/danilocs/cm14_tmp/wind_run.log`, command in `/home/danilocs/cm14_tmp/wind_local.sh`.
+- Progress:
+
+| At | Month done | Times done (of 61,392) | Failed | `eta_hours` |
+|---|---|---|---|---|
+| 02:11:32 | 1979-01 | 124 | 0 | 10.03 |
+| 02:12:38 | 1979-02 | 236 | 0 | 9.63 |
+| 02:13:45 | 1979-03 | 360 | 0 | 9.53 |
+| 02:14:54 | 1979-04 | 480 | 0 | 9.53 |
+| 02:16:09 | 1979-05 | 604 | 0 | 9.68 (limit 24) |
+| 02:40:36 | 1981-02 | 3,160 | 0 | 9.29 |
+
+- **Projected end: 2026-12-23, about 12:00 UTC** (09:00 in Brasília).
+
+### Step 5 — LEC rate
+
+| | Times per minute, last 60 min | last 30 min |
+|---|---|---|
+| Before (02:06) | 16.6 | 16.9 |
+| 31 minutes after the start (02:41) | 16.7 | 16.3 |
+
+At most 4 % lower, within the 15 % allowed: the run goes on.
+
+### State of Part A2
+
+Not started when this was written: there is no `cm14ocean` session on Swell. It was not part of
+this execution.
 
 ## Part B
 

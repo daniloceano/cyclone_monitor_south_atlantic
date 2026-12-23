@@ -123,11 +123,10 @@
       "id": "wind_025",
       "name": "Vento a 10 m em 0,25°",
       "front": "CM-14",
-      "state": "waiting",
-      "read_gb": 123,
+      "state": "running",
       "expected_gb": 7.1,
-      "reported_in": "docs/live/CM-14/TASKS.md",
-      "waiting_for": "decisão: usar o vento ERA5 que já está no Swell ou baixar",
+      "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
+      "expected_end": "23/12 por volta das 9h",
       "paths": [
         "{ocean}/wind025"
       ]
@@ -140,7 +139,7 @@
       "read_gb": 222,
       "expected_gb": 2.7,
       "reported_in": "docs/live/CM-14/TASKS.md",
-      "waiting_for": "decisão sobre o tempo da rodada (CM-14, RUN_01_REPORT)",
+      "waiting_for": "início da Parte A2 do mandato CM-14/01",
       "paths": [
         "{ocean}/waves"
       ]
@@ -153,7 +152,7 @@
       "read_gb": 15,
       "expected_gb": 1.1,
       "reported_in": "docs/live/CM-14/TASKS.md",
-      "waiting_for": "decisão sobre o tempo da rodada (CM-14, RUN_01_REPORT)",
+      "waiting_for": "início da Parte A2 do mandato CM-14/01",
       "paths": [
         "{ocean}/sst"
       ]
