@@ -77,6 +77,65 @@ Log: `/home/danilocs/cm11_tmp/era5_sample.log` (exit 0). Result:
 
 Nothing.
 
-## Part B
+## Part B — 2026-12-22/23 (steps 1–2 only; stopped at the amendment's condition (a))
 
-To do: when Danilo says "execute the mandate CM-11/01" again, after the run ends.
+### 1. Run summary
+
+| Quantity | Value |
+|---|---|
+| Groups | **7,675 done, 0 failed** (`era5_work/failed.jsonl` not created; no retry needed) |
+| Time range | 1979-01-01T00 → 2021-01-07T00, 61,389 times |
+| `era5/` | **491,113 files** (491,112 field files = 8 × 61,389, plus `meta.json`), **26,448,859,736 bytes (26.45 GB)**, years 1979–2021 in each of `msl u10 v10 z500 u500 v500 u250 v250` |
+| Mean read rate | 9.8 MB/s (`--conns 1`, from the last `progress` line) |
+| Run time | 2026-12-21T18:18:29Z → 2026-12-22T23:28:22Z = **29 h 10 min** (sample projection 35.1 h) |
+| Log | `/home/danilocs/cm11_tmp/era5_run.log`; tmux `cm11era5` closed by itself at the end |
+
+Last progress line:
+`{"label": "run", "groups": 7675, "done": 7675, "left": 0, "MB_s": 9.8, "eta_hours": 0.0, "last_group": 11326, "last_time": "2021-01-07T00:00:00", "at": "2026-12-22T23:28:22Z"}`
+
+### 2. Checks
+
+Run in tmux `cm11chk`, log `/home/danilocs/cm11_tmp/era5_checks.log`; both exit 0; results
+in `data/processed/era5_checks.json` (keys `check`, `verify`, both `pass: true`).
+
+| Check | Result |
+|---|---|
+| `check` (`--n-decode 2000`) | **pass**: 61,389 times, 491,112 files, 26.45 GB, 2,000 times fully decoded, 0 missing, 0 bad, 0 implausible, 0 clipped in every field, 7,675 groups done (2026-12-22T23:58:43Z) |
+| `verify --n-verify 30` | **pass**: 30 random groups (4012 … 10600) re-read from the source, 1,920 files, 0 missing; max abs error = quantisation half-step (0.05 hPa / m s⁻¹; 0.5 m for z500), within the allowed values (2026-12-23T00:32:02Z). Slow (≈ 34 min) because Swell was loaded (≈ 108 on 112 cores) and the read rate fell to ≈ 2 MB/s. |
+
+`data/processed/MANIFEST_era5.sha256.txt`:
+
+```
+a1e80df43a8b5a09803ea89a6e4d57ec5fb2f94f60d81b33e4c5a3bd16edaabc  era5/meta.json
+89ee079310145140ff3ec85dc7ef2c4dc18729be5530b1779eb3e92fa31e5af0  era5_checks.json
+```
+
+### Swell paths
+
+- Store: `/home/danilocs/south-atlantic-cyclone-catalogue/data/processed/era5/`
+  (format `i16-delta-gzip/1`, `era5/{field}/{YYYY}/{YYYYMMDDHH}.i16.gz`, grid 157 × 512,
+  0.703125°, 20.04° N → 89.65° S).
+- Checks and manifest: `.../data/processed/era5_checks.json`, `.../data/processed/MANIFEST_era5.sha256.txt`.
+- Work files: `.../data/processed/era5_work/`; sample: `era5_sample/`, `era5_sample_work/`.
+
+### Why steps 3–6 were not done
+
+The mandate's amendment of 2026-12-22 requires, before step 3: (a) CM-10's run finished
+**and its Part B done**, with `satellite_values_index.parquet` present and checked; (b) the
+site `main` with CM-12's PRs #31 and #33.
+
+- (b) is met: PR #31 merged 2026-12-22T14:31Z, PR #33 merged 2026-12-22T15:59Z.
+- (a) is **not met**. On Swell, CM-10's run seems finished: `satellite_values_index.parquet`
+  was written 2026-12-22T14:52Z and tmux `cm10val` is gone. But
+  [CM-10's report](../CM-10/RUN_01_REPORT.md) still says Part B is not done, and
+  `satellite_values_checks.json` is still the sample's (2026-12-21T18:33Z), so the values
+  have not been checked. Doing CM-10's Part B is outside this mandate.
+
+**Next:** run "execute the mandate CM-10/01" (its Part B), then "execute the mandate
+CM-11/01" again. That execution starts at step 3 (steps 1–2 above are done and must not be
+redone).
+
+### What failed
+
+Nothing. Swell was shared throughout with CM-06 (tmux `lec-catalogue`, `lec-arco`); no job
+of theirs was touched.
