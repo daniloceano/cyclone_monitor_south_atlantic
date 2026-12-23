@@ -1,0 +1,92 @@
+# CM-12 — Mandate 01: joint publication of CM-10, CM-11 and CM-12 on MASTER
+
+**Status: written, waits for Danilo's visual acceptance of the joint preview** (CM-11's Part B,
+http://localhost:8766/monitor/). Do not run it before he hands it over: **handing it over is the
+authorisation to publish**.
+
+For **Claude Code on Danilo's Mac**. One publication for three fronts: satellite as data (CM-10),
+ERA5 fields (CM-11), classroom and sharing (CM-12). Scope is only what is written here. Rules:
+`AGENTS.md`, [`docs/deployment-master.md`](../../deployment-master.md), `DECISIONS.md` (2026-12-13):
+no `sudo`, no package installs, no change to Apache, firewall or SSH, no new SSH keys or SSH config on
+any machine. Host names, users and server paths of MASTER never go into this repository: same access
+and folders as [CM-05](../CM-05/PUBLISH_MASTER.md).
+
+**Access:** Danilo opens the session to the entry point himself (password and authenticator) with SSH
+connection sharing. Reuse **only** that shared connection, **one connection at a time**. Never type
+into or browse the entry point's menu, never ask for or store a password. If a step would need a new
+login, stop and ask him to reopen the session. The copy takes about 2 to 3 hours: tell him at the start
+that the session and the Mac must stay open (use `caffeinate`).
+
+## Context
+
+- **Code:** commit `b8ee97b`, the one of the preview. Later commits on `main` count only if
+  `git diff --stat b8ee97b origin/main -- site/` is empty; build `b8ee97b` in any case, unless an
+  amendment at the end of this file names another commit. PR #34 (CM-07) must **not** be included.
+- **Data:** Swell `/home/danilocs/cyclone_monitor_site_data/2026-12-23-cm11/` (`data/`, 1,230,279 files,
+  54.5 GB, `MANIFEST.sha256.txt`). See [CM-11's report](../CM-11/RUN_01_REPORT.md), Part B, step 6.
+- The web machine already holds the 372,268 WebP images, in its data folder `2026-12-20-cm05`. New to
+  copy: `satellite_values/` (20.6 GB), `era5/` (26.4 GB) and the JSON files (0.6 GB), 47.6 GB.
+- The gallery files (`notable/`, about 61 MB) come with the code, not with the data.
+- The Mac has about 14 GB free: **the data pass through it as a stream and are never stored there.**
+
+## Do
+
+1. **Space on the web machine (read only):** `df -h` and `df -i` of the filesystem of the build, data and
+   publish folders. Needed: **70 GB free and 2 million free inodes**. If less, stop and report; publish
+   nothing.
+2. **Data folder on the web machine**, `site_data/2026-12-23-cm11/`, beside the current one:
+   1. Hard links of the images of the current folder: `satellite/{ir,wv,tc}/` only (`cp -al`). The
+      CM-05 folder itself is not changed.
+   2. The rest from Swell, streamed Swell → Mac → web machine with `tar`, one stream at a time, in pieces
+      that can be repeated alone: (a) everything outside `satellite/{ir,wv,tc}/`, `satellite_values/` and
+      `era5/`; (b) `satellite_values/` by product and groups of years; (c) `era5/` by field. Aim at
+      1 to 4 GB per piece. Unpack each piece as it arrives; a piece counts as done only when both ends
+      of the pipe exit 0 and its files match the manifest lines of that piece. Repeat a failed piece.
+   3. Copy `MANIFEST.sha256.txt` and check **all 1,230,279 files** against it, with no extra and no
+      missing file. Any mismatch that a repeated piece does not solve: stop.
+3. **Build on the web machine**, as in CM-05 (same build folder, in the background with a log): checkout of
+   the commit above, `npm ci`, `npm run lint`,
+   `STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/monitor npm run build`. Replace `site/out/data/` by hard links of
+   the verified folder (`rsync -a --delete --link-dest`). Git's `site/public/data/` is not touched. Then
+   `BASE_PATH=/monitor npm run test:smoke`: **8/8**. Any failure: stop, publish nothing.
+4. **Rollback copy:** today's live site to `<PUBLISH_DIR>.prev/` **as hard links**, as in
+   [CM-05 mandate 05](../CM-05/MANDATE-05.md), Part A, step 3.
+5. **Publish:** `rsync -a --delete -H --link-dest=<data folder> site/out/ <PUBLISH_DIR>/`, or an equivalent
+   that keeps `data/` as hard links. Check with `du` that the space did not double.
+6. **Verify:**
+   - same file list in `site/out/` and `<PUBLISH_DIR>/`; same sha256 for every file outside `data/` and for
+     a random 2,000 files of `data/`;
+   - `curl -sI` gives 200 for `/monitor/`, `/monitor/about/`, `/monitor/data/summary.json`,
+     `/monitor/data/era5/meta.json`, `/monitor/data/satellite/legend.json`, `/monitor/notable/cases.json`,
+     one `.u8.gz` of 1997 and one of 2019, one `.i16.gz` of `data/era5/` and one of `notable/era5/`, and one
+     WebP. Record the `Content-Type` and `Content-Encoding` of the `.gz` files. The site reads them with or
+     without `Content-Encoding: gzip`; do not change Apache;
+   - live `summary.json` has the `counts.tracks` of `build_log.json`; live `sources.json` has `era5_fields`
+     and the `notable_*` entries;
+   - headless Chrome on the live site, with no console error and with a value under the cursor in each:
+     cyclone 20190612 (infrared and ERA5 surface), cyclone 19970361 (GridSat and ERA5 500 hPa), the gallery
+     with Catarina (satellite and ERA5) and with Akará, the site in Portuguese and in English, a direct
+     link that reopens the same view, and the play button for a few steps.
+
+   If anything is wrong: `rsync -a --delete <PUBLISH_DIR>.prev/ <PUBLISH_DIR>/` and report.
+7. **Clean-up:** remove only the scripts and temporary files you created on the web machine. **List, do not
+   delete**, with sizes: on the Mac, `~/cm10_site_data/`, `~/cm11_site_data/` and the preview folders; on the
+   web machine, the older data folders.
+
+## Do not
+
+- Change anything on the web machine other than the build folder, the new data folder, the publish folder
+  and its `.prev`. Delete any data folder there, or the CM-05 coloured images anywhere (CM-10, T6, needs
+  Danilo's own decision after the acceptance).
+- Touch Swell data, the catalogue or any running job there; read the build folder with one stream only.
+- Commit data. Merge PR #34.
+
+## Report
+
+`docs/live/CM-12/PUBLISH_MASTER.md` on `main` (commit, date, space before and after, route and speed, checks,
+counts, rollback copy, clean-up list), screenshots of the live site in `docs/live/CM-12/screens/` (WebP, under
+500 kB), and a line in [TASKS.md](TASKS.md). No host names, users or server paths of MASTER.
+
+Then tell Danilo, in Portuguese and in a few lines, whether the live site is the version he accepted, and ask
+him to open https://master.iag.usp.br/monitor/ with a hard reload (Cmd+Shift+R) and look at one recent
+cyclone, one of the 1990s and one notable case.
