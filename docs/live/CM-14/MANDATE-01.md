@@ -57,6 +57,28 @@ Code: catalogue `main` with PR #16 (`scripts/era5/make_ocean_fields.py`), env `s
    more. If it is still down by more than 15 %, stop it and report.
 7. Report Part A with the projected end. Stop.
 
+## Part A2 — waves and sea temperature (added 2026-12-23, after [report 01](RUN_01_REPORT.md))
+
+The report's two questions are settled: the **wind comes from the files already on Swell**
+(Part A3, below, only when it is written here), and the **61 to 70 h measured with 2 connections
+are accepted** for the rest. This replaces step 5 of Part A; do not repeat steps 0 to 4.
+
+1. `git pull` of this repository; `tmux ls`: no `cm14ocean` session may exist. Do not pull the
+   catalogue clone for this part (its code is already the right one).
+2. In `tmux` session `cm14ocean`, with `OUT` and the options of "Where" above:
+   ```bash
+   for s in sst waves; do
+     python scripts/era5/make_ocean_fields.py run --store $s --processed $OUT \
+         --start 1979-01-01 --end 2021-01-07 --conns 2 --max-mb-s 8
+   done 2>&1 | tee -a /home/danilocs/cm14_tmp/ocean_run.log
+   ```
+   Never run it without `--store`: that would also download the wind. If it stops, the same
+   command goes on from where it was.
+3. After 30 minutes, the LEC rate as in step 3 of Part A. More than 15 % below the 16 times per
+   minute of the report: stop this run (only this one), start it with `--conns 1`, measure
+   again; if it is still that low, stop it and report.
+4. Add to the report: start, first `progress` lines, LEC rate, projected end. Stop.
+
 ## Part B — after the run
 
 1. `progress`; if `failed` is not 0 in any store, `run` once more. If times are still
