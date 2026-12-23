@@ -14,7 +14,9 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
-| **CM-11 validated and closed**; joint preview of CM-10 + CM-11 + CM-12 (build `2026-12-23-cm11`) accepted, **publication on MASTER authorised** as one joint publication (mandate written by CM-12; ≈ 47.6 GB to send, MASTER space checked first). | Danilo, decision card in the CM-11 thread, after the Mac preview (`CM-11/RUN_01_REPORT.md`, screens 10–15). |
+| Joint preview of CM-10, CM-11 and CM-12 accepted; publish the three together on MASTER ([mandate](CM-12/MANDATE-01.md)). | One upload and one check instead of three. |
+| Publish the gallery with all 19 notable cases, citing the source in each: Navy (CC BY-ND 3.0), AMS article (Catarina), IBTrACS (Anita, no formal licence). | Only data (positions, winds, pressures, classes) are used, with citation; Danilo chose this knowing the conditions of use. |
+| **CM-11 validated and closed** (ERA5 fields on the site), with the accepted joint preview (build `2026-12-23-cm11`). | Danilo, decision card in the CM-11 thread, after the Mac preview (`CM-11/RUN_01_REPORT.md`, screens 10–15). |
 
 ## 2026-12-22
 

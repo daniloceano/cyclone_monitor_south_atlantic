@@ -29,7 +29,7 @@ wave thresholds (CM-14); live data (I-23); LEC, CPS and explosive cyclones.
 | T7 — Projector and phone | done | PR #28. Checked in Chromium (1366 x 768, A+, iPhone 13), not on real devices. |
 | T8 — Danilo's review of the texts | done 2026-12-22 | No change asked. |
 | T9 — Satellite and ERA5 around every notable case | done 2026-12-22 | Below. |
-| T10 — Visual acceptance and publication with CM-10 and CM-11 | waiting | Joint preview ready on 2026-12-23. [MANDATE-01.md](MANDATE-01.md) (publication) is written and waits for Danilo's acceptance. Agreed with CM-11 on 2026-12-22: the preview of its mandate 01, Part B, serves the three fronts (one acceptance). After Danilo accepts it, CM-12 writes the joint publication mandate for MASTER and tells CM-10 and CM-11. Site PR #34 (CM-07, CPS in the gallery) stays unmerged until this publication is accepted: tell CM-07 then. Tell the mother conversation too: CM-15 opens at that moment. |
+| T10 — Visual acceptance and publication with CM-10 and CM-11 | waiting | Joint preview ready on 2026-12-23. [MANDATE-01.md](MANDATE-01.md) (publication) is authorised: Danilo accepted the preview on 2026-12-23. Gallery sources approved the same day: publish all 19 cases, with citation. Agreed with CM-11 on 2026-12-22: the preview of its mandate 01, Part B, serves the three fronts (one acceptance). After Danilo accepts it, CM-12 writes the joint publication mandate for MASTER and tells CM-10 and CM-11. Site PR #34 (CM-07, CPS in the gallery) stays unmerged until this publication is accepted: tell CM-07 then. Tell the mother conversation too: CM-15 opens at that moment. |
 
 ## Findings
 

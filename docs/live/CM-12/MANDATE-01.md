@@ -1,8 +1,10 @@
 # CM-12 — Mandate 01: joint publication of CM-10, CM-11 and CM-12 on MASTER
 
-**Status: written, waits for Danilo's visual acceptance of the joint preview** (CM-11's Part B,
-http://localhost:8766/monitor/). Do not run it before he hands it over: **handing it over is the
-authorisation to publish**.
+**Status: authorised.** Danilo accepted the joint preview on 2026-12-23 ("Aceito, pode publicar", decision
+card in the CM-11 conversation).
+
+**Gallery sources: approved.** On 2026-12-23 Danilo chose "Sim, publicar com citação": all 19 cases are
+published, with only positions, winds, pressures and classes, and the source cited in each case.
 
 For **Claude Code on Danilo's Mac**. One publication for three fronts: satellite as data (CM-10),
 ERA5 fields (CM-11), classroom and sharing (CM-12). Scope is only what is written here. Rules:
