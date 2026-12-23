@@ -107,7 +107,7 @@ only**.
 ## Part B — after the run
 
 **By store (2026-12-23):** a store that has ended can be done while the others still run: for
-it, steps 1, 2, 3, 5 and 7, and step 4 for wind and waves, one command at a time. The manifest is
+it, all the steps below (step 4 only for wind and waves), one command at a time. The manifest is
 updated each time. Report it and leave the rest for the next execution. Never run `check` or
 `climatology` on a store that is still being filled.
 
