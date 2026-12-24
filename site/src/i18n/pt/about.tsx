@@ -30,9 +30,9 @@ export const about: AboutMessages = {
       title: "Rastreamento dos ciclones",
       lead: (
         <>
-          Todos os ciclones mostrados aqui vêm do South Atlantic Cyclone Catalogue (catálogo de
-          ciclones do Atlântico Sul), construído a partir do banco de trajetórias do ERA5 de
-          Gramcianinov et al. Os sistemas foram identificados pelo rastreamento da vorticidade
+          Todos os ciclones mostrados aqui vêm do banco de trajetórias do ERA5 de{" "}
+          <strong>Gramcianinov et al.</strong>, na versão atualizada, ainda não publicada.
+          Os sistemas foram identificados pelo rastreamento da vorticidade
           relativa em 850&nbsp;hPa, filtrada espectralmente em T42, que a interface chama de{" "}
           <em>vorticidade relativa central</em>. As posições são horárias e não são reamostradas; só
           as longitudes são escritas na convenção −180..180. Um ciclone entra no catálogo quando sua
@@ -55,7 +55,7 @@ export const about: AboutMessages = {
       ),
     },
     cps: {
-      title: "Espaço de Fase de Ciclones",
+      title: "Diagrama de Fase de Ciclones",
       lead: (
         <>
           Diagnósticos da estrutura térmica pelo método de Hart (2003): a assimetria da espessura{" "}
@@ -110,7 +110,7 @@ export const about: AboutMessages = {
           A galeria mostra ciclones com nome, com as posições, os ventos, as pressões e as classes
           publicados pela Marinha do Brasil, por McTaggart-Cowan et al. (2006) para o Catarina e pelo
           IBTrACS para o Anita. Esses valores não são alterados nem interpolados. É um conjunto à parte:
-          nenhum caso está ligado a um ciclone do catálogo. O espaço de fase (CPS) de cada caso é calculado
+          nenhum caso está ligado a um ciclone do catálogo. O diagrama de fase (CPS) de cada caso é calculado
           por nós, com o ERA5, e aparece separado da classe publicada.
         </>
       ),
@@ -136,15 +136,15 @@ export const about: AboutMessages = {
     notable_navy: "17 casos, do Arani ao Biguá",
     notable_catarina: "Catarina",
     notable_ibtracs: "Anita",
-    cps_notable: "Espaço de fase (CPS) dos casos",
+    cps_notable: "Diagrama de fase (CPS) dos casos",
   },
 
   catalogue: {
     title: "Catálogo e cobertura",
     intro: (link) => (
       <>
-        Os ciclones vêm do {link("South Atlantic Cyclone Catalogue")}, que seleciona do banco de
-        trajetórias do ERA5 todo ciclone que tem <strong>gênese sobre o continente sul-americano</strong>{" "}
+        As trajetórias são do banco do ERA5 de Gramcianinov et al. Dele, o{" "}
+        {link("código de seleção do monitor")} separa todo ciclone que tem <strong>gênese sobre o continente sul-americano</strong>{" "}
         ou pelo menos uma posição <strong>sobre o Atlântico Sul</strong>: o oceano do Equador a 60°S,
         entre a costa da América do Sul e 20°L, fechado no meridiano do Cabo Horn (67,27°O). Os
         contornos de terra e continente são polígonos Natural Earth 1:50m.
@@ -155,7 +155,7 @@ export const about: AboutMessages = {
         Esta versão tem <strong>{v.total}</strong> ciclones com gênese de {v.first} a {v.last}: {v.ocean}{" "}
         cruzam o Atlântico Sul e {v.continent} têm gênese sobre a América do Sul ({v.both} atendem aos
         dois critérios). Destes, {v.linked} são os mesmos ciclones do catálogo anterior (trajetória
-        idêntica, conferida ponto a ponto) e mantêm os dados de vento e de espaço de fase daquele
+        idêntica, conferida ponto a ponto) e mantêm os dados de vento e de diagrama de fase daquele
         catálogo. As linhas no mapa são desenhadas de {v.step} em {v.step} horas; o painel da trajetória
         usa todas as posições horárias.
       </>
@@ -171,7 +171,7 @@ export const about: AboutMessages = {
         "GOES-16 2018–2020 (IV, vapor d'água, cor verdadeira); GridSat-B1 1980–2017 (IV, vapor d'água)",
       ],
       lec: ["Energética (LEC)", "sendo recalculada"],
-      cps: ["Espaço de Fase de Ciclones", "só o catálogo anterior (trajetórias idênticas)"],
+      cps: ["Diagrama de Fase de Ciclones", "só o catálogo anterior (trajetórias idênticas)"],
       wind10: ["Vento a 10 m (quadrantes)", "só o catálogo anterior (trajetórias idênticas)"],
       wind100: ["Vento a 100 m (quadrantes)", "só o catálogo anterior (trajetórias idênticas)"],
     },
@@ -180,6 +180,7 @@ export const about: AboutMessages = {
   },
 
   methodTitle: "Metodologia científica",
+  methodIntro: "Clique em um tema para abrir.",
   methods: [
     {
       title: "Rastreamento dos ciclones",
@@ -350,11 +351,11 @@ export const about: AboutMessages = {
       ),
     },
     {
-      title: "Espaço de Fase de Ciclones (estrutura térmica)",
+      title: "Diagrama de Fase de Ciclones (estrutura térmica)",
       content: (
         <>
           <p className="mb-3">
-            Cada ciclone também é posicionado no <strong>Espaço de Fase de Ciclones</strong> de Hart (2003), que
+            Cada ciclone também é posicionado no <strong>Diagrama de Fase de Ciclones</strong> de Hart (2003), que
             descreve um sistema por três números, e não por um nome:
           </p>
           <ul className="list-disc list-inside space-y-1 mb-3">
@@ -395,7 +396,7 @@ export const about: AboutMessages = {
           <p className="mb-3">
             Uma classe só vira um <em>estado</em> do ciclone quando se mantém por{" "}
             <strong>≥ 36 horas consecutivas</strong> (Guishard et al. 2009; Gozzo et al. 2014). Os períodos
-            persistentes passam então por critérios de proteção, porque o espaço de fase sozinho não separa um
+            persistentes passam então por critérios de proteção, porque o diagrama de fase sozinho não separa um
             núcleo quente diabático genuíno de uma <strong>seclusão quente</strong> de Shapiro–Keyser. Um período
             híbrido só é aceito se a <em>ciclogênese</em> ocorreu entre 20°S e 40°S (critério 1 de Gozzo, uma
             condição sobre a gênese, não sobre onde o período acontece), se pelo menos metade do período foi sobre
@@ -485,7 +486,7 @@ export const about: AboutMessages = {
       content: (
         <>
           <p className="mb-3">
-            Tanto a energética do LEC quanto os parâmetros do espaço de fase são calculados de{" "}
+            Tanto a energética do LEC quanto os parâmetros do diagrama de fase são calculados de{" "}
             <strong>3 em 3 horas</strong>, enquanto as trajetórias são horárias. Os dois são interpolados linearmente
             para 1 h dentro de cada trajetória, nunca entre trajetórias diferentes e nunca além do primeiro ou do
             último valor calculado. Cada um leva uma marca de origem,{" "}
@@ -494,7 +495,7 @@ export const about: AboutMessages = {
             distingue de um interpolado, na interface e nos arquivos.
           </p>
           <p className="mb-3">
-            Os parâmetros do espaço de fase pedem mais cuidado porque alimentam uma classificação por limiares. Os
+            Os parâmetros do diagrama de fase pedem mais cuidado porque alimentam uma classificação por limiares. Os
             rótulos de estrutura nos horários <strong>originais</strong> são mantidos exatamente como vieram do
             classificador de origem; só os horários interpolados são rotulados aqui, aplicando os limiares acima aos
             parâmetros interpolados. Refazer os rótulos nos horários originais reproduz o classificador de origem em{" "}
@@ -514,7 +515,7 @@ export const about: AboutMessages = {
   limits: [
     <>
       <strong>Catálogo em reconstrução.</strong> A energética fica oculta até ser recalculada. As fases do ciclo de vida
-      cobrem todos os ciclones; vento e espaço de fase existem só para os ciclones do catálogo anterior cuja trajetória é
+      cobrem todos os ciclones; vento e diagrama de fase existem só para os ciclones do catálogo anterior cuja trajetória é
       idêntica no novo.
     </>,
     <>
@@ -526,7 +527,7 @@ export const about: AboutMessages = {
       com poucos dados.
     </>,
     <>
-      <strong>Interpolação do CPS:</strong> os parâmetros do espaço de fase são interpolados para 1 h como a energética, mas
+      <strong>Interpolação do CPS:</strong> os parâmetros do diagrama de fase são interpolados para 1 h como a energética, mas
       alimentam uma classificação por limiares. Os rótulos em horários interpolados são derivados, não calculados. Use a
       marca <code className="bg-gray-100 px-1 rounded text-xs">cps_original</code> para ficar só com os valores calculados e
       nunca faça estatísticas de persistência com a série interpolada.
@@ -539,7 +540,7 @@ export const about: AboutMessages = {
     <>
       <strong>As contagens de subtropicais dependem dos limiares</strong>, por um fator de 6 a 8 entre os conjuntos testados.
       Os dois ciclones <code className="bg-gray-100 px-1 rounded text-xs">TC</code> são candidatos não verificados. O raio de
-      500 km do espaço de fase pode não representar bem sistemas pequenos e rasos da região SE-BR.
+      500 km do diagrama de fase pode não representar bem sistemas pequenos e rasos da região SE-BR.
     </>,
   ],
 

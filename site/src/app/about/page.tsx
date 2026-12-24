@@ -112,10 +112,13 @@ export default function AboutPage() {
 
           {/* Methodology */}
           <section>
-            <SectionTitle>{a.methodTitle}</SectionTitle>
-            <div className="space-y-5">
+            <SectionTitle className="mb-2">{a.methodTitle}</SectionTitle>
+            <p className="text-sm text-gray-500 mb-4">{a.methodIntro}</p>
+            <div className="space-y-3">
               {a.methods.map((card) => (
-                <MethodCard key={card.title} title={card.title} content={card.content} />
+                <Collapsible key={card.title} title={card.title}>
+                  <div className="text-gray-600 text-sm leading-relaxed">{card.content}</div>
+                </Collapsible>
               ))}
             </div>
           </section>
@@ -387,26 +390,11 @@ function DataSourceGroup({
   const anyPending = present.some((e) => e.entry?.pending);
 
   return (
-    <details
-      className={`group bg-white border rounded-lg ${
-        anyPending ? "border-amber-300" : "border-gray-200"
-      }`}
-    >
-      {/* Collapsible (Danilo, 2026-12-18, front CM-09). A native <details>
-          keeps every citation in the page, for search, printing and readers
-          without JavaScript; only the visibility changes. */}
-      <summary className="flex items-center justify-between gap-3 px-5 py-3.5 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden hover:bg-gray-50 rounded-lg">
-        <span className="flex items-center gap-2">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 20 20"
-            className="w-4 h-4 text-gray-400 transition-transform group-open:rotate-90"
-          >
-            <path d="M7 5l6 5-6 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <h3 className="font-semibold text-gray-900">{title}</h3>
-        </span>
-        <span className="flex items-center gap-2 flex-shrink-0">
+    <Collapsible
+      title={title}
+      className={anyPending ? "border-amber-300" : "border-gray-200"}
+      aside={
+        <>
           {anyPending && (
             <span className="text-[12px] font-semibold uppercase tracking-wide
                              bg-amber-100 text-amber-800 border border-amber-300 rounded px-1.5 py-0.5">
@@ -418,10 +406,9 @@ function DataSourceGroup({
               {a.sourceCount(present.length)}
             </span>
           )}
-        </span>
-      </summary>
-
-      <div className="px-5 pb-5">
+        </>
+      }
+    >
       <div className="text-gray-600 text-sm mb-4 leading-relaxed">{lead}</div>
 
       {present.length === 0 ? (
@@ -480,7 +467,42 @@ function DataSourceGroup({
           ))}
         </dl>
       )}
-      </div>
+    </Collapsible>
+  );
+}
+
+/**
+ * Card that opens and closes (data groups: Danilo, 2026-12-18, front CM-09; methods:
+ * 2026-12-24, front CM-16). A native <details> keeps every text in the page, for search,
+ * printing and readers without JavaScript; only the visibility changes.
+ */
+function Collapsible({
+  title,
+  aside,
+  className = "border-gray-200",
+  children,
+}: {
+  title: string;
+  aside?: React.ReactNode;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <details className={`group bg-white border rounded-lg ${className}`}>
+      <summary className="flex items-center justify-between gap-3 px-5 py-3.5 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden hover:bg-gray-50 rounded-lg">
+        <span className="flex items-center gap-2">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            className="w-4 h-4 flex-shrink-0 text-gray-400 transition-transform group-open:rotate-90"
+          >
+            <path d="M7 5l6 5-6 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <h3 className="font-semibold text-gray-900">{title}</h3>
+        </span>
+        {aside && <span className="flex items-center gap-2 flex-shrink-0">{aside}</span>}
+      </summary>
+      <div className="px-5 pb-5">{children}</div>
     </details>
   );
 }
@@ -496,21 +518,6 @@ function SectionTitle({
     <h2 className={`text-xl font-semibold text-gray-900 border-b border-gray-200 pb-2 ${className}`}>
       {children}
     </h2>
-  );
-}
-
-function MethodCard({
-  title,
-  content,
-}: {
-  title: string;
-  content: React.ReactNode;
-}) {
-  return (
-    <div className="bg-white border border-gray-200 rounded-lg p-5">
-      <h3 className="font-semibold text-gray-900 mb-3">{title}</h3>
-      <div className="text-gray-600 text-sm leading-relaxed">{content}</div>
-    </div>
   );
 }
 
