@@ -1,6 +1,7 @@
 # CM-16 — Mandate 01: publish credit, texts and play on MASTER
 
-**Status: NOT authorised yet.** Do not run until this line says that Danilo authorised it.
+**Status: authorised.** On 2026-12-24 Danilo chose "Publicar agora" on the decision card "Publicar as correções da CM-16 no MASTER
+agora?" (CM-16 conversation).
 
 For **Claude Code on Danilo's Mac**. Publishes CM-16 with **the data that are live today**. **Swell is not contacted at all**
 (AGENTS.md § 9). Rules, access to the web machine and the "Do not" list: [CM-12 mandate 01](../CM-12/MANDATE-01.md); same way as
