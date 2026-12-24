@@ -1,9 +1,45 @@
 # CM-12 — Publication on MASTER
 
-- **Mandate 02 (CM-12 with the previous data): PUBLISHED on 2026-12-24, 08:54 BRT.** Waits for Danilo's visual acceptance.
+- **Mandate 03 (the map follows the cyclone during the play): PUBLISHED on 2026-12-24, 10:52 BRT.** This is the live version; waits for
+  Danilo's visual acceptance. One small remark: the first step of a notable case.
+- **Mandate 02 (CM-12 with the previous data): PUBLISHED on 2026-12-24, 08:54 BRT.** Replaced by mandate 03; kept as `.prev`.
 - **Mandate 01 (joint publication with CM-10 and CM-11): not published,** copy interrupted; needs Swell.
 
 By Claude Code on Danilo's Mac. Host names, users and server paths are omitted. Times are local (BRT).
+
+# Mandate 03 — published 2026-12-24
+
+[MANDATE-03.md](MANDATE-03.md). Code only. Swell was not contacted, and the partial data folder of mandate 01 was not touched.
+
+| Item | Value |
+|---|---|
+| Code | `7966313` (merge of PR #38); in `site/` only `CycloneMap.tsx` differs from `b8ee97b`; PR #34 not included |
+| Build | `npm ci`, lint without problems, static build |
+| Data | the same live folder `2026-12-24-cm12`: 372,403 files, all hard links |
+| Smoke test | **8/8** (the satellite-value test still has nothing to check, as in mandate 02) |
+| Rollback copy `.prev` | the site of mandate 02 (`b8ee97b`): 374,145 files, same list, all hard links; same sha256 for the 1,742 files outside `data/` |
+| `site/out/` against the publish folder | same list, 374,145 files; same sha256 for 3,876 files: all 1,742 outside `data/`, every non-image data file and 2,000 random data files |
+
+**Play on the live site** (headless Chrome, 1440 x 900, 2x). Distance in pixels between the selected position and the
+centre of the map at the end of each step, measured the same way before and after the publication:
+
+| Cyclone | Before (`b8ee97b`) | After (`7966313`) |
+|---|---|---|
+| Catarina, with satellite ([25](screens/25_play_catarina.webp)) | 41 to 136 | first step 136; the ten following steps 0 to 1 |
+| 20190612, from 2019-09-10 00 UTC ([26](screens/26_play_20190612.webp)) | 50 to 137 | twelve steps, 1 to 5 |
+
+HTTP errors: none for Catarina; for 20190612 only the 404 of `data/era5/meta.json`, as expected. No page errors. In the
+screenshots the satellite image still belongs to the previous time while the player says "loading the layer…".
+
+**Remark, not corrected here:** when a notable case is opened without a time and play is pressed, the first position is
+shown about 135 px left of the centre (1 s at 2x) and the map is centred from the second step on. Seen in Catarina
+(three times) and Akará. The map zooms at the moment play is pressed, which probably cancels the first centring; the
+cause was not traced in the code. It did not go back to `.prev`, because the site is better than before and nothing else is affected.
+
+**Also noted:** for at least one minute around 10:40, before this publication, the public address did not answer from
+Danilo's Mac, while other sites, the IAG one included, did. It was back by 10:42. Cause unknown.
+
+**Not checked:** Safari, Firefox and real phones.
 
 # Mandate 02 — published 2026-12-24
 
