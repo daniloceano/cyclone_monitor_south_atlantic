@@ -69,12 +69,20 @@ No CDS key and no download from outside is needed.
    the gallery with the CPS diagram of Catarina. No error in the console.
 8. **Sizes for the publication:** files and bytes of `wind025/`, `waves/` and `sst/` in `$OUT/data`, and of
    everything that is new against `2026-12-23-cm11`. Do not connect to MASTER.
+9. **For CM-08 (read only, light):** for the nine candidates in the table of finding F10 in
+   [CM-08's tasks](../CM-08/TASKS.md), print from `catalogue_points.parquet` the position and the sea level
+   pressure (column `mslp`) at the published start of the fall and 24 h later. The case of 2019-01-02 has no
+   published hour: give every point of 2 and 3 January. If a cyclone has no point at one of those
+   times, say so. Write the table in `docs/live/CM-08/CASES_CHECK.md` and draw no conclusion: CM-08 compares
+   it with the papers. If a smoke check of the explosive cyclones fails in step 4, say so to CM-08 in
+   the same file.
 
 ## Do not
 
 - Publish, or touch MASTER, the web machine or the entry point.
 - Change, move or delete anything that already exists in `/p1-sto-swell/danilocs`, in the catalogue, in the
   earlier site builds or in the earlier Mac folders.
+- Make `explosive.json` again: it comes with the code, from `docs/live/CM-08/explosive_final.csv.gz`.
 - Write into `site/public/data` of Danilo's usual clone, or commit data.
 - Delete anything except temporary files you created yourself.
 
