@@ -72,6 +72,7 @@ export const ui: UiMessages = {
     },
     satellite: {
       "Enhanced infrared (GOES-16 10.3 µm / GridSat 11 µm)": "Infravermelho realçado (GOES-16 10,3 µm / GridSat 11 µm)",
+      "Infrared (GOES-16 10.3 µm / GridSat 11 µm)": "Infravermelho (GOES-16 10,3 µm / GridSat 11 µm)",
       "Water vapour (GOES-16 6.9 µm / GridSat 6.7 µm)": "Vapor d'água (GOES-16 6,9 µm / GridSat 6,7 µm)",
       "True colour (GOES-16, 12 UTC)": "Cor verdadeira (GOES-16, 12 UTC)",
     },
@@ -494,8 +495,8 @@ export const ui: UiMessages = {
     colours: "Cores",
     colourMap: "Escala de cores do satélite",
     colourMaps: {
-      ir: { catalogue: "Realçada (padrão)", grey: "Cinza (frio = branco)", turbo: "Turbo (frio = vermelho)" },
-      wv: { catalogue: "Vapor d'água (padrão)", grey: "Cinza (úmido = branco)", turbo: "Turbo (úmido = vermelho)" },
+      ir: { catalogue: "Realçada", grey: "Cinza (frio = branco, padrão)", turbo: "Turbo (frio = vermelho)" },
+      wv: { catalogue: "Cores de vapor d'água", grey: "Cinza (úmido = branco, padrão)", turbo: "Turbo (úmido = vermelho)" },
     },
     cursorNoData: "Cursor: sem dados",
     cursor: (v) => `Cursor: ${v}`,

@@ -470,8 +470,8 @@ export const ui = {
     colours: "Colours",
     colourMap: "Satellite colour map",
     colourMaps: {
-      ir: { catalogue: "Enhanced (default)", grey: "Greyscale (cold = white)", turbo: "Turbo (cold = red)" },
-      wv: { catalogue: "Water vapour (default)", grey: "Greyscale (moist = white)", turbo: "Turbo (moist = red)" },
+      ir: { catalogue: "Enhanced", grey: "Greyscale (cold = white, default)", turbo: "Turbo (cold = red)" },
+      wv: { catalogue: "Water vapour colours", grey: "Greyscale (moist = white, default)", turbo: "Turbo (moist = red)" },
     } as Record<string, Record<string, string>>,
     cursorNoData: "Cursor: no data",
     cursor: (v: string) => `Cursor: ${v}`,
