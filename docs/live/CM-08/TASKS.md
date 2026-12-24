@@ -1,6 +1,6 @@
 # CM-08 — Explosive cyclones
 
-Opened 2026-12-22 with Danilo's authorisation ([DECISIONS.md](../DECISIONS.md)); opening prompt from the
+**Closed on 2026-12-24 by Danilo.** Handoff: [HANDOFF.md](HANDOFF.md). Opened 2026-12-22 with Danilo's authorisation ([DECISIONS.md](../DECISIONS.md)); opening prompt from the
 mother conversation. Rules: [AGENTS.md](../../../AGENTS.md).
 
 **Goal:** identify the catalogue's explosively deepening cyclones with a published, cited criterion and show
@@ -22,7 +22,7 @@ them on the site (filter, and the cyclone panel with the hour of fastest deepeni
 | T4d — Final class on Swell | done 2026-12-22, checked | [RUN_03_REPORT.md](RUN_03_REPORT.md): gate passed; 2,570 of 25,508 explosive (10.1 %), 301 left the class; [explosive_final.csv.gz](explosive_final.csv.gz). Mandate: [MANDATE-03.md](MANDATE-03.md). |
 | T5 — Comparison with published climatologies and known cases | done 2026-12-22, positions to confirm | F9, F10. |
 | T6 — Site, method note, sources | done 2026-12-22, look approved by Danilo | PR [#36](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/36), with the final data. Merged on 2026-12-24, after PR #34. |
-| T7 — Publication on MASTER, handoff | published and accepted by Danilo 2026-12-24; whether the front closes now is his decision | [Report](../CM-07/PUBLISH_MASTER.md). Changed on 2026-12-24 (Danilo): in one preview with the CPS of the notable cases, prepared by CM-07, without Swell; on MASTER only after his ok. The step of positions waits for Swell and does not hold the publication. Also confirm the positions of the candidates of F10. [HANDOFF.md](HANDOFF.md) started: problems, assumptions and deviations, to be kept up to date. |
+| T7 — Publication on MASTER, handoff | done 2026-12-24: published, accepted by Danilo, front closed | [Report](../CM-07/PUBLISH_MASTER.md). Changed on 2026-12-24 (Danilo): in one preview with the CPS of the notable cases, prepared by CM-07, without Swell; on MASTER only after his ok. The step of positions waits for Swell and does not hold the publication. Also confirm the positions of the candidates of F10. [HANDOFF.md](HANDOFF.md) started: problems, assumptions and deviations, to be kept up to date. |
 
 ## Findings
 

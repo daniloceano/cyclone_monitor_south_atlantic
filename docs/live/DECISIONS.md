@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **CM-08 validated and closed** (explosive cyclones), on the live site. The check of the published cases and the review of the pressure stay registered (IDEAS I-40). | Danilo, decision card "Fechar agora": what is left does not appear on the site and has no date. |
 | **Live site with the CPS of the 19 notable cases and the explosive cyclones accepted.** CM-07 stays open for the CPS of the whole catalogue. | Danilo, after looking at the live site ([report](CM-07/PUBLISH_MASTER.md)). |
 | **Publish the CPS of the 19 notable cases (CM-07) and the explosive cyclones (CM-08) on MASTER** ([mandate 02](CM-07/MANDATE-02.md)), with the data already live, without Swell. | Danilo, decision card "Publicar os dois", after the preview images made with the live site's data. |
 | **CPS of the 19 notable cases (CM-07, PR #34) and explosive cyclones (CM-08, PR #36) go ahead now**, in one preview prepared by CM-07 with CM-08, without Swell. Publication on MASTER only after Danilo sees the preview and says yes. CM-14 (PR #35) stays for later. Changes the joint preview of the three fronts and the rule "merge only after the joint publication of CM-10, CM-11 and CM-12". | Danilo, decision card of the mother: both are ready, their look is approved and they do not depend on Swell, which has no date to return. |
