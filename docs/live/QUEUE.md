@@ -57,6 +57,10 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 | CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `not-opened` (authorised 2026-12-22; opens after the joint publication of CM-10, CM-11 and CM-12) | — | — |
 | CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `not-opened` (last in the queue: after CM-06, CM-07, CM-08 and CM-14) | — | — |
 
+### Review report of the parallel fronts (not a front)
+
+Asked by Danilo: when CM-07, CM-08, CM-10, CM-12 and CM-14 have ended, the mother writes a plain-language report of what went wrong, assumptions, corrections and deviations. Each front adds that section to its `HANDOFF.md`. Plan: [REVIEW_REPORT.md](REVIEW_REPORT.md).
+
 ### Follow-ups from CM-04 (not fronts)
 
 - **Zenodo DOI of the updated Gramcianinov database:** waiting for C. B. Gramcianinov's publication; Danilo sends the link, then both provenance registries and the About are updated (small task for the next open front).
