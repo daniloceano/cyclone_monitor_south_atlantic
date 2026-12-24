@@ -148,11 +148,11 @@
       "id": "sst",
       "name": "Temperatura do mar, diária, 0,25°",
       "front": "CM-14",
-      "state": "running",
+      "state": "done",
       "read_gb": 15,
       "expected_gb": 1.1,
+      "reported_gb": 1.09,
       "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
-      "expected_end": "terminou, falta conferir",
       "paths": [
         "{ocean}/sst"
       ]

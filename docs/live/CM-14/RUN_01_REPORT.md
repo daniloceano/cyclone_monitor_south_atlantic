@@ -205,7 +205,7 @@ after the sea temperature.
 
 ## Part B — wind (`wind025`), 2026-12-23: done, all checks pass
 
-Only the wind. The sea temperature run ended at 13:12 UTC (exit 0) and is **not checked yet**;
+Only the wind. The sea temperature was checked later (next section);
 the waves run was not touched. Commands one at a time in `tmux` session `cm14windB`, 13:50 to
 15:20 UTC; log `/home/danilocs/cm14_tmp/partb_wind.log`, commands in `partb_wind.sh` beside it.
 `verify` read 30 fields from the public copy while the waves were downloading.
@@ -278,11 +278,90 @@ Bytes include the folder entries.
 At 13:50, before these checks started, it was 14 % below 16 over the hour, close to the 15 %
 limit; at 22:50 it was back to normal.
 
-### Still to do
-
-Part B of `sst` (its run has ended) and of `waves` (16,600 of 61,392 times at 22:50 UTC, 0
-failed, projected end about 2026-12-25 01:00 UTC).
-
 ### What failed
 
 Nothing in the wind.
+
+## Part B — sea temperature (`sst`), 2026-12-24 UTC: done, all checks pass
+
+Only the sea temperature; the waves run was not touched and nothing was read from `waves/`.
+Commands one at a time in `tmux` session `cm14sstB`, 00:45:47 to 00:51:17 UTC (evening of
+23 December in Brasília); log `/home/danilocs/cm14_tmp/partb_sst.log`, commands in `partb_sst.sh`
+beside it. Catalogue clone at `57ac9e8`. `verify` read 30 fields from the public copy while the
+waves were downloading. The passage step does not apply to this store.
+
+### 1. Run
+
+15,348 of 15,348 times (daily, 12 UTC, 1979-01-01 to 2021-01-07), 0 failed; 2026-12-23 10:17:51 to
+13:12:20 UTC, exit 0.
+
+### 2. Checks (`$OUT/ocean_checks.json`)
+
+| Check | Result |
+|---|---|
+| `check` | **pass**: 15,348 files, 1.07 GB, 2,000 times decoded, 0 missing, 0 bad, 0 clipped; 61,275 points without data (land) in every time decoded |
+| `verify --n-times 30` | **pass**: largest difference 0.025 °C (allowed 0.025, the rounding), 0 differences in the land mask |
+
+### 3. Climatology
+
+Daily mean 1991–2020, 10,958 times, 366 files and `meta.json`: mean of the 11 days centred on each
+day, then a 31-day running mean; warming trend kept.
+
+- The land mask is the same in the 366 days; the largest change from one day to the next is 0.25 °C,
+  31 December to 1 January included.
+- 5 January computed again separately from the 1,230 daily files of its window: largest difference
+  0.025 °C, the rounding.
+
+| Place | Mean (°C) | Warmest | Coldest |
+|---|---|---|---|
+| Santos basin (25° S 44° W) | 24.6 | 27.0, 6 March | 22.5, 24 August |
+| Rio Grande do Sul shelf (32.5° S 51° W) | 19.3 | 24.2, 11 February | 14.3, 2 August |
+| Open ocean (40° S 30° W) | 15.1 | 18.0, 24 February | 12.7, 10 September |
+
+**Caveat: values too cold for sea water beside the Antarctic Peninsula.** The climatology goes down to
+−3.45 °C (66° S 64.25° W), below the freezing point of sea water (about −1.9 °C). It is below
+−1.9 °C at some time of the year at 55 points, all between 62° and 69.75° S and 58.25° and
+72.25° W. The daily fields have such values too (down to −3.9 °C in the 56 days looked at, 1979 to
+2018). `verify` finds the store equal to the public copy, so they appear to come from the source and
+not from this processing. Nothing was changed. The warmest value, 33.05 °C, is in the southern Red
+Sea (15.75° N 39.25° E).
+
+### 4. Manifest
+
+`$OUT/MANIFEST_ocean.sha256.txt` made again, wind and sea temperature:
+
+```
+9fa99cccb2eaf90c39bf2eb587fb9de6174ce14a0788321641512f615473a6d8  ocean_checks.json
+2cc037598fc5ef067a13cb4c800669b00127c8c649e77e0c2ee1da03f7d50701  wind025/meta.json
+e593e71a33981ce6c6a20889606f274b41597cb04a7bc775bf6a03ab6f4b0c08  sst/meta.json
+97114f5ab9c90c4b016e7cc4c0a4cabdf456e5b518c39ee61b055796ef78b6de  wind025/climatology/meta.json
+015b38df525e18ba50561f13aed36489cda01becdb00290b254bc53664b08828  sst/climatology/meta.json
+d13721d41e4b7c477f57a07dac4e008da9dbb500f811eec8cbb79082e65b94a5  passage/wind025/meta.json
+```
+
+The three wind `meta.json` files have the same sha256 as before. The manifest must be made again
+after the waves.
+
+### 5. Sizes
+
+| Folder in `$OUT` | Files | Bytes |
+|---|---|---|
+| `sst/sst/` | 15,348 | 1,067,164,847 |
+| `sst/climatology/` | 367 | 19,592,941 |
+| `sst/` (with `meta.json`) | 15,716 | 1,086,758,784 |
+
+Bytes include the folder entries. The climatology (19.6 MB) stays on Swell: the mandate asks to
+return only those of wind and waves.
+
+### LEC rate
+
+16.3 times/min over the 60 minutes before 00:44 UTC, before these checks started: normal.
+
+### Still to do
+
+Part B of `waves`: 20,000 of 61,392 times at 00:47 UTC, 0 failed, projected end about 2026-12-25
+01:00 UTC.
+
+### What failed
+
+Nothing in the sea temperature.
