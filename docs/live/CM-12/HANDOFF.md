@@ -1,0 +1,79 @@
+# CM-12 — Classroom and sharing: handoff
+
+**DRAFT, front still open.** Started on 2026-12-24 with the section below, asked for by the mother conversation
+for Danilo's [review report](../REVIEW_REPORT.md). The rest of the handoff comes after the publication on MASTER
+and Danilo's final acceptance. Tasks: [TASKS.md](TASKS.md).
+
+## Problems, assumptions, corrections and deviations
+
+**Verified** = checked by this conversation against the source, the files or the running site.
+**Reported** = read in another conversation's or agent's report, not checked here.
+"On the site" says whether the item changes what a reader sees.
+
+### Problems found and corrected
+
+| # | What | On the site | Who decided | Evidence |
+|---|---|---|---|---|
+| P1 | Older bug: some times were shown 3 hours late for readers in Brazil, although labelled UTC. Fixed. | Yes, in the live version until this publication | Claude | PR #27; verified in a browser set to the São Paulo time zone |
+| P2 | Older bug: a click on the vorticity chart did not select the time. Fixed. | Yes, same | Claude | PR #27; verified |
+| P3 | The ERA5 fields of the gallery were first made at about 0.7° (6 cases made here, 13 using the CM-11 fields). Danilo asked for 0.25°, and all 19 were made again the same day. | No: replaced before any publication | First choice Claude, change Danilo | PRs #30, #31, #33; DECISIONS 2026-12-22 |
+| P4 | Map cards covered part of some tracks when a cyclone was opened. Fixed. | No: before publication | Claude | PR #33; verified in a browser |
+| P5 | Process slip: after a failed merge step, a chained command went on and tried to send unmerged code straight to `main`. GitHub refused it and nothing changed. Commands are now chained so that a failure stops them. | No | Claude's mistake | Reported here from the session; the refused push leaves no trace on GitHub |
+| P6 | Danilo wrote "não entendi o que preciso fazer" (2026-12-22): the request had not been clear. It was asked again as one action. | No | Claude's mistake | This front's conversation |
+
+### Assumptions
+
+| # | Assumption | Decided by | Risk if wrong |
+|---|---|---|---|
+| A1 | Danilo's "perfeito" (2026-12-22) was read as yes to the texts, the sources and the satellite and ERA5 round. The texts were later approved in words ("Aprovo os textos") and the sources by a decision card (2026-12-23). | Claude, then confirmed by Danilo | None left for texts and sources. The round itself was not confirmed separately, but its result was in the accepted preview |
+| A2 | Using positions, winds, pressures and classes with citation is acceptable although the Navy page states CC BY-ND 3.0 (no derived works), Catarina's table is in a copyrighted AMS article and IBTrACS names no formal licence. No permission was asked of any source. | Danilo, decision card, with these conditions on the card | A source may object; cases can be removed one by one |
+| A3 | The published positions are right. They are shown as published, with no correction and no interpolation. | Danilo's compilation; rule of the opening prompt | An error of the source would be repeated |
+| A4 | The simple explanations and the case texts were written by Claude and approved by Danilo as a set. No change was asked and the review document has no comment on any single text. | Claude wrote, Danilo approved | A mistake in a text may have passed unnoticed |
+| A5 | "Near" in the search of catalogue cyclones from a case is 500 km, on the same dates. The site says that this does not prove it is the same system. | Claude | Low: it is a search aid, no link to catalogue IDs is stored |
+| A6 | Play advances in 3-hour stops and waits at most 4 s for images. | Claude | Low: on a slow connection a layer may appear late |
+
+### Deviations from the plan
+
+| # | Planned | Done | Why, and who decided |
+|---|---|---|---|
+| D1 | First deliver the 6 cases after January 2021 with track and text only, and propose a small round for their layers | All 19 cases have satellite and ERA5 | Little data (under 12 GB to read). Proposed by Claude, accepted by Danilo (see A1) |
+| D2 | Layers of the gallery at the resolution of the site (about 0.7°) | 0.25° for the 19 cases; the catalogue cyclones stay at about 0.7° | Danilo |
+| D3 | Data are not kept in the code repository in general | The gallery layers (about 61 MB) are in this repository | Claude: small, and independent of the Swell build. It makes every copy of the repository heavier |
+| D4 | Heavy processing on Swell | The gallery layers were made in the cloud session, which read 54 GB for the 0.25° fields and stored 24.8 MB | Claude: Swell was busy with CM-06 |
+| D5 | Each front with its own acceptance and publication | One preview and one publication for CM-10, CM-11 and CM-12 | Agreed by the fronts, accepted by Danilo on 2026-12-23 |
+
+### Known limitations that the reader meets
+
+- **ERA5 does not show small, intense cyclones well.** At the lowest published pressure, ERA5 is within 9 hPa in
+  18 cases, but Catarina has about 1007 hPa against 972 hPa, and 0.25° did not improve it. The wind is weaker than
+  published in 17 of 19. The comparison is not exact: the published averaging period of the wind is not stated.
+  The site says so in the gallery. Verified.
+- **One satellite time is missing** (Raoni, 2021-06-29 12 UTC): the archive has no image. The site shows the
+  nearest one and says so. Verified.
+- **The Navy tables do not cover the whole life of a cyclone.** The site says so.
+
+### What was checked
+
+- The 17 Navy tables and Catarina's table, value by value, against the published documents: no difference.
+- Stored satellite and ERA5 values, by sample: 12 times of each read again from the archives, differences within
+  half a storage step.
+- The site: automatic checks before every merge, and a look in Chromium at desktop, projector and simulated phone
+  sizes.
+
+### What was not checked
+
+- **Anita's positions** were not read again from IBTrACS; they are the copy of 2026-09-14.
+- **Real phones and a real projector:** only simulated in a browser. Safari and Firefox were not tried.
+- **The texts with students,** the audience they were written for.
+- **The full site with all years** was never opened as a whole before the publication: the preview on the Mac had
+  images and fields for 2019 and 1997 only (reported by CM-10 and CM-11). The full data set passed its file
+  checks on Swell (reported).
+- The satellite and ERA5 times outside the two samples of 12 were not compared again with the archives.
+
+### Joint publication on MASTER
+
+State on 2026-12-24, 01:00 UTC: Danilo started the copy on 2026-12-23 (said in the project chat at 10:27 UTC).
+There is no report on GitHub yet, so nothing about it is verified. To complete here from `PUBLISH_MASTER.md`:
+interruptions of the copy, repeated pieces, checks that failed, deviations from
+[MANDATE-01.md](MANDATE-01.md), and the real time against the estimate of 2 to 3 hours. That estimate is
+Claude's, from the speed of the CM-05 copy (about 6.4 MB/s), and was given to Danilo as an estimate.
