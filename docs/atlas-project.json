@@ -303,8 +303,8 @@
       "title": "CM-08 — Ciclones explosivos",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-08",
-      "summary": "Aberta em 22/12/2026: classe final e tela do site prontas. Em preparação uma prévia única com o CPS dos casos notáveis; publicação só com o ok do Danilo.",
-      "state": "active",
+      "summary": "Aberta em 22/12/2026: ciclones explosivos no ar desde 24/12/2026. Espera o aceite do Danilo.",
+      "state": "waiting",
       "since": "2026-12-22",
       "authorization": {
         "status": "granted",
