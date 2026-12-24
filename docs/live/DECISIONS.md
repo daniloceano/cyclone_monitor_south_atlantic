@@ -10,10 +10,35 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 |---|---|---|
 | _(none at the moment)_ | | |
 
+## 2026-12-24
+
+| Decision | Rationale |
+|---|---|
+| **CM-12 validated and closed** (classroom and sharing), on the live site with the play fix. | Danilo, in the CM-12 conversation: "Está feito e aprovado por mim". |
+| Publish **CM-12 now, without Swell** ([mandate 02](CM-12/MANDATE-02.md)), with the data already live. CM-10 and CM-11 follow with mandate 01 when Swell is back. Changes the single joint publication decided on 2026-12-23. | Danilo, decision card: Swell is unreachable with no date, and CM-12 does not depend on it. |
+| **Rule for access to Swell** ([AGENTS.md § 9](../../AGENTS.md#9-access-to-swell)): one connection at a time over all sessions, no repeated attempts, nothing automatic while it is down, runs resumed one by one. | Asked for by Danilo: many connections or repeated attempts could make a possible block worse. The cause of the outage is unknown. The wording and the waiting times (15 and 30 minutes) are Claude's. |
+
+## 2026-12-23
+
+| Decision | Rationale |
+|---|---|
+| Joint preview of CM-10, CM-11 and CM-12 accepted; publish the three together on MASTER ([mandate](CM-12/MANDATE-01.md)). | One upload and one check instead of three. |
+| Publish the gallery with all 19 notable cases, citing the source in each: Navy (CC BY-ND 3.0), AMS article (Catarina), IBTrACS (Anita, no formal licence). | Only data (positions, winds, pressures, classes) are used, with citation; Danilo chose this knowing the conditions of use. |
+| **CM-11 validated and closed** (ERA5 fields on the site), with the accepted joint preview (build `2026-12-23-cm11`). | Danilo, decision card in the CM-11 thread, after the Mac preview (`CM-11/RUN_01_REPORT.md`, screens 10–15). |
+
 ## 2026-12-22
 
 | Decision | Rationale |
 |---|---|
+| Fixed limits for wind and waves (CM-14): wind **14.4, 17.5, 20 and 25 m/s**; waves **2.5, 3, 3.5 and 4 m**. | Danilo, decision card, after a search of public sources (`CM-14/TASKS.md`, F8): Navy warnings and offloading; 25 m/s has no norm behind it, and the site says so. |
+| Waves of a cyclone (CM-14): high waves are **traced back** by direction and period, and count when they were within 1000 km of the centre up to 72 h before. | Danilo, decision card: an approximation for now; a better method will be needed (IDEAS I-38). |
+| Sea temperature anomaly (CM-14): difference from the **1991–2020 mean of the same time of year**; the warming trend is not removed. | Danilo, decision card: the standard reference period, easy to explain. The site says that early years tend to look colder. |
+| Wind of a cyclone (CM-14): the wind **within 1000 km of the centre**; where two cyclones overlap, the nearest one. | Danilo, decision card: the signal of the cyclone fades near that distance (CM-14 F3). |
+| Rare wind and waves (CM-14): compared with the **whole year (default) or with the same month, by a button**. | Danilo, decision card. The files for both are produced anyway. |
+| Explosive cyclones on the site (CM-08, PR #36): **look approved** — own filter section, and in the panel how many times the threshold, the 24 h of fastest fall and a button to their middle. Publication comes after the joint one of CM-10, CM-11 and CM-12. | Danilo, on the images of the test data. |
+| Explosive cyclones (CM-08): the 359 flagged cyclones **not confirmed leave the class**. Only 24 h windows with the pressure measured in one way at both ends count, so a cyclone may still enter through another window. Replaces the doubt flag. | Danilo, decision card: measured in one way, they are below the published threshold. |
+| Explosive cyclones (CM-08): use the **pressure column of the track database** and flag the doubtful cyclones (a closed low at only one end of the 24 h). Revisit after the LEC run if needed. | Danilo, in conversation. A recalculation from ERA5 has one meaning everywhere but may take a neighbouring cyclone's low. |
+| Explosive cyclones (CM-08): **relative criterion** (Lim and Simmonds 2002): 24 h fall of the central pressure minus the climatological pressure of the place, adjusted by latitude, 1 bergeron or more. The classic rate (Sanders and Gyakum 1980) is kept in the data. | Danilo, decision card: half of the cyclones marked by the classic criterion in the test (81 of 162) do not pass once the climatological pressure is discounted. |
 | CPS of the 19 notable cases on the site (CM-07, PR #34): **look approved** — CPS class beside the published class, phase diagram per case, no single type for the cyclone. Publication comes after the joint one of CM-10, CM-11 and CM-12. | Danilo, on the image of Catarina, Iba and Akará. |
 | CPS (CM-07): **method approved** for the 19 notable cases and the catalogue: 500 km radius, centre at the track position, motion from the previous position, thresholds of the previous data, computed every 3 h, running mean of 3 times. | Danilo, decision card: it reproduces the values and dates of the Akará article with the same thresholds. |
 | CPS (CM-07): **centred running mean of 3 times** of B, −VTL and −VTU as the standard for every CPS; 5 times tested as a precaution. | Danilo: it is what the Akará article used. Test in [CM-07/TASKS.md](CM-07/TASKS.md), F5. |
@@ -23,6 +48,11 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 | ERA5 fields of the notable cases at **0.25°** instead of ~0.7° (CM-12). | Avoids the extra smoothing; few cases, little data. ERA5 itself still weakens small systems. |
 | Open front **CM-07 — CPS** now, in two steps: method and test on the 19 notable cases first (small, in the cloud), then the whole catalogue on Swell after the CM-06 run. | The notable cases have published classifications, so they test the method; Swell stays free for the LEC. |
 | Track density maps (CM-13): the catalogue's regional selection is an acknowledged limitation, stated beside the map, not a reason to hold it back. | Danilo accepts the bias as long as it is recognised. |
+| Open **CM-08 — Explosive cyclones** and **CM-14 — Extreme wind, waves and sea surface temperature**. The LEC keeps priority on Swell. | Danilo, message to the mother. |
+| **CM-13 — Maps and statistics goes to the end of the queue**, after every front that downloads or computes data (CM-06, CM-07, CM-08, CM-14). | Danilo: the statistics are then computed only once. |
+| Wind and waves (CM-14) cover **the whole South Atlantic**. | Danilo: useful beyond this site. |
+| Project data move to the storage area **`/p1-sto-swell/danilocs`**, made for keeping data. New large products (CM-14, CM-07) are written there from the start; runs already going (CM-06, CM-10, CM-11) finish where they are and move later. ERA5 already in that area is checked for reuse first (variables, period, grid, domain, origin). | Danilo's proposal: frees Swell. Order by the mother: moving a running job would risk it. Originals are deleted only after a verified copy and Danilo's explicit ok. |
+| Front **CM-15 — Data on the storage area** authorised, to open right after the joint publication of CM-10, CM-11 and CM-12. | Danilo, message to the mother. Deleting originals still needs his specific ok. |
 
 ## 2026-12-21
 

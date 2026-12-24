@@ -1,0 +1,47 @@
+{
+ "kind": "percentiles",
+ "field": "ws10",
+ "percentiles": [
+  90,
+  95,
+  99
+ ],
+ "path": "wind025/climatology/ws10_p{90|95|99}_{00 = whole year | 01..12 = month}.i16.gz",
+ "definition": "smallest stored value whose cumulative frequency reaches the percentile; a value is beyond it when strictly greater",
+ "times_per_month": {
+  "01": 5208,
+  "02": 4748,
+  "03": 5208,
+  "04": 5040,
+  "05": 5208,
+  "06": 5040,
+  "07": 5208,
+  "08": 5208,
+  "09": 5040,
+  "10": 5208,
+  "11": 5040,
+  "12": 5208
+ },
+ "offset": 0.0,
+ "step": 0.1,
+ "units": "m s-1",
+ "years": [
+  1979,
+  2020
+ ],
+ "times": 61364,
+ "grid": {
+  "rows": 381,
+  "cols": 561,
+  "lat_first": 20.0,
+  "lat_last": -75.0,
+  "dlat": -0.25,
+  "lon_first": -100.0,
+  "dlon": 0.25,
+  "note": "grid points; row 0 north; column j at lon_first + j*dlon degrees east"
+ },
+ "nodata": -32768,
+ "format": "i16-delta-gzip/1",
+ "generated_by": "scripts/era5/make_ocean_fields.py climatology",
+ "generated_at": "2026-12-23T14:25:28Z"
+}

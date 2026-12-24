@@ -2,7 +2,8 @@
   "about": "Datasets the project downloads or produces: expected size and last known state. Read and refreshed by scripts/data_status.py. Sizes in GB (1e9 bytes). 'reported' values are copied by hand from the document in 'reported_in'; 'measured' values are written by --refresh. Never list MASTER server paths here: this repository is public.",
   "roots": {
     "catalogue": "/home/danilocs/south-atlantic-cyclone-catalogue/data",
-    "lec": "/p1-swell/danilocs/lec_catalogue_v1"
+    "lec": "/p1-swell/danilocs/lec_catalogue_v1",
+    "ocean": "/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed"
   },
   "items": [
     {
@@ -10,7 +11,9 @@
       "name": "Trajetórias (Gramcianinov, 25 mil ciclones)",
       "front": "CM-04",
       "state": "done",
-      "paths": ["{catalogue}/raw/gramcianinov_update_2026-12-16"],
+      "paths": [
+        "{catalogue}/raw/gramcianinov_update_2026-12-16"
+      ],
       "reported_in": "docs/live/CM-04/HANDOFF.md"
     },
     {
@@ -21,7 +24,9 @@
       "read_gb": 340,
       "expected_gb": 6.91,
       "reported_gb": 6.91,
-      "paths": ["{catalogue}/processed/satellite"],
+      "paths": [
+        "{catalogue}/processed/satellite"
+      ],
       "reported_in": "docs/live/CM-05/BUILD_03_REPORT.md"
     },
     {
@@ -31,8 +36,14 @@
       "state": "running",
       "read_gb": 340,
       "expected_gb": 20.0,
-      "paths": ["{catalogue}/processed/satellite_values"],
-      "progress": {"kind": "satellite_values", "file": "{catalogue}/processed/satellite_values_work/progress.json", "tmux": "cm10val"},
+      "paths": [
+        "{catalogue}/processed/satellite_values"
+      ],
+      "progress": {
+        "kind": "satellite_values",
+        "file": "{catalogue}/processed/satellite_values_work/progress.json",
+        "tmux": "cm10val"
+      },
       "expected_end": "22/12 à noite; no pior caso, 24/12 de manhã",
       "reported_in": "docs/live/CM-10/RUN_01_REPORT.md"
     },
@@ -43,8 +54,14 @@
       "state": "running",
       "read_gb": 1028,
       "expected_gb": 26.4,
-      "paths": ["{catalogue}/processed/era5"],
-      "progress": {"kind": "era5_fields", "file": "{catalogue}/processed/era5_work/progress.json", "tmux": "cm11era5"},
+      "paths": [
+        "{catalogue}/processed/era5"
+      ],
+      "progress": {
+        "kind": "era5_fields",
+        "file": "{catalogue}/processed/era5_work/progress.json",
+        "tmux": "cm11era5"
+      },
       "expected_end": "entre 22/12 às 15h e 23/12 às 2h30",
       "reported_in": "docs/live/CM-11/RUN_01_REPORT.md"
     },
@@ -54,8 +71,15 @@
       "front": "CM-06",
       "state": "running",
       "read_gb": 33600,
-      "paths": ["{lec}/lec_results"],
-      "progress": {"kind": "lec", "db": "{lec}/state.sqlite3", "file": "{lec}/arco/progress.json", "tmux": "lec-arco"},
+      "paths": [
+        "{lec}/lec_results"
+      ],
+      "progress": {
+        "kind": "lec",
+        "db": "{lec}/state.sqlite3",
+        "file": "{lec}/arco/progress.json",
+        "tmux": "lec-arco"
+      },
       "expected_end": "por volta de 28/12",
       "reported_in": "docs/live/CM-06/RUN_02_REPORT.md"
     },
@@ -68,7 +92,11 @@
       "expected_gb": 200,
       "expected_is_limit": true,
       "reported_gb": 11,
-      "paths": ["{lec}/era5", "{lec}/ready", "{lec}/arco"],
+      "paths": [
+        "{lec}/era5",
+        "{lec}/ready",
+        "{lec}/arco"
+      ],
       "reported_in": "docs/live/CM-06/RUN_02_REPORT.md"
     },
     {
@@ -95,28 +123,39 @@
       "id": "wind_025",
       "name": "Vento a 10 m em 0,25°",
       "front": "CM-14",
-      "state": "proposed",
-      "read_gb": 400,
-      "expected_gb": 55,
-      "reported_in": "docs/live/IDEAS.md (mother's estimate, 2026-12-22)"
+      "state": "done",
+      "expected_gb": 7.1,
+      "reported_gb": 7.1,
+      "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
+      "paths": [
+        "{ocean}/wind025"
+      ]
     },
     {
       "id": "waves",
       "name": "Ondas (altura, período e direção)",
       "front": "CM-14",
-      "state": "proposed",
-      "read_gb": 300,
-      "expected_gb": 10,
-      "reported_in": "docs/live/IDEAS.md I-29"
+      "state": "running",
+      "read_gb": 222,
+      "expected_gb": 2.7,
+      "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
+      "expected_end": "24/12 por volta das 22h",
+      "paths": [
+        "{ocean}/waves"
+      ]
     },
     {
       "id": "sst",
       "name": "Temperatura do mar, diária, 0,25°",
       "front": "CM-14",
-      "state": "proposed",
-      "read_gb": 21,
-      "expected_gb": 3,
-      "reported_in": "docs/live/IDEAS.md I-32"
+      "state": "done",
+      "read_gb": 15,
+      "expected_gb": 1.1,
+      "reported_gb": 1.09,
+      "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
+      "paths": [
+        "{ocean}/sst"
+      ]
     },
     {
       "id": "cps",

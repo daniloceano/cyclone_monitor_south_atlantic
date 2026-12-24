@@ -87,7 +87,7 @@ export const about = {
       ),
     },
     phases: {
-      title: "Lifecycle phases and underlying reanalysis",
+      title: "Lifecycle phases, satellite and underlying reanalysis",
       lead: (
         <>
           Lifecycle phases are assigned objectively from the vorticity

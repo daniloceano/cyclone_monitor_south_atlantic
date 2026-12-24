@@ -2,7 +2,7 @@
   "format": "atlas-project/1",
   "initiative": "cyclone-monitor",
   "objective": "monitor-ciclones",
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "items": [
     {
       "id": "cyclone-monitor/CM-01",
@@ -246,8 +246,8 @@
       "title": "CM-06 — LEC com a fórmula corrigida",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-06",
-      "summary": "Aberta em 21/12/2026: LEC corrigido (LorenzCycleToolKit 2.0.0, mesma configuração da rodada corrigida) para o catálogo novo, rodando na Swell com todas as chaves do CDS, começando pelas regiões do artigo; depois produto versionado, conferência de casos e o diagrama do LEC de volta no site.",
-      "state": "active",
+      "summary": "Rodada do LEC corrigido para os 25.508 ciclones iniciada em 22/12/2026 com duas rotas (ERA5 do Google e CDS); previsão era 27–29/12. Desde 24/12 a Swell está inacessível para o responsável, então não se sabe se a rodada continua.",
+      "state": "waiting",
       "since": "2026-12-21",
       "authorization": {
         "status": "granted",
@@ -303,8 +303,25 @@
       "title": "CM-08 — Ciclones explosivos",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-08",
-      "summary": "Proposta, ainda não aberta: Classificação de ciclones explosivos.",
-      "state": "not-opened"
+      "summary": "Aberta em 22/12/2026: classe final pronta para o catálogo inteiro (Lim e Simmonds, 2002) e tela do site aprovada. Espera a publicação conjunta das outras frentes para entrar na seguinte.",
+      "state": "waiting",
+      "since": "2026-12-22",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-22",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Abertura da CM-08 (critério, cálculo para todos os ciclones, conferência, site e publicação no MASTER com aceite); sem chaves do CDS e sem disputar a Swell com a CM-06"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-08/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-08/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "cyclone-monitor/CM-09",
@@ -382,8 +399,8 @@
       "title": "CM-11 — Campos do ERA5 no site",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-11",
-      "summary": "Aberta em 21/12/2026: um único recorte compacto do ERA5 (Hemisfério Sul, 6 em 6 h, 1979–2021) lido pelo navegador só nos horários do ciclone aberto; pressão e vento em superfície, 500 hPa e jatos em 250 hPa. Sem chaves do CDS.",
-      "state": "active",
+      "summary": "Concluída em 23/12/2026: recorte do ERA5 (Hemisfério Sul, 0,7°, 6 em 6 h, 1979–2021, 26,45 GB) lido pelo navegador só nos horários do ciclone aberto; pressão e vento em superfície, 500 hPa e jatos em 250 hPa. Aceita pelo Danilo; publicação conjunta com CM-10 e CM-12.",
+      "state": "done",
       "since": "2026-12-21",
       "authorization": {
         "status": "granted",
@@ -399,16 +416,37 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-11/TASKS.md",
           "summary": "Tarefas da frente",
           "at": "2026-12-21"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-11/RUN_01_REPORT.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-11/RUN_01_REPORT.md",
+          "summary": "Rodada, conferências, dados do site e prévia",
+          "at": "2026-12-23"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-11/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-11/HANDOFF.md",
+          "summary": "Handoff final",
+          "at": "2026-12-23"
         }
-      ]
+      ],
+      "closedOn": "2026-12-23",
+      "validation": {
+        "status": "validated",
+        "by": "Danilo",
+        "on": "2026-12-23",
+        "ref": "docs/live/DECISIONS.md"
+      }
     },
     {
       "id": "cyclone-monitor/CM-12",
       "title": "CM-12 — Aula e compartilhamento",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-12",
-      "summary": "Aberta em 22/12/2026: site em português e inglês, link direto, play do ciclo de vida, explicações para iniciantes, busca por data e lugar, galeria de 19 casos marcantes, uso em projetor e celular. Sem rodada na Swell; publicação no MASTER junto com a CM-10 e a CM-11.",
-      "state": "active",
+      "summary": "Concluída em 24/12/2026: site em português e inglês, link direto, play que segue o ciclone, explicações para iniciantes, busca por data e lugar, 19 casos marcantes com satélite e ERA5, uso em projetor e celular. No ar no MASTER e aceita pelo Danilo.",
+      "state": "done",
       "since": "2026-12-22",
       "authorization": {
         "status": "granted",
@@ -424,15 +462,36 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-12/TASKS.md",
           "summary": "Tarefas da frente",
           "at": "2026-12-22"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-12/PUBLISH_MASTER.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-12/PUBLISH_MASTER.md",
+          "summary": "Publicação no MASTER e conferências",
+          "at": "2026-12-24"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-12/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-12/HANDOFF.md",
+          "summary": "Handoff final",
+          "at": "2026-12-24"
         }
-      ]
+      ],
+      "closedOn": "2026-12-24",
+      "validation": {
+        "status": "validated",
+        "by": "Danilo",
+        "on": "2026-12-24",
+        "ref": "docs/live/DECISIONS.md"
+      }
     },
     {
       "id": "cyclone-monitor/CM-13",
       "title": "CM-13 — Mapas e estatísticas",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-13",
-      "summary": "Proposta: aba com densidade de trajetórias e estatísticas por filtro, About com dados e métodos, atalhos de pesquisa.",
+      "summary": "No fim da fila, depois das frentes que baixam ou calculam dados: densidade de trajetórias, estatísticas por filtro e About com dados e métodos.",
       "state": "not-opened"
     },
     {
@@ -440,7 +499,32 @@
       "title": "CM-14 — Vento extremo, ondas e temperatura do mar",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-14",
-      "summary": "Proposta, depois da CM-11: campo de vento com limiares, altura de onda, temperatura do mar e sua anomalia.",
+      "summary": "Aberta em 22/12/2026: vento a 10 m em 0,25° com destaque para o que é raro e o que passa de limiares fixos, passagem do ciclone, ondas, temperatura do mar e sua anomalia. Rodada grande na Swell só depois da CM-11, sem atrasar o LEC.",
+      "state": "active",
+      "since": "2026-12-22",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-22",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Abertura da CM-14 (campos de vento, ondas e temperatura do mar, camadas no site, publicação no MASTER com aceite); limiares, climatologias e regra de associação ao ciclone são decisão do responsável"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-14/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-14/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "cyclone-monitor/CM-15",
+      "title": "CM-15 — Dados na STO",
+      "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
+      "mission": "CM-15",
+      "summary": "Autorizada, abre depois da publicação conjunta da CM-10, CM-11 e CM-12: mudança dos dados para a área de armazenamento.",
       "state": "not-opened"
     }
   ]

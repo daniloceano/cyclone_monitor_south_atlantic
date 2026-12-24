@@ -16,6 +16,8 @@ them (one acceptance for Danilo). No Swell run.
 **Out of scope:** density maps, click on a place, download, comparison (CM-13); wind and
 wave thresholds (CM-14); live data (I-23); LEC, CPS and explosive cyclones.
 
+**Front closed on 2026-12-24:** [HANDOFF.md](HANDOFF.md).
+
 ## Tasks
 
 | Task | State | Notes |
@@ -29,7 +31,7 @@ wave thresholds (CM-14); live data (I-23); LEC, CPS and explosive cyclones.
 | T7 — Projector and phone | done | PR #28. Checked in Chromium (1366 x 768, A+, iPhone 13), not on real devices. |
 | T8 — Danilo's review of the texts | done 2026-12-22 | No change asked. |
 | T9 — Satellite and ERA5 around every notable case | done 2026-12-22 | Below. |
-| T10 — Visual acceptance and publication with CM-10 and CM-11 | waiting | Agreed with CM-11 on 2026-12-22: the preview of its mandate 01, Part B, serves the three fronts (one acceptance). After Danilo accepts it, CM-12 writes the joint publication mandate for MASTER and tells CM-10 and CM-11. |
+| T10 — Visual acceptance and publication | done 2026-12-24 | CM-12 published alone with the data already live, because Swell was down ([mandate 02](MANDATE-02.md)), then with the play fix ([mandate 03](MANDATE-03.md), PR #38). Accepted by Danilo. The data of CM-10 and CM-11 are still to be published with [mandate 01](MANDATE-01.md) when Swell is back; followed by CM-10. Details: [PUBLISH_MASTER.md](PUBLISH_MASTER.md). |
 
 ## Findings
 

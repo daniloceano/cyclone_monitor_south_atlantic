@@ -197,8 +197,13 @@ function valueCanvas(
   return canvas;
 }
 
-function fmtValue(v: number, f: Formatters): string {
-  return `${f.num(v, 1).replace("-", "−")} °C (${f.num(v + 273.15, 1)} K)`;
+/**
+ * Value text; at the ends of the encoded range (bytes 1 and 255) the source value was
+ * at or beyond the range and was clipped, so it is shown as "≤" / "≥" (CM-10).
+ */
+function fmtValue(v: number, f: Formatters, b?: number): string {
+  const sign = b === 1 ? "≤ " : b === 255 ? "≥ " : "";
+  return `${sign}${f.num(v, 1).replace("-", "−")} °C (${sign}${f.num(v + 273.15, 1)} K)`;
 }
 
 /** Width kept free for the control: none on phones, where it is closed by default. */
@@ -245,7 +250,7 @@ export default function SatelliteMapLayer({
   const [mapIds, setMapIds] = useState<Record<"ir" | "wv", string>>({ ir: "catalogue", wv: "catalogue" });
   const [crop, setCrop] = useState<{ key: string; codes: Uint8Array } | null>(null);
   const [rings, setRings] = useState<number[][] | null>(null);
-  const [hover, setHover] = useState<{ x: number; y: number; v: number | null } | null>(null);
+  const [hover, setHover] = useState<{ x: number; y: number; v: number | null; b: number } | null>(null);
   const map = useMap();
   const fittedFor = useRef<number | string | null>(null);
 
@@ -406,7 +411,7 @@ export default function SatelliteMapLayer({
         return;
       }
       const v = byteToValue(b, encoding);
-      setHover({ x: e.containerPoint.x, y: e.containerPoint.y, v: Number.isNaN(v) ? null : v });
+      setHover({ x: e.containerPoint.x, y: e.containerPoint.y, v: Number.isNaN(v) ? null : v, b });
     },
     mouseout() {
       setHover(null);
@@ -654,7 +659,7 @@ export default function SatelliteMapLayer({
                   {hover
                     ? hover.v === null
                       ? t.sat.cursorNoData
-                      : t.sat.cursor(fmtValue(hover.v, f))
+                      : t.sat.cursor(fmtValue(hover.v, f, hover.b))
                     : t.sat.point}
                 </p>
               )}
@@ -700,7 +705,7 @@ export default function SatelliteMapLayer({
             style={{ left: hover.x + 14, top: hover.y + 14 }}
             data-testid="satellite-value"
           >
-            {hover.v === null ? t.sat.noData : fmtValue(hover.v, f)}
+            {hover.v === null ? t.sat.noData : fmtValue(hover.v, f, hover.b)}
           </div>,
           map.getContainer()
         )}

@@ -127,3 +127,24 @@ Science is never changed to make deployment easier. Scientific decisions are Dan
   Vercel project was not deleted, and deleting it needs Danilo's authorisation).
 - **No DNS change, cutover, Vercel project deletion or administrative change without
   Danilo's explicit authorisation.**
+
+## 9. Access to Swell
+
+Asked for by Danilo on 2026-12-24, after Swell became unreachable (cause unknown). This rule
+prevails over every mandate, including older ones; every new mandate that uses Swell cites it.
+
+1. **One connection at a time, counting every session and every front.** Use a single shared ssh
+   connection (connection sharing), group commands into one call, and make no parallel copies or
+   downloads between the Mac and Swell. If another session is connected, wait for it to finish.
+2. **Long work runs by itself on Swell** (`tmux`). Progress checks are short, at least 30 minutes
+   apart, and never in a loop.
+3. **If the connection fails:** wait 15 minutes and try **once** more. If it fails again, stop, write
+   the time and the error in the front's folder and tell Danilo. On an authentication error or a
+   refused access, stop at the first one.
+4. **While Swell is down:** no ping, ssh, automatic retry or scheduled task, and stop any that is
+   already going. Try again only when Danilo says so. Never go around the problem with another address,
+   user, machine or route without his authorisation.
+5. **When it is back:** one read-only check first (disks, `tmux` sessions, last progress of each run,
+   automatic restarts that may have fired), then resume **one run at a time**.
+
+The 15 and 30 minutes were chosen by Claude and can be adjusted.

@@ -21,7 +21,7 @@ Swell) needs Danilo's explicit ok after the acceptance.
 | T1 — Format: propose, measure on a sample, document | done 2026-12-21 | See F1. Catalogue PR [#8](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/8), `docs/satellite.md` § "Values instead of colours". |
 | T2 — Conversion code in the catalogue (run, check, verify) | done 2026-12-21 | Same PR (merged); tested end to end in the cloud on 2 real cyclones (`check` and `verify` pass, max error 0.3248 K). |
 | T3 — Site: viewer reads values, colours in the browser, colour-map choice, value under the cursor, legend in °C | done 2026-12-21 | Site PR [#25](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/25), merged after CI, lint, static build, smoke 6/6 and a look in headless Chromium with 20 real crops ([screens/](screens/)). Falls back to the CM-05 WebP while a build has no values. Coastlines (Natural Earth 1:50m) and 10° grid drawn over the values as in CM-05. |
-| T4 — Mandate 01 (Swell): full conversion, checks, site data build, Mac preview | Part A done 2026-12-21; full run in progress | [MANDATE-01.md](MANDATE-01.md): Part A (sample, gate, start the ~1-day run), Part B (checks, site data, partial Mac preview — the Mac disk is nearly full). Part A ([RUN_01_REPORT.md](RUN_01_REPORT.md)): tests pass, sample verify 0.3248 K, projection 20.0 GB, run started 18:33 UTC in tmux `cm10val` with 3 workers (CM-06 active); end expected 2026-12-22 (upper bound 2026-12-24). |
+| T4 — Mandate 01 (Swell): full conversion, checks, site data build, Mac preview | done 2026-12-23 | [MANDATE-01.md](MANDATE-01.md), report [RUN_01_REPORT.md](RUN_01_REPORT.md). Run: 29,974 times, 0 failed, 366,763 value crops, 20.6 GB, 20 h 16 min (3 workers). `check` and `verify` (60) pass; 5 status differences with CM-05, all CM-05 images that were empty. Site data `2026-12-23-cm10` on Swell (value files = `ok` rows, track counts unchanged, 28.1 GB). Mac preview with 2019 + 1997 only (space floor), lint, build, smoke 8/8, http://localhost:8765/monitor/; screenshots 10–15. CM-11 can proceed. |
 | T5 — Danilo's visual acceptance, then mandate 02: publish on MASTER (space checked first) | to do | |
 | T6 — After acceptance: Danilo decides on removing the old `ir`/`wv` WebP images (MASTER, Swell) | to do | Inventory first. |
 | T7 — I-18 (WebP `Content-Type`, IT request) | recorded | Stays Danilo's call; true colour remains WebP. |
@@ -48,6 +48,20 @@ Swell) needs Danilo's explicit ok after the acceptance.
   and carry coastlines and grid lines, so values cannot be recovered from them. The
   conversion re-reads the archives (≈ 0.34 TB read and discarded, ≈ 1 day on Swell, as in
   CM-05), using the GOES scan recorded in the CM-05 index.
+
+### F2 — Values run results (2026-12-23, [RUN_01_REPORT.md](RUN_01_REPORT.md))
+
+- 29,974 times, 0 failed; 366,763 value crops, 20.6 GB; `check` and `verify` (60 crops,
+  max error 0.3248 K) pass. 5 GridSat crops that CM-05 listed as `ok` are `no_data` now:
+  their CM-05 WebP images were empty (only coastlines and grid), so the new status is right.
+- **Saturated pixels:** 5,808 GridSat crops (none GOES) have pixels beyond −110…+55 °C,
+  stored at the range ends; 42 have minima below −150 °C, which look like GridSat
+  artefacts (the source's own values, not changed). Child's decision (reversible): no flag
+  per crop; the site shows a pixel at a range end as "≤ −110 °C" / "≥ +55 °C", so a clipped
+  value is never presented as exact (site PR below).
+- About: the group that lists the satellite sources is now titled "Lifecycle phases,
+  satellite and underlying reanalysis" (pt: "Fases do ciclo de vida, satélite e reanálise
+  de base").
 
 ## Small decisions taken by the child (reversible)
 
