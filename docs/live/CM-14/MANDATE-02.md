@@ -10,8 +10,10 @@ Rules: `AGENTS.md`.
 ## Start conditions (check all; if one fails, say which in two lines and stop)
 
 1. `docs/live/CM-14/RUN_01_REPORT.md` shows Part B done for the three stores, waves included.
-2. `docs/live/CM-12/PUBLISH_MASTER.md` exists on `main` and says that the joint publication of CM-10,
-   CM-11 and CM-12 is live, and Danilo has accepted the live site (`docs/live/CM-12/TASKS.md`).
+2. The **data** of CM-10 and CM-11 (satellite values and ERA5 fields) are live on MASTER and Danilo has
+   accepted that live site: `docs/live/CM-12/PUBLISH_MASTER.md` shows its mandate 01 as published (or the
+   mandate of CM-10 that replaced it), and `docs/live/QUEUE.md` agrees. The file already exists for CM-12 alone,
+   published on 2026-12-24: that is not enough.
 3. Site PRs #34, #36 and #35 are merged on `main` (the child conversation of CM-14 does it after
    condition 2; do not merge them yourself).
 
