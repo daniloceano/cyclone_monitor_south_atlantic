@@ -48,7 +48,7 @@ export const cases: typeof en = {
     /** Short form of "not classified", for the table. */
     none: "sem classe",
     title: "Estrutura térmica calculada (CPS)",
-    lead: "O Espaço de Fase de Ciclones (CPS) mede, com o ERA5, se o centro do ciclone é quente ou frio. É um cálculo nosso, separado da classe publicada. As duas podem discordar, e nenhuma corrige a outra.",
+    lead: "O Diagrama de Fase de Ciclones (CPS) mede, com o ERA5, se o centro do ciclone é quente ou frio. É um cálculo nosso, separado da classe publicada. As duas podem discordar, e nenhuma corrige a outra.",
     column: "A classe pelo CPS é calculada por nós, com o ERA5; um traço quer dizer que não foi possível calcular.",
     failed: "Não foi possível carregar o CPS.",
     method:

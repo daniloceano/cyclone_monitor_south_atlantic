@@ -540,6 +540,31 @@
       "mission": "CM-15",
       "summary": "Autorizada, abre quando os dados da CM-10 e da CM-11 estiverem no ar e aceitos: mudança dos dados para a área de armazenamento.",
       "state": "not-opened"
+    },
+    {
+      "id": "cyclone-monitor/CM-16",
+      "title": "CM-16 — Crédito, textos e animação",
+      "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
+      "mission": "CM-16",
+      "summary": "Crédito da base de trajetórias para a Gramcianinov, \"diagrama de fase\" nos textos, metodologia que abre e fecha e animação pelos horários do satélite ou do ERA5. Pronta; aguarda o ok do Danilo para publicar no MASTER.",
+      "state": "waiting",
+      "since": "2026-12-24",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-24",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Correções pedidas no chat do projeto: crédito, textos, metodologia no Sobre e animação; publicação no MASTER com aceite"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-16/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-16/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-24"
+        }
+      ]
     }
   ]
 }

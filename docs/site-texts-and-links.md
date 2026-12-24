@@ -25,8 +25,13 @@ already shared: add a new key instead.
 
 ## Play of the life cycle
 
-`site/src/components/LifeCyclePlayer.tsx` moves the selected time in 3-hour stops (3, 6 or 12 h of
-life per second). A step waits for the satellite image and the ERA5 field on screen, for at most
+`site/src/components/LifeCyclePlayer.tsx` moves the selected time (3, 6 or 12 h of life per second). The
+reader chooses which times it stops at (front CM-16, `site/src/lib/playback.ts`): the **track** (every 3 h;
+in the gallery, every published position), the **satellite** images of the product on screen, or the
+**ERA5** fields. The times and the interval written beside each choice come from the indexes of the data,
+so more frequent images need no change of code. A choice without data is disabled and the track is
+followed instead. Choosing satellite or ERA5 also shows that layer.
+A step waits for the satellite image and the ERA5 field on screen, for at most
 4 s, so downloads never pile up.
 
 ## Search by date and place

@@ -8,17 +8,16 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-24 22:31:25._
+_Generated 2026-12-24 22:39:25._
 
-## South Atlantic Cyclone Catalogue
+## Updated ERA5 extratropical cyclone tracks, South Atlantic (ExSAt), Gramcianinov et al.
 
-**Authors:** Couto de Souza, Danilo (2026)  
-**Repository:** GitHub  
-**Licence:** Code MIT; data CC-BY-4.0  
+**Authors:** Gramcianinov, Carolina B.  
+**Version:** update received 2026-12-16 (no version label given)  
 **DOI:** _not minted yet._  
-> First release not published yet; the version and DOI are added when it is. Built from the updated track database sent by C. B. Gramcianinov (2026-12), to be published by her on Zenodo.  
+> Not published yet: the author will publish it on Zenodo. The DOI, the year and the full author list are added here then. The version already published is the Mendeley Data one, listed below.  
 
-The monitor's population since front CM-04: every cyclone with genesis over the South American continent or at least one track point over the South Atlantic, with both criteria as flags and the genesis hotspot label.
+The cyclone tracks of the monitor. The selection by South America and the South Atlantic is made by the code in selection_repository ("South Atlantic Cyclone Catalogue"). It is the monitor's population since front CM-04: every cyclone with genesis over the South American continent or at least one track point over the South Atlantic, with both criteria as flags and the genesis hotspot label.
 
 **Monitor variables from this source**
 
@@ -33,6 +32,7 @@ The monitor's population since front CM-04: every cyclone with genesis over the 
 
 **Local transformations**
 
+- Selection, criteria flags, genesis region and the documented date corrections of 85 monthly files: selection_repository (metadata/sources.json, gramcianinov_tracks_update).
 - Read by scripts/build_site_data_from_catalogue.py; values are copied (positions rounded to 0.01 deg, vor42 to 4 decimals for display).
 - Map lines thinned to one point every 6 hours plus the last point; the track panel keeps every hourly point.
 - Genesis region shown only for the three hotspots SE-BR, LA-PLATA and ARG (Danilo, 2026-12-15).

@@ -222,6 +222,8 @@ interface Props {
   drawLons: number[];
   selectedTimestep: SatellitePoint | null;
   onTimestepSelect: (index: number) => void;
+  /** The play is running: the cyclone stays in the centre of the map. */
+  follow: boolean;
   /** Product and visibility, held by the page (they are part of the direct link). */
   view: SatelliteView;
   onViewChange: (v: SatelliteView) => void;
@@ -237,6 +239,7 @@ export default function SatelliteMapLayer({
   drawLons,
   selectedTimestep,
   onTimestepSelect,
+  follow,
   view,
   onViewChange,
   onBusyChange,
@@ -435,9 +438,18 @@ export default function SatelliteMapLayer({
   useEffect(() => {
     if (overlayUrl && box && fittedFor.current !== trackId) {
       fittedFor.current = trackId;
-      zoomToImage();
+      const i = follow && selectedTimestep ? tsIndex.get(selectedTimestep.date) : undefined;
+      if (i === undefined) {
+        zoomToImage();
+        return;
+      }
+      // During the play only the zoom is taken from the image: fitting it beside this
+      // control would move the cyclone off the centre (IDEAS I-39).
+      const image = L.latLngBounds([box.s, box.west], [box.n, box.east]);
+      const zoom = Math.min(6, map.getBoundsZoom(image, false, L.point(controlRoom(map) + 30, 60)));
+      map.setView([timesteps[i].lat, drawLons[i]], zoom);
     }
-  }, [overlayUrl, box, trackId, zoomToImage]);
+  }, [overlayUrl, box, trackId, zoomToImage, follow, selectedTimestep, tsIndex, timesteps, drawLons, map]);
 
   // Stepping with the arrows re-centres the map on the new image (zoom kept), offset
   // so the image sits in the middle of the area left of this control.
