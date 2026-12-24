@@ -5,7 +5,7 @@ This first section was asked by the mother conversation for the [review report](
 
 ## Problems, assumptions, corrections and deviations
 
-"Site" says whether the item affects what visitors will see. Nothing of this front is published yet (PR #36).
+"Site" says whether the item affects what visitors will see. Nothing of this front is published yet (PR #36 merged on 2026-12-24).
 
 ### What went wrong
 
@@ -35,7 +35,8 @@ This first section was asked by the mother conversation for the [review report](
 - One run on Swell was planned; there were **three** (first calculation, new measurement of the doubtful, final rule), because of P1 and P2.
 - The doubt flag, accepted by Danilo at first, was replaced by the rule of D3.
 - The images Danilo approved came from the 638-cyclone test. He has not seen the screen with the final data.
-- The site part waits for the joint publication of CM-10, CM-11 and CM-12, as planned.
+- The site part was to wait for the joint publication of CM-10, CM-11 and CM-12 and go with CM-07 and CM-14. On 2026-12-24 Danilo chose to go ahead with
+  only the CPS of the notable cases, without waiting for Swell, which was unreachable.
 
 ### What was checked
 
@@ -49,7 +50,7 @@ This first section was asked by the mother conversation for the [review report](
 
 | # | Item | Risk of leaving it |
 |---|---|---|
-| N1 | The nine published cases were matched by **time only**, not position. | A match may be another cyclone. To be checked before publication. |
+| N1 | The nine published cases were matched by **time only**, not position. | A match may be another cyclone. It was to be checked before publication; it needs Swell, so it is done **after** (CM-14's mandate 02 has the step). The site does not show the comparison. |
 | N2 | The case of 2012-07-30 is 2.13 in the paper and 1.36 (classic) here. Cause unknown. | May hide a problem in some tracks. |
 | N3 | Whether a pressure minimum belongs to a neighbouring cyclone. In 31 of 224 sampled points a pressure over 1 hPa lower exists within 5°. | Some classes may be wrong, in either direction. |
 | N4 | The share of explosive cyclones is higher than published: 16 % against 11 % in the same area and years, classic criterion, first calculation (F9). Partly unexplained. | The total should not be quoted as a climatology without this note. |
