@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **Explosive cyclones: the 24 h keep starting only at 00, 06, 12 and 18 UTC for now.** Whether to start at any hour is decided together with the review of the pressure, after the LEC (IDEAS I-40). It must not be forgotten: CM-06 cannot close, nor CM-13 open, before both are decided. | Danilo, in the project chat: "concordo em manter e decidir durante a revisão. Mas temos que garantir que isso será feito, pois vou esquecer". The two locks are the mother's way of ensuring it. |
 | **CM-08 validated and closed** (explosive cyclones), on the live site. The check of the published cases and the review of the pressure stay registered (IDEAS I-40). | Danilo, decision card "Fechar agora": what is left does not appear on the site and has no date. |
 | **Live site with the CPS of the 19 notable cases and the explosive cyclones accepted.** CM-07 stays open for the CPS of the whole catalogue. | Danilo, after looking at the live site ([report](CM-07/PUBLISH_MASTER.md)). |
 | **Publish the CPS of the 19 notable cases (CM-07) and the explosive cyclones (CM-08) on MASTER** ([mandate 02](CM-07/MANDATE-02.md)), with the data already live, without Swell. | Danilo, decision card "Publicar os dois", after the preview images made with the live site's data. |
