@@ -19,6 +19,7 @@ its reports and cannot see Swell. Last update: 2026-12-24.
 | Sea temperature is too cold for sea water at 55 points beside the Antarctic Peninsula (down to −3.45 °C in the mean) | Shown on the site as it is, far from the main area | Not corrected; explained in the site and in the method note | Seen in the climatology and daily fields; the store equals the public copy (checked). That the cause is ERA5 itself is inferred. F10 |
 | The sharpness of ERA5's sea temperature jumps in 1995, 2007/2008, 2013 and 2018/2019 | Small patches of different decades cannot be compared | Explained in the site | Checked: F4 |
 | Twice, a block for Danilo to paste was sent before the file it needed had reached GitHub | He could have run an old mandate; no sign that it happened | Sent to GitHub right after; since then the push is confirmed first | Reported by the child |
+| Swell became unreachable on 2026-12-24, during the waves run | Waves, preview and publication wait; state of the run unknown | Waiting for access | Reported by Danilo |
 | One test of the catalogue code (CPS, not of this front) fails in the cloud | None on this front's data | Left out of the local runs, not fixed; the automatic checks on GitHub pass | Reported by the child |
 
 ### Assumptions and choices
