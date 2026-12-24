@@ -31,6 +31,7 @@ import {
   loadBasins,
   loadBasinIntersections,
 } from "@/lib/dataLoader";
+import { useExplosive } from "@/lib/explosive";
 import { filterTracks, filterTracksByBasin } from "@/lib/filters";
 import { windLevelFor } from "@/lib/windQuadrants";
 import { EMPTY_SEARCH, SearchState, searchPoint, searchTracks } from "@/lib/search";
@@ -239,6 +240,10 @@ export default function HomePage() {
     setFilters((f) => ({ ...f, intensity: EMPTY_INTENSITY }));
   }, []);
 
+  // The explosive cyclones carry catalogue identifiers, which mean other cyclones in
+  // the data of the previous monitor (those have no origin_filters).
+  const explosive = useExplosive(!!summaryData?.origin_filters);
+
   // ── Filtered track list ────────────────────────────────────────────────────
   const filteredTracks = useMemo(() => {
     if (!summaryData || !displayInfo) return [];
@@ -246,10 +251,11 @@ export default function HomePage() {
       searchTracks(summaryData.tracks, search),
       filters,
       displayInfo,
-      summaryData.origin_filters
+      summaryData.origin_filters,
+      explosive?.ids ?? null
     );
     return filterTracksByBasin(tracks, basinFilter, basinIntersections);
-  }, [summaryData, displayInfo, filters, search, basinFilter, basinIntersections]);
+  }, [summaryData, displayInfo, filters, search, basinFilter, basinIntersections, explosive]);
 
   // ── Per-track wind lookup for the selected track ───────────────────────────
   const windTrackData = useMemo((): Record<string, WindTimestepEntry> | null => {
@@ -544,6 +550,7 @@ export default function HomePage() {
             filteredCount={filteredTracks.length}
             displayVariable={displayVariable}
             displayInfo={displayInfo}
+            explosive={explosive}
             basinCollection={basinCollection}
             basinIntersections={basinIntersections}
             basinFilter={basinFilter}
@@ -575,6 +582,7 @@ export default function HomePage() {
               error={detailError !== null ? `${t.page.detailFailed} ${detailError}`.trim() : null}
               displayVariable={displayVariable}
               displayInfo={displayInfo}
+              explosive={explosive}
               windTrackData={windTrackData}
               windMeta={windMeta}
               windLevel={windLevel}

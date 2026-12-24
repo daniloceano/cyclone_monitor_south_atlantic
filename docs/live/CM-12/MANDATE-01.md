@@ -111,3 +111,12 @@ copy goes on only when Danilo says that Swell is back, with one reused connectio
 - **Commit:** `7966313`, merge of PR #38 (map follows the cyclone during the play), not `b8ee97b`.
 - CM-12 is already live ([mandate 02](MANDATE-02.md)); this mandate now publishes the data of CM-10 and CM-11.
 - Access to Swell follows `AGENTS.md`, section 9, which prevails over the text above.
+
+## Amendment 3 (2026-12-24)
+
+So that this mandate does not undo the publication of CM-07 and CM-08 ([report](../CM-07/PUBLISH_MASTER.md)):
+
+- **Commit:** `73eedaa` instead of `7966313`. It contains PR #34 and PR #36, so "PR #34 must not be included" no longer applies.
+- **Smoke test:** 10/10 instead of 8/8.
+- **`sources.json`:** the one of `73eedaa` (`data/metadata/sources.json`), not the one that comes from Swell. It is the only
+  file that may differ from `MANIFEST.sha256.txt`.

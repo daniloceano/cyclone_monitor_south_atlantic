@@ -201,6 +201,19 @@ test("gallery of notable cyclones is complete", async () => {
   }
 });
 
+// Phase space of the gallery (CM-07): times in order, inside the published period, and
+// kept apart from the published classes.
+test("phase space of the gallery matches its cases", async () => {
+  const { cases } = JSON.parse((await get(`${BASE}/notable/cases.json`)).body);
+  const cps = JSON.parse((await get(`${BASE}/notable/cps.json`)).body);
+  for (const c of cases) {
+    const times = cps[c.id]?.map((p) => p.t) ?? [];
+    assert.ok(times.length > 0, `${c.id}: no phase space`);
+    assert.deepEqual(times, [...new Set(times)].sort(), `${c.id}: times out of order`);
+    assert.ok(times[0] >= c.points[0].t && times.at(-1) <= c.points.at(-1).t, `${c.id}: outside the period`);
+  }
+});
+
 // Images and fields of the gallery: every file the indexes announce exists, at a
 // published time of the case.
 test("satellite images and ERA5 fields of the gallery exist", async () => {
@@ -221,4 +234,25 @@ test("satellite images and ERA5 fields of the gallery exist", async () => {
     for (const f of Object.keys(era5.fields)) files.push(`era5/${f}/${t.slice(0, 4)}/${stamp(t)}.i16.gz`);
   }
   for (const f of files) assert.equal((await get(`${BASE}/notable/${f}`)).status, 200, f);
+});
+
+// Explosive cyclones (CM-08): the file parses and, with catalogue data, every explosive
+// cyclone exists and its 24 h are inside its life (a wrong catalogue version fails here).
+test("explosive cyclones belong to the catalogue of the build", async () => {
+  const res = await get(`${BASE}/explosive/explosive.json`);
+  assert.equal(res.status, 200);
+  const { explosive, window_hours } = JSON.parse(res.body);
+  const entries = Object.entries(explosive);
+  assert.ok(entries.length > 0);
+  for (const [id, [rate]] of entries) assert.ok(rate >= 1, `${id}: rate below the threshold`);
+  const summary = JSON.parse((await get(`${BASE}/data/summary.json`)).body);
+  if (!summary.origin_filters) return; // previous catalogue: the site does not use the file
+  const byId = new Map(summary.tracks.map((t) => [String(t.id), t]));
+  for (const [id, [, start]] of entries) {
+    const t = byId.get(id);
+    assert.ok(t, `${id}: not in the catalogue`);
+    const from = Date.parse(`${start}:00:00Z`);
+    assert.ok(from >= Date.parse(`${t.start}Z`), `${id}: window before genesis`);
+    assert.ok(from + window_hours * 3600000 <= Date.parse(`${t.end}Z`), `${id}: window after lysis`);
+  }
 });

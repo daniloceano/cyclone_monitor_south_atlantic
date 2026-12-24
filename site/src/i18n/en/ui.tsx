@@ -102,6 +102,9 @@ export const ui = {
     warmOnly: "Warm seclusion only",
     warmNote:
       "Systems with a persistent run rejected as a Shapiro–Keyser warm seclusion rather than a genuine hybrid core.",
+    explosive: "Explosive cyclones",
+    explosiveOnly: "Explosive only",
+    explosiveNote: "Cyclones whose pressure fell very fast within 24 hours. It can happen to any type.",
     basin: "Sedimentary Basin",
     filterBy: "Filter by:",
     basinMode: { center: "Cyclone center", wind_max: "Maximum wind", any: "Center or wind" },
@@ -229,6 +232,13 @@ export const ui = {
     structure: "Structure (CPS)",
     warmSeclusion:
       "A persistent hybrid run in this cyclone was rejected as a Shapiro–Keyser warm seclusion rather than counted as subtropical.",
+    explosive: "Explosive cyclone",
+    explosiveValue: { no: "No", unknown: "Not assessed (too short)" },
+    explosiveRate: (v: string) =>
+      `The pressure at its centre fell very fast: ${v} times the threshold for an explosive cyclone.`,
+    explosiveFrom: "Fastest fall, from",
+    explosiveTo: "to",
+    explosiveGo: "See the cyclone in the middle of these 24 h",
     peak: "Peak intensity",
     rank: (v: string) => `Rank (${v})`,
     peakNote: (n: string) =>

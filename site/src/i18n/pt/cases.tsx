@@ -42,8 +42,32 @@ export const cases: typeof en = {
     "Lista os ciclones ativos nestas datas que passaram a até 500 km. Estar perto não prova que é o mesmo sistema.",
   afterCatalogue: (end: string) =>
     `Este caso é posterior ao catálogo, que termina em ${end}, por isso não aparece nele.`,
-  table: "Valores publicados",
-  columns: { time: "Hora (UTC)", cls: "Classe", wind: "nós", pressure: "hPa" },
+  table: "Valores publicados e CPS",
+  columns: { time: "Hora (UTC)", cls: "Classe publicada", cps: "Classe CPS", wind: "nós", pressure: "hPa" },
+  cps: {
+    /** Short form of "not classified", for the table. */
+    none: "sem classe",
+    title: "Estrutura térmica calculada (CPS)",
+    lead: "O Espaço de Fase de Ciclones (CPS) mede, com o ERA5, se o centro do ciclone é quente ou frio. É um cálculo nosso, separado da classe publicada. As duas podem discordar, e nenhuma corrige a outra.",
+    column: "A classe pelo CPS é calculada por nós, com o ERA5; um traço quer dizer que não foi possível calcular.",
+    failed: "Não foi possível carregar o CPS.",
+    method:
+      "Método de Hart (2003), com os limiares de de Souza et al. (2026): círculo de 500 km em volta da posição, cálculo a cada 3 horas e média de 3 horários. Entre duas posições publicadas, a posição é interpolada em linha reta. O ERA5 não enxerga bem sistemas pequenos, e um círculo menor pode dar outra classe.",
+    labels: {
+      filled: "● posição publicada",
+      open: "○ posição interpolada",
+      first: "▲ início",
+      last: "■ fim",
+      tipFilled: "posição publicada",
+      tipOpen: "posição interpolada",
+      note: (
+        <>
+          As faixas coloridas são os limiares. V<sub>T</sub> positivo = centro quente. Cada ponto tem a
+          classe daquele momento; não damos um tipo único ao ciclone.
+        </>
+      ),
+    },
+  },
   legend: "Classificação publicada",
   legendNote:
     "Círculos maiores: tempestade ou furacão. Linha tracejada: só une as posições publicadas.",

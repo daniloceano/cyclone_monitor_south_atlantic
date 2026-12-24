@@ -83,6 +83,11 @@ export const explain: typeof en = {
       "Um ciclone transforma energia guardada em vento. Os gráficos acompanham essa energia: a “potencial” vem do contraste entre ar frio e ar quente; a “cinética” é a energia do vento.",
       "Quando as conversões chamadas Ca e Ce são altas, o ciclone está se alimentando do contraste entre ar frio e ar quente, o modo comum dos ciclones extratropicais.",
     ],
+    explosive: [
+      "Às vezes a pressão no centro de um ciclone despenca em um só dia. Esses são os ciclones explosivos, também chamados de “ciclones-bomba”. Quando a pressão cai depressa, o vento costuma aumentar depressa também.",
+      "O limite depende da latitude: queda de 24 hPa em 24 horas a 60°, cerca de 14 hPa a 30°. Antes de medir, descontamos a diferença normal de pressão entre os lugares por onde o ciclone passou, porque perto da Antártica a pressão já é mais baixa.",
+      "“Explosivo” diz com que rapidez o ciclone cresceu, não de que tipo ele é. A pressão vem de uma reanálise (ERA5).",
+    ],
     cases: [
       "“Tropical”, “subtropical” e “extratropical” dizem de onde vem a energia do ciclone: do calor do oceano, de uma mistura ou do contraste entre ar frio e ar quente.",
       "“Depressão” e “tempestade” dizem a força: chama-se tempestade quando o vento chega a cerca de 63 km/h (34 nós), e furacão a cerca de 119 km/h (64 nós), se for tropical.",
