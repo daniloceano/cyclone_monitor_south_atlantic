@@ -2,7 +2,8 @@
   "about": "Datasets the project downloads or produces: expected size and last known state. Read and refreshed by scripts/data_status.py. Sizes in GB (1e9 bytes). 'reported' values are copied by hand from the document in 'reported_in'; 'measured' values are written by --refresh. Never list MASTER server paths here: this repository is public.",
   "roots": {
     "catalogue": "/home/danilocs/south-atlantic-cyclone-catalogue/data",
-    "lec": "/p1-swell/danilocs/lec_catalogue_v1"
+    "lec": "/p1-swell/danilocs/lec_catalogue_v1",
+    "ocean": "/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed"
   },
   "items": [
     {
@@ -122,39 +123,38 @@
       "id": "wind_025",
       "name": "Vento a 10 m em 0,25°",
       "front": "CM-14",
-      "state": "waiting",
-      "read_gb": 123,
+      "state": "done",
       "expected_gb": 7.1,
-      "reported_in": "docs/live/CM-14/TASKS.md",
-      "waiting_for": "fim da CM-11",
+      "reported_gb": 7.1,
+      "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
       "paths": [
-        "{catalogue}/processed/wind025"
+        "{ocean}/wind025"
       ]
     },
     {
       "id": "waves",
       "name": "Ondas (altura, período e direção)",
       "front": "CM-14",
-      "state": "waiting",
+      "state": "running",
       "read_gb": 222,
       "expected_gb": 2.7,
-      "reported_in": "docs/live/CM-14/TASKS.md",
-      "waiting_for": "fim da CM-11",
+      "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
+      "expected_end": "24/12 por volta das 22h",
       "paths": [
-        "{catalogue}/processed/waves"
+        "{ocean}/waves"
       ]
     },
     {
       "id": "sst",
       "name": "Temperatura do mar, diária, 0,25°",
       "front": "CM-14",
-      "state": "waiting",
+      "state": "done",
       "read_gb": 15,
       "expected_gb": 1.1,
-      "reported_in": "docs/live/CM-14/TASKS.md",
-      "waiting_for": "fim da CM-11",
+      "reported_gb": 1.09,
+      "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
       "paths": [
-        "{catalogue}/processed/sst"
+        "{ocean}/sst"
       ]
     },
     {

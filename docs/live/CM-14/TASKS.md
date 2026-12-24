@@ -17,21 +17,22 @@ CM-11 ends. CM-10, CM-11 and CM-12 are published together: this front stays out 
 |---|---|---|
 | T1 — Measure the source | done 2026-12-22 (cloud) | F1, F2, F4. |
 | T2 — Catalogue code, provenance, method notes | done 2026-12-22 | Catalogue PR [#16](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/16), merged after CI: `scripts/era5/make_ocean_fields.py`, `docs/ocean-fields.md`, registry `era5_arco_0p25_ocean`. |
-| T3 — Decisions with Danilo | in progress | See below. |
-| T4 — Run on Swell | ready, waits for the end of CM-11 | [MANDATE-01.md](MANDATE-01.md). It does not depend on T3: the fields and both kinds of percentile are produced in any case. |
-| T5 — Site layers (wind, waves, sea temperature) and texts in both languages | in progress | |
-| T6 — Passage of the cyclone (strongest value and duration at each place) | waits for the rule (T3) | |
+| T3 — Decisions with Danilo | done 2026-12-22 | See below. |
+| T4 — Run on Swell | in progress 2026-12-23: **wind done and checked** (Part B, [report](RUN_01_REPORT.md); percentiles in [climatology/wind025/](climatology/wind025/)); **sea temperature done and checked** (climatology 1991–2020 on Swell; caveat on 55 points beside the Antarctic Peninsula in the report); waves running, projected end about 25 December 01:00 UTC | [MANDATE-01.md](MANDATE-01.md). Part A stopped at its gates ([report](RUN_01_REPORT.md)). Decided with Danilo: waves and sea temperature with 2 connections, up to about 70 h (Part A2); wind from the ERA5 files already on Swell, catalogue PR [#22](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/22) (Part A3). It does not depend on T3: the fields and both kinds of percentile are produced in any case. |
+| T5 — Site layers (wind, waves, sea temperature) and texts in both languages | prototype done 2026-12-22 | Site PR [#35](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/35), draft: **not merged before the joint publication is accepted**. Seen with real 2009 fields and preliminary climatologies. |
+| T6 — Passage of the cyclone (strongest value and duration at each place) | wind and waves done 2026-12-22 (PR #35) | The browser computes it from the same files, so nothing more is stored. Equal at every grid point to an independent Python calculation (wind: 20090012; waves: the eight cyclones of F7). The same rules in Python for the whole catalogue, for CM-13: catalogue PR [#21](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/21) (`passage` command), equal to the site's code at every point on those cyclones; it runs in Part B of the mandate. |
+| Method note for the "Methods" page (I-34) | draft 2026-12-22 | [METHODS.md](METHODS.md), Portuguese and English. |
 | T7 — Visual acceptance and publication | to do | After the joint publication of CM-10, CM-11 and CM-12; to be agreed with CM-07 and CM-08. |
 
 ## Decisions with Danilo (one at a time)
 
 | Topic | State | Child's proposal |
 |---|---|---|
-| Percentiles of wind and waves: whole year or by month | asked 2026-12-22 | Whole year. |
-| Rule that says which wind is the cyclone's | next | From F3. |
-| Rule for waves | to ask | From F3. |
-| Fixed thresholds in m/s and m | to ask | They come from Danilo or the operators. |
-| SST reference period and warming trend | to ask | 1991–2020, trend kept; see F4. |
+| Percentiles of wind and waves: whole year or by month | **decided 2026-12-22: both, by a button**; whole year is the default | Done in site PR #35. |
+| Rule that says which wind is the cyclone's | **decided 2026-12-22: as proposed** | Up to 1000 km from the centre; where two cyclones overlap, the nearest one. It holds about 98 % of the p95 excess of F3 above its far-away level, against about 74 % for 6° (667 km). |
+| Rule for waves | **decided 2026-12-22: trace the waves back**, as an approximation for now; Danilo expects to need a better method later (IDEAS I-38) | From the mean direction and the deep-water group speed of the peak period, a wave beyond p95 is the cyclone's if up to 72 h before it was within 1000 km of the centre. F7. As with the wind, the nearest cyclone wins; on the eight cyclones of F7 this changed no point and at most 11 point-times. |
+| Fixed thresholds in m/s and m | **decided 2026-12-22: as proposed** (site PR #35) | Danilo recalled about 15.6, 20 and 25 m/s for wind and the Navy's 2.5 m for storm surf, and asked for research (F8). Proposed: wind 14.4, 17.5, 20 and 25 m/s; waves 2.5, 3, 3.5 and 4 m. |
+| SST reference period and warming trend | **decided 2026-12-22: as proposed** | 1991–2020, trend kept; see F4. |
 
 ## Findings
 
@@ -82,10 +83,71 @@ Preliminary whole-year p90 / p95 / p99 of the wind (m/s): Santos basin 10.3 / 11
 Rio Grande do Sul shelf 11.8 / 13.1 / 15.7; open ocean at 40° S 30° W about 14 / 15.5 / 18.
 Percentiles alone would call 10 m/s "rare", so fixed thresholds are needed beside them.
 
+### F6 — Published wind maximum of every cyclone (from CM-08, not used yet)
+
+The `wind10` column of the track database is one hourly value per position, within 6° of the
+centre. It can check the passage view (T6); it does not replace the field.
+
+### F7 — Rules for the waves compared (8 cyclones of 2009, preliminary thresholds)
+
+Sea points (0.5°) with waves beyond p95 attributed to the cyclone, by rule: same time within
+1000 km / within 1000 km up to 48 h later / traced back up to 72 h.
+
+| Cyclone | Same time | 48 h | Traced |
+|---|---|---|---|
+| 20091085 | 1930 | 1987 | 2154 |
+| 20090774 | 3064 | 3942 | 8241 |
+| 20090588 | 1796 | 2562 | 3089 |
+| 20091031 | 2064 | 2130 | 3978 |
+| 20091007 | 780 | 1527 | 2236 |
+| 20090910 | 1628 | 1869 | 5320 |
+| 20091145 | 899 | 991 | 1048 |
+| 20090012 | 1229 | 1278 | 1403 |
+
+Limits of tracing: peak period and mean direction describe the whole sea, not one wave train;
+land in the way is not checked; other cyclones are not removed (for 20090910 a patch near
+South Africa may be another system's).
+
+### F8 — Fixed limits found in public sources (consulted 2026-12-22)
+
+| Limit | What it is for | Source |
+|---|---|---|
+| Wind 27 kt (13.9 m/s), waves 2.7 m | transfer of people by vessel or basket at oil platforms | [NR-37](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/ctpp-nrs/nr-37-atualizada-2023.pdf), 37.11 |
+| Wind 28 kt (14.4 m/s), Hs 3 m | Navy bad weather warning, coastal areas | [NORMAM-701](https://assets.marinha.mil.br/sites/default/files/atos-normativos/dhn/normam/normam-701.pdf), 2.2 b |
+| Wind 34 kt (17.5 m/s), Hs 4 m | the same, ocean areas | same |
+| Hs 2.5 m reaching the coast from a favourable direction | Navy storm surf warning | same |
+| Wind 20 m/s, Hs 3.5 m | upper limit for offloading to a shuttle tanker, adopted in a USP/Transpetro study | [Tannuri et al.](https://repositorio.usp.br/bitstreams/9861ae73-7d64-44fa-b40d-34365a23b7e8), citing Sphaier et al. (2009) |
+| Wind 40 kt (20.6 m/s), Hs 4.5 m to connect; 50 kt (25.7 m/s), 5.5 m to load | shuttle tankers with bow loading, not Brazil | [TransNav](https://www.transnav.eu/html,1625.html) |
+
+- 20 m/s has a direct source; 25 m/s is only close to the 50 kt above; none was found for 15.6 m/s.
+- The Navy's [web page](https://www.marinha.mil.br/chm/node/70980) still gives 28 kt and 3 m
+  without separating coast and ocean; the norm (2023 edition) separates them.
+- Read through an automatic page reader, not in the original PDFs: check the wording before
+  the site cites them. Current internal limits of Petrobras were not found.
+- These are limits of specific operations and warnings, not a universal limit of danger. ERA5
+  underestimates peaks and has no gusts, so a place below a limit on the map may have passed it.
+
+### F9 — Final wind percentiles against the preliminary ones (2026-12-24)
+
+[`climatology/wind025/`](climatology/wind025/), all 6-hourly times of 1979–2020. Over the
+region, about 90 % of the whole-year values are within 0.1 m/s of the preliminary ones for p90
+and p95, and within 0.2 m/s for p99 (largest difference 0.9 m/s), so the prototype's maps hold.
+They replace the preliminary values of F5. p90 ≤ p95 ≤ p99 everywhere, no point without data.
+
+**To look at again with the full catalogue.** F3, F7 and the checks of the passage used the
+6,789 cyclones of the data in this repository; the published site and the passage made on Swell
+use all 25,508. With more cyclones, the "nearest centre wins" rule takes more places from each
+one, so F7's remark that it changes almost nothing holds only for the smaller set. The rule and
+the code are the same in both places.
+
 ## Small decisions taken by the child (reversible)
 
 - 2026-12-22: wind speed only, region and 0.5° waves as in F1 and F2; peak period and mean
   direction kept with the height.
 - 2026-12-22: rarity shown as three bands (between p90 and p95, p95 to p99, beyond p99), so
   the suggestions of Danilo (p90) and of the mother (p90, p95, p99) are on the same map.
+- 2026-12-22: region confirmed against Danilo's request (whole South Atlantic for wind and
+  waves): it covers the basin from coast to coast.
+- 2026-12-22: on the map, one field at a time; "what is rare" and "departure from normal" are
+  a second button of the same layer, so no new layer names are needed.
 - 2026-12-22: percentiles from all 6-hourly times of the catalogue's years.

@@ -91,7 +91,7 @@ export const about: AboutMessages = {
       ),
     },
     phases: {
-      title: "Fases do ciclo de vida e reanálise de base",
+      title: "Fases do ciclo de vida, satélite e reanálise de base",
       lead: (
         <>
           As fases do ciclo de vida são atribuídas de forma objetiva, a partir da evolução da
