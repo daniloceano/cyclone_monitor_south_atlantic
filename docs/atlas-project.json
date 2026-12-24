@@ -374,8 +374,8 @@
       "title": "CM-10 — Satélite como dado",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-10",
-      "summary": "Aberta em 21/12/2026: guardar a temperatura de brilho medida (infravermelho e vapor d'água) em arquivos compactos e colorir no navegador, com troca de mapa de cores e valor sob o cursor. True color continua como imagem.",
-      "state": "active",
+      "summary": "Valores de satélite prontos e conferidos na Swell (20,6 GB); prévia conjunta aceita pelo Danilo em 24/12. Aguardando a Swell voltar para terminar a cópia e publicar no MASTER (mandato CM-12/01, emendas 1 e 2), depois conferir no ar e dar o aceite final.",
+      "state": "waiting",
       "since": "2026-12-21",
       "authorization": {
         "status": "granted",
