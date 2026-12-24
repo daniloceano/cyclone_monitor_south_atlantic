@@ -1,11 +1,27 @@
-# CM-08 — Handoff (draft, front still open)
+# CM-08 — Handoff
 
-Written 2026-12-24, before the publication. Result, state and findings: [TASKS.md](TASKS.md). To be completed when the front closes.
-This first section was asked by the mother conversation for the [review report](../REVIEW_REPORT.md).
+**State: live on MASTER since 2026-12-24; the front closes with Danilo's acceptance.** Findings: [TASKS.md](TASKS.md).
+
+## Result
+
+- 2,570 of the 25,508 cyclones are explosive (10.1 %) by the relative criterion of Lim and Simmonds (2002); 1,124 are not assessed.
+- **On the site:** filter "Explosive cyclones", panel with the times the threshold and the fastest 24 h, plain explanation, method and references in About.
+  Publication and live checks: [report by CM-07](../CM-07/PUBLISH_MASTER.md).
+- **Method and code:** `docs/explosive.md` and `scripts/explosive/` of the catalogue repository.
+- **Data:** [explosive_final.csv.gz](explosive_final.csv.gz) → `scripts/build_explosive.py` → `site/public/explosive/explosive.json`. On Swell:
+  `catalogue_explosive_final.parquet`, beside the catalogue ([report](RUN_03_REPORT.md)). `explosive.csv.gz` and `doubtful.csv.gz` are earlier steps, not for use.
+
+## Pending
+
+1. With Swell back: positions of the nine published cases (step in [CM-14's mandate 02](../CM-14/MANDATE-02.md)); compare with the papers (N1, N2).
+2. After the LEC: with Danilo, whether the pressure should be calculated again from ERA5 (D2).
+3. A new catalogue version needs a new list; the smoke test fails if the identifiers do not match.
+
+The next section was asked by the mother conversation for the [review report](../REVIEW_REPORT.md).
 
 ## Problems, assumptions, corrections and deviations
 
-"Site" says whether the item affects what visitors will see. Nothing of this front is published yet (PR #36 merged on 2026-12-24).
+"Site" says whether the item affects what visitors will see. This front is live since 2026-12-24.
 
 ### What went wrong
 
@@ -15,7 +31,7 @@ This first section was asked by the mother conversation for the [review report](
 | P2 | The four-year test led the child to expect 11 % of doubtful cyclones; the full run had 35 %. The test searched for pressure minima itself and found them more often than the database does. | Danilo had accepted a flag based on the low number. He was told the new one and decided again (D3). Cost: two more runs. | F6, run 01 | No |
 | P3 | The child used a force push on its own branch of the catalogue repository, against the project's rule. | Only content already merged was overwritten; nothing lost. Told to Danilo; not repeated. | Conversation of the front, before catalogue PR #18 | No |
 | P4 | A test of CM-07's code failed in the child's environment with several threads. | Not caused by this front. Reported to CM-07, which corrected it. | Catalogue PR #15 | No |
-| P5 | The site's previous data use the same form of identifier for other cyclones. With them, the explosive list would mark the wrong ones. | Seen before merging. The site ignores the list with those data, and the smoke test checks identifiers and dates with the catalogue's data. **Not yet run with the real catalogue data.** | PR #36 | Avoided |
+| P5 | The site's previous data use the same form of identifier for other cyclones. With them, the explosive list would mark the wrong ones. | Seen before merging. The site ignores the list with those data, and the smoke test checks identifiers and dates with the catalogue's data. Run with the real catalogue data before the publication: passed (reported by CM-07). | PR #36 | Avoided |
 
 ### What was assumed or chosen, and who decided
 
@@ -34,7 +50,7 @@ This first section was asked by the mother conversation for the [review report](
 
 - One run on Swell was planned; there were **three** (first calculation, new measurement of the doubtful, final rule), because of P1 and P2.
 - The doubt flag, accepted by Danilo at first, was replaced by the rule of D3.
-- The images Danilo approved came from the 638-cyclone test. He has not seen the screen with the final data.
+- The images Danilo approved came from the 638-cyclone test. He authorised the publication on CM-07's preview, made with the live site's data.
 - The site part was to wait for the joint publication of CM-10, CM-11 and CM-12 and go with CM-07 and CM-14. On 2026-12-24 Danilo chose to go ahead with
   only the CPS of the notable cases, without waiting for Swell, which was unreachable.
 
