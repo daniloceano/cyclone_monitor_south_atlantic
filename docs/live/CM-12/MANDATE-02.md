@@ -1,7 +1,6 @@
 # CM-12 — Mandate 02: publish CM-12 now, without Swell
 
-**Status: PROPOSED, not authorised.** Only Danilo's choice on the decision card of 2026-12-24 authorises it. If this
-line still says PROPOSED, do not run it.
+**Status: authorised.** Danilo chose "Publicar a CM-12 agora" on the decision card of 2026-12-24.
 
 For **Claude Code on Danilo's Mac**. Swell is unreachable and mandate 01 cannot finish. This mandate publishes the
 code already built on the web machine (`b8ee97b`) with **the data that are live today** (web machine data folder
