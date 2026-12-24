@@ -20,9 +20,9 @@ _Last updated: 2026-12-24 (Swell not reachable)._
 >   CDS route unknown.
 > - **CM-14:** wind and sea temperature done and checked; state of the wave run unknown.
 > - **Waiting behind them:** CM-07 (whole catalogue only), CM-14's preview, CM-15, CM-13.
-> - **Going ahead without Swell (Danilo, 2026-12-24):** CPS of the 19 notable cases (CM-07) and explosive cyclones
->   (CM-08), one preview, then publication with his ok. CM-07 leads. The commit fixed in CM-12's mandate 01 must then be
->   updated, or that publication would take both off the site.
+> - **Live since 2026-12-24 without Swell, accepted by Danilo:** CPS of the 19 notable cases (CM-07) and explosive
+>   cyclones (CM-08, closed). CM-10's publication already uses the new commit.
+>   Every open front now waits for Swell.
 > - **Suggested order when it is back:** (1) one read-only check; (2) finish the copy of the CM-10 and CM-11 data and publish;
 >   (3) LEC and waves, one at a time, starting with few download connections; (4) the rest of the queue.
 >   Earlier forecast dates no longer hold.
