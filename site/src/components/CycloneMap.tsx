@@ -763,7 +763,7 @@ function PanePointerEvents({ name, enabled }: { name: string; enabled: boolean }
 
 // ── Movements of the map asked for by the page ────────────────────────────────
 /**
- * Fits the whole path when `fitKey` changes, keeps the selected position in view while
+ * Fits the whole path when `fitKey` changes, keeps the selected position in the centre while
  * `follow` is on, and tells Leaflet when its container changes size.
  */
 function MapView({
@@ -803,9 +803,8 @@ function MapView({
   const lon = position?.[1];
   useEffect(() => {
     if (!follow || lat === undefined || lon === undefined) return;
-    if (!map.getBounds().pad(-0.2).contains([lat, lon])) {
-      map.panTo([lat, lon], { animate: true, duration: 0.4 });
-    }
+    // Centred at every step (zoom kept); a constant speed makes the steps read as one movement.
+    map.panTo([lat, lon], { animate: true, duration: 0.5, easeLinearity: 1 });
   }, [map, follow, lat, lon]);
 
   return null;
