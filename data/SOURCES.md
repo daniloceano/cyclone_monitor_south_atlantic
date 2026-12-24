@@ -8,7 +8,7 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-22 15:44:48._
+_Generated 2026-12-22 17:31:47._
 
 ## South Atlantic Cyclone Catalogue
 
@@ -474,6 +474,30 @@ Track of Anita (2010) in the gallery of notable cyclones (SID 2010067S25317).
 - the 6-hourly rows of SID 2010067S25317, USA/ATCF columns, to data/notable/positions.csv, values unchanged
 - NATURE=DS, USA_STATUS=LO shown as 'not classified'
 - scripts/build_notable_cases.py -> site/public/notable/cases.json (no interpolation, no link to catalogue IDs)
+
+## Cyclone Phase Space of the 19 notable cyclones
+
+**Authors:** Couto de Souza, Danilo (2026)  
+**Repository:** GitHub: daniloceano/south-atlantic-cyclone-catalogue, scripts/cps/notable_series.py (commit 09fe17a). Protocol of the calculator by Andres Rodriguez (IAG-USP), written again  
+**Version:** 2026-12-22  
+**Licence:** CC-BY-4.0 (data computed here). Contains modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use of it  
+**URL:** <https://github.com/daniloceano/south-atlantic-cyclone-catalogue/blob/main/docs/cps.md>  
+
+Phase-space class and diagram of each notable case in the gallery, beside the published class and separate from it (front CM-07).
+
+**Monitor variables from this source**
+
+- `B (m)`
+- `VTL, VTU (positive = warm core)`
+- `class of each time`
+
+**Local transformations**
+
+- ERA5 geopotential, hourly, 0.25 deg, 300-900 hPa every 50 hPa, from the ARCO-ERA5 store ar/full_37-1h-0p25deg-chunk-1.zarr-v3 (Google Cloud, no key), exact hours
+- Every 3 h from the first to the last published position (data/notable/positions.csv); positions between two published times are interpolated linearly
+- 500 km circle around the position; motion from the previous 3-hourly position
+- Centred running mean of 3 times (6 h) before the class is given; times without B in the window are left out
+- data/notable/cps_3hourly.csv -> scripts/build_notable_cps.py -> site/public/notable/cps.json
 
 ---
 

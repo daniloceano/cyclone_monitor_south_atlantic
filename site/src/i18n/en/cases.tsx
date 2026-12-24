@@ -40,8 +40,32 @@ export const cases = {
     "Lists cyclones active in these dates that passed within 500 km. Being close does not prove it is the same system.",
   afterCatalogue: (end: string) =>
     `This case is later than the catalogue, which ends on ${end}, so it has no cyclone there.`,
-  table: "Published values",
-  columns: { time: "Time (UTC)", cls: "Class", wind: "kt", pressure: "hPa" },
+  table: "Published values and CPS",
+  columns: { time: "Time (UTC)", cls: "Published class", cps: "CPS class", wind: "kt", pressure: "hPa" },
+  cps: {
+    /** Short form of "not classified", for the table. */
+    none: "no class",
+    title: "Computed thermal structure (CPS)",
+    lead: "The Cyclone Phase Space (CPS) uses ERA5 to measure if the core of the cyclone is warm or cold. It is our own calculation, separate from the published class. The two may disagree, and neither corrects the other.",
+    column: "The CPS class is computed by us from ERA5; a dash means it could not be computed.",
+    failed: "The CPS could not be loaded.",
+    method:
+      "Method of Hart (2003), with the thresholds of de Souza et al. (2026): a 500 km circle around the position, computed every 3 hours, with a mean of 3 times. Between two published positions, the position is interpolated along a straight line. ERA5 does not resolve small systems well, and a smaller circle may give another class.",
+    labels: {
+      filled: "● published position",
+      open: "○ interpolated position",
+      first: "▲ start",
+      last: "■ end",
+      tipFilled: "published position",
+      tipOpen: "interpolated position",
+      note: (
+        <>
+          Shaded bands are the thresholds. Positive V<sub>T</sub> = warm core. Each point has the class of
+          that moment; we give the cyclone no single type.
+        </>
+      ),
+    },
+  },
   legend: "Published classification",
   legendNote: "Larger circles: storm or hurricane. Dashed line: joins the published positions only.",
   original: (o: string) => `In the source: ${o}`,

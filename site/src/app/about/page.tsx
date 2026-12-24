@@ -20,7 +20,7 @@ const SOURCE_GROUPS: { group: keyof AboutMessages["groups"]; keys: string[] }[] 
     group: "phases",
     keys: ["lifecycle_phases", "goes16_abi", "gridsat_b1", "era5", "era5_fields", "sedimentary_basins"],
   },
-  { group: "notable", keys: ["notable_navy", "notable_catarina", "notable_ibtracs"] },
+  { group: "notable", keys: ["notable_navy", "notable_catarina", "notable_ibtracs", "cps_notable"] },
 ];
 
 export default function AboutPage() {

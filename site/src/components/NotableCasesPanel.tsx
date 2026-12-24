@@ -5,9 +5,12 @@
  * case with its text, published values and source.
  */
 
-import { CASE_STUDIES, NotableCase, NotableData, caseExtremes, classStyle } from "@/lib/notable";
+import { useMemo } from "react";
+import { CASE_STUDIES, NotableCase, NotableData, caseExtremes, classStyle, useNotableCps } from "@/lib/notable";
+import { CPS_CLASS_COLORS } from "@/types/cyclone";
 import { useI18n } from "@/i18n";
 import Explain from "./Explain";
+import HartPhaseDiagram from "./HartPhaseDiagram";
 
 interface Props {
   data: NotableData | null;
@@ -80,6 +83,19 @@ function CaseDetail({
   const first = c.points[0];
   const last = c.points[c.points.length - 1];
   const later = first.t > catalogueEnd;
+  const cps = useNotableCps(true);
+  const phase = useMemo(() => {
+    const published = new Set(c.points.map((p) => p.t));
+    return (cps.data?.[c.id] ?? []).map((p) => ({
+      date: p.t,
+      cps_B: p.b,
+      cps_VTL: p.l,
+      cps_VTU: p.u,
+      cps_class: p.c,
+      cps_original: published.has(p.t),
+    }));
+  }, [cps.data, c]);
+  const cpsClass = new Map(phase.map((p) => [p.date, p.cps_class]));
   /** Published knots, also in km/h for readers outside meteorology. */
   const windText = t.knots(
     wind.wind,
@@ -143,13 +159,14 @@ function CaseDetail({
           {t.table} <span className="font-normal text-gray-500">({t.positions(String(c.points.length))})</span>
         </h3>
         <div className="mt-1 max-h-72 overflow-auto border border-gray-200 rounded-lg">
-          <table className="w-full text-xs tabular-nums">
+          <table className="w-full text-[11px] tabular-nums">
             <thead className="sticky top-0 bg-gray-50 text-gray-500 text-left">
               <tr>
-                <th className="px-2 py-1 font-medium">{t.columns.time}</th>
-                <th className="px-2 py-1 font-medium">{t.columns.cls}</th>
-                <th className="px-2 py-1 font-medium text-right">{t.columns.wind}</th>
-                <th className="px-2 py-1 font-medium text-right">{t.columns.pressure}</th>
+                <th className="px-1.5 py-1 font-medium">{t.columns.time}</th>
+                <th className="px-1.5 py-1 font-medium">{t.columns.cls}</th>
+                <th className="px-1.5 py-1 font-medium">{t.columns.cps}</th>
+                <th className="px-1.5 py-1 font-medium text-right">{t.columns.wind}</th>
+                <th className="px-1.5 py-1 font-medium text-right">{t.columns.pressure}</th>
               </tr>
             </thead>
             <tbody>
@@ -161,22 +178,47 @@ function CaseDetail({
                     i === index ? "bg-blue-100" : "hover:bg-gray-50"
                   }`}
                 >
-                  <td className="px-2 py-1 whitespace-nowrap">
+                  <td className="px-1.5 py-1 whitespace-nowrap">
                     {f.datetime(p.t).replace(/ \d{4} /, " ").replace(/ UTC$/, "")}
                   </td>
-                  <td className="px-2 py-1" title={t.original(p.orig)}>
+                  <td className="px-1.5 py-1" title={t.original(p.orig)}>
                     <span style={{ color: classStyle(p.c).color }}>●</span> {t.classes[p.c]}
                   </td>
-                  <td className="px-2 py-1 text-right">{p.wind}</td>
-                  <td className="px-2 py-1 text-right">{p.p ?? "–"}</td>
+                  <td className="px-1.5 py-1 whitespace-nowrap">
+                    <CpsClass name={cpsClass.get(p.t)} />
+                  </td>
+                  <td className="px-1.5 py-1 text-right">{p.wind}</td>
+                  <td className="px-1.5 py-1 text-right">{p.p ?? "–"}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p className="mt-1 text-[11px] text-gray-500 leading-snug">
-          {c.source === "notable_navy" ? t.windowNavy : t.windowOther}
+          {c.source === "notable_navy" ? t.windowNavy : t.windowOther} {t.cps.column}
         </p>
+      </div>
+
+      <div data-testid="case-cps">
+        <h3 className="text-xs font-semibold text-gray-700">{t.cps.title}</h3>
+        <p className="mt-0.5 mb-1 text-xs text-gray-600 leading-relaxed">{t.cps.lead}</p>
+        <Explain topic="cps" className="mb-2" />
+        {cps.failed ? (
+          <p className="text-xs text-red-700">{t.cps.failed}</p>
+        ) : (
+          cps.data && (
+            <HartPhaseDiagram
+              timesteps={phase}
+              selectedTimestep={c.points[index] ? { date: c.points[index].t } : null}
+              onTimestepSelect={(p) => {
+                const i = c.points.findIndex((q) => q.t === p.date);
+                if (i >= 0) onPick(i);
+              }}
+              labels={t.cps.labels}
+            />
+          )
+        )}
+        <p className="mt-1 text-[11px] text-gray-500 leading-snug">{t.cps.method}</p>
       </div>
 
       <div className="text-xs text-gray-600 space-y-1">
@@ -210,6 +252,17 @@ function CaseDetail({
         <p className="text-gray-500">{t.separate}</p>
       </div>
     </div>
+  );
+}
+
+/** Class of the phase space at one published time; a dash when B could not be computed. */
+function CpsClass({ name }: { name?: string }) {
+  const { t, m } = useI18n();
+  if (!name) return <>–</>;
+  return (
+    <>
+      <span style={{ color: CPS_CLASS_COLORS[name] }}>●</span> {name === "unclassified" ? m.cases.cps.none : t.cpsStates[name]}
+    </>
   );
 }
 
