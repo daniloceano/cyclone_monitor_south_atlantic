@@ -70,9 +70,23 @@ and Danilo's final acceptance. Tasks: [TASKS.md](TASKS.md).
   checks on Swell (reported).
 - The satellite and ERA5 times outside the two samples of 12 were not compared again with the archives.
 
+### Publication of CM-12 on MASTER (mandate 02)
+
+Published on 2026-12-24, 08:54 BRT, with the data already live; waits for Danilo's acceptance.
+
+- **Deviation:** planned as one publication with CM-10 and CM-11; CM-12 went first because Swell was down. Proposed by
+  Claude, decided by Danilo (decision card, 2026-12-24).
+- **Effect on the site:** around the catalogue's cyclones there is no ERA5 yet (the box says so), and their satellite
+  images have no value under the cursor. The gallery has both.
+- **Verified by this conversation at the public address:** the pages answer, the gallery file is identical to the
+  repository's, and Catarina opens in Portuguese on a desktop and a simulated phone size, without missing files or
+  page errors. The other checks are **reported** in [PUBLISH_MASTER.md](PUBLISH_MASTER.md).
+- **Smoke test 8/8, but one of the eight had nothing to check:** the satellite values of the catalogue are not there.
+- **Not checked:** Safari, Firefox, real phones.
+
 ### Joint publication on MASTER
 
-State on 2026-12-24: **not published**. Everything below is **reported** in [PUBLISH_MASTER.md](PUBLISH_MASTER.md) by
+State on 2026-12-24: **CM-10 and CM-11 not published**. Everything below is **reported** in [PUBLISH_MASTER.md](PUBLISH_MASTER.md) by
 Claude Code on the Mac; the old version still being live was confirmed by the coordinator at the public address.
 
 - **Interrupted copy:** 26 of 157 pieces (9.4 of 48.5 GB) arrived and were checked. Swell became unreachable at about
