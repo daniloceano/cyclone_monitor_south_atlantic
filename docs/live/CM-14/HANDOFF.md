@@ -1,0 +1,72 @@
+# CM-14 — Handoff (draft, front still open)
+
+Only the section below exists so far; it is kept up to date while the front runs, for the
+[review report](../REVIEW_REPORT.md). State of the tasks: [TASKS.md](TASKS.md).
+
+## Problems, assumptions, corrections and deviations
+
+"Checked" = compared by a second method or read in a report with its numbers; "reported" = said by
+one side only. Runs on Swell were made by Claude Code on Danilo's Mac; the child conversation reads
+its reports and cannot see Swell. Last update: 2026-12-24.
+
+### Problems
+
+| What happened | Effect | What was done | Evidence |
+|---|---|---|---|
+| The first execution on Swell stopped before the run: the download was projected at 111 h with one connection, above the limit of 72 h | Waves and sea temperature started later | Danilo allowed two connections, up to about 70 h | Checked: [report](RUN_01_REPORT.md), Part A |
+| Danilo answered "option A" about the waves; Claude read it as the A of the figure (same time, 1000 km), while on the card A was "trace the waves back" | Claude first followed the wrong rule; it never reached the public site | Asked again on a new card, then the right rule was made | Conversation of 2026-12-22 |
+| The first checks of the waves used a p95 rounded in another way | A few points differed | Repeated with the same file as the site: equal at every point | Reported by the child |
+| Sea temperature is too cold for sea water at 55 points beside the Antarctic Peninsula (down to −3.45 °C in the mean) | Shown on the site as it is, far from the main area | Not corrected; explained in the site and in the method note | Seen in the climatology and daily fields; the store equals the public copy (checked). That the cause is ERA5 itself is inferred. F10 |
+| The sharpness of ERA5's sea temperature jumps in 1995, 2007/2008, 2013 and 2018/2019 | Small patches of different decades cannot be compared | Explained in the site | Checked: F4 |
+| Twice, a block for Danilo to paste was sent before the file it needed had reached GitHub | He could have run an old mandate; no sign that it happened | Sent to GitHub right after; since then the push is confirmed first | Reported by the child |
+| One test of the catalogue code (CPS, not of this front) fails in the cloud | None on this front's data | Left out of the local runs, not fixed; the automatic checks on GitHub pass | Reported by the child |
+
+### Assumptions and choices
+
+| Assumption | Who decided |
+|---|---|
+| The wind of a cyclone is the one up to 1000 km from the centre; the nearest centre wins | Danilo, on Claude's proposal (F3) |
+| The waves of a cyclone are those that, followed back for up to 72 h by mean direction and peak period, were within 1000 km of it. Ignores coasts and islands, can include another system's waves | Danilo, as an approximation; he expects a better method (IDEAS I-38) |
+| Limits of 14.4, 17.5, 20 and 25 m/s and 2.5, 3, 3.5 and 4 m. They come from norms and studies on specific operations; 25 m/s has no norm behind it | Danilo, on Claude's proposal (F8) |
+| Rarity against the whole year or the same month | Danilo |
+| Normal sea temperature is the 1991–2020 mean, warming not removed | Danilo |
+| Three bands of rarity: 90 to 95 %, 95 to 99 %, beyond 99 % | Claude |
+| Percentiles from all 6-hourly times of 1979–2020, calm days included | Claude |
+| Waves at 0.5°, because the public copy only interpolates the points between | Claude, after measuring (F2) |
+| Region 20° N – 75° S, 100° W – 40° E. About 94 % of the positions of a set of 6,789 cyclones are inside; **positions outside have no field** | Claude, within Danilo's "whole South Atlantic" (F1) |
+| Wind every 6 h, sea temperature once a day: short peaks are missed | Claude |
+
+### Corrections of earlier numbers
+
+- **Size:** the mother estimated 400 GB to read for the wind and 55 GB to keep; measured, 123 GB and
+  7.1 GB. Waves: 300 GB estimated, 222 GB measured (F1).
+- **Percentiles:** the prototype and the images Danilo approved used preliminary wind and wave
+  percentiles. The final wind ones differ by 0.1 to 0.2 m/s in about 90 % of the points, at most
+  0.9 m/s (F9). The final wave ones do not exist yet.
+- **"Nearest centre wins changes almost nothing"** was measured on 6,789 cyclones and holds only for
+  them; the published set has 25,508 (F9).
+
+### Deviations from the plan
+
+| Planned | Done | Why |
+|---|---|---|
+| Download the wind | Made from ERA5 files already on Swell | They were there and give the same values (largest difference 0.0006 m/s in 24 times, checked); saves 123 GB |
+| Start after the CM-11 run and its checks, one job at a time | Wind first, then sea temperature and waves beside it | The wind needs no download. Danilo asked to gain time. LEC rate at most 9 % lower, within the 15 % allowed |
+| Waves by the same rule as the wind | Own rule, traced back | Waves travel for days (F3, F7) |
+| Own publication | Joint preview and publication with CM-07 and CM-08 | One look and one acceptance for Danilo |
+
+### Not verified yet
+
+- Wave data: run not finished, so no final check, percentiles or passage.
+- The map with the final data and all 25,508 cyclones, and its speed in the browser
+  ([MANDATE-02.md](MANDATE-02.md), steps 5 and 6).
+- The passage was compared between two programs on 9 cyclones of 2009 only, both written by
+  Claude from the same rules: this finds programming errors, not a wrong rule.
+- The wave rule was not compared with a wave model or with buoys, nor the wind with stations.
+- The text of the Navy and safety norms was read by an automatic reader, not in the original.
+- Danilo saw images of the prototype, not the working map.
+
+### Known limitations on the site
+
+ERA5 underestimates the strongest winds and has no gusts, so a place below a limit on the map may have
+passed it. Durations count in steps of 6 h.
