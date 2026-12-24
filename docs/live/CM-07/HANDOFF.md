@@ -1,7 +1,7 @@
 # CM-07 — Handoff (draft, front still open)
 
-**State on 2026-12-24:** method and look of the 19 notable cases approved by Danilo; nothing published yet
-(site PR [#34](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/34) waits for the joint publication);
+**State on 2026-12-24:** method and look of the 19 notable cases approved by Danilo; **published on MASTER** the same day with CM-08
+([report](PUBLISH_MASTER.md)), his acceptance of the live site pending;
 the run over the whole catalogue has **not started** (waits for CM-06). Only the section below is written so far, for the
 [review report](../REVIEW_REPORT.md) asked by Danilo. It is updated as the front advances.
 
@@ -21,6 +21,8 @@ Details and numbers: [TASKS.md](TASKS.md) (F1–F5) and
 | P4 | The first correction of that test failed in the automatic checks and was redone. | None | Corrected before the merge | Catalogue PR #15 |
 | P5 | Faults in the site preview: the page crashed with no position selected; the table overflowed its panel; a data file was regenerated wrongly. | None: all before Danilo saw the preview, nothing published. | Corrected | Site PR #34 |
 | P6 | The source of the existing package CPyS could not be downloaded (blocked in the session). | The comparison with existing packages asked in the opening prompt was **not done**. | Open, see D1 | TASKS, "What did not work" |
+| P7 | The live site was checked about three hours after the publication: the command that waited for its end never finished (Claude Code on the Mac). | None on the site; Danilo had no answer in the meantime. | Reported by the Mac session. The child checked the live site again from the cloud: files equal to the approved commit, six addresses as expected. | [PUBLISH_MASTER.md](PUBLISH_MASTER.md) |
+| P8 | In the play of a notable case, the first position is drawn about 135 px off the centre of the map; the next ones are centred. | Visible, small. Older than this publication (CM-12). | **Open**, cause not traced. | [CM-12](../CM-12/PUBLISH_MASTER.md) |
 
 ### Assumptions and choices
 
@@ -56,6 +58,8 @@ Details and numbers: [TASKS.md](TASKS.md) (F1–F5) and
 - **D2** Added at Danilo's request: running mean, test with 3 and 5 times, full Akará track.
 - **D3** The output of the run goes to the storage area, not to the catalogue folder on Swell (Danilo's decision of 2026-12-22).
 - **D4** The CPS of the notable cases was made ready for the site before the catalogue run, and is held out of the joint publication.
+- **D5** On 2026-12-24 Danilo chose to publish it, with CM-08, before the data of CM-10 and CM-11, because Swell is unreachable. The
+  preview is made of images from the cloud with the live site's data, not of a site he can click.
 
 ### Results that disagree with the published class (not errors, nothing adjusted)
 
@@ -73,4 +77,4 @@ Details and numbers: [TASKS.md](TASKS.md) (F1–F5) and
   36 h easier to meet (754 cyclones without it, 925 with 3 times, in the previous data, no guards).
 - Values over high ground (Andes, Antarctica), where the 900 hPa level is below the surface and ERA5 extrapolates.
 - The original papers behind the thresholds were not read again; they are cited as in the previous protocol.
-- The site on a real phone, and with the background map: only a simulated phone was used and the map tiles did not load in the cloud.
+- The site on a real phone, Safari or Firefox: only Chrome and a simulated phone were used.
