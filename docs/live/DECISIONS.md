@@ -10,6 +10,12 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 |---|---|---|
 | _(none at the moment)_ | | |
 
+## 2026-12-24
+
+| Decision | Rationale |
+|---|---|
+| **Rule for access to Swell** ([AGENTS.md § 9](../../AGENTS.md#9-access-to-swell)): one connection at a time over all sessions, no repeated attempts, nothing automatic while it is down, runs resumed one by one. | Asked for by Danilo: many connections or repeated attempts could make a possible block worse. The cause of the outage is unknown. The wording and the waiting times (15 and 30 minutes) are Claude's. |
+
 ## 2026-12-23
 
 | Decision | Rationale |

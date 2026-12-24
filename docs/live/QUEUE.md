@@ -8,15 +8,21 @@ authorisation to open) · `discontinued` · `cancelled`.
 
 _Last updated: 2026-12-24 (Swell not reachable)._
 
-> **Swell not reachable since 2026-12-24 (reported by Danilo; no date to return, IT on holiday).** Not known
-> yet whether the machine is down or only Danilo's access is; he is asking colleagues. State of the runs unknown.
+> **Swell not reachable since about 22:35 (Brasília) on 2026-12-23, as reported from the Mac. Cause unknown;
+> no date to return, IT on holiday.** Danilo is asking colleagues whether they can reach it. Rule:
+> [AGENTS.md § 9](../../AGENTS.md#9-access-to-swell) — nobody tries until Danilo says so.
 >
-> - **Stopped or unknown:** CM-06 (LEC run), CM-14 (waves; wind and sea temperature were done and checked),
->   CM-12 (joint publication with CM-10 and CM-11: the data come from Swell; how far the copy got is not recorded).
+> - **CM-12 (joint publication with CM-10 and CM-11):** copy stopped at 26 of 157 pieces (9.4 of 48.5 GB), all
+>   checked against the manifest. The live site is the previous version, unchanged. Reported estimate once Swell
+>   is back: about 1 h of copy plus 1 h to 1 h 30 until published.
+> - **CM-06 (LEC):** the Google route (`lec-arco`) was paused at 22:26, without failures, to free the network for
+>   that copy; it resumes from 1990-08-30 12 UTC. Whether its automatic restart fired is unknown. State of the
+>   CDS route unknown.
+> - **CM-14:** wind and sea temperature done and checked; state of the wave run unknown.
 > - **Waiting behind them:** CM-07 (whole catalogue), the joint preview of CM-07, CM-08 and CM-14, CM-15, CM-13.
-> - **When it is back:** first check, read only, the disks, the `tmux` sessions and the last progress of each run.
->   The LEC, wave and CPS programs resume from where they stopped; check the last files written before resuming.
->   Do not start a second copy of a run that is still alive. Dates given before this note no longer hold.
+> - **Suggested order when it is back:** (1) one read-only check; (2) finish the CM-12 copy and publish;
+>   (3) LEC and waves, one at a time, starting with few download connections; (4) the rest of the queue.
+>   Earlier forecast dates no longer hold.
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
