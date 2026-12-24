@@ -37,6 +37,8 @@ import { windLevelFor } from "@/lib/windQuadrants";
 import { EMPTY_SEARCH, SearchState, searchPoint, searchTracks } from "@/lib/search";
 import { DEFAULT_SATELLITE, SatelliteView, ViewState, parseViewLink, viewQuery } from "@/lib/viewLink";
 import type { Era5LayerId } from "@/lib/era5";
+import { Pace, usePaceStops } from "@/lib/playback";
+import { useNotableSatellite, useSatelliteEntries } from "@/lib/useSatellite";
 
 import FilterPanel from "@/components/FilterPanel";
 import AvailableTracksList from "@/components/AvailableTracksList";
@@ -107,6 +109,7 @@ export default function HomePage() {
   const [era5Busy, setEra5Busy] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<Speed>(6);
+  const [pace, setPace] = useState<Pace>("track");
   const [large, setLarge] = useState(false);
   /** Changes when the map should fit the whole open track. */
   const [fitKey, setFitKey] = useState<string | null>(null);
@@ -393,6 +396,25 @@ export default function HomePage() {
     () => (timesteps && selectedTimestep ? timesteps.indexOf(selectedTimestep) : -1),
     [timesteps, selectedTimestep]
   );
+  // Where the play stops: the same indexes the map layers use, already in cache.
+  const caseSatellite = useNotableSatellite(selectedCase !== null);
+  const trackImages = useSatelliteEntries(selectedTrack?.id ?? null, selectedTrack?.year ?? null);
+  const playerDates = useMemo(
+    () => (selectedCase ? casePoints : playerPoints).map((p) => p.date),
+    [selectedCase, casePoints, playerPoints]
+  );
+  const paceStops = usePaceStops(
+    playerDates,
+    selectedCase ? caseSatellite?.tracks[selectedCase.id] : trackImages,
+    satellite.product,
+    selectedCase ? "notable" : "main"
+  );
+  /** Following a layer only makes sense with that layer on the map. */
+  const handlePaceChange = useCallback((p: Pace) => {
+    setPace(p);
+    if (p === "satellite") setSatellite((v) => ({ ...v, visible: true }));
+    if (p === "era5") setEra5Layer((l) => (l === "off" ? "surface" : l));
+  }, []);
   const handleStep = useCallback((i: number) => setSelectedTimestep(timesteps?.[i] ?? null), [timesteps]);
 
   // ── Keep the address in step with the view ─────────────────────────────────
@@ -644,10 +666,13 @@ export default function HomePage() {
               index={caseIndex}
               playing={playing}
               speed={speed}
+              pace={pace}
+              stops={paceStops}
               busy={satelliteBusy || era5Busy}
               hint={t.player.startCase}
               onPlayingChange={setPlaying}
               onSpeedChange={setSpeed}
+              onPaceChange={handlePaceChange}
               onStep={setCaseIndex}
               onPick={handleCasePick}
             />
@@ -658,10 +683,13 @@ export default function HomePage() {
               index={playerIndex}
               playing={playing}
               speed={speed}
+              pace={pace}
+              stops={paceStops}
               busy={satelliteBusy || era5Busy}
               hint={t.player.start}
               onPlayingChange={setPlaying}
               onSpeedChange={setSpeed}
+              onPaceChange={handlePaceChange}
               onStep={handleStep}
               onPick={(i) => handleTimestepSelect(timesteps[i])}
             />

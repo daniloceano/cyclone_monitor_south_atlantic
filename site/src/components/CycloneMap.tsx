@@ -489,6 +489,7 @@ export default function CycloneMap({
             drawLons={drawLons}
             selectedTimestep={selectedTimestep}
             onTimestepSelect={(i) => onTimestepSelect(timesteps[i])}
+            follow={follow}
             view={satellite}
             onViewChange={onSatelliteChange}
             onBusyChange={onSatelliteBusy}
@@ -567,6 +568,7 @@ export default function CycloneMap({
             drawLons={caseLons}
             selectedTimestep={casePoints[gallery.index] ?? null}
             onTimestepSelect={gallery.onPick}
+            follow={follow}
             view={satellite}
             onViewChange={onSatelliteChange}
             onBusyChange={onSatelliteBusy}
