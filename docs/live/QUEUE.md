@@ -19,7 +19,10 @@ _Last updated: 2026-12-24 (Swell not reachable)._
 >   that copy; it resumes from 1990-08-30 12 UTC. Whether its automatic restart fired is unknown. State of the
 >   CDS route unknown.
 > - **CM-14:** wind and sea temperature done and checked; state of the wave run unknown.
-> - **Waiting behind them:** CM-07 (whole catalogue), the joint preview of CM-07, CM-08 and CM-14, CM-15, CM-13.
+> - **Waiting behind them:** CM-07 (whole catalogue only), CM-14's preview, CM-15, CM-13.
+> - **Going ahead without Swell (Danilo, 2026-12-24):** CPS of the 19 notable cases (CM-07) and explosive cyclones
+>   (CM-08), one preview, then publication with his ok. CM-07 leads. The commit fixed in CM-12's mandate 01 must then be
+>   updated, or that publication would take both off the site.
 > - **Suggested order when it is back:** (1) one read-only check; (2) finish the copy of the CM-10 and CM-11 data and publish;
 >   (3) LEC and waves, one at a time, starting with few download connections; (4) the rest of the queue.
 >   Earlier forecast dates no longer hold.
@@ -55,7 +58,7 @@ validation. Each front ends with results Danilo can check on the site.
 | CM-05 | Life cycle (CycloPhaser) and satellite imagery | `done` 2026-12-21 (accepted by Danilo; [handoff](CM-05/HANDOFF.md)); published on MASTER with CM-09 | 2026-12-17 | [CM-05/](CM-05/) |
 | CM-06 | LEC with the corrected formula | `active` (opened 2026-12-21; first, uses all CDS keys) | 2026-12-21 | [CM-06/](CM-06/) |
 | CM-07 | CPS for all cyclones and the 19 notable cases (I-33), checked on cases and satellite | `waiting` (opened 2026-12-22; method and notable cases approved; the full run on Swell is ready and waits for the end of CM-06) | 2026-12-22 | [CM-07/](CM-07/) |
-| CM-08 | Explosive cyclones | `waiting` (opened 2026-12-22; final class ready, site look approved; publication after the joint one, with CM-07 and CM-14) | 2026-12-22 | [CM-08/](CM-08/) |
+| CM-08 | Explosive cyclones | `waiting` (opened 2026-12-22; final class ready, site look approved; preview together with the CPS of the notable cases now, without Swell; then publication) | 2026-12-22 | [CM-08/](CM-08/) |
 | CM-10 | Satellite as data (brightness temperature coloured in the browser) | `active` (opened 2026-12-21) | 2026-12-21 | [CM-10/](CM-10/) |
 | CM-11 | Regional ERA5 fields for the site (on-demand per cyclone) | `done` 2026-12-23 (accepted by Danilo; [handoff](CM-11/HANDOFF.md)); **its data are not live yet**: they wait for Swell (CM-12's mandate 01, followed by CM-10) | 2026-12-21 | [CM-11/](CM-11/) |
 | CM-09 | Visual adjustments (discrete colour scales, legend, wind and vorticity colour maps, About sources as drop-downs) | `done` 2026-12-18 (accepted by Danilo; [handoff](CM-09/HANDOFF.md)); published on MASTER together with CM-05 | 2026-12-18 | [CM-09/](CM-09/) |

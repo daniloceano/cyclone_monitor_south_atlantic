@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **CPS of the 19 notable cases (CM-07, PR #34) and explosive cyclones (CM-08, PR #36) go ahead now**, in one preview prepared by CM-07 with CM-08, without Swell. Publication on MASTER only after Danilo sees the preview and says yes. CM-14 (PR #35) stays for later. Changes the joint preview of the three fronts and the rule "merge only after the joint publication of CM-10, CM-11 and CM-12". | Danilo, decision card of the mother: both are ready, their look is approved and they do not depend on Swell, which has no date to return. |
 | **CM-12 validated and closed** (classroom and sharing), on the live site with the play fix. | Danilo, in the CM-12 conversation: "Está feito e aprovado por mim". |
 | Publish **CM-12 now, without Swell** ([mandate 02](CM-12/MANDATE-02.md)), with the data already live. CM-10 and CM-11 follow with mandate 01 when Swell is back. Changes the single joint publication decided on 2026-12-23. | Danilo, decision card: Swell is unreachable with no date, and CM-12 does not depend on it. |
 | **Rule for access to Swell** ([AGENTS.md § 9](../../AGENTS.md#9-access-to-swell)): one connection at a time over all sessions, no repeated attempts, nothing automatic while it is down, runs resumed one by one. | Asked for by Danilo: many connections or repeated attempts could make a possible block worse. The cause of the outage is unknown. The wording and the waiting times (15 and 30 minutes) are Claude's. |
