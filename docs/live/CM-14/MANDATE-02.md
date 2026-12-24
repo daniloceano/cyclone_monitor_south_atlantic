@@ -11,9 +11,13 @@ Rules: `AGENTS.md`.
 
 1. `docs/live/CM-14/RUN_01_REPORT.md` shows Part B done for the three stores, waves included.
 2. `docs/live/CM-12/PUBLISH_MASTER.md` exists on `main` and says that the joint publication of CM-10,
-   CM-11 and CM-12 is live.
+   CM-11 and CM-12 is live, and Danilo has accepted the live site (`docs/live/CM-12/TASKS.md`).
 3. Site PRs #34, #36 and #35 are merged on `main` (the child conversation of CM-14 does it after
    condition 2; do not merge them yourself).
+
+   For that merge: order #34, #36, #35. Keep the published class and the CPS class in separate columns, the
+   notice that the class of one time is not the type of the cyclone, and the entries `cps_notable`,
+   `explosive_deepening` and `era5_ocean` in the registry of sources. Tell CM-07 when #34 is in.
 
 CM-06 (LEC) has priority on Swell: look at its rate before and after, and never stop or slow its jobs.
 No CDS key and no download from outside is needed.
