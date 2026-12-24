@@ -45,7 +45,9 @@ de outro sistema. Um método melhor está previsto.
 O aquecimento do período não é descontado, então anos antigos tendem a parecer mais frios. O
 detalhe destes dados mudou ao longo dos anos (1995, 2007/2008, 2013 e 2018/2019): manchas
 pequenas de décadas diferentes não devem ser comparadas. O mapa mostra que mar e ciclone
-coincidiram, não que um causou o outro.
+coincidiram, não que um causou o outro. Junto à Península Antártica (55 pontos entre 62° e
+69,75° S), alguns valores ficam abaixo do que a água do mar pode ter (até −3,45 °C na média). Já
+vêm assim da fonte e não foram corrigidos.
 
 ## English
 
@@ -86,4 +88,6 @@ sea at that point, and can include waves of another system. A better method is p
 The warming of the period is not removed, so early years tend to look colder. The detail of these
 data changed over the years (1995, 2007/2008, 2013 and 2018/2019): small patches from different
 decades should not be compared. The map shows that sea and cyclone coincided, not that one caused
-the other.
+the other. Beside the Antarctic Peninsula (55 points between 62° and 69.75° S) some values are
+below what sea water can have (down to −3.45 °C in the mean). They come like this from the source and
+were not corrected.
