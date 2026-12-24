@@ -399,7 +399,7 @@
       "title": "CM-11 — Campos do ERA5 no site",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-11",
-      "summary": "Concluída em 23/12/2026: recorte do ERA5 (Hemisfério Sul, 0,7°, 6 em 6 h, 1979–2021, 26,45 GB) lido pelo navegador só nos horários do ciclone aberto; pressão e vento em superfície, 500 hPa e jatos em 250 hPa. Aceita pelo Danilo; publicação conjunta com CM-10 e CM-12.",
+      "summary": "Concluída em 23/12/2026: recorte do ERA5 (Hemisfério Sul, 0,7°, 6 em 6 h, 1979–2021, 26,45 GB) lido pelo navegador só nos horários do ciclone aberto; pressão e vento em superfície, 500 hPa e jatos em 250 hPa. Aceita pelo Danilo; os dados ainda não estão no ar e esperam a volta da Swell.",
       "state": "done",
       "since": "2026-12-21",
       "authorization": {
@@ -524,7 +524,7 @@
       "title": "CM-15 — Dados na STO",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-15",
-      "summary": "Autorizada, abre depois da publicação conjunta da CM-10, CM-11 e CM-12: mudança dos dados para a área de armazenamento.",
+      "summary": "Autorizada, abre quando os dados da CM-10 e da CM-11 estiverem no ar e aceitos: mudança dos dados para a área de armazenamento.",
       "state": "not-opened"
     }
   ]
