@@ -170,7 +170,7 @@ export const about = {
       phases: ["Life-cycle phases", "CycloPhaser (params-track), every cyclone"],
       satellite: [
         "Satellite images",
-        "GOES-16 2018–2020 (IR, water vapour, true colour); GridSat-B1 1980–2017 (IR, water vapour)",
+        "GOES-16 2018–2020 and GridSat-B1 1980–2017 (IR, water vapour)",
       ],
       lec: ["Energetics (LEC)", "being recomputed"],
       cps: ["Cyclone Phase Space", "previous catalogue only (identical tracks)"],

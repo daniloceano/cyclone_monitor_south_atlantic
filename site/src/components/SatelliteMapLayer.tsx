@@ -56,13 +56,13 @@ import {
   fetchValueCrop,
   isValueProduct,
 } from "@/lib/satelliteValues";
-import { isoMs } from "@/lib/useSatellite";
+import { SHOWN_PRODUCTS, isoMs } from "@/lib/useSatellite";
 import type { SatelliteView } from "@/lib/viewLink";
 import { Formatters, named, useI18n } from "@/i18n";
 import Explain from "./Explain";
 import MapControl, { ControlCard } from "./MapControl";
 
-const PRODUCTS: SatelliteProduct[] = ["ir", "wv", "tc"];
+const PRODUCTS: SatelliteProduct[] = SHOWN_PRODUCTS;
 
 /** Half-size of the crop (degrees) and the largest gap to the selected time. */
 const HALF = 15;
@@ -250,7 +250,7 @@ export default function SatelliteMapLayer({
   const [overlayUrl, setOverlayUrl] = useState<string | null>(null);
   const [drawnKey, setDrawnKey] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
-  const [mapIds, setMapIds] = useState<Record<"ir" | "wv", string>>({ ir: "catalogue", wv: "catalogue" });
+  const [mapIds, setMapIds] = useState<Record<"ir" | "wv", string>>({ ir: "grey", wv: "grey" });
   const [crop, setCrop] = useState<{ key: string; codes: Uint8Array } | null>(null);
   const [rings, setRings] = useState<number[][] | null>(null);
   const [hover, setHover] = useState<{ x: number; y: number; v: number | null; b: number } | null>(null);
@@ -645,7 +645,15 @@ export default function SatelliteMapLayer({
                 ))}
               </div>
               <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">
-                {legendItem ? named(t.data.satellite, legendItem.label) : null}
+                {legendItem
+                  ? named(
+                      t.data.satellite,
+                      // "Enhanced" names the catalogue's colour table only
+                      colourMap && colourMap.id !== "catalogue"
+                        ? legendItem.label.replace(/^Enhanced infrared/, "Infrared")
+                        : legendItem.label
+                    )
+                  : null}
                 {legendItem?.units ? ` (${legendItem.units})` : ""}
               </p>
               {valueProduct && colourMaps.length > 1 && (

@@ -8,7 +8,7 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-24 22:32:37._
+_Generated 2026-12-24 22:39:25._
 
 ## Updated ERA5 extratropical cyclone tracks, South Atlantic (ExSAt), Gramcianinov et al.
 
@@ -223,6 +223,7 @@ Satellite images (enhanced infrared, water vapour, true colour) of the cyclones 
 - catalogue (CM-10): ir and wv also stored as values: brightness temperature degC on the same 512x512 crop (2x2 mean of the 1024x1024 nearest ABI samples), 8-bit linear code (0 = no data; 1-255 = -110 to +55 degC, step 0.65 K), gzip; satellite_values/{product}/{year}/{track_id}_{YYYYMMDDHH}.u8.gz (scripts/satellite/make_satellite_values.py, catalogue PR #8)
 - site (CM-10): value crops inflated and coloured in the browser with the selected colour map (default: the catalogue tables), value under the cursor shown in degC and K; Natural Earth coastlines drawn over them; then resampled to Web Mercator as the images (display only, values unchanged)
 - site (CM-12, gallery of notable cases): ir, wv and (12 UTC) tc of the 11 cases of 2019-2024 at the published times and positions, same sampling and format, read on 2026-12-22 -> site/public/notable/satellite/ (scripts/build_notable_layers.py)
+- site (2026-12-24, Danilo): true colour (tc) no longer shown on the site; its images stay in the data. Infrared and water vapour shown in greyscale by default (cold/moist = white); the catalogue colour tables and turbo remain as options.
 
 ## NOAA Climate Data Record (CDR) of Gridded Satellite Data from ISCCP B1 (GridSat-B1) Infrared Channel Brightness Temperature, Version 2 (v02r01)
 
@@ -250,6 +251,7 @@ Satellite images (enhanced infrared, water vapour) of the cyclones of 1980-2017,
 - catalogue (CM-10): ir and wv also stored as values: brightness temperature degC on the same 512x512 crop (nearest 0.07 deg grid point), 8-bit linear code (0 = no data; 1-255 = -110 to +55 degC, step 0.65 K), gzip; satellite_values/{product}/{year}/{track_id}_{YYYYMMDDHH}.u8.gz (scripts/satellite/make_satellite_values.py, catalogue PR #8)
 - site (CM-10): value crops inflated and coloured in the browser with the selected colour map (default: the catalogue tables), value under the cursor shown in degC and K; Natural Earth coastlines drawn over them; then resampled to Web Mercator as the images (display only, values unchanged)
 - site (CM-12, gallery of notable cases): ir and wv of the 8 cases of 2004-2017 (Catarina and Anita every 6 h) at the published times and positions, same sampling and format, read on 2026-12-22 -> site/public/notable/satellite/ (scripts/build_notable_layers.py)
+- site (2026-12-24, Danilo): infrared and water vapour shown in greyscale by default (cold/moist = white); the catalogue colour tables and turbo remain as options.
 
 ## Cyclone Phase Space classification of Southwestern Atlantic cyclones (1979-2020)
 

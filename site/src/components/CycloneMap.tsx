@@ -96,7 +96,7 @@ import Era5MapLayer from "./Era5MapLayer";
 import NotableCasesLayer, { GalleryView, galleryPath } from "./NotableCasesLayer";
 import type { Era5LayerId } from "@/lib/era5";
 import type { SatelliteView } from "@/lib/viewLink";
-import { useNotableSatellite, useSatelliteEntries, useSatelliteLegend } from "@/lib/useSatellite";
+import { shownEntries, useNotableSatellite, useSatelliteEntries, useSatelliteLegend } from "@/lib/useSatellite";
 
 // Fix Leaflet's default icon paths broken by webpack. The marker images are
 // self-hosted in public/leaflet/ (copied from leaflet/dist/images, same version),
@@ -224,7 +224,10 @@ export default function CycloneMap({
   );
   const caseLons = useMemo(() => casePoints?.map((p) => p.lon) ?? [], [casePoints]);
   const caseSatellite = useNotableSatellite(galleryCase !== null);
-  const caseEntries = (galleryCase && caseSatellite?.tracks[galleryCase.id]) || null;
+  const caseEntries = useMemo(() => {
+    const e = galleryCase && caseSatellite?.tracks[galleryCase.id];
+    return e ? shownEntries(e) : null;
+  }, [galleryCase, caseSatellite]);
   const galleryPoint = gallery?.selected?.points[gallery.index] ?? null;
 
   // Resolve the wind entry for the selected timestep, at the active height only.

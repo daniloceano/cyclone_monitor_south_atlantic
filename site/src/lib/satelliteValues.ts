@@ -67,24 +67,19 @@ function spread(colours: string[], warm: number, cold: number): Stops {
 }
 
 /**
- * Colour maps offered for a product. The first is the catalogue's own table
- * (legend.json), so the default look is the CM-05 one.
+ * Colour maps offered for a product. The first, greyscale (cold or moist = white),
+ * is the default (Danilo, 2026-12-24: black and white shows the cyclone's structure);
+ * the catalogue's own table (legend.json, the CM-05 look) comes next.
  */
 export function colourMapsFor(product: SatelliteValueProduct, legendStops: Stops | undefined): ColourMap[] {
   const maps: ColourMap[] = [];
-  if (legendStops && legendStops.length > 1) {
-    maps.push({
-      id: "catalogue",
-      stops: legendStops,
-    });
-  }
-  if (product === "ir") {
-    maps.push({ id: "grey", stops: [[40, "#000000"], [-90, "#ffffff"]] });
-    maps.push({ id: "turbo", stops: spread(TURBO, 30, -90) });
-  } else {
-    maps.push({ id: "grey", stops: [[-5, "#000000"], [-80, "#ffffff"]] });
-    maps.push({ id: "turbo", stops: spread(TURBO, -5, -80) });
-  }
+  maps.push(
+    product === "ir"
+      ? { id: "grey", stops: [[40, "#000000"], [-90, "#ffffff"]] }
+      : { id: "grey", stops: [[-5, "#000000"], [-80, "#ffffff"]] }
+  );
+  if (legendStops && legendStops.length > 1) maps.push({ id: "catalogue", stops: legendStops });
+  maps.push({ id: "turbo", stops: product === "ir" ? spread(TURBO, 30, -90) : spread(TURBO, -5, -80) });
   return maps;
 }
 

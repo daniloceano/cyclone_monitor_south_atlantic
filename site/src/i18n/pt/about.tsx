@@ -168,7 +168,7 @@ export const about: AboutMessages = {
       phases: ["Fases do ciclo de vida", "CycloPhaser (params-track), todos os ciclones"],
       satellite: [
         "Imagens de satélite",
-        "GOES-16 2018–2020 (IV, vapor d'água, cor verdadeira); GridSat-B1 1980–2017 (IV, vapor d'água)",
+        "GOES-16 2018–2020 e GridSat-B1 1980–2017 (IV, vapor d'água)",
       ],
       lec: ["Energética (LEC)", "sendo recalculada"],
       cps: ["Diagrama de Fase de Ciclones", "só o catálogo anterior (trajetórias idênticas)"],
