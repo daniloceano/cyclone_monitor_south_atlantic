@@ -39,6 +39,11 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
 | T8 — Site: LEC diagram and series in the cyclone panel, version note, 3-hourly → 1-hourly interpolation with `lec_original` (AGENTS.md § 5) | to do | |
 | T9 — Publication on MASTER with Danilo's visual acceptance; handoff | to do | |
 
+## Status
+
+- **2026-12-24 — Swell unreachable** for Danilo, no forecast (IT on holiday; unknown whether it is his IP). Unknown whether the run (`lec-catalogue`, `lec-arco`, `lec-levels`) is still going; the 27–29 Dec projection is unconfirmed. Front `waiting`. When Swell is back: execute mandate 01 Part B (progress, restart once if stopped; both routes resume from their state).
+- **2026-12-23 22:26 — `lec-arco` paused** (authorised by Danilo, CM-12 publication needed Swell's network): stopped cleanly, no failures, resume point 1990-08-30 12 UTC. An automatic restart was armed on Swell; unknown whether it ran. **Part B must first check** whether `lec-arco` (and `lec-catalogue`, `lec-levels`) are running (`tmux ls`, process list, last lines of the logs, `arco/times.jsonl`) and start a route only if it is not running, so that no route runs twice. Follow the Swell access rules in `AGENTS.md` (few connections, no repeated retries after a drop).
+
 ## Dependencies
 
 - **CM-07 waits for this run (2026-12-22):** its CPS run on Swell (`docs/live/CM-07/MANDATE-01.md`) starts only after the LEC production ends. When it ends, tell the CM-07 thread.

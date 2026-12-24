@@ -112,29 +112,47 @@ export function searchNear(c: NotableCase): SearchState {
   };
 }
 
-let cache: Promise<NotableData> | null = null;
-
-/** The gallery's file, downloaded the first time it is needed. */
-export function useNotable(enabled: boolean): { data: NotableData | null; failed: boolean } {
-  const [data, setData] = useState<NotableData | null>(null);
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    if (!enabled) return;
-    let cancelled = false;
-    cache ??= fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/notable/cases.json`).then((r) => {
-      if (!r.ok) throw new Error(String(r.status));
-      return r.json() as Promise<NotableData>;
-    });
-    cache.then(
-      (d) => !cancelled && setData(d),
-      () => {
-        cache = null; // try again next time
-        if (!cancelled) setFailed(true);
-      }
-    );
-    return () => {
-      cancelled = true;
-    };
-  }, [enabled]);
-  return { data, failed };
+/** One time of the Cyclone Phase Space of a case: B (m), VTL, VTU (positive = warm core). */
+export interface CaseCps {
+  t: string;
+  b: number;
+  l: number;
+  u: number;
+  c: "extratropical" | "subtropical" | "tropical" | "unclassified";
 }
+
+/** Hook reading one file of the gallery, downloaded the first time it is needed. */
+function galleryFile<T>(name: string) {
+  let cache: Promise<T> | null = null;
+  return function useGalleryFile(enabled: boolean): { data: T | null; failed: boolean } {
+    const [data, setData] = useState<T | null>(null);
+    const [failed, setFailed] = useState(false);
+    useEffect(() => {
+      if (!enabled) return;
+      let cancelled = false;
+      cache ??= fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/notable/${name}`).then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json() as Promise<T>;
+      });
+      cache.then(
+        (d) => !cancelled && setData(d),
+        () => {
+          cache = null; // try again next time
+          if (!cancelled) setFailed(true);
+        }
+      );
+      return () => {
+        cancelled = true;
+      };
+    }, [enabled]);
+    return { data, failed };
+  };
+}
+
+export const useNotable = galleryFile<NotableData>("cases.json");
+
+/**
+ * Phase space of the cases every 3 h, by case ID (front CM-07, scripts/build_notable_cps.py).
+ * Computed from ERA5: it never replaces the published class of a point.
+ */
+export const useNotableCps = galleryFile<Record<string, CaseCps[]>>("cps.json");

@@ -1,8 +1,30 @@
 # CM-12 — Classroom and sharing: handoff
 
-**DRAFT, front still open.** Started on 2026-12-24 with the section below, asked for by the mother conversation
-for Danilo's [review report](../REVIEW_REPORT.md). The rest of the handoff comes after the publication on MASTER
-and Danilo's final acceptance. Tasks: [TASKS.md](TASKS.md).
+Child conversation, 2026-12-24. Status: **closed: accepted by Danilo** ("Está feito e aprovado por mim") on the live
+site, https://master.iag.usp.br/monitor/, version of [mandate 03](MANDATE-03.md) (`7966313`). Tasks:
+[TASKS.md](TASKS.md). Publication: [PUBLISH_MASTER.md](PUBLISH_MASTER.md).
+
+## What the front delivered
+
+1. **Portuguese and English**, one text file per language; a missing translation fails the type check (PR #27).
+2. **Direct link** with cyclone, time, layers, filters and language; **play** of the life cycle, with the map centred on
+   the cyclone; **search by date and place**; **phone and projector** layout (PRs #28, #38).
+3. **Gallery of 19 notable cases** (2004 to 2024) with published positions and classes, source cited in each, separate
+   from the catalogue's IDs; satellite and ERA5 at 0.25° around every case (PRs #29, #31, #33).
+   Script: `scripts/build_notable_layers.py`; output: `site/public/notable/`; sources: `notable_navy`,
+   `notable_catarina`, `notable_ibtracs`.
+4. **"What am I seeing?"** beside each chart and layer, for readers with no training (PR #30).
+
+Permanent documentation: [`docs/site-texts-and-links.md`](../../site-texts-and-links.md).
+
+## Left open, and who has it
+
+| Item | With |
+|---|---|
+| **Publication of the data of CM-10 and CM-11** ([mandate 01](MANDATE-01.md) with its amendments): 26 of 157 pieces copied; goes on when Danilo says that Swell is back | CM-10, the front still open of the two |
+| First step of the play of a notable case: the map is centred only from the second step on (IDEAS I-39) | Next change of the site |
+| PR #34 (CM-07) and the fronts that waited for the joint publication | Mother conversation |
+| Preview folders on the Mac and older data folders on the web machine: listed, not deleted | Danilo, after mandate 01 |
 
 ## Problems, assumptions, corrections and deviations
 
@@ -20,6 +42,7 @@ and Danilo's final acceptance. Tasks: [TASKS.md](TASKS.md).
 | P4 | Map cards covered part of some tracks when a cyclone was opened. Fixed. | No: before publication | Claude | PR #33; verified in a browser |
 | P5 | Process slip: after a failed merge step, a chained command went on and tried to send unmerged code straight to `main`. GitHub refused it and nothing changed. Commands are now chained so that a failure stops them. | No | Claude's mistake | Reported here from the session; the refused push leaves no trace on GitHub |
 | P6 | Danilo wrote "não entendi o que preciso fazer" (2026-12-22): the request had not been clear. It was asked again as one action. | No | Claude's mistake | This front's conversation |
+| P7 | During the play the map did not follow the cyclone: it moved only when the cyclone came near the edge. Built like this by Claude, seen by Danilo on the live site, corrected the same day. | Yes, on 2026-12-24 from 08:54 to 10:52 BRT | Claude's choice, correction asked by Danilo | PR #38; verified in a browser, desktop and phone size |
 
 ### Assumptions
 
@@ -50,6 +73,8 @@ and Danilo's final acceptance. Tasks: [TASKS.md](TASKS.md).
   The site says so in the gallery. Verified.
 - **One satellite time is missing** (Raoni, 2021-06-29 12 UTC): the archive has no image. The site shows the
   nearest one and says so. Verified.
+- **First step of the play of a notable case:** the map is centred only from the second step on. Reported in
+  PUBLISH_MASTER.md (Catarina and Akará); not corrected, cause not traced (IDEAS I-39).
 - **The Navy tables do not cover the whole life of a cyclone.** The site says so.
 
 ### What was checked
@@ -70,10 +95,34 @@ and Danilo's final acceptance. Tasks: [TASKS.md](TASKS.md).
   checks on Swell (reported).
 - The satellite and ERA5 times outside the two samples of 12 were not compared again with the archives.
 
+### Publication of CM-12 on MASTER (mandates 02 and 03)
+
+Published on 2026-12-24 at 08:54 BRT, with the data already live, and again at 10:52 BRT with the play fix (P7).
+Accepted by Danilo the same day.
+
+- **Deviation:** planned as one publication with CM-10 and CM-11; CM-12 went first because Swell was down. Proposed by
+  Claude, decided by Danilo (decision card, 2026-12-24).
+- **Effect on the site:** around the catalogue's cyclones there is no ERA5 yet (the box says so), and their satellite
+  images have no value under the cursor. The gallery has both.
+- **Verified by this conversation at the public address:** the pages answer, the gallery file is identical to the
+  repository's, and Catarina opens in Portuguese on a desktop and a simulated phone size, without missing files or
+  page errors. After mandate 03, the play of Catarina and of cyclone 20190612 was seen centred. The other checks are **reported** in [PUBLISH_MASTER.md](PUBLISH_MASTER.md).
+- **Smoke test 8/8, but one of the eight had nothing to check:** the satellite values of the catalogue are not there.
+- **Not checked:** Safari, Firefox, real phones.
+
 ### Joint publication on MASTER
 
-State on 2026-12-24, 01:00 UTC: Danilo started the copy on 2026-12-23 (said in the project chat at 10:27 UTC).
-There is no report on GitHub yet, so nothing about it is verified. To complete here from `PUBLISH_MASTER.md`:
-interruptions of the copy, repeated pieces, checks that failed, deviations from
-[MANDATE-01.md](MANDATE-01.md), and the real time against the estimate of 2 to 3 hours. That estimate is
-Claude's, from the speed of the CM-05 copy (about 6.4 MB/s), and was given to Danilo as an estimate.
+State on 2026-12-24: **CM-10 and CM-11 not published**. Everything below is **reported** in [PUBLISH_MASTER.md](PUBLISH_MASTER.md) by
+Claude Code on the Mac; the old version still being live was confirmed by the coordinator at the public address.
+
+- **Interrupted copy:** 26 of 157 pieces (9.4 of 48.5 GB) arrived and were checked. Swell became unreachable at about
+  22:35 BRT on 2026-12-23. Cause unknown; the many connections opened by Claude that day may have contributed.
+- **Wrong estimate (Claude):** 2 to 3 hours, from the speed of the CM-05 copy. That copy came from the Mac's disk, not
+  from Swell, and the load of CM-06 on Swell's network was not taken into account. Real speed: 0.02 to 1 MB/s before
+  CM-06 was paused, about 10 MB/s after.
+- **Wrong diagnosis (Claude):** the slowness was first blamed on the entry machine; it was Swell's network, busy with
+  CM-06.
+- **Deviations authorised by Danilo on 2026-12-23:** route through the lab's FTP server, and pause of a CM-06 job
+  (amendment 1 of mandate 01). Whether that job restarted is not known.
+- **Deviations not authorised beforehand:** short moments with two connections through the shared session, and one
+  speed test with four connections to Swell.

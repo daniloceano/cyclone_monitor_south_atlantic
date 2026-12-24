@@ -7,6 +7,7 @@
  *   c  cyclone id            t   time (YYYY-MM-DDTHH, UTC)
  *   v  display variable      wm  wind statistic (p99; max is the default)
  *   y, m, r, cg, cc, ws      filters: years, months, regions, CPS groups, CPS codes, warm seclusion
+ *   ex                       filter: explosive cyclones only
  *   i  intensity bounds      "min..max" (range) or "min.." with prefix "c" (cut-off)
  *   b, bm, bh                basins, basin mode, wind height
  *   sat, era                 satellite product ("off" = hidden), ERA5 layer
@@ -107,6 +108,7 @@ export function parseViewLink(search: string): ViewState {
       cpsGroups: list(q.get("cg")),
       cpsClasses: list(q.get("cc")),
       warmSeclusionOnly: q.get("ws") === "1",
+      explosiveOnly: q.get("ex") === "1",
       intensity: parseIntensity(q.get("i")),
     },
     basin: {
@@ -146,6 +148,7 @@ export function viewQuery(view: ViewState, defaultRegions: string[], lang: strin
   put("cg", f.cpsGroups.join(SEP));
   put("cc", f.cpsClasses.join(SEP));
   if (f.warmSeclusionOnly) put("ws", 1);
+  if (f.explosiveOnly) put("ex", 1);
   const { mode, min, max } = f.intensity;
   if (min !== null || max !== null) {
     put("i", mode === "cutoff" ? `c${min ?? ""}..` : `${min ?? ""}..${max ?? ""}`);

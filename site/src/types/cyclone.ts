@@ -350,6 +350,8 @@ export interface FilterState {
   cpsClasses: string[];
   /** When true, keep only cyclones flagged with a rejected warm-seclusion run. */
   warmSeclusionOnly: boolean;
+  /** When true, keep only explosive cyclones (lib/explosive.ts). */
+  explosiveOnly: boolean;
   /** Intensity constraint on the active display variable. */
   intensity: IntensityFilterState;
 }
@@ -367,6 +369,7 @@ export const EMPTY_FILTERS: FilterState = {
   cpsGroups: [],
   cpsClasses: [],
   warmSeclusionOnly: false,
+  explosiveOnly: false,
   intensity: EMPTY_INTENSITY,
 };
 

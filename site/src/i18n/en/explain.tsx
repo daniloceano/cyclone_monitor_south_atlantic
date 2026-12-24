@@ -70,6 +70,11 @@ export const explain = {
       "A cyclone turns stored energy into wind. The charts follow this energy: “potential” energy comes from the contrast between cold and warm air; “kinetic” energy is the energy of the wind.",
       "When the conversions called Ca and Ce are high, the cyclone is feeding on the contrast between cold and warm air, the usual way for extratropical cyclones.",
     ],
+    explosive: [
+      "Sometimes the pressure at the centre of a cyclone plunges within a single day. These are the explosive cyclones, also called “bomb cyclones”. When the pressure falls fast, the wind usually strengthens fast too.",
+      "The threshold depends on the latitude: a fall of 24 hPa in 24 hours at 60°, about 14 hPa at 30°. The normal difference in pressure between the places the cyclone crossed is taken out first, because the pressure is already lower near Antarctica.",
+      "“Explosive” tells how fast the cyclone grew, not what type it is. The pressure comes from a reanalysis (ERA5).",
+    ],
     cases: [
       "“Tropical”, “subtropical” and “extratropical” tell where the cyclone gets its energy from: the heat of the ocean, a mixture, or the contrast between cold and warm air.",
       "“Depression” and “storm” tell the strength: it is called a storm when the wind reaches about 63 km/h (34 kt), and a hurricane at about 119 km/h (64 kt), if it is tropical.",

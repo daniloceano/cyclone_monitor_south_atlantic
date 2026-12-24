@@ -23,6 +23,7 @@ import {
 } from "@/lib/windQuadrants";
 import dynamic from "next/dynamic";
 import Explain from "./Explain";
+import type { ExplosiveData } from "@/lib/explosive";
 import { useSatelliteEntries } from "@/lib/useSatellite";
 
 // Dynamic imports for chart components (client-side only, no SSR)
@@ -42,6 +43,8 @@ interface TrackDetailPanelProps {
   /** Active display variable and its descriptor. */
   displayVariable: DisplayVariable;
   displayInfo: DisplayVariableInfo | null;
+  /** Explosive cyclones; null hides the topic. */
+  explosive: ExplosiveData | null;
   // Wind data for this track (keyed by ISO timestamp), all heights
   windTrackData: Record<string, WindTimestepEntry> | null;
   windMeta: WindMeta | null;
@@ -61,6 +64,7 @@ export default function TrackDetailPanel({
   error,
   displayVariable,
   displayInfo,
+  explosive,
   windTrackData,
   windMeta,
   windLevel,
@@ -80,6 +84,7 @@ export default function TrackDetailPanel({
   const cpsOriginalCount = timesteps?.filter((s) => s.cps_original === true).length ?? 0;
   // Life-cycle phases: CycloPhaser run by the catalogue for every cyclone (CM-05).
   const phaseCount = timesteps?.filter((s) => s.phase !== undefined).length ?? 0;
+  const deepening = explosive?.of(track);
   const originParts = [
     track.genesis_on_continent ? t.panel.originContinent : null,
     track.touches_south_atlantic ? t.panel.originOcean : null,
@@ -147,12 +152,41 @@ export default function TrackDetailPanel({
               highlight
             />
           )}
+          {(deepening === "no" || deepening === "unknown") && (
+            <InfoRow label={t.panel.explosive} value={t.panel.explosiveValue[deepening]} />
+          )}
           {track.warm_seclusion && (
             <p className="text-[12px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-1 leading-tight">
               {t.panel.warmSeclusion}
             </p>
           )}
         </div>
+
+        {/* ── Explosive deepening (front CM-08) ─────────────────────────── */}
+        {deepening && typeof deepening === "object" && (
+          <div
+            className="bg-red-50 border border-red-200 rounded-lg p-2.5 space-y-1.5"
+            data-testid="explosive"
+          >
+            <p className="text-xs font-semibold text-red-800">{t.panel.explosive}</p>
+            <p className="text-xs text-red-900 leading-tight">
+              {t.panel.explosiveRate(f.num(deepening.rate, 1))}
+            </p>
+            <InfoRow label={t.panel.explosiveFrom} value={f.datetime(deepening.start)} />
+            <InfoRow label={t.panel.explosiveTo} value={f.datetime(deepening.end)} />
+            {timesteps?.some((s) => s.date === deepening.middle) && (
+              <button
+                onClick={() =>
+                  onTimestepSelect(timesteps.find((s) => s.date === deepening.middle) ?? null)
+                }
+                className="text-xs text-blue-700 hover:underline"
+              >
+                {t.panel.explosiveGo}
+              </button>
+            )}
+            <Explain topic="explosive" />
+          </div>
+        )}
 
         {/* ── Intensity ─────────────────────────────────────────────────── */}
         {/* Every variable is listed, with the active one marked, so the panel
@@ -306,7 +340,7 @@ export default function TrackDetailPanel({
                   <HartPhaseDiagram
                     timesteps={timesteps}
                     selectedTimestep={selectedTimestep}
-                    onTimestepSelect={onTimestepSelect}
+                    onTimestepSelect={(p) => onTimestepSelect(timesteps.find((ts) => ts.date === p.date) ?? null)}
                   />
                 </div>
                 <p className="text-[12px] text-fuchsia-700 leading-tight">

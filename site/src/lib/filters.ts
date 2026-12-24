@@ -52,7 +52,10 @@ export function passesIntensity(
 
 /**
  * Filter track summaries by every non-spatial constraint: year, month, genesis
- * region, structural type (CPS), warm seclusion and intensity.
+ * region, structural type (CPS), warm seclusion, explosive deepening and intensity.
+ *
+ * `explosiveIds` is null while (or if) the explosive cyclones are not available; the
+ * constraint then has no effect.
  *
  * Empty arrays / null bounds mean "no constraint".
  *
@@ -86,7 +89,8 @@ export function filterTracks(
   tracks: TrackSummary[],
   filters: FilterState,
   displayInfo: DisplayVariableInfo,
-  originKeys?: { south_atlantic: string; south_america: string }
+  originKeys?: { south_atlantic: string; south_america: string },
+  explosiveIds: ReadonlySet<number> | null = null
 ): TrackSummary[] {
   const {
     years,
@@ -95,6 +99,7 @@ export function filterTracks(
     cpsGroups,
     cpsClasses,
     warmSeclusionOnly,
+    explosiveOnly,
     intensity,
   } = filters;
 
@@ -110,6 +115,7 @@ export function filterTracks(
     if (cpsClasses.length > 0 && (!t.cps_class || !cpsClasses.includes(t.cps_class)))
       return false;
     if (warmSeclusionOnly && !t.warm_seclusion) return false;
+    if (explosiveOnly && explosiveIds && !explosiveIds.has(t.id)) return false;
 
     if (!passesIntensity(trackValue(t, displayInfo), intensity)) return false;
 
@@ -126,6 +132,7 @@ export function hasActiveFilters(f: FilterState): boolean {
     f.cpsGroups.length > 0 ||
     f.cpsClasses.length > 0 ||
     f.warmSeclusionOnly ||
+    f.explosiveOnly ||
     f.intensity.min !== null ||
     f.intensity.max !== null
   );

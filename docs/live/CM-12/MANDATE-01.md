@@ -92,3 +92,22 @@ counts, rollback copy, clean-up list), screenshots of the live site in `docs/liv
 Then tell Danilo, in Portuguese and in a few lines, whether the live site is the version he accepted, and ask
 him to open https://master.iag.usp.br/monitor/ with a hard reload (Cmd+Shift+R) and look at one recent
 cyclone, one of the 1990s and one notable case.
+
+## Amendment 1 (2026-12-23, authorised by Danilo in the Claude Code conversation; recorded 2026-12-24)
+
+1. **Route of step 2.2.** Swell → lab FTP server → Mac (stream only) → web machine, instead of Swell → Mac → web
+   machine. Pieces wait in a temporary FTP folder used only for this copy, at most about 6 at a time, and each is
+   deleted once its files match the manifest on the web machine. The FTP has no encryption; the data are public.
+   The FTP password was entered by Danilo on his Mac and is not stored on Swell or in this repository.
+2. **CM-06's `lec-arco` paused** while the data leave Swell, then started again with its own script. This is an
+   exception to "do not touch any running job"; `lec-catalogue` and the CM-14 extraction were not touched.
+3. **Size of the pieces:** up to 0.4 GB, not 1 to 4 GB, because the network was unstable (Claude's choice).
+
+**Since 2026-12-24: no automatic attempt to reach Swell** (Danilo: it could make a possible block worse). The
+copy goes on only when Danilo says that Swell is back, with one reused connection.
+
+## Amendment 2 (2026-12-24)
+
+- **Commit:** `7966313`, merge of PR #38 (map follows the cyclone during the play), not `b8ee97b`.
+- CM-12 is already live ([mandate 02](MANDATE-02.md)); this mandate now publishes the data of CM-10 and CM-11.
+- Access to Swell follows `AGENTS.md`, section 9, which prevails over the text above.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   FilterState,
   SummaryData,
@@ -21,6 +21,8 @@ import {
   hasActiveFilters,
 } from "@/lib/filters";
 import { named, useI18n } from "@/i18n";
+import type { ExplosiveData } from "@/lib/explosive";
+import Explain from "./Explain";
 import IntensityFilter from "./IntensityFilter";
 
 interface FilterPanelProps {
@@ -31,6 +33,8 @@ interface FilterPanelProps {
   /** Active display variable and its descriptor, for the intensity section. */
   displayVariable: DisplayVariable;
   displayInfo: DisplayVariableInfo | null;
+  /** Explosive cyclones; null hides the section. */
+  explosive: ExplosiveData | null;
   // Basin filter props
   basinCollection: BasinCollection | null;
   basinIntersections: BasinIntersections | null;
@@ -47,6 +51,7 @@ export default function FilterPanel({
   filteredCount,
   displayVariable,
   displayInfo,
+  explosive,
   basinCollection,
   basinIntersections,
   basinFilter,
@@ -56,12 +61,16 @@ export default function FilterPanel({
   const { t, f } = useI18n();
   type SectionKey =
     | "year" | "month" | "region" | "basin"
-    | "intensity" | "type";
+    | "intensity" | "type" | "explosive";
   const [expanded, setExpanded] = useState<SectionKey | null>(null);
   const [openWhileCompact, setOpenWhileCompact] = useState(false);
   const showSections = !compact || openWhileCompact;
 
   const hasFilters = hasActiveFilters(filters);
+  const explosiveCount = useMemo(
+    () => (explosive ? summaryData.tracks.filter((s) => explosive.ids.has(s.id)).length : 0),
+    [explosive, summaryData]
+  );
 
   const hasBasinFilter = basinFilter.selectedBasins.length > 0;
   const hasAnyFilter = hasFilters || hasBasinFilter;
@@ -360,6 +369,34 @@ export default function FilterPanel({
               </label>
             )}
           </div>
+        </FilterSection>
+      )}
+
+      {/* Explosive cyclones: a way of growing, not a type, hence its own section */}
+      {explosive && (
+        <FilterSection
+          title={t.filters.explosive}
+          active={filters.explosiveOnly}
+          expanded={expanded === "explosive"}
+          onToggle={() => setExpanded(expanded === "explosive" ? null : "explosive")}
+          badgeCount={filters.explosiveOnly ? 1 : 0}
+          maxHeightClass="max-h-96"
+        >
+          <label className="flex items-start gap-1.5 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={filters.explosiveOnly}
+              onChange={(e) => onFiltersChange({ ...filters, explosiveOnly: e.target.checked })}
+              className="mt-0.5"
+              data-testid="filter-explosive"
+            />
+            <span className="text-[13px] text-gray-600 leading-tight">
+              {t.filters.explosiveOnly}{" "}
+              <span className="text-gray-400">({f.int(explosiveCount)})</span>
+              <span className="block text-[11px] text-gray-400">{t.filters.explosiveNote}</span>
+            </span>
+          </label>
+          <Explain topic="explosive" className="mt-2" />
         </FilterSection>
       )}
 

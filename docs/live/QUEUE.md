@@ -6,7 +6,26 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-22 (CM-15 authorised, opens after the joint publication)._
+_Last updated: 2026-12-24 (Swell not reachable)._
+
+> **Swell not reachable since about 22:35 (Brasília) on 2026-12-23, as reported from the Mac. Cause unknown;
+> no date to return, IT on holiday.** Danilo is asking colleagues whether they can reach it. Rule:
+> [AGENTS.md § 9](../../AGENTS.md#9-access-to-swell) — nobody tries until Danilo says so.
+>
+> - **Publication of CM-10 and CM-11 (CM-12's mandate 01, now followed by CM-10):** copy stopped at 26 of 157 pieces (9.4 of 48.5 GB), all
+>   checked against the manifest. CM-12 is live since 2026-12-24, with the previous data. Reported estimate once Swell
+>   is back: about 1 h of copy plus 1 h to 1 h 30 until published.
+> - **CM-06 (LEC):** the Google route (`lec-arco`) was paused at 22:26, without failures, to free the network for
+>   that copy; it resumes from 1990-08-30 12 UTC. Whether its automatic restart fired is unknown. State of the
+>   CDS route unknown.
+> - **CM-14:** wind and sea temperature done and checked; state of the wave run unknown.
+> - **Waiting behind them:** CM-07 (whole catalogue only), CM-14's preview, CM-15, CM-13.
+> - **Going ahead without Swell (Danilo, 2026-12-24):** CPS of the 19 notable cases (CM-07) and explosive cyclones
+>   (CM-08), one preview, then publication with his ok. CM-07 leads. The commit fixed in CM-12's mandate 01 must then be
+>   updated, or that publication would take both off the site.
+> - **Suggested order when it is back:** (1) one read-only check; (2) finish the copy of the CM-10 and CM-11 data and publish;
+>   (3) LEC and waves, one at a time, starting with few download connections; (4) the rest of the queue.
+>   Earlier forecast dates no longer hold.
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
@@ -41,7 +60,7 @@ validation. Each front ends with results Danilo can check on the site.
 | CM-07 | CPS for all cyclones and the 19 notable cases (I-33), checked on cases and satellite | `waiting` (opened 2026-12-22; method and notable cases approved; the full run on Swell is ready and waits for the end of CM-06) | 2026-12-22 | [CM-07/](CM-07/) |
 | CM-08 | Explosive cyclones | `active` (opened 2026-12-22; site part merged; one preview with the CPS of the notable cases, then publication with Danilo's ok) | 2026-12-22 | [CM-08/](CM-08/) |
 | CM-10 | Satellite as data (brightness temperature coloured in the browser) | `active` (opened 2026-12-21) | 2026-12-21 | [CM-10/](CM-10/) |
-| CM-11 | Regional ERA5 fields for the site (on-demand per cyclone) | `done` 2026-12-23 (accepted by Danilo; [handoff](CM-11/HANDOFF.md)); published on MASTER in the joint publication with CM-10 and CM-12 | 2026-12-21 | [CM-11/](CM-11/) |
+| CM-11 | Regional ERA5 fields for the site (on-demand per cyclone) | `done` 2026-12-23 (accepted by Danilo; [handoff](CM-11/HANDOFF.md)); **its data are not live yet**: they wait for Swell (CM-12's mandate 01, followed by CM-10) | 2026-12-21 | [CM-11/](CM-11/) |
 | CM-09 | Visual adjustments (discrete colour scales, legend, wind and vorticity colour maps, About sources as drop-downs) | `done` 2026-12-18 (accepted by Danilo; [handoff](CM-09/HANDOFF.md)); published on MASTER together with CM-05 | 2026-12-18 | [CM-09/](CM-09/) |
 
 Exact order after CM-05 is Danilo's call when each front is proposed.
@@ -52,9 +71,9 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 
 | Front | Title | State | Opened | Folder |
 |---|---|---|---|---|
-| CM-12 | Classroom and sharing (I-24, I-25, search of I-27, I-30) | `active` (opened 2026-12-22; parallel, no Swell run) | 2026-12-22 | [CM-12/](CM-12/) |
+| CM-12 | Classroom and sharing (I-24, I-25, search of I-27, I-30) | `done` 2026-12-24 (accepted by Danilo; live on MASTER; [handoff](CM-12/HANDOFF.md)) | 2026-12-22 | [CM-12/](CM-12/) |
 | CM-14 | Extreme-wind field, waves and sea surface temperature (I-28, I-29, I-32) | `active` (opened 2026-12-22; large run after CM-11, without delaying CM-06) | 2026-12-22 | [CM-14/](CM-14/) |
-| CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `not-opened` (authorised 2026-12-22; opens after the joint publication of CM-10, CM-11 and CM-12) | — | — |
+| CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `not-opened` (authorised 2026-12-22; opens when the data of CM-10 and CM-11 are live and accepted) | — | — |
 | CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `not-opened` (last in the queue: after CM-06, CM-07, CM-08 and CM-14) | — | — |
 
 ### Review report of the parallel fronts (not a front)

@@ -22,7 +22,14 @@ CM-11 ends. CM-10, CM-11 and CM-12 are published together: this front stays out 
 | T5 — Site layers (wind, waves, sea temperature) and texts in both languages | prototype done 2026-12-22 | Site PR [#35](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/35), draft: **not merged before the joint publication is accepted**. Seen with real 2009 fields and preliminary climatologies. |
 | T6 — Passage of the cyclone (strongest value and duration at each place) | wind and waves done 2026-12-22 (PR #35) | The browser computes it from the same files, so nothing more is stored. Equal at every grid point to an independent Python calculation (wind: 20090012; waves: the eight cyclones of F7). The same rules in Python for the whole catalogue, for CM-13: catalogue PR [#21](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/21) (`passage` command), equal to the site's code at every point on those cyclones; it runs in Part B of the mandate. |
 | Method note for the "Methods" page (I-34) | draft 2026-12-22 | [METHODS.md](METHODS.md), Portuguese and English. |
-| T7 — Visual acceptance and publication | to do | Preview: [MANDATE-02.md](MANDATE-02.md), written 2026-12-24, starts only when its conditions are met. After the joint publication of CM-10, CM-11 and CM-12; to be agreed with CM-07 and CM-08. |
+| T7 — Visual acceptance and publication | to do | Preview: [MANDATE-02.md](MANDATE-02.md), written 2026-12-24, starts only when its conditions are met. Only wind, waves and sea temperature: CM-07 and CM-08 go live before, without waiting for Swell (Danilo, 2026-12-24). After the data of CM-10 and CM-11 are live and accepted. |
+
+**Paused since 2026-12-24 (reported by Danilo at 11:25 UTC): Swell cannot be reached, no date to return.** It is
+not known whether the waves run is still going; last seen at 20,000 of 61,392 times, 0 failed (00:47 UTC).
+When access is back: `progress` first; if the run stopped, start the same command again (it resumes from
+the files already made), then Part B for the waves. Wind and sea temperature were finished and checked, but
+their only complete copy is in Swell's storage area; the code and the wind percentiles are on GitHub.
+Everything that does not need Swell is ready.
 
 ## Decisions with Danilo (one at a time)
 

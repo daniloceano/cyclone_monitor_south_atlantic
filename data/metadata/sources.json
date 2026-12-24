@@ -218,6 +218,30 @@
         "site: labels copied per hourly timestep (details/{year}.json -> phase); the previous catalogue's phases are no longer shown (Danilo, 2026-12-17)"
       ]
     },
+    "explosive_deepening": {
+      "kind": "method",
+      "name": "Explosive Cyclone Development in the Southern Hemisphere and a Comparison with Northern Hemisphere Events",
+      "authors": [
+        "Lim, Eun-Pa",
+        "Simmonds, Ian"
+      ],
+      "year": 2002,
+      "journal": "Monthly Weather Review",
+      "volume": "130(9)",
+      "pages": "2188-2209",
+      "doi": "10.1175/1520-0493(2002)130<2188:ECDITS>2.0.CO;2",
+      "role": "Criterion of the explosive cyclones (Danilo, 2026-12-22): the 24 h fall of central pressure, minus the change of the climatological pressure along the track, scaled by latitude, of 1 bergeron or more. Calculated by the South Atlantic Cyclone Catalogue for every cyclone; the site copies class, rate and window.",
+      "variables": [
+        "explosive",
+        "rate",
+        "window_start"
+      ],
+      "transforms": [
+        "catalogue: central pressure of the track database (ERA5), climatological pressure of 1981-2020 from ERA5; 24 h windows from 00, 06, 12 and 18 UTC, without smoothing; method and limits in the catalogue's docs/explosive.md, entry era5_arco_025_hourly of its metadata/sources.json",
+        "catalogue: windows whose pressure was not measured in the same way at both ends are measured again at the vorticity centre from ERA5, and left out when below 1 bergeron",
+        "site: scripts/build_explosive.py copies docs/live/CM-08/explosive_final.csv.gz to site/public/explosive/explosive.json (rate rounded to 2 decimals)"
+      ]
+    },
     "goes16_abi": {
       "kind": "data",
       "name": "GOES-16 Advanced Baseline Imager (ABI) Level 2 Cloud and Moisture Imagery, full disk, all bands (ABI-L2-MCMIPF)",
@@ -609,6 +633,36 @@
         "NATURE=DS, USA_STATUS=LO shown as 'not classified'",
         "scripts/build_notable_cases.py -> site/public/notable/cases.json (no interpolation, no link to catalogue IDs)"
       ]
+    },
+    "cps_notable": {
+      "kind": "data",
+      "name": "Cyclone Phase Space of the 19 notable cyclones",
+      "authors": [
+        "Couto de Souza, Danilo"
+      ],
+      "year": 2026,
+      "doi": null,
+      "doi_note": "Computed by this project; not published separately. Method: Hart (2003), doi 10.1175/1520-0493(2003)131<0585:ACPSDF>2.0.CO;2; thresholds as in de Souza et al. (2026), doi 10.1007/s00382-026-08062-x.",
+      "url": "https://github.com/daniloceano/south-atlantic-cyclone-catalogue/blob/main/docs/cps.md",
+      "repository": "GitHub: daniloceano/south-atlantic-cyclone-catalogue, scripts/cps/notable_series.py (commit 09fe17a). Protocol of the calculator by Andres Rodriguez (IAG-USP), written again",
+      "version": "2026-12-22",
+      "license": "CC-BY-4.0 (data computed here). Contains modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use of it",
+      "access_date": "2026-12-22",
+      "pending": false,
+      "role": "Phase-space class and diagram of each notable case in the gallery, beside the published class and separate from it (front CM-07).",
+      "variables": [
+        "B (m)",
+        "VTL, VTU (positive = warm core)",
+        "class of each time"
+      ],
+      "transforms": [
+        "ERA5 geopotential, hourly, 0.25 deg, 300-900 hPa every 50 hPa, from the ARCO-ERA5 store ar/full_37-1h-0p25deg-chunk-1.zarr-v3 (Google Cloud, no key), exact hours",
+        "Every 3 h from the first to the last published position (data/notable/positions.csv); positions between two published times are interpolated linearly",
+        "500 km circle around the position; motion from the previous 3-hourly position",
+        "Centred running mean of 3 times (6 h) before the class is given; times without B in the window are left out",
+        "data/notable/cps_3hourly.csv -> scripts/build_notable_cps.py -> site/public/notable/cps.json"
+      ],
+      "swell_path": null
     }
   },
   "additional_references": {
@@ -704,6 +758,19 @@
       "pages": "108111",
       "doi": "10.1016/j.oceaneng.2020.108111",
       "role": "Companion analysis of the tracking dataset."
+    },
+    "sanders1980": {
+      "name": "Synoptic-Dynamic Climatology of the \"Bomb\"",
+      "authors": [
+        "Sanders, Frederick",
+        "Gyakum, John R."
+      ],
+      "year": 1980,
+      "journal": "Monthly Weather Review",
+      "volume": "108(10)",
+      "pages": "1589-1606",
+      "doi": "10.1175/1520-0493(1980)108<1589:SDCOT>2.0.CO;2",
+      "role": "First definition of an explosive cyclone (24 hPa in 24 h at 60 degrees), which the relative criterion builds on."
     }
   }
 }

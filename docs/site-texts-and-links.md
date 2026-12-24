@@ -54,9 +54,15 @@ formats of the catalogue repository (CM-05, CM-10, CM-11). The gallery has its o
 (2004-03-27 18 UTC: about 1007 hPa against 972 hPa); `build_notable_layers.py compare` prints the
 comparison for every case.
 
- Case texts are in `site/src/i18n/{en,pt}/cases.tsx`.
+The phase space (CPS, front CM-07) is computed by us from ERA5 (`data/notable/cps_3hourly.csv` →
+`scripts/build_notable_cps.py` → `site/public/notable/cps.json`, source `cps_notable`). It sits beside the
+published class in the table and in its own diagram; neither replaces the other, and the case gets no type.
+Hollow points of the diagram are at positions interpolated between two published ones.
+
+Case texts are in `site/src/i18n/{en,pt}/cases.tsx`.
 To add a case: register the source first, then add its rows, its texts in both languages, and run
-`build_notable_cases.py` and `build_notable_layers.py`.
+`build_notable_cases.py` and `build_notable_layers.py`. Its CPS comes from `scripts/cps/notable_series.py` of
+the catalogue repository, then `build_notable_cps.py`.
 
 ## "What am I seeing?"
 
