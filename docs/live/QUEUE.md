@@ -12,8 +12,8 @@ _Last updated: 2026-12-24 (Swell not reachable)._
 > no date to return, IT on holiday.** Danilo is asking colleagues whether they can reach it. Rule:
 > [AGENTS.md § 9](../../AGENTS.md#9-access-to-swell) — nobody tries until Danilo says so.
 >
-> - **CM-12 (joint publication with CM-10 and CM-11):** copy stopped at 26 of 157 pieces (9.4 of 48.5 GB), all
->   checked against the manifest. The live site is the previous version, unchanged. Reported estimate once Swell
+> - **Publication of CM-10 and CM-11 (CM-12's mandate 01, now followed by CM-10):** copy stopped at 26 of 157 pieces (9.4 of 48.5 GB), all
+>   checked against the manifest. CM-12 is live since 2026-12-24, with the previous data. Reported estimate once Swell
 >   is back: about 1 h of copy plus 1 h to 1 h 30 until published.
 > - **CM-06 (LEC):** the Google route (`lec-arco`) was paused at 22:26, without failures, to free the network for
 >   that copy; it resumes from 1990-08-30 12 UTC. Whether its automatic restart fired is unknown. State of the
@@ -68,7 +68,7 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 
 | Front | Title | State | Opened | Folder |
 |---|---|---|---|---|
-| CM-12 | Classroom and sharing (I-24, I-25, search of I-27, I-30) | `active` (opened 2026-12-22; parallel, no Swell run) | 2026-12-22 | [CM-12/](CM-12/) |
+| CM-12 | Classroom and sharing (I-24, I-25, search of I-27, I-30) | `done` 2026-12-24 (accepted by Danilo; live on MASTER; [handoff](CM-12/HANDOFF.md)) | 2026-12-22 | [CM-12/](CM-12/) |
 | CM-14 | Extreme-wind field, waves and sea surface temperature (I-28, I-29, I-32) | `active` (opened 2026-12-22; large run after CM-11, without delaying CM-06) | 2026-12-22 | [CM-14/](CM-14/) |
 | CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `not-opened` (authorised 2026-12-22; opens after the joint publication of CM-10, CM-11 and CM-12) | — | — |
 | CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `not-opened` (last in the queue: after CM-06, CM-07, CM-08 and CM-14) | — | — |

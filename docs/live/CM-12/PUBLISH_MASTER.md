@@ -1,7 +1,7 @@
 # CM-12 — Publication on MASTER
 
-- **Mandate 03 (the map follows the cyclone during the play): PUBLISHED on 2026-12-24, 10:52 BRT.** This is the live version; waits for
-  Danilo's visual acceptance. One small remark: the first step of a notable case.
+- **Mandate 03 (the map follows the cyclone during the play): PUBLISHED on 2026-12-24, 10:52 BRT.** This is the live version,
+  accepted by Danilo the same day. One small remark: the first step of a notable case.
 - **Mandate 02 (CM-12 with the previous data): PUBLISHED on 2026-12-24, 08:54 BRT.** Replaced by mandate 03; kept as `.prev`.
 - **Mandate 01 (joint publication with CM-10 and CM-11): not published,** copy interrupted; needs Swell.
 

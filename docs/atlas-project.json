@@ -445,8 +445,8 @@
       "title": "CM-12 — Aula e compartilhamento",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-12",
-      "summary": "Aberta em 22/12/2026: site em português e inglês, link direto, play do ciclo de vida, explicações para iniciantes, busca por data e lugar, galeria de 19 casos marcantes, uso em projetor e celular. Sem rodada na Swell; publicação no MASTER junto com a CM-10 e a CM-11.",
-      "state": "active",
+      "summary": "Concluída em 24/12/2026: site em português e inglês, link direto, play que segue o ciclone, explicações para iniciantes, busca por data e lugar, 19 casos marcantes com satélite e ERA5, uso em projetor e celular. No ar no MASTER e aceita pelo Danilo.",
+      "state": "done",
       "since": "2026-12-22",
       "authorization": {
         "status": "granted",
@@ -462,8 +462,29 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-12/TASKS.md",
           "summary": "Tarefas da frente",
           "at": "2026-12-22"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-12/PUBLISH_MASTER.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-12/PUBLISH_MASTER.md",
+          "summary": "Publicação no MASTER e conferências",
+          "at": "2026-12-24"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-12/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-12/HANDOFF.md",
+          "summary": "Handoff final",
+          "at": "2026-12-24"
         }
-      ]
+      ],
+      "closedOn": "2026-12-24",
+      "validation": {
+        "status": "validated",
+        "by": "Danilo",
+        "on": "2026-12-24",
+        "ref": "docs/live/DECISIONS.md"
+      }
     },
     {
       "id": "cyclone-monitor/CM-13",
