@@ -32,6 +32,7 @@ scripts/
 ├── process_sedimentary_basins.py      basin shapefiles → basins.geojson
 ├── build_notable_cases.py             data/notable/ → site/public/notable/cases.json (gallery)
 ├── build_explosive.py                 catalogue's explosive cyclones → site/public/explosive/explosive.json
+├── build_notable_cps.py               data/notable/cps_3hourly.csv → site/public/notable/cps.json (gallery)
 ├── compute_basin_intersections.py     tracks × basins → basin_intersections.json
 └── data_status.py                     table of downloads: size, progress, state (--refresh measures on Swell)
 ```

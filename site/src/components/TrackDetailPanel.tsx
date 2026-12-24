@@ -340,7 +340,7 @@ export default function TrackDetailPanel({
                   <HartPhaseDiagram
                     timesteps={timesteps}
                     selectedTimestep={selectedTimestep}
-                    onTimestepSelect={onTimestepSelect}
+                    onTimestepSelect={(p) => onTimestepSelect(timesteps.find((ts) => ts.date === p.date) ?? null)}
                   />
                 </div>
                 <p className="text-[12px] text-fuchsia-700 leading-tight">

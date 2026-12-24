@@ -107,8 +107,9 @@ export const about = {
         <>
           The gallery shows named cyclones with the positions, winds, pressures and classes published
           by the Brazilian Navy, by McTaggart-Cowan et al. (2006) for Catarina and by IBTrACS for
-          Anita. Values are not changed or interpolated. It is a separate set: no case is linked to a
-          cyclone of the catalogue.
+          Anita. These values are not changed or interpolated. It is a separate set: no case is linked to a
+          cyclone of the catalogue. The phase space (CPS) of each case is computed by us from ERA5 and
+          shown apart from the published class.
         </>
       ),
     },
@@ -134,6 +135,7 @@ export const about = {
     notable_navy: "17 cases, from Arani to Biguá",
     notable_catarina: "Catarina",
     notable_ibtracs: "Anita",
+    cps_notable: "Phase space (CPS) of the cases",
   } as Record<string, string>,
 
   catalogue: {

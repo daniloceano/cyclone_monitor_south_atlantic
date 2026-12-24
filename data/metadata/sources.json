@@ -633,6 +633,36 @@
         "NATURE=DS, USA_STATUS=LO shown as 'not classified'",
         "scripts/build_notable_cases.py -> site/public/notable/cases.json (no interpolation, no link to catalogue IDs)"
       ]
+    },
+    "cps_notable": {
+      "kind": "data",
+      "name": "Cyclone Phase Space of the 19 notable cyclones",
+      "authors": [
+        "Couto de Souza, Danilo"
+      ],
+      "year": 2026,
+      "doi": null,
+      "doi_note": "Computed by this project; not published separately. Method: Hart (2003), doi 10.1175/1520-0493(2003)131<0585:ACPSDF>2.0.CO;2; thresholds as in de Souza et al. (2026), doi 10.1007/s00382-026-08062-x.",
+      "url": "https://github.com/daniloceano/south-atlantic-cyclone-catalogue/blob/main/docs/cps.md",
+      "repository": "GitHub: daniloceano/south-atlantic-cyclone-catalogue, scripts/cps/notable_series.py (commit 09fe17a). Protocol of the calculator by Andres Rodriguez (IAG-USP), written again",
+      "version": "2026-12-22",
+      "license": "CC-BY-4.0 (data computed here). Contains modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use of it",
+      "access_date": "2026-12-22",
+      "pending": false,
+      "role": "Phase-space class and diagram of each notable case in the gallery, beside the published class and separate from it (front CM-07).",
+      "variables": [
+        "B (m)",
+        "VTL, VTU (positive = warm core)",
+        "class of each time"
+      ],
+      "transforms": [
+        "ERA5 geopotential, hourly, 0.25 deg, 300-900 hPa every 50 hPa, from the ARCO-ERA5 store ar/full_37-1h-0p25deg-chunk-1.zarr-v3 (Google Cloud, no key), exact hours",
+        "Every 3 h from the first to the last published position (data/notable/positions.csv); positions between two published times are interpolated linearly",
+        "500 km circle around the position; motion from the previous 3-hourly position",
+        "Centred running mean of 3 times (6 h) before the class is given; times without B in the window are left out",
+        "data/notable/cps_3hourly.csv -> scripts/build_notable_cps.py -> site/public/notable/cps.json"
+      ],
+      "swell_path": null
     }
   },
   "additional_references": {
