@@ -6,7 +6,17 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-22 (CM-15 authorised, opens after the joint publication)._
+_Last updated: 2026-12-24 (Swell not reachable)._
+
+> **Swell not reachable since 2026-12-24 (reported by Danilo; no date to return, IT on holiday).** Not known
+> yet whether the machine is down or only Danilo's access is; he is asking colleagues. State of the runs unknown.
+>
+> - **Stopped or unknown:** CM-06 (LEC run), CM-14 (waves; wind and sea temperature were done and checked),
+>   CM-12 (joint publication with CM-10 and CM-11: the data come from Swell; how far the copy got is not recorded).
+> - **Waiting behind them:** CM-07 (whole catalogue), the joint preview of CM-07, CM-08 and CM-14, CM-15, CM-13.
+> - **When it is back:** first check, read only, the disks, the `tmux` sessions and the last progress of each run.
+>   The LEC, wave and CPS programs resume from where they stopped; check the last files written before resuming.
+>   Do not start a second copy of a run that is still alive. Dates given before this note no longer hold.
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
