@@ -41,7 +41,7 @@ validation. Each front ends with results Danilo can check on the site.
 | CM-07 | CPS for all cyclones and the 19 notable cases (I-33), checked on cases and satellite | `waiting` (opened 2026-12-22; method and notable cases approved; the full run on Swell is ready and waits for the end of CM-06) | 2026-12-22 | [CM-07/](CM-07/) |
 | CM-08 | Explosive cyclones | `waiting` (opened 2026-12-22; final class ready, site look approved; publication after the joint one, with CM-07 and CM-14) | 2026-12-22 | [CM-08/](CM-08/) |
 | CM-10 | Satellite as data (brightness temperature coloured in the browser) | `active` (opened 2026-12-21) | 2026-12-21 | [CM-10/](CM-10/) |
-| CM-11 | Regional ERA5 fields for the site (on-demand per cyclone) | `active` (opened 2026-12-21; parallel, no CDS keys) | 2026-12-21 | [CM-11/](CM-11/) |
+| CM-11 | Regional ERA5 fields for the site (on-demand per cyclone) | `done` 2026-12-23 (accepted by Danilo; [handoff](CM-11/HANDOFF.md)); published on MASTER in the joint publication with CM-10 and CM-12 | 2026-12-21 | [CM-11/](CM-11/) |
 | CM-09 | Visual adjustments (discrete colour scales, legend, wind and vorticity colour maps, About sources as drop-downs) | `done` 2026-12-18 (accepted by Danilo; [handoff](CM-09/HANDOFF.md)); published on MASTER together with CM-05 | 2026-12-18 | [CM-09/](CM-09/) |
 
 Exact order after CM-05 is Danilo's call when each front is proposed.
@@ -56,6 +56,10 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 | CM-14 | Extreme-wind field, waves and sea surface temperature (I-28, I-29, I-32) | `active` (opened 2026-12-22; large run after CM-11, without delaying CM-06) | 2026-12-22 | [CM-14/](CM-14/) |
 | CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `not-opened` (authorised 2026-12-22; opens after the joint publication of CM-10, CM-11 and CM-12) | — | — |
 | CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `not-opened` (last in the queue: after CM-06, CM-07, CM-08 and CM-14) | — | — |
+
+### Review report of the parallel fronts (not a front)
+
+Asked by Danilo: when CM-07, CM-08, CM-10, CM-12 and CM-14 have ended, the mother writes a plain-language report of what went wrong, assumptions, corrections and deviations. Each front adds that section to its `HANDOFF.md`. Plan: [REVIEW_REPORT.md](REVIEW_REPORT.md).
 
 ### Follow-ups from CM-04 (not fronts)
 

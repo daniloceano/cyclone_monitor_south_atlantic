@@ -63,6 +63,31 @@ pass** (8 at the time of writing).
 Check `python scripts/era5/make_era5_fields.py progress`: if the run has not finished,
 report its progress in two lines and stop.
 
+**Amendment 2 (2026-12-23, before step 3; steps 1–2 are done and are not redone).**
+CM-10's Part B is done (its `RUN_01_REPORT.md`, build `2026-12-23-cm10`), and the Mac has
+only ≈ 14.8 GB free. Steps 3 and 4 change as follows; everything else stays.
+
+- **Step 3:** the `--satellite` folder is the catalogue's `data/processed` (it now has the
+  checked value crops); the previous build to compare counts with is `2026-12-23-cm10`;
+  name the new one `2026-12-23-cm11` (or the day it is made). Satellite and ERA5 files are
+  hard links on Swell, so the build costs almost no space there.
+- **Step 4, Mac copy without duplicating:** do not copy the build again. Make
+  `~/cm11_site_data/<name>/data/` as **hard links** of CM-10's verified copy
+  (`cp -al ~/cm10_site_data/2026-12-23-cm10/data ~/cm11_site_data/<name>/data`; no space
+  used, CM-10's folder is not changed). Then, against the new Swell manifest, replace in
+  the **new** tree only the files that differ (the JSON) and add `era5/meta.json`,
+  `era5/*/2019/` and `era5/*/1997/` (≈ 1.3 GB) — same streamed transfer as CM-10, every
+  file checked by sha256 against the manifest. Keep CM-10's 1980 value crop (the smoke test
+  opens it).
+- **Space floor for this preview: 10 GB** free on the Mac after the copy, `npm ci` and the
+  build (instead of 15 GB; measured need ≈ 2–3 GB). If it would go below, stop and report.
+- **Preview** as before but served on **port 8766** (http://localhost:8766/monitor/);
+  CM-10's preview server on 8765 is left running (not yours to stop). All smoke checks must
+  pass. Add `15_gallery_catarina_era5` only if the CM-12 gallery shows that case;
+  otherwise skip it and say so.
+- **Step 6** also gives the size of what is new for MASTER compared with the CM-10 build
+  (the ERA5 store ≈ 26.5 GB + changed JSON), for the joint publication mandate (CM-12).
+
 1. **Run summary:** groups done / failed (`era5_work/failed.jsonl`; if any, run `run`
    once more to retry them), files and GB of `era5/`, mean read rate, run time.
 2. **Checks:** `check` (default `--n-decode 2000`) and `verify --n-verify 30`; both must
