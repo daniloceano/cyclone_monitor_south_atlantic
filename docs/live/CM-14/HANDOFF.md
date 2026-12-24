@@ -54,7 +54,7 @@ its reports and cannot see Swell. Last update: 2026-12-24.
 | Download the wind | Made from ERA5 files already on Swell | They were there and give the same values (largest difference 0.0006 m/s in 24 times, checked); saves 123 GB |
 | Start after the CM-11 run and its checks, one job at a time | Wind first, then sea temperature and waves beside it | The wind needs no download. Danilo asked to gain time. LEC rate at most 9 % lower, within the 15 % allowed |
 | Waves by the same rule as the wind | Own rule, traced back | Waves travel for days (F3, F7) |
-| Own publication | Joint preview and publication with CM-07 and CM-08 | One look and one acceptance for Danilo |
+| Joint preview and publication with CM-07 and CM-08 (agreed on 2026-12-22) | Own preview and publication again | Swell went down; Danilo chose on 2026-12-24 to publish the other two first |
 
 ### Not verified yet
 
