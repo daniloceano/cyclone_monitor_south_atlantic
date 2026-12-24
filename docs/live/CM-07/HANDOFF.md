@@ -1,7 +1,7 @@
 # CM-07 — Handoff (draft, front still open)
 
-**State on 2026-12-24:** method and look of the 19 notable cases approved by Danilo; nothing published yet
-(site PR [#34](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/34) waits for the joint publication);
+**State on 2026-12-24:** method and look of the 19 notable cases approved by Danilo; on the site's `main` (PR #34), not published
+yet ([mandate 02](MANDATE-02.md) waits for his yes);
 the run over the whole catalogue has **not started** (waits for CM-06). Only the section below is written so far, for the
 [review report](../REVIEW_REPORT.md) asked by Danilo. It is updated as the front advances.
 
@@ -56,6 +56,8 @@ Details and numbers: [TASKS.md](TASKS.md) (F1–F5) and
 - **D2** Added at Danilo's request: running mean, test with 3 and 5 times, full Akará track.
 - **D3** The output of the run goes to the storage area, not to the catalogue folder on Swell (Danilo's decision of 2026-12-22).
 - **D4** The CPS of the notable cases was made ready for the site before the catalogue run, and is held out of the joint publication.
+- **D5** On 2026-12-24 Danilo chose to publish it, with CM-08, before the data of CM-10 and CM-11, because Swell is unreachable. The
+  preview is made of images from the cloud with the live site's data, not of a site he can click.
 
 ### Results that disagree with the published class (not errors, nothing adjusted)
 
