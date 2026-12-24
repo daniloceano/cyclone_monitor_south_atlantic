@@ -22,7 +22,7 @@ CM-11 ends. CM-10, CM-11 and CM-12 are published together: this front stays out 
 | T5 — Site layers (wind, waves, sea temperature) and texts in both languages | prototype done 2026-12-22 | Site PR [#35](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/35), draft: **not merged before the joint publication is accepted**. Seen with real 2009 fields and preliminary climatologies. |
 | T6 — Passage of the cyclone (strongest value and duration at each place) | wind and waves done 2026-12-22 (PR #35) | The browser computes it from the same files, so nothing more is stored. Equal at every grid point to an independent Python calculation (wind: 20090012; waves: the eight cyclones of F7). The same rules in Python for the whole catalogue, for CM-13: catalogue PR [#21](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/21) (`passage` command), equal to the site's code at every point on those cyclones; it runs in Part B of the mandate. |
 | Method note for the "Methods" page (I-34) | draft 2026-12-22 | [METHODS.md](METHODS.md), Portuguese and English. |
-| T7 — Visual acceptance and publication | to do | After the joint publication of CM-10, CM-11 and CM-12; to be agreed with CM-07 and CM-08. |
+| T7 — Visual acceptance and publication | to do | Preview: [MANDATE-02.md](MANDATE-02.md), written 2026-12-24, starts only when its conditions are met. After the joint publication of CM-10, CM-11 and CM-12; to be agreed with CM-07 and CM-08. |
 
 ## Decisions with Danilo (one at a time)
 
@@ -139,6 +139,20 @@ They replace the preliminary values of F5. p90 ≤ p95 ≤ p99 everywhere, no po
 use all 25,508. With more cyclones, the "nearest centre wins" rule takes more places from each
 one, so F7's remark that it changes almost nothing holds only for the smaller set. The rule and
 the code are the same in both places.
+
+### F10 — Sea temperature too cold beside the Antarctic Peninsula (2026-12-24)
+
+55 points (62–69.75° S, 58.25–72.25° W) have a 1991–2020 mean below the freezing point of sea
+water (about −1.9 °C) at some time of the year, down to −3.45 °C. The daily fields have such values
+too and the store equals the public copy ([report](RUN_01_REPORT.md)), so they appear to come from
+the source. Kept as they are; the method note and the site's explanation say so.
+
+### F11 — The three site fronts fit together (2026-12-24)
+
+CM-07 (PR #34), CM-08 (PR #36) and CM-14 (PR #35) merged in that order in a throwaway copy:
+conflicts only in the generated date of `data/SOURCES.md`, one list line of `scripts/README.md` and
+one list of sources in the About page (keep both sides). Type check, lint and static build
+pass, smoke test 10 of 10, with the data of this repository.
 
 ## Small decisions taken by the child (reversible)
 
