@@ -109,8 +109,9 @@ export const about: AboutMessages = {
         <>
           A galeria mostra ciclones com nome, com as posições, os ventos, as pressões e as classes
           publicados pela Marinha do Brasil, por McTaggart-Cowan et al. (2006) para o Catarina e pelo
-          IBTrACS para o Anita. Os valores não são alterados nem interpolados. É um conjunto à parte:
-          nenhum caso está ligado a um ciclone do catálogo.
+          IBTrACS para o Anita. Esses valores não são alterados nem interpolados. É um conjunto à parte:
+          nenhum caso está ligado a um ciclone do catálogo. O espaço de fase (CPS) de cada caso é calculado
+          por nós, com o ERA5, e aparece separado da classe publicada.
         </>
       ),
     },
@@ -134,6 +135,7 @@ export const about: AboutMessages = {
     notable_navy: "17 casos, do Arani ao Biguá",
     notable_catarina: "Catarina",
     notable_ibtracs: "Anita",
+    cps_notable: "Espaço de fase (CPS) dos casos",
   },
 
   catalogue: {

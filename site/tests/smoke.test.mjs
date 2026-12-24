@@ -201,6 +201,19 @@ test("gallery of notable cyclones is complete", async () => {
   }
 });
 
+// Phase space of the gallery (CM-07): times in order, inside the published period, and
+// kept apart from the published classes.
+test("phase space of the gallery matches its cases", async () => {
+  const { cases } = JSON.parse((await get(`${BASE}/notable/cases.json`)).body);
+  const cps = JSON.parse((await get(`${BASE}/notable/cps.json`)).body);
+  for (const c of cases) {
+    const times = cps[c.id]?.map((p) => p.t) ?? [];
+    assert.ok(times.length > 0, `${c.id}: no phase space`);
+    assert.deepEqual(times, [...new Set(times)].sort(), `${c.id}: times out of order`);
+    assert.ok(times[0] >= c.points[0].t && times.at(-1) <= c.points.at(-1).t, `${c.id}: outside the period`);
+  }
+});
+
 // Images and fields of the gallery: every file the indexes announce exists, at a
 // published time of the case.
 test("satellite images and ERA5 fields of the gallery exist", async () => {
