@@ -126,6 +126,7 @@ export const about = {
     wind10: "10 m",
     wind100: "100 m",
     lifecycle_phases: "Lifecycle phases",
+    explosive_deepening: "Explosive cyclones",
     goes16_abi: "Satellite 2018–2020",
     gridsat_b1: "Satellite 1980–2017",
     era5: "Reanalysis",
@@ -254,6 +255,35 @@ export const about = {
             (Gramcianinov) tracks (&ldquo;params-track&rdquo;). Systems that intensify
             without a mature stage, or weaken again after decaying, may show a
             <strong> residual</strong> phase. Labels are not edited by hand.
+          </p>
+        </>
+      ),
+    },
+    {
+      title: "Explosive Cyclones",
+      content: (
+        <>
+          <p className="mb-3">
+            An explosive cyclone is one whose central pressure falls very fast. The classic
+            threshold is 24 hPa in 24 hours at 60° of latitude (Sanders &amp; Gyakum, 1980),
+            smaller towards the Equator. The site uses the <strong>relative</strong> version of
+            Lim &amp; Simmonds (2002): the climatological pressure of each place and time of the
+            year is subtracted first, so a cyclone does not count as explosive just for moving to
+            higher latitudes, where the pressure is normally lower.
+          </p>
+          <p className="mb-3">
+            Each period of 24 hours starting at 00, 06, 12 or 18 UTC is tested, and the fastest one
+            gives the rate shown in the track panel: 1 is the threshold. The pressure
+            comes from ERA5, through the track database, and is not smoothed. Only periods with the pressure
+            measured in the same way at the start and at the end count. Cyclones without a complete
+            period are not assessed.
+          </p>
+          <p className="text-gray-500 text-sm">
+            &ldquo;Explosive&rdquo; is a way of growing, not a type: it says nothing about the
+            thermal structure (CPS). The class of a cyclone close to the threshold depends on choices
+            such as the source of the pressure and the hours tested, so read the rate and not only
+            yes or no. Counts are not directly comparable with studies that use the classic
+            criterion or other tracks.
           </p>
         </>
       ),

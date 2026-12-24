@@ -18,7 +18,7 @@ const SOURCE_GROUPS: { group: keyof AboutMessages["groups"]; keys: string[] }[] 
   { group: "wind", keys: ["wind10", "wind100"] },
   {
     group: "phases",
-    keys: ["lifecycle_phases", "goes16_abi", "gridsat_b1", "era5", "era5_fields", "sedimentary_basins"],
+    keys: ["lifecycle_phases", "explosive_deepening", "goes16_abi", "gridsat_b1", "era5", "era5_fields", "sedimentary_basins"],
   },
   { group: "notable", keys: ["notable_navy", "notable_catarina", "notable_ibtracs", "cps_notable"] },
 ];
@@ -225,6 +225,24 @@ export default function AboutPage() {
                 volume="127(6)"
                 pages="1362–1373"
                 doi="10.1175/1520-0493(1999)127<1362:ACFFT>2.0.CO;2"
+              />
+              <Reference
+                authors="Lim, E.-P., & Simmonds, I."
+                year="2002"
+                title="Explosive cyclone development in the Southern Hemisphere and a comparison with Northern Hemisphere events"
+                journal="Monthly Weather Review"
+                volume="130(9)"
+                pages="2188–2209"
+                doi="10.1175/1520-0493(2002)130<2188:ECDITS>2.0.CO;2"
+              />
+              <Reference
+                authors="Sanders, F., & Gyakum, J. R."
+                year="1980"
+                title="Synoptic-dynamic climatology of the “bomb”"
+                journal="Monthly Weather Review"
+                volume="108(10)"
+                pages="1589–1606"
+                doi="10.1175/1520-0493(1980)108<1589:SDCOT>2.0.CO;2"
               />
               <Reference
                 authors="Lorenz, E. N."

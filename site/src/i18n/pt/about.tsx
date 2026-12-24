@@ -127,6 +127,7 @@ export const about: AboutMessages = {
     wind10: "10 m",
     wind100: "100 m",
     lifecycle_phases: "Fases do ciclo de vida",
+    explosive_deepening: "Ciclones explosivos",
     goes16_abi: "Satélite 2018–2020",
     gridsat_b1: "Satélite 1980–2017",
     era5: "Reanálise",
@@ -263,6 +264,33 @@ export const about: AboutMessages = {
             (Gramcianinov) (&ldquo;params-track&rdquo;). Sistemas que se intensificam sem fase madura, ou
             que voltam a enfraquecer depois do decaimento, podem mostrar uma fase{" "}
             <strong>residual</strong>. Os rótulos não são editados à mão.
+          </p>
+        </>
+      ),
+    },
+    {
+      title: "Ciclones explosivos",
+      content: (
+        <>
+          <p className="mb-3">
+            Um ciclone explosivo é aquele cuja pressão central cai muito depressa. O limite clássico é
+            de 24 hPa em 24 horas a 60° de latitude (Sanders &amp; Gyakum, 1980), menor em direção ao
+            Equador. O site usa a versão <strong>relativa</strong> de Lim &amp; Simmonds (2002): antes,
+            desconta-se a pressão climatológica de cada lugar e época do ano. Assim, um ciclone não conta
+            como explosivo só por ir para latitudes mais altas, onde a pressão normal já é mais baixa.
+          </p>
+          <p className="mb-3">
+            Cada período de 24 horas que começa às 00, 06, 12 ou 18 UTC é testado, e o de queda mais
+            rápida dá a taxa mostrada no painel da trajetória: 1 é o limite. A pressão
+            vem do ERA5, pelo banco de trajetórias, e não é suavizada. Só contam os períodos em que ela foi medida
+            do mesmo jeito no início e no fim. Ciclones sem um período completo ficam sem avaliação.
+          </p>
+          <p className="text-gray-500 text-sm">
+            &ldquo;Explosivo&rdquo; é um modo de crescer, não um tipo: nada diz sobre a estrutura térmica
+            (CPS). A classe de um ciclone perto do limite depende de escolhas como a fonte da pressão e os
+            horários testados, por isso leia a taxa, e não só o sim ou não. As contagens não são
+            diretamente comparáveis com as de estudos que usam o critério clássico ou outras
+            trajetórias.
           </p>
         </>
       ),

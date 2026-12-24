@@ -129,6 +129,9 @@ export const ui: UiMessages = {
     warmOnly: "Só com seclusão quente",
     warmNote:
       "Sistemas com um período persistente rejeitado por ser seclusão quente de Shapiro–Keyser, e não um núcleo híbrido genuíno.",
+    explosive: "Ciclones explosivos",
+    explosiveOnly: "Só os explosivos",
+    explosiveNote: "Ciclones em que a pressão caiu muito depressa em 24 horas. Pode acontecer com qualquer tipo.",
     basin: "Bacia sedimentar",
     filterBy: "Filtrar por:",
     basinMode: { center: "Centro do ciclone", wind_max: "Vento máximo", any: "Centro ou vento" },
@@ -254,6 +257,13 @@ export const ui: UiMessages = {
     structure: "Estrutura (CPS)",
     warmSeclusion:
       "Um período híbrido persistente deste ciclone foi rejeitado por ser seclusão quente de Shapiro–Keyser, em vez de contado como subtropical.",
+    explosive: "Ciclone explosivo",
+    explosiveValue: { no: "Não", unknown: "Sem avaliação (muito curto)" },
+    explosiveRate: (v) =>
+      `A pressão no centro caiu muito depressa: ${v} vezes o limite que define um ciclone explosivo.`,
+    explosiveFrom: "Queda mais rápida, de",
+    explosiveTo: "até",
+    explosiveGo: "Ver o ciclone no meio dessas 24 h",
     peak: "Intensidade máxima",
     rank: (v) => `Posição (${v})`,
     peakNote: (n) =>
