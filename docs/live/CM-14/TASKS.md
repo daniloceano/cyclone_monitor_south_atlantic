@@ -127,6 +127,19 @@ South Africa may be another system's).
 - These are limits of specific operations and warnings, not a universal limit of danger. ERA5
   underestimates peaks and has no gusts, so a place below a limit on the map may have passed it.
 
+### F9 — Final wind percentiles against the preliminary ones (2026-12-24)
+
+[`climatology/wind025/`](climatology/wind025/), all 6-hourly times of 1979–2020. Over the
+region, about 90 % of the whole-year values are within 0.1 m/s of the preliminary ones for p90
+and p95, and within 0.2 m/s for p99 (largest difference 0.9 m/s), so the prototype's maps hold.
+They replace the preliminary values of F5. p90 ≤ p95 ≤ p99 everywhere, no point without data.
+
+**To look at again with the full catalogue.** F3, F7 and the checks of the passage used the
+6,789 cyclones of the data in this repository; the published site and the passage made on Swell
+use all 25,508. With more cyclones, the "nearest centre wins" rule takes more places from each
+one, so F7's remark that it changes almost nothing holds only for the smaller set. The rule and
+the code are the same in both places.
+
 ## Small decisions taken by the child (reversible)
 
 - 2026-12-22: wind speed only, region and 0.5° waves as in F1 and F2; peak period and mean
