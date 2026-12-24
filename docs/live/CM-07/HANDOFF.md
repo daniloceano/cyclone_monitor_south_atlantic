@@ -1,7 +1,7 @@
 # CM-07 — Handoff (draft, front still open)
 
 **State on 2026-12-24:** method and look of the 19 notable cases approved by Danilo; on the site's `main` (PR #34), not published
-yet ([mandate 02](MANDATE-02.md) waits for his yes);
+yet ([mandate 02](MANDATE-02.md), authorised by him the same day);
 the run over the whole catalogue has **not started** (waits for CM-06). Only the section below is written so far, for the
 [review report](../REVIEW_REPORT.md) asked by Danilo. It is updated as the front advances.
 

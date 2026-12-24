@@ -1,8 +1,7 @@
 # CM-07 — Mandate 02: publish the CPS of the notable cases and the explosive cyclones
 
-**Status: written, NOT authorised.** It may run only when Danilo's approval of the preview is written here:
-
-> Approval: *(pending)*
+**Status: authorised.** On 2026-12-24 Danilo saw the preview and chose "Publicar os dois" on the decision card "Publicar no MASTER o CPS dos
+19 casos e os ciclones explosivos?" (CM-07 conversation).
 
 For **Claude Code on Danilo's Mac**. One publication for CM-07 (site PR #34) and CM-08 (PR #36), with **the data that are
 live today**. **Swell is not contacted at all.** Rules, access to the web machine and the "Do not" list: [CM-12 mandate 01](../CM-12/MANDATE-01.md);
