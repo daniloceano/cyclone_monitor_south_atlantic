@@ -515,6 +515,53 @@ export const ui: UiMessages = {
     ),
   },
 
+  ocean: {
+    title: "Vento forte, ondas e mar",
+    intro: "Vento detalhado, ondas e temperatura do mar em torno deste ciclone.",
+    layers: {
+      wind: { short: "Vento", label: "Vento a 10 m, em 0,25°", value: "Velocidade", compared: "O que é raro", note: "Vento médio, sem rajadas. Mais detalhado que o da camada Superfície (0,7°), por isso os valores não são iguais. O ERA5 costuma subestimar os picos." },
+      waves: { short: "Ondas", label: "Altura significativa das ondas", value: "Altura", compared: "O que é raro", note: "Setas: para onde as ondas vão. Ondas altas podem vir de outro sistema, longe daqui." },
+      sst: { short: "Mar", label: "Temperatura da superfície do mar", value: "Temperatura", compared: "Diferença do normal", note: "Mostra como estava o mar, não que ele causou ou sofreu o efeito do ciclone." },
+    },
+    daily: "(um valor por dia)",
+    outsideRegion: "Esta trajetória está fora da região destes campos.",
+    from: (dir) => `de ${dir}`,
+    period: (s) => `período de pico ${s} s`,
+    anomaly: (v) => `${v} °C em relação ao normal`,
+    anomalyNote: "normal = média desta época em 1991–2020",
+    common: "comum aqui",
+    stronger: (p) => `acima de ${p}% dos horários aqui`,
+    rarest: (p) => `entre os ${p}% mais altos deste lugar`,
+    passage: "Passagem",
+    wholeLife: "Toda a vida do ciclone",
+    passages: {
+      wind: {
+        modes: { max: "vento mais forte", hours: "horas de vento raro" },
+        at: (max, h) => `até ${max} m/s · ${h} h de vento raro`,
+        hoursUnit: "horas entre os 5% mais fortes do lugar no ano, em passos de 6 h",
+        note: "Só o vento a até 1000 km do centro. Onde dois ciclones se cruzam, vale o mais próximo.",
+      },
+      waves: {
+        modes: { max: "ondas mais altas", hours: "horas de ondas raras" },
+        at: (max, h) => `até ${max} m · ${h} h de ondas raras`,
+        hoursUnit: "horas entre os 5% mais altos do lugar no ano, em passos de 6 h",
+        note: "Aproximação: só ondas raras no lugar que, pela direção e pelo período, saíram de até 1000 km do centro do ciclone, em até 72 h. Não considera ilhas e costas no caminho e pode incluir ondas de outro sistema.",
+      },
+    },
+    limitsButton: "Limites",
+    belowLimits: "abaixo dos limites",
+    limits: {
+      wind: ["aviso da Marinha, áreas costeiras", "aviso da Marinha, áreas oceânicas", "limite para passar óleo da plataforma ao navio", "referência do projeto, sem norma"],
+      waves: ["aviso de ressaca, se chegarem à costa", "aviso da Marinha, áreas costeiras", "limite para passar óleo da plataforma ao navio", "aviso da Marinha, áreas oceânicas"],
+    },
+    limitsNote: "Cada limite vale para um aviso ou uma operação. Estar abaixo deles não quer dizer que é seguro: o ERA5 costuma subestimar os picos.",
+    compareWith: "Comparar com:",
+    reference: { compared: "ano todo", month: "este mês" },
+    rarityNote: {
+      compared: "Todos os horários de 1979 a 2020 em cada lugar.",
+      month: "Só os horários do mesmo mês, de 1979 a 2020, em cada lugar.",
+    },
+  },
   era5: {
     title: "Campos do ERA5",
     grid: "0,7° · 6 em 6 h",

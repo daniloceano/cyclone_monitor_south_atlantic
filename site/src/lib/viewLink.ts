@@ -10,6 +10,7 @@
  *   ex                       filter: explosive cyclones only
  *   i  intensity bounds      "min..max" (range) or "min.." with prefix "c" (cut-off)
  *   b, bm, bh                basins, basin mode, wind height
+ *   em                       wind, wave and sea layers: "compared" with the year, "month", "limits", "max", "hours"
  *   sat, era                 satellite product ("off" = hidden), ERA5 layer
  *   d, p, km                 search: dates "from..to", place key or "lat,lon", radius
  *   g                        gallery of notable cyclones: case id, or "all" for the list
@@ -32,7 +33,8 @@ import {
   SatelliteProduct,
   WindMetric,
 } from "@/types/cyclone";
-import type { Era5LayerId } from "@/lib/era5";
+import { FIELD_LAYERS, type FieldLayerId } from "@/lib/era5";
+import type { OceanMode } from "@/lib/ocean";
 import { EMPTY_SEARCH, PLACES, SearchState, searchPoint } from "@/lib/search";
 
 export interface SatelliteView {
@@ -50,7 +52,9 @@ export interface ViewState {
   filters: Omit<FilterState, "regions"> & { regions: string[] | null };
   basin: BasinFilterState;
   satellite: SatelliteView;
-  era5: Era5LayerId | "off";
+  era5: FieldLayerId | "off";
+  /** What the wind, wave and sea temperature layers show. */
+  oceanMode: OceanMode;
   search: SearchState;
   /** Gallery: case id, "all" for its list, null when the catalogue is open. */
   gallery: string | null;
@@ -120,7 +124,8 @@ export function parseViewLink(search: string): ViewState {
       product: oneOf<SatelliteProduct>(sat, ["ir", "wv", "tc"], "ir"),
       visible: sat !== "off",
     },
-    era5: oneOf<Era5LayerId | "off">(q.get("era"), ["surface", "z500", "jet250", "off"], "off"),
+    era5: oneOf<FieldLayerId | "off">(q.get("era"), [...FIELD_LAYERS, "off"], "off"),
+    oceanMode: oneOf<OceanMode>(q.get("em"), ["value", "compared", "month", "limits", "max", "hours"], "value"),
     search: parseSearch(q),
     gallery: /^[a-z]+$/.test(q.get("g") ?? "") ? q.get("g") : null,
   };
@@ -161,6 +166,7 @@ export function viewQuery(view: ViewState, defaultRegions: string[], lang: strin
   if (!view.satellite.visible) put("sat", "off");
   else if (view.satellite.product !== "ir") put("sat", view.satellite.product);
   if (view.era5 !== "off") put("era", view.era5);
+  if (view.oceanMode !== "value") put("em", view.oceanMode);
   if (s.from || s.to) put("d", s.to ? `${s.from}..${s.to}` : s.from);
   const point = searchPoint(s);
   if (point) {

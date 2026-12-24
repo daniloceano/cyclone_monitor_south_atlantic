@@ -61,8 +61,15 @@ const ROOT = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
  * gallery's cases at 0.25° (front CM-12, scripts/build_notable_layers.py); same fields and
  * format, regional grid, with no data far from the case.
  */
-export type Era5Store = "main" | "notable";
-const BASE: Record<Era5Store, string> = { main: `${ROOT}/data/era5`, notable: `${ROOT}/notable/era5` };
+export type Era5Store = "main" | "notable" | "wind025" | "waves" | "sst";
+const BASE: Record<Era5Store, string> = {
+  main: `${ROOT}/data/era5`,
+  notable: `${ROOT}/notable/era5`,
+  // Front CM-14 (lib/ocean.ts): same format, each with its own grid and times.
+  wind025: `${ROOT}/data/wind025`,
+  waves: `${ROOT}/data/waves`,
+  sst: `${ROOT}/data/sst`,
+};
 
 const metaCache: Partial<Record<Era5Store, Promise<Era5Meta | null>>> = {};
 /** meta.json of a store, or null when the build has no ERA5 fields. */
@@ -151,12 +158,19 @@ export function loadEra5Grid(
   field: string,
   stamp: string
 ): Promise<Era5Grid> {
-  const key = `${store}/${field}/${stamp}`;
+  return loadGridFile(era5Url(store, field, stamp), meta, field);
+}
+
+/** A file of a store's climatology, on the grid and with the packing of `field`. */
+export const loadClimatology = (store: Era5Store, meta: Era5Meta, field: string, name: string) =>
+  loadGridFile(`${BASE[store]}/climatology/${name}.i16.gz`, meta, field);
+
+function loadGridFile(key: string, meta: Era5Meta, field: string): Promise<Era5Grid> {
   const hit = gridCache.get(key);
   if (hit) return hit;
   const f = meta.fields[field];
   if (!f) return Promise.reject(new Error(`unknown field ${field}`));
-  const p = fetch(era5Url(store, field, stamp))
+  const p = fetch(key)
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.arrayBuffer();
@@ -181,7 +195,10 @@ export function sample(g: Era5Grid, lat: number, lon: number): number {
   if (y < 0 || y > g.rows - 1) return NaN;
   let x = (lon - g.lonFirst) / g.dlon;
   if (isGlobal(g)) x = ((x % g.cols) + g.cols) % g.cols;
-  else if (x < 0 || x >= g.cols - 1) return NaN;
+  else {
+    x = (((x * g.dlon) % 360) + 360) % 360 / g.dlon;
+    if (x >= g.cols - 1) return NaN;
+  }
   const r0 = Math.min(g.rows - 2, Math.floor(y));
   const c0 = Math.floor(x);
   const c1 = (c0 + 1) % g.cols;
@@ -198,6 +215,9 @@ export function sample(g: Era5Grid, lat: number, lon: number): number {
 // ── Layers shown ─────────────────────────────────────────────────────────────
 
 export type Era5LayerId = "surface" | "z500" | "jet250";
+/** Everything that can be drawn as a field on the map, one at a time ("off" = none). */
+export type FieldLayerId = Era5LayerId | "wind" | "waves" | "sst";
+export const FIELD_LAYERS: FieldLayerId[] = ["surface", "z500", "jet250", "wind", "waves", "sst"];
 
 export interface WindBands {
   /** Lower edge of the first band (m s⁻¹); below it nothing is shaded. */

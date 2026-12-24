@@ -132,6 +132,7 @@ export const about: AboutMessages = {
     gridsat_b1: "Satélite 1980–2017",
     era5: "Reanálise",
     era5_fields: "Campos do ERA5 no mapa",
+    era5_ocean: "Vento em 0,25°, ondas e temperatura do mar (ERA5)",
     sedimentary_basins: "Bacias sedimentares",
     notable_navy: "17 casos, do Arani ao Biguá",
     notable_catarina: "Catarina",

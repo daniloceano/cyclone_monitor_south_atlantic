@@ -36,7 +36,8 @@ import { filterTracks, filterTracksByBasin } from "@/lib/filters";
 import { windLevelFor } from "@/lib/windQuadrants";
 import { EMPTY_SEARCH, SearchState, searchPoint, searchTracks } from "@/lib/search";
 import { DEFAULT_SATELLITE, SatelliteView, ViewState, parseViewLink, viewQuery } from "@/lib/viewLink";
-import type { Era5LayerId } from "@/lib/era5";
+import type { FieldLayerId } from "@/lib/era5";
+import type { OceanMode } from "@/lib/ocean";
 
 import FilterPanel from "@/components/FilterPanel";
 import AvailableTracksList from "@/components/AvailableTracksList";
@@ -102,9 +103,11 @@ export default function HomePage() {
   // ── Search, layers of the open cyclone, playback ───────────────────────────
   const [search, setSearch] = useState<SearchState>(EMPTY_SEARCH);
   const [satellite, setSatellite] = useState<SatelliteView>(DEFAULT_SATELLITE);
-  const [era5Layer, setEra5Layer] = useState<Era5LayerId | "off">("off");
+  const [era5Layer, setEra5Layer] = useState<FieldLayerId | "off">("off");
   const [satelliteBusy, setSatelliteBusy] = useState(false);
   const [era5Busy, setEra5Busy] = useState(false);
+  const [oceanMode, setOceanMode] = useState<OceanMode>("value");
+  const [oceanBusy, setOceanBusy] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<Speed>(6);
   const [large, setLarge] = useState(false);
@@ -144,6 +147,7 @@ export default function HomePage() {
     setBasinFilter(link.basin);
     setSatellite(link.satellite);
     setEra5Layer(link.era5);
+    setOceanMode(link.oceanMode);
     setSearch(link.search);
     setFilters({ ...link.filters, regions: link.filters.regions ?? [] });
     if (link.gallery !== null) {
@@ -409,13 +413,14 @@ export default function HomePage() {
           basin: basinFilter,
           satellite,
           era5: era5Layer,
+          oceanMode,
           search,
         },
         defaultRegions,
         lang
       ),
     [gallery, selectedCase, caseIndex, selectedTrack, selectedTimestep, displayVariable, windMetric, filters, basinFilter, satellite,
-      era5Layer, search, defaultRegions, lang]
+      era5Layer, oceanMode, search, defaultRegions, lang]
   );
   const getLink = useCallback(
     () => `${window.location.origin}${window.location.pathname}?${linkQuery()}`,
@@ -630,6 +635,9 @@ export default function HomePage() {
             onSatelliteChange={setSatellite}
             era5Layer={era5Layer}
             onEra5LayerChange={setEra5Layer}
+            oceanMode={oceanMode}
+            onOceanModeChange={setOceanMode}
+            onOceanBusy={setOceanBusy}
             onSatelliteBusy={setSatelliteBusy}
             onEra5Busy={setEra5Busy}
             fitKey={fitKey}
@@ -644,7 +652,7 @@ export default function HomePage() {
               index={caseIndex}
               playing={playing}
               speed={speed}
-              busy={satelliteBusy || era5Busy}
+              busy={satelliteBusy || era5Busy || oceanBusy}
               hint={t.player.startCase}
               onPlayingChange={setPlaying}
               onSpeedChange={setSpeed}
@@ -658,7 +666,7 @@ export default function HomePage() {
               index={playerIndex}
               playing={playing}
               speed={speed}
-              busy={satelliteBusy || era5Busy}
+              busy={satelliteBusy || era5Busy || oceanBusy}
               hint={t.player.start}
               onPlayingChange={setPlaying}
               onSpeedChange={setSpeed}

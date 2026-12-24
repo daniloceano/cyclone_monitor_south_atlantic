@@ -131,6 +131,7 @@ export const about = {
     gridsat_b1: "Satellite 1980–2017",
     era5: "Reanalysis",
     era5_fields: "ERA5 fields on the map",
+    era5_ocean: "Wind at 0.25°, waves and sea temperature (ERA5)",
     sedimentary_basins: "Sedimentary basins",
     notable_navy: "17 cases, from Arani to Biguá",
     notable_catarina: "Catarina",
