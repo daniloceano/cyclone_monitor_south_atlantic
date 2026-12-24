@@ -10,10 +10,16 @@ Rules: `AGENTS.md`.
 ## Start conditions (check all; if one fails, say which in two lines and stop)
 
 1. `docs/live/CM-14/RUN_01_REPORT.md` shows Part B done for the three stores, waves included.
-2. `docs/live/CM-12/PUBLISH_MASTER.md` exists on `main` and says that the joint publication of CM-10,
-   CM-11 and CM-12 is live.
+2. The **data** of CM-10 and CM-11 (satellite values and ERA5 fields) are live on MASTER and Danilo has
+   accepted that live site: `docs/live/CM-12/PUBLISH_MASTER.md` shows its mandate 01 as published (or the
+   mandate of CM-10 that replaced it), and `docs/live/QUEUE.md` agrees. The file already exists for CM-12 alone,
+   published on 2026-12-24: that is not enough.
 3. Site PRs #34, #36 and #35 are merged on `main` (the child conversation of CM-14 does it after
    condition 2; do not merge them yourself).
+
+   For that merge: order #34, #36, #35. Keep the published class and the CPS class in separate columns, the
+   notice that the class of one time is not the type of the cyclone, and the entries `cps_notable`,
+   `explosive_deepening` and `era5_ocean` in the registry of sources. Tell CM-07 when #34 is in.
 
 CM-06 (LEC) has priority on Swell: look at its rate before and after, and never stop or slow its jobs.
 No CDS key and no download from outside is needed.
@@ -69,12 +75,20 @@ No CDS key and no download from outside is needed.
    the gallery with the CPS diagram of Catarina. No error in the console.
 8. **Sizes for the publication:** files and bytes of `wind025/`, `waves/` and `sst/` in `$OUT/data`, and of
    everything that is new against `2026-12-23-cm11`. Do not connect to MASTER.
+9. **For CM-08 (read only, light):** for the nine candidates in the table of finding F10 in
+   [CM-08's tasks](../CM-08/TASKS.md), print from `catalogue_points.parquet` the position and the sea level
+   pressure (column `mslp`) at the published start of the fall and 24 h later. The case of 2019-01-02 has no
+   published hour: give every point of 2 and 3 January. If a cyclone has no point at one of those
+   times, say so. Write the table in `docs/live/CM-08/CASES_CHECK.md` and draw no conclusion: CM-08 compares
+   it with the papers. If a smoke check of the explosive cyclones fails in step 4, say so to CM-08 in
+   the same file.
 
 ## Do not
 
 - Publish, or touch MASTER, the web machine or the entry point.
 - Change, move or delete anything that already exists in `/p1-sto-swell/danilocs`, in the catalogue, in the
   earlier site builds or in the earlier Mac folders.
+- Make `explosive.json` again: it comes with the code, from `docs/live/CM-08/explosive_final.csv.gz`.
 - Write into `site/public/data` of Danilo's usual clone, or commit data.
 - Delete anything except temporary files you created yourself.
 

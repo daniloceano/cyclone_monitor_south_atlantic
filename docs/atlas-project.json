@@ -2,7 +2,7 @@
   "format": "atlas-project/1",
   "initiative": "cyclone-monitor",
   "objective": "monitor-ciclones",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "items": [
     {
       "id": "cyclone-monitor/CM-01",
@@ -246,8 +246,8 @@
       "title": "CM-06 — LEC com a fórmula corrigida",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-06",
-      "summary": "Aberta em 21/12/2026: LEC corrigido (LorenzCycleToolKit 2.0.0, mesma configuração da rodada corrigida) para o catálogo novo, rodando na Swell com todas as chaves do CDS, começando pelas regiões do artigo; depois produto versionado, conferência de casos e o diagrama do LEC de volta no site.",
-      "state": "active",
+      "summary": "Rodada do LEC corrigido para os 25.508 ciclones iniciada em 22/12/2026 com duas rotas (ERA5 do Google e CDS); previsão era 27–29/12. Desde 24/12 a Swell está inacessível para o responsável, então não se sabe se a rodada continua.",
+      "state": "waiting",
       "since": "2026-12-21",
       "authorization": {
         "status": "granted",
@@ -374,8 +374,8 @@
       "title": "CM-10 — Satélite como dado",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-10",
-      "summary": "Aberta em 21/12/2026: guardar a temperatura de brilho medida (infravermelho e vapor d'água) em arquivos compactos e colorir no navegador, com troca de mapa de cores e valor sob o cursor. True color continua como imagem.",
-      "state": "active",
+      "summary": "Valores de satélite prontos e conferidos na Swell (20,6 GB); prévia conjunta aceita pelo Danilo em 24/12. Aguardando a Swell voltar para terminar a cópia e publicar no MASTER (mandato CM-12/01, emendas 1 e 2), depois conferir no ar e dar o aceite final.",
+      "state": "waiting",
       "since": "2026-12-21",
       "authorization": {
         "status": "granted",
@@ -399,7 +399,7 @@
       "title": "CM-11 — Campos do ERA5 no site",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-11",
-      "summary": "Concluída em 23/12/2026: recorte do ERA5 (Hemisfério Sul, 0,7°, 6 em 6 h, 1979–2021, 26,45 GB) lido pelo navegador só nos horários do ciclone aberto; pressão e vento em superfície, 500 hPa e jatos em 250 hPa. Aceita pelo Danilo; publicação conjunta com CM-10 e CM-12.",
+      "summary": "Concluída em 23/12/2026: recorte do ERA5 (Hemisfério Sul, 0,7°, 6 em 6 h, 1979–2021, 26,45 GB) lido pelo navegador só nos horários do ciclone aberto; pressão e vento em superfície, 500 hPa e jatos em 250 hPa. Aceita pelo Danilo; os dados ainda não estão no ar e esperam a volta da Swell.",
       "state": "done",
       "since": "2026-12-21",
       "authorization": {
@@ -445,8 +445,8 @@
       "title": "CM-12 — Aula e compartilhamento",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-12",
-      "summary": "Aberta em 22/12/2026: site em português e inglês, link direto, play do ciclo de vida, explicações para iniciantes, busca por data e lugar, galeria de 19 casos marcantes, uso em projetor e celular. Sem rodada na Swell; publicação no MASTER junto com a CM-10 e a CM-11.",
-      "state": "active",
+      "summary": "Concluída em 24/12/2026: site em português e inglês, link direto, play que segue o ciclone, explicações para iniciantes, busca por data e lugar, 19 casos marcantes com satélite e ERA5, uso em projetor e celular. No ar no MASTER e aceita pelo Danilo.",
+      "state": "done",
       "since": "2026-12-22",
       "authorization": {
         "status": "granted",
@@ -462,8 +462,29 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-12/TASKS.md",
           "summary": "Tarefas da frente",
           "at": "2026-12-22"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-12/PUBLISH_MASTER.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-12/PUBLISH_MASTER.md",
+          "summary": "Publicação no MASTER e conferências",
+          "at": "2026-12-24"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-12/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-12/HANDOFF.md",
+          "summary": "Handoff final",
+          "at": "2026-12-24"
         }
-      ]
+      ],
+      "closedOn": "2026-12-24",
+      "validation": {
+        "status": "validated",
+        "by": "Danilo",
+        "on": "2026-12-24",
+        "ref": "docs/live/DECISIONS.md"
+      }
     },
     {
       "id": "cyclone-monitor/CM-13",
@@ -503,7 +524,7 @@
       "title": "CM-15 — Dados na STO",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-15",
-      "summary": "Autorizada, abre depois da publicação conjunta da CM-10, CM-11 e CM-12: mudança dos dados para a área de armazenamento.",
+      "summary": "Autorizada, abre quando os dados da CM-10 e da CM-11 estiverem no ar e aceitos: mudança dos dados para a área de armazenamento.",
       "state": "not-opened"
     }
   ]

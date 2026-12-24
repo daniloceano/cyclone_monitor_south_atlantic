@@ -21,7 +21,7 @@ neither. It must not delay the joint publication of CM-10, CM-11 and CM-12.
 | T3b — Running mean of 3 times, tested against 5 | done 2026-12-22 | F5. Catalogue PR [#12](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/12); [3-hourly values](cps_notable_3hourly.csv), [figure](running_mean_3_5.png). |
 | T5 — CPS of the notable cases on the site | approved by Danilo 2026-12-22, not merged | [PR #34](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/34): CPS class beside the published one in the table, and a phase diagram per case. **Merge only after the joint publication of CM-10, CM-11 and CM-12**, so it does not enter it. |
 | T6 — Mandate for Swell: sample, gate, resumable run | ready, waits for CM-06 | [MANDATE-01.md](MANDATE-01.md); code in catalogue PRs [#13](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/13) and [#15](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/15) (compressed blocks in any order, found by CM-08; 400 random real files are all in order) and #17 (output folder). The result goes to `/p1-sto-swell/danilocs`, as decided on 2026-12-22. |
-| T7 — Product, checks with Danilo, site, publication, handoff | to do | |
+| T7 — Product, checks with Danilo, site, publication, handoff | to do | [HANDOFF.md](HANDOFF.md) started 2026-12-24 with the problems, assumptions, corrections and deviations asked for the [review report](../REVIEW_REPORT.md); **add to it at every step**. |
 
 ## Method approved in T4
 
