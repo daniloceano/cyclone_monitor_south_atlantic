@@ -1,6 +1,6 @@
 # CM-08 — Handoff
 
-**State: live on MASTER since 2026-12-24; the front closes with Danilo's acceptance.** Findings: [TASKS.md](TASKS.md).
+**State: live on MASTER since 2026-12-24 and accepted by Danilo the same day ([record](../CM-07/PUBLISH_MASTER.md)). He decides whether the front closes now or waits for the items under Pending.** Findings: [TASKS.md](TASKS.md).
 
 ## Result
 
