@@ -20,6 +20,7 @@ and Danilo's final acceptance. Tasks: [TASKS.md](TASKS.md).
 | P4 | Map cards covered part of some tracks when a cyclone was opened. Fixed. | No: before publication | Claude | PR #33; verified in a browser |
 | P5 | Process slip: after a failed merge step, a chained command went on and tried to send unmerged code straight to `main`. GitHub refused it and nothing changed. Commands are now chained so that a failure stops them. | No | Claude's mistake | Reported here from the session; the refused push leaves no trace on GitHub |
 | P6 | Danilo wrote "não entendi o que preciso fazer" (2026-12-22): the request had not been clear. It was asked again as one action. | No | Claude's mistake | This front's conversation |
+| P7 | During the play the map did not follow the cyclone: it moved only when the cyclone came near the edge. Built like this by Claude, seen by Danilo on the live site, corrected the same day. | Yes, from 2026-12-24 until the publication of mandate 03 | Claude's choice, correction asked by Danilo | PR #38; verified in a browser, desktop and phone size |
 
 ### Assumptions
 

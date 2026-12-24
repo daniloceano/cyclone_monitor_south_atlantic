@@ -105,3 +105,9 @@ cyclone, one of the 1990s and one notable case.
 
 **Since 2026-12-24: no automatic attempt to reach Swell** (Danilo: it could make a possible block worse). The
 copy goes on only when Danilo says that Swell is back, with one reused connection.
+
+## Amendment 2 (2026-12-24)
+
+- **Commit:** `7966313`, merge of PR #38 (map follows the cyclone during the play), not `b8ee97b`.
+- CM-12 is already live ([mandate 02](MANDATE-02.md)); this mandate now publishes the data of CM-10 and CM-11.
+- Access to Swell follows `AGENTS.md`, section 9, which prevails over the text above.
