@@ -25,8 +25,8 @@ centre of the map at the end of each step, measured the same way before and afte
 
 | Cyclone | Before (`b8ee97b`) | After (`7966313`) |
 |---|---|---|
-| Catarina, with satellite ([25](screens/25_play_catarina.webp)) | 41 to 136 | first step 136; the ten following steps 0 to 1 |
-| 20190612, from 2019-09-10 00 UTC ([26](screens/26_play_20190612.webp)) | 50 to 137 | twelve steps, 1 to 5 |
+| Catarina, with satellite ([25](screens/25_play_catarina.webp)) | 33 to 136 | first step 136; the ten following steps 0 to 1 |
+| 20190612, from 2019-09-10 00 UTC ([26](screens/26_play_20190612.webp)) | 51 to 137 | twelve steps, 1 to 5 |
 
 HTTP errors: none for Catarina; for 20190612 only the 404 of `data/era5/meta.json`, as expected. No page errors. In the
 screenshots the satellite image still belongs to the previous time while the player says "loading the layer…".
