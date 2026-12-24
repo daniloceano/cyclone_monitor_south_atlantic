@@ -10,7 +10,7 @@ Opened 2026-12-24 at Danilo's request ([DECISIONS.md](../DECISIONS.md)). Child c
 | T3 — Methods in About open and close | done 2026-12-24 | PR #40; same component as the data groups |
 | T4 — Play follows the track, the satellite images or the ERA5 fields | done 2026-12-24 | PR #40; `site/src/lib/playback.ts`; see F2 |
 | T5 — First step of the play centred (IDEAS I-39) | done 2026-12-24 | PR #40; the zoom to the first image left room for the satellite card, half of which is the 135 px |
-| T6 — Publication on MASTER and Danilo's acceptance | publication authorised by Danilo 2026-12-24 | [MANDATE-01.md](MANDATE-01.md) |
+| T6 — Publication on MASTER and Danilo's acceptance | published 2026-12-24, 19:54 BRT; waiting for Danilo's acceptance | [MANDATE-01.md](MANDATE-01.md), [PUBLISH_MASTER.md](PUBLISH_MASTER.md); every live check passed |
 
 Black and white satellite and the removal of true colour are CM-10's; more frequent images are IDEAS I-41.
 
