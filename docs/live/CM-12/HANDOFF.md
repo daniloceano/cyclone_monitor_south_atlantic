@@ -72,8 +72,17 @@ and Danilo's final acceptance. Tasks: [TASKS.md](TASKS.md).
 
 ### Joint publication on MASTER
 
-State on 2026-12-24, 01:00 UTC: Danilo started the copy on 2026-12-23 (said in the project chat at 10:27 UTC).
-There is no report on GitHub yet, so nothing about it is verified. To complete here from `PUBLISH_MASTER.md`:
-interruptions of the copy, repeated pieces, checks that failed, deviations from
-[MANDATE-01.md](MANDATE-01.md), and the real time against the estimate of 2 to 3 hours. That estimate is
-Claude's, from the speed of the CM-05 copy (about 6.4 MB/s), and was given to Danilo as an estimate.
+State on 2026-12-24: **not published**. Everything below is **reported** in [PUBLISH_MASTER.md](PUBLISH_MASTER.md) by
+Claude Code on the Mac; the old version still being live was confirmed by the coordinator at the public address.
+
+- **Interrupted copy:** 26 of 157 pieces (9.4 of 48.5 GB) arrived and were checked. Swell became unreachable at about
+  22:35 BRT on 2026-12-23. Cause unknown; the many connections opened by Claude that day may have contributed.
+- **Wrong estimate (Claude):** 2 to 3 hours, from the speed of the CM-05 copy. That copy came from the Mac's disk, not
+  from Swell, and the load of CM-06 on Swell's network was not taken into account. Real speed: 0.02 to 1 MB/s before
+  CM-06 was paused, about 10 MB/s after.
+- **Wrong diagnosis (Claude):** the slowness was first blamed on the entry machine; it was Swell's network, busy with
+  CM-06.
+- **Deviations authorised by Danilo on 2026-12-23:** route through the lab's FTP server, and pause of a CM-06 job
+  (amendment 1 of mandate 01). Whether that job restarted is not known.
+- **Deviations not authorised beforehand:** short moments with two connections through the shared session, and one
+  speed test with four connections to Swell.
