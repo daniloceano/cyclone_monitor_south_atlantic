@@ -24,6 +24,13 @@ CM-11 ends. CM-10, CM-11 and CM-12 are published together: this front stays out 
 | Method note for the "Methods" page (I-34) | draft 2026-12-22 | [METHODS.md](METHODS.md), Portuguese and English. |
 | T7 — Visual acceptance and publication | to do | Preview: [MANDATE-02.md](MANDATE-02.md), written 2026-12-24, starts only when its conditions are met. After the joint publication of CM-10, CM-11 and CM-12; to be agreed with CM-07 and CM-08. |
 
+**Paused since 2026-12-24 (reported by Danilo at 11:25 UTC): Swell cannot be reached, no date to return.** It is
+not known whether the waves run is still going; last seen at 20,000 of 61,392 times, 0 failed (00:47 UTC).
+When access is back: `progress` first; if the run stopped, start the same command again (it resumes from
+the files already made), then Part B for the waves. Wind and sea temperature were finished and checked, but
+their only complete copy is in Swell's storage area; the code and the wind percentiles are on GitHub.
+Everything that does not need Swell is ready.
+
 ## Decisions with Danilo (one at a time)
 
 | Topic | State | Child's proposal |
