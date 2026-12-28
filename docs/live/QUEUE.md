@@ -10,8 +10,7 @@ _Last updated: 2026-12-28 (after the read-only check of Swell)._
 
 > **Swell is back; it only lost its network, about 22:35 (Brasília) on 23 December to 28 December, and did not reboot.**
 > Cause unknown. [Check of 2026-12-28](SWELL_CHECK_2026-12-28.md). Rule: [AGENTS.md § 9](../../AGENTS.md#9-access-to-swell).
-> **No new connection for now:** a login of Danilo's user, open since about 14:13, was not identified yet. Only the
-> mother says when each front may connect.
+> The login seen at 14:13 was Danilo's own. **One front connects at a time, in the order below;** each one tells the next when it ends.
 >
 > **Order (mother, 2026-12-28):**
 >
@@ -19,19 +18,19 @@ _Last updated: 2026-12-28 (after the read-only check of Swell)._
 >    nothing is being restarted and stopping one would only lose time. **No third heavy run starts.** Projected ends, from
 >    the runs themselves and without the failures to redo: waves 3 January about 09:00, LEC 3 January about 21:00 (Brasília).
 >    CM-14 estimates that the waves may end already on 29 December (at the speed before the outage; not measured today).
-> 2. **Short connections before the long one:** CM-14 leaves on Swell a script that waits for the waves to end, repeats their failed
->    times and checks them ([mandate 01](CM-14/MANDATE-01.md), Part A4). A few minutes; it touches no running job.
-> 3. **Copy and publication of the CM-10 and CM-11 data** ([CM-12's mandate 01](CM-12/MANDATE-01.md)) comes right after.
+> 2. **Copy and publication of the CM-10 and CM-11 data** ([CM-12's mandate 01](CM-12/MANDATE-01.md)) **goes now** (released 2026-12-28, 14:53).
 >    131 of 157 pieces, about 39 GB, are missing. First **one test piece with the LEC running**; at 2 MB/s or more (about 5 h 30
 >    in all) it goes on; below that it stops. In that case Danilo authorised one pause of the LEC, up to 2 hours: at the 10 MB/s seen in the
 >    last pause, about 1 h 05 of copy.
-> 4. **CM-06's [mandate 03](CM-06/MANDATE-03.md)**, right after the copy and **by 31 December at the latest**: the Google route does
+> 3. **CM-14, right after the copy:** leaves on Swell a script that waits for the waves to end, repeats their failed
+>    times and checks them ([mandate 01](CM-14/MANDATE-01.md), Part A4). A few minutes; it touches no running job.
+> 4. **CM-06's [mandate 03](CM-06/MANDATE-03.md)**, right after CM-14 and **by 31 December at the latest**: the Google route does
 >    not take the 1,427 failed cyclones by itself, and they must be back in its queue before it reaches the 2010s. It turns the
 >    CDS route off. 
 > 5. **CM-14's preview**, when the waves end.
 > 6. **CPS of the whole catalogue (CM-07)**, when the LEC ends, failures included.
 >
-> CM-15 opens after (3) is accepted, and does not move the LEC or the waves while they run. CM-13 is last.
+> CM-15 opens after (2) is accepted, and does not move the LEC or the waves while they run. CM-13 is last.
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
@@ -79,7 +78,7 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 |---|---|---|---|---|
 | CM-12 | Classroom and sharing (I-24, I-25, search of I-27, I-30) | `done` 2026-12-24 (accepted by Danilo; live on MASTER; [handoff](CM-12/HANDOFF.md)) | 2026-12-22 | [CM-12/](CM-12/) |
 | CM-14 | Extreme-wind field, waves and sea surface temperature (I-28, I-29, I-32) | `active` (opened 2026-12-22; large run after CM-11, without delaying CM-06) | 2026-12-22 | [CM-14/](CM-14/) |
-| CM-16 | Credit of the catalogue, texts and animation (authorship of the source database; "diagrama de fase"; Methods that open and close; play by the times of the satellite or of ERA5) | `done` (live on MASTER since 2026-12-24, accepted by Danilo 2026-12-28; [handoff](CM-16/HANDOFF.md)) | 2026-12-28 | CM-16/ |
+| CM-16 | Credit of the catalogue, texts and animation (authorship of the source database; "diagrama de fase"; Methods that open and close; play by the times of the satellite or of ERA5) | `done` (live on MASTER since 2026-12-24, accepted by Danilo 2026-12-28; [handoff](CM-16/HANDOFF.md)) | 2026-12-24 | CM-16/ |
 | CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `not-opened` (authorised 2026-12-22; opens when the data of CM-10 and CM-11 are live and accepted) | — | — |
 | CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `not-opened` (last in the queue: after CM-06, CM-07, CM-08 and CM-14, and after the two decisions of I-40) | — | — |
 
