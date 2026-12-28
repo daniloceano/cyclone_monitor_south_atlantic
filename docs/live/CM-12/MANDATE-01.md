@@ -135,7 +135,8 @@ So that this mandate also carries Danilo's black-and-white satellite (CM-10, PR 
 
 ## Amendment 5 (2026-12-28, CM-10): resuming after Swell's return
 
-Danilo said on 2026-12-28 that Swell is back. **Start only when the mother conversation says it is this mandate's turn**:
+Danilo said on 2026-12-28 that Swell is back. **Start only when the mother conversation says it is this mandate's turn**, and not before the unknown login on
+Swell seen on 2026-12-28 has been identified ([check](../SWELL_CHECK_2026-12-28.md)):
 CM-06 makes the first read-only check of Swell for all fronts, and only one connection at a time is allowed.
 
 1. **Commit:** still `a656d95`, unless `main` has a newer commit that changes `site/`, `scripts/` or
@@ -146,10 +147,16 @@ CM-06 makes the first read-only check of Swell for all fronts, and only one conn
 2. **Read-only first** (AGENTS.md § 9): on the web machine, which pieces are already there and match the manifest (26
    of 157 according to [the report](PUBLISH_MASTER.md)); on Swell, in the same single connection, what is running
    (`lec-arco`, `lec-catalogue`, the CM-14 extraction) and the free space. Report this before copying.
-3. **`lec-arco`:** do not pause it on your own. Amendment 1's pause was a one-time authorisation. If the copy is too
-   slow with it running, stop and ask Danilo; tell CM-06 before any stop or start of it.
+3. **`lec-arco` and the speed test** (mother conversation, 2026-12-28). `lec-arco` and the CM-14 waves keep running.
+   1. Copy **one single piece** (up to 0.4 GB) with them running, and measure the speed.
+   2. **2 MB/s or more:** go on to the end at that pace.
+   3. **Below 2 MB/s:** stop, report the speed measured and the time, and wait.
+   4. Pause `lec-arco` **only** if Danilo gives a new, explicit ok in this session (amendment 1's pause was for that
+      time only). Then: tell CM-06 before and after (through Danilo); pause by its own stop command; **at most 2 hours**;
+      start it again with its own script and check that it advances from the saved point; record both times.
 4. **Copy:** go on from the first piece that is missing or does not match (expected `e_u250_2007-2010`), same route and
-   piece size as amendment 1. Repeat the piece that was cut. Then remove the incomplete piece in the temporary FTP folder.
+   piece size as amendment 1. Repeat the piece that was cut. The old sending script has already ended on its own, so
+   nothing runs twice. Then remove the incomplete piece in the temporary FTP folder.
 5. **Images:** the hard links of `satellite/{ir,wv,tc}/` may come from the live folder `2026-12-24-cm16` or from
    `2026-12-20-cm05`; they are the same files. True colour stays in the data even though the site no longer shows it.
 6. **Smoke 10/10; `sources.json` of `a656d95`.** `.prev` is the live CM-16 site.
