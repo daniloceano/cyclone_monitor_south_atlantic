@@ -31,6 +31,7 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
 | T1 — Open the front: Atlas item `active`, this folder, queue line | done 2026-12-21 | |
 | T2 — Mandate 01 (Swell): catalogue population in the rerun workflow, key preflight, pilots, start of the full run | Part A done 2026-12-22; run in progress | Production since 2026-12-22 12:41 UTC, projected end about 2026-12-28 ([RUN_01_REPORT.md](RUN_01_REPORT.md)); 83 reused, 507 deferred (antimeridian). [MANDATE-01.md](MANDATE-01.md). Part A starts the run; Part B (re-executions) reports progress. |
 | T2b — Mandate 02 (Swell): second ERA5 route without the CDS queue (ARCO-ERA5 0.25°, 37 levels), equivalence gate, both routes in parallel | both routes running since 2026-12-22; queue test (step 1b) in progress | Equivalence gate passed ([RUN_02_REPORT.md](RUN_02_REPORT.md)). [MANDATE-02.md](MANDATE-02.md); see L3. |
+| T2c — Mandate 03 (Swell, when CM-06 gets its turn): the 1,427 CDS connection failures back to the queue for the Google route; CDS route off | mandate written 2026-12-28 | [MANDATE-03.md](MANDATE-03.md); see L5 and [SWELL_CHECK_2026-12-28.md](../SWELL_CHECK_2026-12-28.md). Must run before `lec-arco` reaches the 2010s (a few days). |
 | T3 — Population decision (Q1) and, if a subset, stop line for the run | done 2026-12-21 | All cyclones: **no stop line**, every tier runs. |
 | T4 — Reuse decision (Q2), checked on pilot evidence | decided 2026-12-21; pilot check in mandate 01 | |
 | T5 — Phase aggregation decision (Q3) | done 2026-12-21 | New CycloPhaser phases; article windows only in the article repository. |
@@ -44,6 +45,8 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
 
 - **2026-12-24 — Swell unreachable** for Danilo, no forecast (IT on holiday; unknown whether it is his IP). Unknown whether the run (`lec-catalogue`, `lec-arco`, `lec-levels`) is still going; the 27–29 Dec projection is unconfirmed. Front `waiting`. When Swell is back: execute mandate 01 Part B (progress, restart once if stopped; both routes resume from their state).
 - **2026-12-23 22:26 — `lec-arco` paused** (authorised by Danilo, CM-12 publication needed Swell's network): stopped cleanly, no failures, resume point 1990-08-30 12 UTC. An automatic restart was armed on Swell; unknown whether it ran. **Part B must first check** whether `lec-arco` (and `lec-catalogue`, `lec-levels`) are running (`tmux ls`, process list, last lines of the logs, `arco/times.jsonl`) and start a route only if it is not running, so that no route runs twice. Follow the Swell access rules in `AGENTS.md` (few connections, no repeated retries after a drop).
+
+- **2026-12-28 — Swell back** (network loss, no reboot). Read-only check: `lec-arco` running again since 28 Dec ~16:14 UTC from the right point; 7,133 of 25,510 complete; 1,427 `FAILED_FINAL` from CDS connection errors during the outage; projected end ~4 Jan 2027 without them. Front `active` again.
 
 ## Dependencies
 
@@ -77,3 +80,7 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
 - **L4 (2026-12-22) — Fewer levels on the CDS, if it pays.** Danilo expects smaller CDS
   requests to queue less. Mandate 02 measures 13 vs 37 levels on 10 + 10 cyclones; if 13 is
   at least 2× faster, the CDS route switches to 13 levels, recorded per cyclone (`levels`).
+- **L5 (2026-12-28) — CDS route off; the Google route computes the rest.** The CDS made 64
+  cyclones in 6 days against ~110 per hour from Google, the 13-level test did not help, and its
+  claims kept 1,427 outage failures away from the Google route. Same configuration (37 levels,
+  3-hourly), validated in mandate 02. Reversible: one config flag.
