@@ -22,8 +22,9 @@ _Last updated: 2026-12-28 (after the read-only check of Swell)._
 >    131 of 157 pieces, about 39 GB, are missing. First **one test piece with the LEC running**; at 2 MB/s or more (about 5 h 30
 >    in all) it goes on; below that it stops. Pausing the LEC again needs Danilo's authorisation: at the 10 MB/s seen in the
 >    last pause, about 1 h 05 of copy.
-> 3. **Failures left by the outage:** 1,427 cyclones of the LEC (CM-06 finds out from the code if they go back to the queue) and
->    5,228 times of the waves (repeated in Part B of CM-14's mandate 01), after the main runs.
+> 3. **CM-06's [mandate 03](CM-06/MANDATE-03.md)**, right after the copy and **by 31 December at the latest**: the Google route does
+>    not take the 1,427 failed cyclones by itself, and they must be back in its queue before it reaches the 2010s. It turns the
+>    CDS route off. The 5,228 failed times of the waves are repeated in Part B of CM-14's mandate 01.
 > 4. **CM-14's preview**, when the waves end.
 > 5. **CPS of the whole catalogue (CM-07)**, when the LEC ends, failures included.
 >
