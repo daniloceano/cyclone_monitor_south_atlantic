@@ -58,6 +58,9 @@ Details and numbers: [TASKS.md](TASKS.md) (F1–F5) and
 - **D2** Added at Danilo's request: running mean, test with 3 and 5 times, full Akará track.
 - **D3** The output of the run goes to the storage area, not to the catalogue folder on Swell (Danilo's decision of 2026-12-22).
 - **D4** The CPS of the notable cases was made ready for the site before the catalogue run, and is held out of the joint publication.
+- **D6** The run over the catalogue will use 8 to 16 connections and at most 25 MB/s, not the 48 connections planned before the outage of Swell
+  (**Claude**, 2026-12-28, as caution: the cause is not known). It takes longer: perhaps 1 to 3 days instead of 9 h, a guess from CM-06's rates, to be measured
+  by the sample. The first version of the program would also have kept asking for every day left with the network down; it now stops (catalogue PR #23).
 - **D5** On 2026-12-24 Danilo chose to publish it, with CM-08, before the data of CM-10 and CM-11, because Swell is unreachable. The
   preview is made of images from the cloud with the live site's data, not of a site he can click.
 
