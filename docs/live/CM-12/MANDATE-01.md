@@ -133,3 +133,26 @@ So that this mandate also carries Danilo's black-and-white satellite (CM-10, PR 
   deleted**: the true-colour images stay on MASTER and Swell, and nothing extra has to be copied for them.
 - Access to Swell still follows `AGENTS.md`, section 9.
 
+## Amendment 5 (2026-12-28, CM-10): resuming after Swell's return
+
+Danilo said on 2026-12-28 that Swell is back. **Start only when the mother conversation says it is this mandate's turn**:
+CM-06 makes the first read-only check of Swell for all fronts, and only one connection at a time is allowed.
+
+1. **Commit:** still `a656d95`, unless `main` has a newer commit that changes `site/`, `scripts/` or
+   `data/metadata/sources.json` (on 2026-12-28 there is none: only docs after it). Live today: `c8a6b36` (CM-16,
+   [report](../CM-16/PUBLISH_MASTER.md)); `a656d95` contains it and `73eedaa` (checked with `git merge-base`). Before
+   building, check on the web machine that the live site is still `c8a6b36`; if it is a later one, it must be an
+   ancestor of the commit you build, otherwise stop and ask.
+2. **Read-only first** (AGENTS.md § 9): on the web machine, which pieces are already there and match the manifest (26
+   of 157 according to [the report](PUBLISH_MASTER.md)); on Swell, in the same single connection, what is running
+   (`lec-arco`, `lec-catalogue`, the CM-14 extraction) and the free space. Report this before copying.
+3. **`lec-arco`:** do not pause it on your own. Amendment 1's pause was a one-time authorisation. If the copy is too
+   slow with it running, stop and ask Danilo; tell CM-06 before any stop or start of it.
+4. **Copy:** go on from the first piece that is missing or does not match (expected `e_u250_2007-2010`), same route and
+   piece size as amendment 1. Repeat the piece that was cut. Then remove the incomplete piece in the temporary FTP folder.
+5. **Images:** the hard links of `satellite/{ir,wv,tc}/` may come from the live folder `2026-12-24-cm16` or from
+   `2026-12-20-cm05`; they are the same files. True colour stays in the data even though the site no longer shows it.
+6. **Smoke 10/10; `sources.json` of `a656d95`.** `.prev` is the live CM-16 site.
+7. In the live check of step 6, also: the satellite opens in **black and white** with no true-colour button, and the
+   play of a cyclone with satellite runs a few steps.
+
