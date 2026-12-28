@@ -127,11 +127,16 @@ damaged file.
    OUT=/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed LOG=/home/danilocs/cm14_tmp \
        bash /home/danilocs/cm14_tmp/finish_waves.sh 2>&1 | tee -a /home/danilocs/cm14_tmp/finish_waves.log
    ```
-3. See that `finish_waves.state` says that it is waiting or working. Report in two lines and stop.
+3. See that `finish_waves.state` says that it is waiting or working.
+4. In the same call, read only: the **speed now**, from the `progress` lines of `ocean_run.log` (each has `done` and `at`): times done
+   per hour in the last hour, and the end it gives for what is left plus the failed times; and the errors of
+   `$OUT/ocean_work/waves/failed.jsonl`: how many of each kind (first 80 characters of `error`), first and last `at`.
+5. **Close the connection**, the shared one too (`ssh -O exit <alias>`), and see that no ssh to Swell is left on the Mac.
+   Write the result in `RUN_01_REPORT.md` on `main` (without addresses), tell Danilo in three lines and stop.
 
 **Second connection, when the mother says so (one ssh call):** read `finish_waves.state`. If its last line is not `DONE`, bring the
 state, the last 40 lines of the log and stop. If it is `DONE`, bring the log and `waves/climatology/` (step 6 of Part B),
-and write the report of Part B for the waves.
+and write the report of Part B for the waves. Close the connection in the same way.
 
 ## Part B — after the run
 
