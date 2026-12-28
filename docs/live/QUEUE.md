@@ -18,17 +18,20 @@ _Last updated: 2026-12-28 (after the read-only check of Swell)._
 > 1. **LEC (CM-06) and waves (CM-14) stay as they are.** Both went through the outage by themselves and are running, so
 >    nothing is being restarted and stopping one would only lose time. **No third heavy run starts.** Projected ends, from
 >    the runs themselves and without the failures to redo: waves 3 January about 09:00, LEC 3 January about 21:00 (Brasília).
-> 2. **Copy and publication of the CM-10 and CM-11 data** ([CM-12's mandate 01](CM-12/MANDATE-01.md)) is the next one to connect.
+>    CM-14 estimates that the waves may end already on 29 December (at the speed before the outage; not measured today).
+> 2. **Short connections before the long one:** CM-14 leaves on Swell a script that waits for the waves to end, repeats their failed
+>    times and checks them ([mandate 01](CM-14/MANDATE-01.md), Part A4). A few minutes; it touches no running job.
+> 3. **Copy and publication of the CM-10 and CM-11 data** ([CM-12's mandate 01](CM-12/MANDATE-01.md)) comes right after.
 >    131 of 157 pieces, about 39 GB, are missing. First **one test piece with the LEC running**; at 2 MB/s or more (about 5 h 30
 >    in all) it goes on; below that it stops. In that case Danilo authorised one pause of the LEC, up to 2 hours: at the 10 MB/s seen in the
 >    last pause, about 1 h 05 of copy.
-> 3. **CM-06's [mandate 03](CM-06/MANDATE-03.md)**, right after the copy and **by 31 December at the latest**: the Google route does
+> 4. **CM-06's [mandate 03](CM-06/MANDATE-03.md)**, right after the copy and **by 31 December at the latest**: the Google route does
 >    not take the 1,427 failed cyclones by itself, and they must be back in its queue before it reaches the 2010s. It turns the
->    CDS route off. The 5,228 failed times of the waves are repeated in Part B of CM-14's mandate 01.
-> 4. **CM-14's preview**, when the waves end.
-> 5. **CPS of the whole catalogue (CM-07)**, when the LEC ends, failures included.
+>    CDS route off. 
+> 5. **CM-14's preview**, when the waves end.
+> 6. **CPS of the whole catalogue (CM-07)**, when the LEC ends, failures included.
 >
-> CM-15 opens after (2) is accepted, and does not move the LEC or the waves while they run. CM-13 is last.
+> CM-15 opens after (3) is accepted, and does not move the LEC or the waves while they run. CM-13 is last.
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
