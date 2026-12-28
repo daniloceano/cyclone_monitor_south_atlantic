@@ -163,5 +163,8 @@ CM-06 makes the first read-only check of Swell for all fronts, and only one conn
    `2026-12-20-cm05`; they are the same files. True colour stays in the data even though the site no longer shows it.
 6. **Smoke 10/10; `sources.json` of `a656d95`.** `.prev` is the live CM-16 site.
 7. In the live check of step 6, also: the satellite opens in **black and white** with no true-colour button, and the
-   play of a cyclone with satellite runs a few steps.
-
+   play of a cyclone with satellite runs a few steps. Also the play **by ERA5 times** on a catalogue cyclone with ERA5 (CM-16
+   could test it only with test files).
+8. **As soon as Swell is no longer needed** (end of the copy, before the build and publication): tell Danilo in one line,
+   so that the mother conversation and CM-14 (next to connect) know, and say whether `lec-arco` is running (if it was
+   paused, that it was started again and advances).
