@@ -150,10 +150,12 @@ CM-06 makes the first read-only check of Swell for all fronts, and only one conn
 3. **`lec-arco` and the speed test** (mother conversation, 2026-12-28). `lec-arco` and the CM-14 waves keep running.
    1. Copy **one single piece** (up to 0.4 GB) with them running, and measure the speed.
    2. **2 MB/s or more:** go on to the end at that pace.
-   3. **Below 2 MB/s:** stop, report the speed measured and the time, and wait.
-   4. Pause `lec-arco` **only** if Danilo gives a new, explicit ok in this session (amendment 1's pause was for that
-      time only). Then: tell CM-06 before and after (through Danilo); pause by its own stop command; **at most 2 hours**;
-      start it again with its own script and check that it advances from the saved point; record both times.
+   3. **Below 2 MB/s:** pause `lec-arco` **once**, for **at most 2 hours** (Danilo, decision card, 2026-12-28 14:29 BRT:
+      "Pode pausar, se precisar"). Tell CM-06 before and after (through Danilo); pause by its own stop command; record
+      the speed measured and the times. The CM-14 waves are **not** paused.
+   4. Start `lec-arco` again with its own script when the copy ends or when the 2 hours are up, whichever comes first,
+      and check that it advances from the saved point. **The copy does not stop in the middle:** pieces left at that
+      moment go on with `lec-arco` running, at the slower pace. No second pause without a new ok from Danilo.
 4. **Copy:** go on from the first piece that is missing or does not match (expected `e_u250_2007-2010`), same route and
    piece size as amendment 1. Repeat the piece that was cut. The old sending script has already ended on its own, so
    nothing runs twice. Then remove the incomplete piece in the temporary FTP folder.
