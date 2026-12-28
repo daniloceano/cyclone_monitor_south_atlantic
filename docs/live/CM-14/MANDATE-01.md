@@ -104,6 +104,43 @@ only**.
    start it again when Part A2 has ended.
 6. Report: template, comparison table, first `progress` lines, projected end, LEC rate. Stop.
 
+## Part A4 — resume the waves after Swell was unreachable (added 2026-12-28)
+
+**Only when the mother conversation says that it is this front's turn.** The general read-only check is made by
+CM-06 for every front. [AGENTS.md § 9](../../../AGENTS.md#9-access-to-swell) prevails over everything here: one
+connection at a time, one run at a time, progress checks at least 30 minutes apart.
+
+In one ssh call where possible:
+
+1. **State (read only):** `tmux ls`; `pgrep -af make_ocean_fields`; `uptime`; `who -b` (did the machine restart?);
+   last 5 lines of `/home/danilocs/cm14_tmp/ocean_run.log`; `progress` with `--processed $OUT`; `df -h $OUT`.
+   - Still running: do not touch it. Report the progress and the end it projects, and stop here.
+   - All 61,392 times done, 0 failed: do step 2, then Part B for the waves.
+   - Stopped before the end: go on with step 2.
+2. **Files damaged by the stop.** The run skips every file that exists, and `check` opens only a
+   sample, so a file cut by a crash could stay. With no run going, test every file of the three stores (read
+   only, low priority):
+   ```bash
+   cd $OUT && for s in waves wind025 sst; do
+     echo "$s: $(find $s -name '*.i16.gz' | wc -l) files"
+     find $s -name '*.i16.gz' -print0 | nice -n 19 xargs -0 -P 4 -n 200 gzip -t 2>&1 | tee -a /home/danilocs/cm14_tmp/bad_files.txt
+   done; find waves wind025 sst -name '*.part'
+   ```
+   Nothing printed besides the counts means that all are whole. **Damaged files in `waves/`:** move them (do not
+   delete) to `$OUT/ocean_bad/`, keeping the subfolders; the run makes them again. `*.part` files are leftovers of
+   the stop: leave them. **Damaged files in `wind025/` or `sst/`:** move nothing, report and stop.
+3. **Resume**, only if no other front has a run or a copy going, unless the mother says that they may go together.
+   In `tmux` session `cm14ocean`:
+   ```bash
+   python scripts/era5/make_ocean_fields.py run --store waves --processed $OUT \
+       --start 1979-01-01 --end 2021-01-07 --conns 1 --max-mb-s 8 \
+       2>&1 | tee -a /home/danilocs/cm14_tmp/ocean_run.log
+   ```
+   Never without `--store`. Do not pull the catalogue clone. It starts with **one** connection (suggested order in
+   `QUEUE.md`), which takes about 1.7 times as long as two; `--conns 2`, already accepted by Danilo, only when the mother agrees.
+4. After 30 minutes, once: `progress`, and the LEC rate if the LEC is running (limit of Part A2). Report in
+   `RUN_01_REPORT.md`: state found, damaged files, start, times done, projected end. Stop.
+
 ## Part B — after the run
 
 **By store (2026-12-23):** a store that has ended can be done while the others still run: for

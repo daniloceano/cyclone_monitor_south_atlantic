@@ -5,7 +5,7 @@
 For **Claude Code on Danilo's Mac**, with ssh to Swell. Preview of the CM-14
 layers only. The CPS of the notable cases (CM-07) and the explosive cyclones (CM-08) are published before it, by
 CM-07 (Danilo, 2026-12-24, [DECISIONS.md](../DECISIONS.md)); they appear here because they are part of the site. Nothing is published here.
-Rules: `AGENTS.md`.
+Rules: `AGENTS.md`; its § 9 (access to Swell) prevails over every step here, and long work runs in `tmux`.
 
 ## Start conditions (check all; if one fails, say which in two lines and stop)
 
