@@ -6,25 +6,28 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-28 (Swell back, before the read-only check)._
+_Last updated: 2026-12-28 (after the read-only check of Swell)._
 
-> **Swell is back (Danilo, 2026-12-28).** It was not reachable from about 22:35 (Brasília) on 2026-12-23; cause unknown.
-> CM-06 makes the single read-only check for all fronts. **No other front connects before the mother says it is its turn**
-> ([AGENTS.md § 9](../../AGENTS.md#9-access-to-swell)). What follows is the state before the outage.
+> **Swell is back; it only lost its network, about 22:35 (Brasília) on 23 December to 28 December, and did not reboot.**
+> Cause unknown. [Check of 2026-12-28](SWELL_CHECK_2026-12-28.md). Rule: [AGENTS.md § 9](../../AGENTS.md#9-access-to-swell).
+> **No new connection for now:** a login of Danilo's user, open since about 14:13, was not identified yet. Only the
+> mother says when each front may connect.
 >
-> - **Publication of CM-10 and CM-11 (CM-12's mandate 01, now followed by CM-10):** copy stopped at 26 of 157 pieces (9.4 of 48.5 GB), all
->   checked against the manifest. CM-12 is live since 2026-12-24, with the previous data. Reported estimate once Swell
->   is back: about 1 h of copy plus 1 h to 1 h 30 until published.
-> - **CM-06 (LEC):** the Google route (`lec-arco`) was paused at 22:26, without failures, to free the network for
->   that copy; it resumes from 1990-08-30 12 UTC. Whether its automatic restart fired is unknown. State of the
->   CDS route unknown.
-> - **CM-14:** wind and sea temperature done and checked; state of the wave run unknown.
-> - **Waiting behind them:** CM-07 (whole catalogue only), CM-14's preview, CM-15, CM-13.
-> - **Live since 2026-12-24 without Swell, accepted by Danilo:** CPS of the 19 notable cases (CM-07) and explosive
->   cyclones (CM-08, closed). CM-10's publication already uses the new commit.
-> - **Order, to be confirmed with the check:** (1) copy and publication of the CM-10 and CM-11 data; (2) LEC and waves, one at a
->   time, starting with few download connections; (3) CM-14's preview; (4) CPS of the whole catalogue, after the LEC.
->   CM-15 opens after (1) is accepted. Earlier forecast dates no longer hold.
+> **Order (mother, 2026-12-28):**
+>
+> 1. **LEC (CM-06) and waves (CM-14) stay as they are.** Both went through the outage by themselves and are running, so
+>    nothing is being restarted and stopping one would only lose time. **No third heavy run starts.** Projected ends, from
+>    the runs themselves and without the failures to redo: waves 3 January about 09:00, LEC 3 January about 21:00 (Brasília).
+> 2. **Copy and publication of the CM-10 and CM-11 data** ([CM-12's mandate 01](CM-12/MANDATE-01.md)) is the next one to connect.
+>    131 of 157 pieces, about 39 GB, are missing. First **one test piece with the LEC running**; at 2 MB/s or more (about 5 h 30
+>    in all) it goes on; below that it stops. Pausing the LEC again needs Danilo's authorisation: at the 10 MB/s seen in the
+>    last pause, about 1 h 05 of copy.
+> 3. **Failures left by the outage:** 1,427 cyclones of the LEC (CM-06 finds out from the code if they go back to the queue) and
+>    5,228 times of the waves (repeated in Part B of CM-14's mandate 01), after the main runs.
+> 4. **CM-14's preview**, when the waves end.
+> 5. **CPS of the whole catalogue (CM-07)**, when the LEC ends, failures included.
+>
+> CM-15 opens after (2) is accepted, and does not move the LEC or the waves while they run. CM-13 is last.
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
