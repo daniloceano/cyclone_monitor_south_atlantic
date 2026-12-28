@@ -14,6 +14,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **CM-16 accepted and closed** (credit, texts, methods that open and close, play by satellite or ERA5 times). | Danilo, on the live site: "Aceito". |
 | **The LEC (`lec-arco`) may be paused once, for up to 2 hours, for the copy of the CM-10 and CM-11 data**, only if a test piece copied with it running stays below 2 MB/s. The waves are not paused. | Danilo, decision card "Pode pausar, se precisar": without it the copy might not finish; the LEC resumes from the same point and ends at most about 2 hours later. |
 
 ## 2026-12-24
