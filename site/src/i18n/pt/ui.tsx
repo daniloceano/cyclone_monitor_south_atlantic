@@ -72,6 +72,7 @@ export const ui: UiMessages = {
     },
     satellite: {
       "Enhanced infrared (GOES-16 10.3 µm / GridSat 11 µm)": "Infravermelho realçado (GOES-16 10,3 µm / GridSat 11 µm)",
+      "Infrared (GOES-16 10.3 µm / GridSat 11 µm)": "Infravermelho (GOES-16 10,3 µm / GridSat 11 µm)",
       "Water vapour (GOES-16 6.9 µm / GridSat 6.7 µm)": "Vapor d'água (GOES-16 6,9 µm / GridSat 6,7 µm)",
       "True colour (GOES-16, 12 UTC)": "Cor verdadeira (GOES-16, 12 UTC)",
     },
@@ -123,7 +124,7 @@ export const ui: UiMessages = {
     intensity: (v) => `Intensidade (${v})`,
     type: "Tipo de ciclone (CPS)",
     typeNote:
-      "Estrutura térmica pelo Espaço de Fase de Ciclones (CPS). Uma classe só é atribuída quando persiste por ≥ 36 h.",
+      "Estrutura térmica pelo Diagrama de Fase de Ciclones (CPS). Uma classe só é atribuída quando persiste por ≥ 36 h.",
     exactCodes: "Códigos exatos das classes",
     codeTip: (label, n) => `${label} — ${n} ciclones`,
     warmOnly: "Só com seclusão quente",
@@ -234,6 +235,10 @@ export const ui: UiMessages = {
     slow: "lento",
     normal: "normal",
     fast: "rápido",
+    pace: "Avançar pelos horários de",
+    paceTip: "Horários em que o play para. Satélite e ERA5 mostram essa camada no mapa.",
+    paces: { track: "Trajetória", satellite: "Satélite", era5: "ERA5" },
+    paceNone: "sem dados",
     waiting: "carregando a camada…",
     slider: "Tempo ao longo do ciclo de vida",
     start: "Aperte o play para acompanhar o ciclone da gênese à lise",
@@ -273,16 +278,16 @@ export const ui: UiMessages = {
       "A energética (Ciclo de Energia de Lorenz) está oculta enquanto é recalculada com a fórmula corrigida.",
     noPhases: "O CycloPhaser não identificou fases do ciclo de vida para este ciclone.",
     noWindCps:
-      "Vento e espaço de fase (CPS) existem só para os ciclones do catálogo anterior; este ciclone é novo no monitor.",
+      "Vento e diagrama de fase (CPS) existem só para os ciclones do catálogo anterior; este ciclone é novo no monitor.",
     phases: "Fases do ciclo de vida",
     vorticitySeries: "Vorticidade central ao longo do tempo",
     loading: "Carregando os horários…",
-    cps: "🌀 Espaço de Fase de Ciclones",
+    cps: "🌀 Diagrama de Fase de Ciclones",
     hide: "▲ Ocultar",
     show: "▼ Mostrar",
     cpsCaption: (n, orig) => (
       <>
-        {n} horários com parâmetros do espaço de fase
+        {n} horários com parâmetros do diagrama de fase
         {orig && (
           <>
             {" · "}
@@ -347,7 +352,7 @@ export const ui: UiMessages = {
     position: "Posição",
     phase: "Fase",
     vorticity: "Vorticidade relativa central",
-    phaseSpace: "🌀 Espaço de fase",
+    phaseSpace: "🌀 Diagrama de fase",
     computed: "(calculado)",
     interpolated: "(interpolado)",
     structure: "Estrutura",
@@ -439,7 +444,7 @@ export const ui: UiMessages = {
   },
 
   hart: {
-    none: "Sem dados do Espaço de Fase para este ciclone.",
+    none: "Sem dados do Diagrama de Fase para este ciclone.",
     versus: "×",
     vtlAxis: "V_T^L  (vento térmico inferior)",
     computed: "● calculado (3 em 3 h)",
@@ -494,8 +499,8 @@ export const ui: UiMessages = {
     colours: "Cores",
     colourMap: "Escala de cores do satélite",
     colourMaps: {
-      ir: { catalogue: "Realçada (padrão)", grey: "Cinza (frio = branco)", turbo: "Turbo (frio = vermelho)" },
-      wv: { catalogue: "Vapor d'água (padrão)", grey: "Cinza (úmido = branco)", turbo: "Turbo (úmido = vermelho)" },
+      ir: { catalogue: "Realçada", grey: "Cinza (frio = branco, padrão)", turbo: "Turbo (frio = vermelho)" },
+      wv: { catalogue: "Cores de vapor d'água", grey: "Cinza (úmido = branco, padrão)", turbo: "Turbo (úmido = vermelho)" },
     },
     cursorNoData: "Cursor: sem dados",
     cursor: (v) => `Cursor: ${v}`,

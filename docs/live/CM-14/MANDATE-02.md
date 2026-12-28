@@ -14,7 +14,7 @@ Rules: `AGENTS.md`.
    accepted that live site: `docs/live/CM-12/PUBLISH_MASTER.md` shows its mandate 01 as published (or the
    mandate of CM-10 that replaced it), and `docs/live/QUEUE.md` agrees. The file already exists for CM-12 alone,
    published on 2026-12-24: that is not enough.
-3. Site PR #35 is merged on `main`. The child conversation of CM-14 does it after condition 2, with #35
+3. Site PR #35 is merged on `main`, which includes `73eedaa` (live since 2026-12-24 with CM-07 and CM-08). The child conversation of CM-14 does it after condition 2, with #35
    brought up to date after #34 and #36; do not merge it yourself. The registry of sources keeps `cps_notable`,
    `explosive_deepening` and `era5_ocean`.
 

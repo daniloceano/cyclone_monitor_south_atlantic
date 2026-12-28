@@ -278,7 +278,7 @@
       "title": "CM-07 — CPS para todos",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-07",
-      "summary": "Aberta em 22/12/2026: o método do CPS antigo foi reproduzido e testado nos 19 casos notórios e no Akará do artigo, com média móvel de 3 horários, e aprovado pelo Danilo em 22/12/2026. CPS dos 19 casos no site: visual aprovado, publicação depois da conjunta. A rodada de todos os ciclones está pronta e espera o LEC terminar na Swell.",
+      "summary": "Aberta em 22/12/2026: o método do CPS antigo foi reproduzido e testado nos 19 casos notórios e no Akará do artigo, com média móvel de 3 horários, e aprovado pelo Danilo em 22/12/2026. CPS dos 19 casos no ar no MASTER e aceito pelo Danilo em 24/12/2026. A rodada de todos os ciclones está pronta e espera a Swell voltar e o LEC terminar.",
       "state": "waiting",
       "since": "2026-12-22",
       "authorization": {
@@ -303,8 +303,8 @@
       "title": "CM-08 — Ciclones explosivos",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-08",
-      "summary": "Aberta em 22/12/2026: classe final e tela do site prontas. Em preparação uma prévia única com o CPS dos casos notáveis; publicação só com o ok do Danilo.",
-      "state": "active",
+      "summary": "Concluída em 24/12/2026: 2.570 ciclones explosivos entre 25.508 (critério de Lim e Simmonds, 2002), com filtro e destaque no painel do ciclone. No ar no MASTER e aceita pelo Danilo.",
+      "state": "done",
       "since": "2026-12-22",
       "authorization": {
         "status": "granted",
@@ -320,6 +320,20 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-08/TASKS.md",
           "summary": "Tarefas da frente",
           "at": "2026-12-22"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-07/PUBLISH_MASTER.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-07/PUBLISH_MASTER.md",
+          "summary": "Publicação no MASTER, com a CM-07",
+          "at": "2026-12-24"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-08/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-08/HANDOFF.md",
+          "summary": "Handoff da frente",
+          "at": "2026-12-24"
         }
       ]
     },
@@ -526,6 +540,31 @@
       "mission": "CM-15",
       "summary": "Autorizada, abre quando os dados da CM-10 e da CM-11 estiverem no ar e aceitos: mudança dos dados para a área de armazenamento.",
       "state": "not-opened"
+    },
+    {
+      "id": "cyclone-monitor/CM-16",
+      "title": "CM-16 — Crédito, textos e animação",
+      "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
+      "mission": "CM-16",
+      "summary": "Crédito da base de trajetórias para a Gramcianinov, \"diagrama de fase\" nos textos, metodologia que abre e fecha e animação pelos horários do satélite ou do ERA5. No ar no MASTER desde 24/12/2026; aguarda o aceite do Danilo.",
+      "state": "waiting",
+      "since": "2026-12-24",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-24",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Correções pedidas no chat do projeto: crédito, textos, metodologia no Sobre e animação; publicação no MASTER com aceite"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-16/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-16/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-24"
+        }
+      ]
     }
   ]
 }

@@ -4,9 +4,9 @@
  * Play of the life cycle (front CM-12): a bar under the map.
  *
  * It only moves the selected time; the map, the charts, the satellite image and the
- * ERA5 fields follow that time as they do for a click. Playback stops at the times
- * divisible by 3 h, which include every satellite time (00, 12 UTC) and every ERA5
- * time (6-hourly).
+ * ERA5 fields follow that time as they do for a click. The reader chooses where it
+ * stops (front CM-16, lib/playback.ts): every 3 h, at the satellite images or at the
+ * ERA5 fields.
  *
  * Downloads: a step waits until the layers on screen have drawn the current time (at most
  * MAX_WAIT_MS, so a missing file never blocks playback), so requests never pile up,
@@ -15,6 +15,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useI18n } from "@/i18n";
+import { PACES, Pace, PaceStops, stopInterval } from "@/lib/playback";
 
 /** Speeds offered, in hours of the cyclone's life per second. */
 export const SPEEDS = [3, 6, 12] as const;
@@ -37,12 +38,16 @@ interface Props {
   index: number;
   playing: boolean;
   speed: Speed;
+  /** Times the play follows, and where each choice stops. */
+  pace: Pace;
+  stops: PaceStops;
   /** A map layer is still loading the current time. */
   busy: boolean;
   /** Text shown while no time is selected. */
   hint: string;
   onPlayingChange: (p: boolean) => void;
   onSpeedChange: (s: Speed) => void;
+  onPaceChange: (p: Pace) => void;
   /** Step made by the playback. */
   onStep: (i: number) => void;
   /** Time chosen by hand on the slider. */
@@ -51,28 +56,33 @@ interface Props {
 
 const ms = (iso: string) => Date.parse(iso.endsWith("Z") ? iso : `${iso}Z`);
 
-/** Next point at a multiple of 3 h, or the last one. */
-function nextIndex(points: PlayerPoint[], i: number): number {
-  for (let j = i + 1; j < points.length; j++) {
-    if (Number(points[j].date.slice(11, 13)) % 3 === 0) return j;
-  }
-  return points.length - 1;
-}
-
 export default function LifeCyclePlayer({
   points,
   index,
   playing,
   speed,
+  pace,
+  stops,
   busy,
   hint,
   onPlayingChange,
   onSpeedChange,
+  onPaceChange,
   onStep,
   onPick,
 }: Props) {
   const { t, f } = useI18n();
   const n = points.length;
+
+  // A cyclone without images or fields is played along its track.
+  const active: Pace = stops[pace].length > 0 ? pace : "track";
+  const path = stops[active];
+  const next = path.find((i) => i > index) ?? null;
+  const first = path[0] ?? 0;
+  const options = useMemo(() => {
+    const dates = points.map((p) => p.date);
+    return PACES.map((id) => ({ id, empty: stops[id].length === 0, hours: stopInterval(dates, stops[id]) }));
+  }, [points, stops]);
 
   const busyRef = useRef(busy);
   useEffect(() => {
@@ -82,14 +92,13 @@ export default function LifeCyclePlayer({
   useEffect(() => {
     if (!playing || n < 2) return;
     if (index < 0) {
-      onStep(0);
+      onStep(first);
       return;
     }
-    if (index >= n - 1) {
+    if (next === null) {
       onPlayingChange(false);
       return;
     }
-    const next = nextIndex(points, index);
     const hours = (ms(points[next].date) - ms(points[index].date)) / 3.6e6;
     const delay = Math.min(2500, Math.max(200, (hours / speed) * 1000));
     const started = Date.now();
@@ -100,7 +109,7 @@ export default function LifeCyclePlayer({
     };
     timer = setTimeout(tick, delay);
     return () => clearTimeout(timer);
-  }, [playing, index, speed, points, n, onStep, onPlayingChange]);
+  }, [playing, index, next, first, speed, points, n, onStep, onPlayingChange]);
 
   const gradient = useMemo(() => {
     if (n < 2) return NEUTRAL;
@@ -113,7 +122,7 @@ export default function LifeCyclePlayer({
   const current = index >= 0 ? points[index] : null;
 
   const toggle = () => {
-    if (!playing && index >= n - 1) onStep(0); // play again from the start
+    if (!playing && index >= 0 && next === null) onStep(first); // play again from the start
     onPlayingChange(!playing);
   };
 
@@ -174,8 +183,26 @@ export default function LifeCyclePlayer({
         />
       </div>
 
+      <div className="flex-shrink-0 flex flex-col md:flex-row items-stretch md:items-center gap-1 md:gap-3">
+      <label className="flex items-center gap-1.5 text-xs text-gray-500" title={t.player.paceTip}>
+        <span className="hidden lg:inline">{t.player.pace}</span>
+        <select
+          value={active}
+          onChange={(e) => onPaceChange(e.target.value as Pace)}
+          aria-label={t.player.pace}
+          className="w-full rounded-md border border-gray-200 bg-white text-gray-900 px-1.5 py-1 text-xs"
+          data-testid="player-pace"
+        >
+          {options.map(({ id, empty, hours }) => (
+            <option key={id} value={id} disabled={empty}>
+              {t.player.paces[id]}
+              {empty ? ` (${t.player.paceNone})` : hours !== null ? ` (${hours} h)` : ""}
+            </option>
+          ))}
+        </select>
+      </label>
       <div
-        className="flex-shrink-0 flex rounded-md border border-gray-200 bg-gray-50 p-0.5"
+        className="flex-shrink-0 flex justify-center rounded-md border border-gray-200 bg-gray-50 p-0.5"
         role="group"
         aria-label={t.player.speed}
       >
@@ -192,6 +219,7 @@ export default function LifeCyclePlayer({
             {["1×", "2×", "4×"][i]}
           </button>
         ))}
+      </div>
       </div>
     </div>
   );

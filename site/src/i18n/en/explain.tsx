@@ -30,7 +30,7 @@ export const explain = {
     ],
     ir: [
       "The satellite measures the heat that leaves the top of the clouds, so it works by day and by night. The colder the top, the higher the cloud.",
-      "Very cold tops are tall storm clouds. Use the colour scale of this box to read the temperature. Low clouds and fog are almost as warm as the sea and hardly show.",
+      "Very cold tops are tall storm clouds. In black and white (the default) the whiter the cloud, the colder its top; point at the image or use the scale of this box to read the temperature. Low clouds and fog are almost as warm as the sea and hardly show.",
       "In the Southern Hemisphere the cloud bands turn clockwise around the centre.",
     ],
     wv: [

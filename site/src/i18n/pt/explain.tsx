@@ -28,7 +28,7 @@ export const explain: typeof en = {
     ],
     ir: [
       "O satélite mede o calor que sai do topo das nuvens, por isso funciona de dia e de noite. Quanto mais frio o topo, mais alta a nuvem.",
-      "Topos muito frios são nuvens altas de tempestade. Use a escala de cores deste quadro para ler a temperatura. Nuvens baixas e nevoeiro são quase tão quentes quanto o mar e mal aparecem.",
+      "Topos muito frios são nuvens altas de tempestade. Em preto e branco (o padrão), quanto mais branca a nuvem, mais frio o topo; aponte para a imagem ou use a escala deste quadro para ler a temperatura. Nuvens baixas e nevoeiro são quase tão quentes quanto o mar e mal aparecem.",
       "No Hemisfério Sul as faixas de nuvens giram no sentido dos ponteiros do relógio em volta do centro.",
     ],
     wv: [

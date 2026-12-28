@@ -121,7 +121,7 @@ export function parseViewLink(search: string): ViewState {
       windHeight: oneOf<BasinWindHeight>(q.get("bh"), ["10", "100", "any"], EMPTY_BASIN_FILTER.windHeight),
     },
     satellite: {
-      product: oneOf<SatelliteProduct>(sat, ["ir", "wv", "tc"], "ir"),
+      product: oneOf<SatelliteProduct>(sat, ["ir", "wv"], "ir"), // "tc" is no longer shown: falls back to ir
       visible: sat !== "off",
     },
     era5: oneOf<FieldLayerId | "off">(q.get("era"), [...FIELD_LAYERS, "off"], "off"),

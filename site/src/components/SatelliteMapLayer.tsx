@@ -56,13 +56,13 @@ import {
   fetchValueCrop,
   isValueProduct,
 } from "@/lib/satelliteValues";
-import { isoMs } from "@/lib/useSatellite";
+import { SHOWN_PRODUCTS, isoMs } from "@/lib/useSatellite";
 import type { SatelliteView } from "@/lib/viewLink";
 import { Formatters, named, useI18n } from "@/i18n";
 import Explain from "./Explain";
 import MapControl, { ControlCard } from "./MapControl";
 
-const PRODUCTS: SatelliteProduct[] = ["ir", "wv", "tc"];
+const PRODUCTS: SatelliteProduct[] = SHOWN_PRODUCTS;
 
 /** Half-size of the crop (degrees) and the largest gap to the selected time. */
 const HALF = 15;
@@ -222,6 +222,8 @@ interface Props {
   drawLons: number[];
   selectedTimestep: SatellitePoint | null;
   onTimestepSelect: (index: number) => void;
+  /** The play is running: the cyclone stays in the centre of the map. */
+  follow: boolean;
   /** Product and visibility, held by the page (they are part of the direct link). */
   view: SatelliteView;
   onViewChange: (v: SatelliteView) => void;
@@ -237,6 +239,7 @@ export default function SatelliteMapLayer({
   drawLons,
   selectedTimestep,
   onTimestepSelect,
+  follow,
   view,
   onViewChange,
   onBusyChange,
@@ -247,7 +250,7 @@ export default function SatelliteMapLayer({
   const [overlayUrl, setOverlayUrl] = useState<string | null>(null);
   const [drawnKey, setDrawnKey] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
-  const [mapIds, setMapIds] = useState<Record<"ir" | "wv", string>>({ ir: "catalogue", wv: "catalogue" });
+  const [mapIds, setMapIds] = useState<Record<"ir" | "wv", string>>({ ir: "grey", wv: "grey" });
   const [crop, setCrop] = useState<{ key: string; codes: Uint8Array } | null>(null);
   const [rings, setRings] = useState<number[][] | null>(null);
   const [hover, setHover] = useState<{ x: number; y: number; v: number | null; b: number } | null>(null);
@@ -435,9 +438,18 @@ export default function SatelliteMapLayer({
   useEffect(() => {
     if (overlayUrl && box && fittedFor.current !== trackId) {
       fittedFor.current = trackId;
-      zoomToImage();
+      const i = follow && selectedTimestep ? tsIndex.get(selectedTimestep.date) : undefined;
+      if (i === undefined) {
+        zoomToImage();
+        return;
+      }
+      // During the play only the zoom is taken from the image: fitting it beside this
+      // control would move the cyclone off the centre (IDEAS I-39).
+      const image = L.latLngBounds([box.s, box.west], [box.n, box.east]);
+      const zoom = Math.min(6, map.getBoundsZoom(image, false, L.point(controlRoom(map) + 30, 60)));
+      map.setView([timesteps[i].lat, drawLons[i]], zoom);
     }
-  }, [overlayUrl, box, trackId, zoomToImage]);
+  }, [overlayUrl, box, trackId, zoomToImage, follow, selectedTimestep, tsIndex, timesteps, drawLons, map]);
 
   // Stepping with the arrows re-centres the map on the new image (zoom kept), offset
   // so the image sits in the middle of the area left of this control.
@@ -633,7 +645,15 @@ export default function SatelliteMapLayer({
                 ))}
               </div>
               <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">
-                {legendItem ? named(t.data.satellite, legendItem.label) : null}
+                {legendItem
+                  ? named(
+                      t.data.satellite,
+                      // "Enhanced" names the catalogue's colour table only
+                      colourMap && colourMap.id !== "catalogue"
+                        ? legendItem.label.replace(/^Enhanced infrared/, "Infrared")
+                        : legendItem.label
+                    )
+                  : null}
                 {legendItem?.units ? ` (${legendItem.units})` : ""}
               </p>
               {valueProduct && colourMaps.length > 1 && (

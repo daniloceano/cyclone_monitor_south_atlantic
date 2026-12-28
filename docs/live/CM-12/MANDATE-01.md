@@ -120,3 +120,16 @@ So that this mandate does not undo the publication of CM-07 and CM-08 ([report](
 - **Smoke test:** 10/10 instead of 8/8.
 - **`sources.json`:** the one of `73eedaa` (`data/metadata/sources.json`), not the one that comes from Swell. It is the only
   file that may differ from `MANIFEST.sha256.txt`.
+
+## Amendment 4 (2026-12-24, CM-10)
+
+So that this mandate also carries Danilo's black-and-white satellite (CM-10, PR #39) and does not undo CM-16:
+
+- **Commit:** `a656d95` (merge of PR #39) instead of `73eedaa`. It contains `73eedaa` (CM-07, CM-08) and `c8a6b36` (CM-16),
+  so CM-16 mandate 01, step 7, needs no further amendment. If a newer commit is live when this runs, use the newest `main`.
+- **Smoke test:** 10/10.
+- **`sources.json`:** the one of `a656d95`, which has `cps_notable` and `explosive_deepening` (checked 2026-12-24).
+- What changes on the site: infrared and water vapour in greyscale by default, no true-colour button. **No data is
+  deleted**: the true-colour images stay on MASTER and Swell, and nothing extra has to be copied for them.
+- Access to Swell still follows `AGENTS.md`, section 9.
+

@@ -30,9 +30,9 @@ export const about = {
       title: "Cyclone tracking",
       lead: (
         <>
-          Every cyclone shown here comes from the South Atlantic
-          Cyclone Catalogue, built from the ERA5 cyclone-track database
-          of Gramcianinov et al. Systems were identified by feature
+          Every cyclone shown here comes from the ERA5 cyclone-track
+          database of <strong>Gramcianinov et al.</strong>, in its updated
+          version, not published yet. Systems were identified by feature
           tracking of relative vorticity at 850&nbsp;hPa, spectrally
           filtered to T42 — which is what the interface calls{" "}
           <em>central relative vorticity</em>. Positions are 1-hourly
@@ -143,8 +143,8 @@ export const about = {
     title: "Catalogue and Coverage",
     intro: (link: (text: string) => ReactNode) => (
       <>
-        The cyclones come from the {link("South Atlantic Cyclone Catalogue")}, which selects from the
-        ERA5 track database every cyclone that either has its{" "}
+        The tracks are those of the ERA5 database of Gramcianinov et al. From it, the{" "}
+        {link("monitor's selection code")} takes every cyclone that either has its{" "}
         <strong>genesis over the South American continent</strong> or has at least one position{" "}
         <strong>over the South Atlantic</strong> — the ocean from the Equator to 60°S, between the
         South American coast and 20°E, closed at the Cape Horn meridian (67.27°W). Land and continent
@@ -171,7 +171,7 @@ export const about = {
       phases: ["Life-cycle phases", "CycloPhaser (params-track), every cyclone"],
       satellite: [
         "Satellite images",
-        "GOES-16 2018–2020 (IR, water vapour, true colour); GridSat-B1 1980–2017 (IR, water vapour)",
+        "GOES-16 2018–2020 and GridSat-B1 1980–2017 (IR, water vapour)",
       ],
       lec: ["Energetics (LEC)", "being recomputed"],
       cps: ["Cyclone Phase Space", "previous catalogue only (identical tracks)"],
@@ -183,6 +183,7 @@ export const about = {
   },
 
   methodTitle: "Scientific Methodology",
+  methodIntro: "Click a topic to open it.",
   methods: [
     {
       title: "Cyclone Tracking",

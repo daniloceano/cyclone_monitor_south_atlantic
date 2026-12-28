@@ -7,6 +7,10 @@ the catalogue's `docs/cps.md`. Nothing is published on MASTER and no site data i
 **When:** only after the CM-06 (LEC) production has finished. CM-06 has priority on Swell and on its network.
 Step 1 checks it. Do not start early with fewer connections.
 
+**On hold since 2026-12-24:** Swell is unreachable. Access follows `AGENTS.md`, section 9, which prevails over this text (one connection at a time;
+start only when Danilo says that Swell is back). The number of connections of the run (`--workers`, `--conns`, to the public ERA5 copy) was
+chosen before the outage: the child conversation reviews it before the start, once the cause is known.
+
 Two executions. The first does **Part A** and stops with the run going; when Danilo says "execute the mandate
 CM-07/01" again, check the run and do **Part B**. Each one skips what the report already shows as done.
 

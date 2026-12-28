@@ -37,6 +37,7 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
 | T6 — Product: versioned LEC dataset in the catalogue (per-timestep terms, provenance), validated | to do | after the run |
 | T7 — Case checks with Danilo (cases chosen with him) | to do | |
 | T8 — Site: LEC diagram and series in the cyclone panel, version note, 3-hourly → 1-hourly interpolation with `lec_original` (AGENTS.md § 5) | to do | |
+| **T8b — COMPULSORY before closing: two decisions on explosive cyclones** (IDEAS I-40; Danilo asked on 2026-12-24 that this be ensured, because he will forget) | to do, when the LEC run ends | Tell the mother conversation when the run ends, so that the count with any starting hour under the final rule is prepared (not run yet). Then take to Danilo, one at a time: (1) calculate the pressure again from ERA5 or not; (2) 24 h starting at four hours of the day or at any hour. Record in DECISIONS.md. **The front does not close without both answers.** |
 | T9 — Publication on MASTER with Danilo's visual acceptance; handoff | to do | |
 
 ## Status

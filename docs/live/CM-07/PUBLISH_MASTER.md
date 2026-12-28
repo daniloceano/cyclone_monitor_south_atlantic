@@ -1,6 +1,7 @@
 # CM-07 and CM-08 — Publication on MASTER
 
-**PUBLISHED on 2026-12-24, 13:36 BRT; live site checked the same day, about 16:50. The live site is right.** Following
+**PUBLISHED on 2026-12-24, 13:36 BRT; live site checked the same day, about 16:50. The live site is right.** Danilo looked at
+it and accepted it on 2026-12-24. Following
 [MANDATE-02.md](MANDATE-02.md), by Claude Code on Danilo's Mac. Swell was not contacted. Host names, users and server
 paths are omitted. Times are local (BRT).
 

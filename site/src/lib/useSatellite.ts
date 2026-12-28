@@ -7,13 +7,27 @@
  */
 
 import { useEffect, useState } from "react";
-import { SatelliteEntry, SatelliteLegend } from "@/types/cyclone";
+import { SatelliteEntry, SatelliteLegend, SatelliteProduct } from "@/types/cyclone";
 import {
   NotableSatellite,
   loadNotableSatellite,
   loadSatelliteIndex,
   loadSatelliteLegend,
 } from "@/lib/dataLoader";
+
+/**
+ * Products the map offers. True colour was taken off the site at Danilo's request
+ * (2026-12-24: black-and-white infrared shows the cyclone's structure better); its
+ * images stay in the data, untouched.
+ */
+export const SHOWN_PRODUCTS: SatelliteProduct[] = ["ir", "wv"];
+
+/** Entries with only the shown products; times left with none are dropped. */
+export function shownEntries<T extends SatelliteEntry>(entries: T[]): T[] {
+  return entries
+    .map((e) => ({ ...e, p: e.p.filter((x) => SHOWN_PRODUCTS.includes(x)) }))
+    .filter((e) => e.p.length > 0);
+}
 
 /** ISO time (stored without zone, UTC) → epoch ms. */
 export const isoMs = (iso: string) => Date.parse(iso.endsWith("Z") ? iso : `${iso}Z`);
@@ -32,7 +46,7 @@ export function useSatelliteEntries(
     setEntries(undefined);
     if (trackId === null || year === null) return;
     loadSatelliteIndex(year).then((idx) => {
-      if (alive) setEntries(idx ? (idx.tracks[String(trackId)] ?? []) : null);
+      if (alive) setEntries(idx ? shownEntries(idx.tracks[String(trackId)] ?? []) : null);
     });
     return () => {
       alive = false;
