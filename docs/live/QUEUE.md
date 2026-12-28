@@ -20,7 +20,7 @@ _Last updated: 2026-12-28 (after the read-only check of Swell)._
 >    the runs themselves and without the failures to redo: waves 3 January about 09:00, LEC 3 January about 21:00 (Brasília).
 > 2. **Copy and publication of the CM-10 and CM-11 data** ([CM-12's mandate 01](CM-12/MANDATE-01.md)) is the next one to connect.
 >    131 of 157 pieces, about 39 GB, are missing. First **one test piece with the LEC running**; at 2 MB/s or more (about 5 h 30
->    in all) it goes on; below that it stops. Pausing the LEC again needs Danilo's authorisation: at the 10 MB/s seen in the
+>    in all) it goes on; below that it stops. In that case Danilo authorised one pause of the LEC, up to 2 hours: at the 10 MB/s seen in the
 >    last pause, about 1 h 05 of copy.
 > 3. **CM-06's [mandate 03](CM-06/MANDATE-03.md)**, right after the copy and **by 31 December at the latest**: the Google route does
 >    not take the 1,427 failed cyclones by itself, and they must be back in its queue before it reaches the 2010s. It turns the
