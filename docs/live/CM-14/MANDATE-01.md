@@ -104,42 +104,34 @@ only**.
    start it again when Part A2 has ended.
 6. Report: template, comparison table, first `progress` lines, projected end, LEC rate. Stop.
 
-## Part A4 — resume the waves after Swell was unreachable (added 2026-12-28)
+## Part A4 — finish the waves without staying connected (2026-12-28)
 
-**Only when the mother conversation says that it is this front's turn.** The general read-only check is made by
-CM-06 for every front. [AGENTS.md § 9](../../../AGENTS.md#9-access-to-swell) prevails over everything here: one
-connection at a time, one run at a time, progress checks at least 30 minutes apart.
+**Only when the mother conversation says that it is this front's turn.** [AGENTS.md § 9](../../../AGENTS.md#9-access-to-swell)
+prevails over everything here. The [check of 2026-12-28](../SWELL_CHECK_2026-12-28.md) found the run `cm14ocean` alive, so **it is not
+started again, stopped or touched**. 5,228 times failed during the outage; they have no file, or not all three, and the
+same command makes them again.
 
-In one ssh call where possible:
+[`finish_waves.sh`](finish_waves.sh) does the rest by itself on Swell: it waits for the run to end, repeats the failed times (up to
+three attempts), tests that every file of the three stores is whole, and does steps 1 to 5 and 7 of Part B for the waves.
+It stops at the first problem and changes nothing after it. Tested in the cloud on the year 2009, with missing times and with a
+damaged file.
 
-1. **State (read only):** `tmux ls`; `pgrep -af make_ocean_fields`; `uptime`; `who -b` (did the machine restart?);
-   last 5 lines of `/home/danilocs/cm14_tmp/ocean_run.log`; `progress` with `--processed $OUT`; `df -h $OUT`.
-   - Still running: do not touch it. Report the progress and the end it projects, and stop here.
-   - All 61,392 times done, 0 failed: do step 2, then Part B for the waves.
-   - Stopped before the end: go on with step 2.
-2. **Files damaged by the stop.** The run skips every file that exists, and `check` opens only a
-   sample, so a file cut by a crash could stay. With no run going, test every file of the three stores (read
-   only, low priority):
+**First connection (one ssh call; the run may still be going):**
+
+1. `pgrep -af make_ocean_fields`, `tmux ls`, `progress --store waves --processed $OUT`. No `cm14finish` session may exist.
+   If `cm14ocean` has disappeared before the end of the run, start the script all the same: it goes on from
+   the files that exist.
+2. Copy `finish_waves.sh` to `/home/danilocs/cm14_tmp/` through the same call and start it in `tmux` session `cm14finish`, from the
+   catalogue clone (no `git pull` there), in `sacat312`:
    ```bash
-   cd $OUT && for s in waves wind025 sst; do
-     echo "$s: $(find $s -name '*.i16.gz' | wc -l) files"
-     find $s -name '*.i16.gz' -print0 | nice -n 19 xargs -0 -P 4 -n 200 gzip -t 2>&1 | tee -a /home/danilocs/cm14_tmp/bad_files.txt
-   done; find waves wind025 sst -name '*.part'
+   OUT=/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed LOG=/home/danilocs/cm14_tmp \
+       bash /home/danilocs/cm14_tmp/finish_waves.sh 2>&1 | tee -a /home/danilocs/cm14_tmp/finish_waves.log
    ```
-   Nothing printed besides the counts means that all are whole. **Damaged files in `waves/`:** move them (do not
-   delete) to `$OUT/ocean_bad/`, keeping the subfolders; the run makes them again. `*.part` files are leftovers of
-   the stop: leave them. **Damaged files in `wind025/` or `sst/`:** move nothing, report and stop.
-3. **Resume**, only if no other front has a run or a copy going, unless the mother says that they may go together.
-   In `tmux` session `cm14ocean`:
-   ```bash
-   python scripts/era5/make_ocean_fields.py run --store waves --processed $OUT \
-       --start 1979-01-01 --end 2021-01-07 --conns 1 --max-mb-s 8 \
-       2>&1 | tee -a /home/danilocs/cm14_tmp/ocean_run.log
-   ```
-   Never without `--store`. Do not pull the catalogue clone. It starts with **one** connection (suggested order in
-   `QUEUE.md`), which takes about 1.7 times as long as two; `--conns 2`, already accepted by Danilo, only when the mother agrees.
-4. After 30 minutes, once: `progress`, and the LEC rate if the LEC is running (limit of Part A2). Report in
-   `RUN_01_REPORT.md`: state found, damaged files, start, times done, projected end. Stop.
+3. See that `finish_waves.state` says that it is waiting or working. Report in two lines and stop.
+
+**Second connection, when the mother says so (one ssh call):** read `finish_waves.state`. If its last line is not `DONE`, bring the
+state, the last 40 lines of the log and stop. If it is `DONE`, bring the log and `waves/climatology/` (step 6 of Part B),
+and write the report of Part B for the waves.
 
 ## Part B — after the run
 

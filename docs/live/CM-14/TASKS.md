@@ -24,10 +24,11 @@ CM-11 ends. CM-10, CM-11 and CM-12 are published together: this front stays out 
 | Method note for the "Methods" page (I-34) | draft 2026-12-22 | [METHODS.md](METHODS.md), Portuguese and English. |
 | T7 — Visual acceptance and publication | to do | Preview: [MANDATE-02.md](MANDATE-02.md), written 2026-12-24, starts only when its conditions are met. Only wind, waves and sea temperature: CM-07 and CM-08 go live before, without waiting for Swell (Danilo, 2026-12-24). After the data of CM-10 and CM-11 are live and accepted. |
 
-**Swell was unreachable from the evening of 2026-12-23 (Brasília); back on 2026-12-28, as reported by Danilo.**
-The waves run was last seen at 20,000 of 61,392 times, 0 failed (2026-12-24 00:47 UTC); its state now is not known.
-CM-06 makes the read-only check for every front; this front connects only when the mother says so. How to go on:
-[MANDATE-01.md](MANDATE-01.md), Part A4, then Part B for the waves. PR #35 is up to date with `main` (2026-12-28).
+**Waves on 2026-12-28 ([check](../SWELL_CHECK_2026-12-28.md), 17:22 UTC):** the run went through the outage by itself; 23,772 of 61,392 times
+done, 5,228 failed, 32,392 left. The run's own projection (2027-01-03) divides by the whole time since the start,
+the days without network included. At the speed before the outage (20,000 times in 11.6 h) the rest takes about 19 h and the
+failed times about 3 h: **about the evening of 2026-12-29 in UTC, if that speed holds**; it was not measured after the
+network came back. Next: [MANDATE-01.md](MANDATE-01.md), Part A4, when the mother says so. PR #35 is up to date with `main`.
 
 ## Decisions with Danilo (one at a time)
 
