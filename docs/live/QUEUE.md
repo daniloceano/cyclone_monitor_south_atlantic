@@ -6,11 +6,11 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-24 (Swell not reachable)._
+_Last updated: 2026-12-28 (Swell back, before the read-only check)._
 
-> **Swell not reachable since about 22:35 (Brasília) on 2026-12-23, as reported from the Mac. Cause unknown;
-> no date to return, IT on holiday.** Danilo is asking colleagues whether they can reach it. Rule:
-> [AGENTS.md § 9](../../AGENTS.md#9-access-to-swell) — nobody tries until Danilo says so.
+> **Swell is back (Danilo, 2026-12-28).** It was not reachable from about 22:35 (Brasília) on 2026-12-23; cause unknown.
+> CM-06 makes the single read-only check for all fronts. **No other front connects before the mother says it is its turn**
+> ([AGENTS.md § 9](../../AGENTS.md#9-access-to-swell)). What follows is the state before the outage.
 >
 > - **Publication of CM-10 and CM-11 (CM-12's mandate 01, now followed by CM-10):** copy stopped at 26 of 157 pieces (9.4 of 48.5 GB), all
 >   checked against the manifest. CM-12 is live since 2026-12-24, with the previous data. Reported estimate once Swell
@@ -22,10 +22,9 @@ _Last updated: 2026-12-24 (Swell not reachable)._
 > - **Waiting behind them:** CM-07 (whole catalogue only), CM-14's preview, CM-15, CM-13.
 > - **Live since 2026-12-24 without Swell, accepted by Danilo:** CPS of the 19 notable cases (CM-07) and explosive
 >   cyclones (CM-08, closed). CM-10's publication already uses the new commit.
->   Every open front now waits for Swell.
-> - **Suggested order when it is back:** (1) one read-only check; (2) finish the copy of the CM-10 and CM-11 data and publish;
->   (3) LEC and waves, one at a time, starting with few download connections; (4) the rest of the queue.
->   Earlier forecast dates no longer hold.
+> - **Order, to be confirmed with the check:** (1) copy and publication of the CM-10 and CM-11 data; (2) LEC and waves, one at a
+>   time, starting with few download connections; (3) CM-14's preview; (4) CPS of the whole catalogue, after the LEC.
+>   CM-15 opens after (1) is accepted. Earlier forecast dates no longer hold.
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
