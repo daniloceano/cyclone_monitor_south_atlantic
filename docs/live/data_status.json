@@ -134,7 +134,7 @@
       "read_gb": 222,
       "expected_gb": 2.7,
       "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
-      "expected_end": "até 03/01 de manhã",
+      "expected_end": "download em 29/12, por volta das 13h; depois, as conferências",
       "paths": [
         "{ocean}/waves"
       ]

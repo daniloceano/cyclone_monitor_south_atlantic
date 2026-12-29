@@ -365,3 +365,50 @@ Part B of `waves`: 20,000 of 61,392 times at 00:47 UTC, 0 failed, projected end 
 ### What failed
 
 Nothing in the sea temperature.
+
+
+## Part A4 — first connection, 2026-12-29: `finish_waves.sh` in place and working
+
+One ssh call, 12:59:02 to 12:59:11 UTC, exit 0. **The waves run had already ended by itself** at
+08:24:13 UTC with failed times, so the script went straight to repeating them.
+
+### Exception to AGENTS.md § 9
+
+At a first attempt, a little before, two watchers of the MPAS project were found on this Mac, connecting
+to Swell every 10 and 15 minutes, so no connection was made and Danilo was told. **Danilo then
+authorised an exception for this connection only:** the two watchers go on, and a terminal window open
+to MASTER may stay. The connection was made just after one watcher's query, with 254 s until the
+next query of either, after checking that no other connection existed. Nothing of MPAS was stopped, on the
+Mac or on Swell.
+
+### Waves run (`cm14ocean`)
+
+| | |
+|---|---|
+| Last `progress` line | 56,164 of 61,392 times done, **5,228 failed**, 0 left, 2026-12-29 08:24:13 UTC |
+| Speed in its last hour / 3 h / 12 h | 1,691 / 1,817 / 2,160 times per hour, no new failure |
+| Errors in `failed.jsonl` | 5,228 lines, all of one kind: `ConnectionError(MaxRetryError('HTTPSConnectionPool(host='storage.googleapis.com…` |
+| First and last error | 2026-12-24 01:39:17 and 2026-12-28 16:16:21 UTC, about 1,130 on each full day |
+
+The run was no longer going, so this is its speed at the end, not a speed measured at the connection.
+
+### The script
+
+- Copied to `/home/danilocs/cm14_tmp/finish_waves.sh` (sha256 equal to the repository's) and started in
+  `tmux` session `cm14finish` at 12:59:06 UTC, clone at `57ac9e8`, no `git pull`.
+- State: `waiting for the run that is going`, then `repeating the missing times, attempt 1`, both 12:59:06.
+  Its download process was alive 6 s later, the only one; no time had been finished yet, so that the
+  repetition works is **not confirmed**.
+- Before the start: 318 TB free, `catalogue_points.parquet` present, no earlier `cm14finish`.
+- `lec-arco` and `lec-catalogue` were there before and after and were not touched. The LEC rate was not measured.
+
+### Projection
+
+At those speeds the 5,228 times take 2.4 to 3.1 h: about **15:25 to 16:05 UTC** (12:25 to 13:05 in
+Brasília) if the first attempt is enough. The tests, checks, climatology and passage come after; their
+duration for the waves was not measured (Part B of the wind took 1 h 30 min, without the test of every file).
+
+### Connections
+
+Mine is closed and no ssh to Swell was left on the Mac when it ended. Next: the second connection, when
+the mother conversation says so.
