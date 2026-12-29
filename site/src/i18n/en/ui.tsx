@@ -482,6 +482,7 @@ export const ui = {
     rarest: (p: number) => `above p${100 - p}: the highest ${p}% at this place`,
     passage: "Passage",
     wholeLife: "Whole life of the cyclone",
+    noRareWaves: "No rare waves were linked to this cyclone. The waves around it did not exceed the p95 of the place.",
     passages: {
       wind: {
         modes: { max: "strongest wind", hours: "hours of rare wind" },

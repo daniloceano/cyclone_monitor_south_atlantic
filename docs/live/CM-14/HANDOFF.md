@@ -32,6 +32,11 @@ are lower than ERA5, two by almost 4 m/s, cause not known.
 Also asked on 2026-12-29: one window for satellite and ERA5 with checkboxes and dropdowns, arrows for the ERA5 times and a
 side menu that hides. Including wind at 0.25°, waves and sea temperature in the same window was the child's choice.
 
+### Waves finished (2026-12-29)
+
+All 61,392 times are there and pass the checks. 1,510 of 25,508 cyclones have no rare wave linked to them. A test in the cloud with
+2009 shows why it happens: no wave near them was beyond the p95 of the place. The site now says so instead of showing an empty map.
+
 ### Assumptions and choices
 
 | Assumption | Who decided |

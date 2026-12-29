@@ -508,6 +508,7 @@ export const ui: UiMessages = {
     rarest: (p) => `acima do p${100 - p}: os ${p}% mais altos deste lugar`,
     passage: "Passagem",
     wholeLife: "Toda a vida do ciclone",
+    noRareWaves: "Nenhuma onda rara foi ligada a este ciclone. As ondas em volta não passaram do p95 do lugar.",
     passages: {
       wind: {
         modes: { max: "vento mais forte", hours: "horas de vento raro" },

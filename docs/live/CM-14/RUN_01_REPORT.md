@@ -455,6 +455,12 @@ of each year is in the log. Why the 1,510 have no place was not looked into: wit
 
 A `FutureWarning` of pandas (`to_pydatetime`, line 443 of `make_ocean_fields.py`) has no effect on this result.
 
+**Checked in the cloud (child conversation, 2026-12-29).** The same code was run for the 175 cyclones of 2009 of the site's previous data, with these
+percentiles and the prototype's waves: 4 had no place. In all four, no wave within 1000 km of the centre was beyond the p95 of its place at any 6-hourly time;
+they are of October to January, when waves are lower, and p95 is of the whole year. So an empty result is what the rule gives, not a failure, for those four. The
+1,510 were not checked one by one. The percentiles were also compared with the preliminary ones of the prototype (made another way): north of 55° S they
+agree within 0.05 m at p90 and p95, and 0.15 m at p99, for 95 % of the points; south of it they differ by up to several metres, probably because of the sea ice (not checked), and the ones from Swell are used.
+
 ### 5. Manifest
 
 `$OUT/MANIFEST_ocean.sha256.txt`, now the three stores:
