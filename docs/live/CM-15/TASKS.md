@@ -65,3 +65,9 @@ Read in the site code (`SatelliteMapLayer.tsx`) and in CM-10's report, not teste
 
 Web machine and Mac: [CM-12/PUBLISH_MASTER.md](../CM-12/PUBLISH_MASTER.md) ("Left in place"). On the web machine they share files with the live
 site, so deleting them frees little. On Swell: site builds of 16, 20 and 23 December, transfer and work folders of the fronts; sizes in mandate 01.
+
+### F6 — First connection of mandate 01 (reported by Claude Code on 2026-12-29, not checked by the child)
+
+One call, 10:49:13 to 10:49:21 (Brasília), no error; `cm15inv` left running, no result yet. Storage area: 318 TB free, ample number of files; quota and
+backup **not known**. LEC at 3.83 s per time, 72,713 times left, no failures. Waves repeating the failed times, first attempt. The load of the machine was 94, so
+the speed test may come out slower than normal. **`/home` lost 77 GB in a day** (356 to 279 GB free), cause not known; the second connection looks at it again.
