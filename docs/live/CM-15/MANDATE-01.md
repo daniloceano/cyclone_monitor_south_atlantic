@@ -1,7 +1,7 @@
 # CM-15 — Mandate 01: inventory and test of the storage area
 
-**Status: CM-06 gave the turn on 2026-12-29 (its connection closed at 13:39 UTC). Waits for Danilo's ok to connect beside the MPAS watchers**
-(asked by the child on 2026-12-29). Do not run before that ok is written here.
+**Status: CM-06 gave the turn on 2026-12-29 (its connection closed at 13:39 UTC). Danilo allowed its two short connections beside the
+MPAS watchers on 2026-12-29** (decision card "Liberar as duas conexões").
 
 For **Claude Code on Danilo's Mac**. **[AGENTS.md § 9](../../../AGENTS.md#9-access-to-swell) prevails over every step:** one connection at a time
 counting every session and project, commands grouped, one retry after 15 minutes, stop at the first authentication error.
@@ -11,8 +11,8 @@ that the tool makes and removes in the storage area.
 
 ## Beside the MPAS watchers
 
-Danilo's MPAS project logs into Swell every 10 to 15 minutes, for several days. His exception of 2026-12-29 covers only CM-14 and CM-06, so
-this mandate needs its own: **two short connections, no third one.** Each starts right after a watcher's query has ended and is
+Danilo's MPAS project logs into Swell every 10 to 15 minutes, for several days. Danilo's exception
+for this mandate (2026-12-29): **two short connections, no third one.** Each starts right after a watcher's query has ended and is
 closed before the next one if possible. Never stop, change or read anything of MPAS.
 
 ## Before connecting
