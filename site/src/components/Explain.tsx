@@ -9,16 +9,13 @@ export type ExplainTopic = keyof Messages["explain"]["topics"];
 export default function Explain({
   topic,
   className = "",
-  overlay = false,
 }: {
   topic: ExplainTopic;
   className?: string;
-  /** Text laid over what follows, for map cards that have no room to grow. */
-  overlay?: boolean;
 }) {
   const { m } = useI18n();
   return (
-    <details className={`text-xs ${overlay ? "relative" : ""} ${className}`} data-testid={`explain-${topic}`}>
+    <details className={`text-xs ${className}`} data-testid={`explain-${topic}`}>
       <summary className="cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden inline-flex items-center gap-1 text-blue-700 hover:underline">
         <span
           aria-hidden="true"
@@ -29,9 +26,7 @@ export default function Explain({
         {m.explain.title}
       </summary>
       <div
-        className={`mt-1.5 space-y-1.5 rounded-md bg-blue-50 border border-blue-100 px-2.5 py-2 text-slate-700 leading-relaxed whitespace-normal ${
-          overlay ? "absolute inset-x-0 top-full z-10 shadow-lg max-h-[40dvh] overflow-y-auto" : ""
-        }`}
+        className="mt-1.5 space-y-1.5 rounded-md bg-blue-50 border border-blue-100 px-2.5 py-2 text-slate-700 leading-relaxed whitespace-normal"
       >
         {m.explain.topics[topic].map((text) => (
           <p key={text}>{text}</p>

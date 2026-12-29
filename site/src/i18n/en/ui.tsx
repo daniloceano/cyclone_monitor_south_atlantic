@@ -70,6 +70,9 @@ export const ui = {
   } as Record<string, string>,
 
   page: {
+    menu: "Menu",
+    hideMenu: "Hide the side menu",
+    showMenu: "Show the side menu",
     initMap: "Initialising map…",
     loadingData: "Loading cyclone dataset…",
     loadFailed: "Failed to load data",
@@ -416,17 +419,17 @@ export const ui = {
     expand: "Open",
   },
 
+  fields: {
+    title: "Satellite and ERA5",
+    satellite: "Satellite",
+    era5: "ERA5",
+    show: (what: string) => `Show on the map: ${what}`,
+    choose: (what: string) => `${what}: what to show`,
+  },
   sat: {
-    title: "Satellite image",
     products: { ir: "Infrared", wv: "Water vapour", tc: "True colour" },
     sources: { goes16: "GOES-16 ABI (NOAA)", gridsat_b1: "GridSat-B1 (NOAA CDR)" } as Record<string, string>,
     sourcesShort: { goes16: "GOES-16, 2018–2020", gridsat_b1: "GridSat-B1, 1980–2017" } as Record<string, string>,
-    hide: "Hide",
-    show: "Show",
-    hideTip: "Hide the image",
-    showTip: "Show the image",
-    tcOnly: "True colour exists only from 2018 on (GOES-16), at 12 UTC",
-    notAvailable: "Not available for this cyclone",
     prev: "Previous image",
     next: "Next image",
     times: (n: string) => `${n} image times`,
@@ -440,8 +443,8 @@ export const ui = {
     colours: "Colours",
     colourMap: "Satellite colour map",
     colourMaps: {
-      ir: { catalogue: "Colour (standard infrared table)", grey: "Greyscale (cold = white, default)", turbo: "Turbo (cold = red)" },
-      wv: { catalogue: "Colour (standard water vapour table)", grey: "Greyscale (moist = white, default)", turbo: "Turbo (moist = red)" },
+      ir: { catalogue: "Colour (standard infrared table)", grey: "Greyscale (cold = white)", turbo: "Turbo (cold = red)" },
+      wv: { catalogue: "Colour (standard water vapour table)", grey: "Greyscale (moist = white)", turbo: "Turbo (moist = red)" },
     } as Record<string, Record<string, string>>,
     cursorNoData: "Cursor: no data",
     cursor: (v: string) => `Cursor: ${v}`,
@@ -456,18 +459,17 @@ export const ui = {
     note: (n: string, src: string, star: ReactNode) => (
       <>
         {n} image times ({src}), at 00 and 12 UTC. They are the {star} on the track: click one to see
-        the image on the map; the satellite box on the map changes the product.
+        the image on the map; the Satellite and ERA5 window on the map changes the product.
       </>
     ),
   },
 
   ocean: {
-    title: "Strong wind, waves and sea",
-    intro: "Detailed wind, waves and sea temperature around this cyclone.",
+    show: "Show",
     layers: {
-      wind: { short: "Wind", label: "10 m wind, at 0.25°", value: "Speed", compared: "What is rare", note: "Mean wind, without gusts. More detailed than in the Surface layer (0.7°), so the values differ. ERA5 tends to underestimate peaks." },
-      waves: { short: "Waves", label: "Significant wave height", value: "Height", compared: "What is rare", note: "Arrows: where the waves travel to. High waves may come from another system, far from here." },
-      sst: { short: "Sea", label: "Sea surface temperature", value: "Temperature", compared: "Departure from normal", note: "Shows how the sea was, not that it caused the cyclone or was changed by it." },
+      wind: { label: "10 m wind, at 0.25°", value: "Speed", note: "Mean wind, without gusts. More detailed than in the Surface layer (0.7°), so the values differ. ERA5 tends to underestimate peaks." },
+      waves: { label: "Significant wave height", value: "Height", note: "Arrows: where the waves travel to. High waves may come from another system, far from here." },
+      sst: { label: "Sea surface temperature", value: "Temperature", compared: "Departure from normal", note: "Shows how the sea was, not that it caused the cyclone or was changed by it." },
     },
     daily: "(one value per day)",
     outsideRegion: "This track is outside the region of these fields.",
@@ -476,8 +478,8 @@ export const ui = {
     anomaly: (v: string) => `${v} °C from normal`,
     anomalyNote: "normal = mean of this time of year in 1991–2020",
     common: "common here",
-    stronger: (p: number) => `above ${p}% of the times here`,
-    rarest: (p: number) => `among the highest ${p}% at this place`,
+    stronger: (p: number) => `above p${p} of this place`,
+    rarest: (p: number) => `above p${100 - p}: the highest ${p}% at this place`,
     passage: "Passage",
     wholeLife: "Whole life of the cyclone",
     passages: {
@@ -501,24 +503,22 @@ export const ui = {
       waves: ["storm surf warning, if they reach the coast", "Brazilian Navy warning, coastal areas", "limit to pass oil from platform to ship", "Brazilian Navy warning, ocean areas"],
     },
     limitsNote: "Each limit is for one warning or operation. Being below them does not mean it is safe: ERA5 tends to underestimate peaks.",
-    compareWith: "Compare with:",
-    reference: { compared: "whole year", month: "this month" },
+    rare: { compared: "Rare in the year (p90, p95, p99)", month: "Rare in the month (p90, p95, p99)" },
     rarityNote: {
       compared: "All the times from 1979 to 2020 at each place.",
       month: "Only the times of the same month, 1979 to 2020, at each place.",
     },
   },
   era5: {
-    title: "ERA5 fields",
+    prev: "Previous ERA5 time",
+    next: "Next ERA5 time",
     grid: "0.7° · every 6 h",
     gridNotable: "0.25°",
     none: "This build has no ERA5 fields yet.",
-    off: "Off",
-    offTip: "No ERA5 field",
     layers: {
-      surface: { short: "Surface", label: "Surface: pressure + 10 m wind", wind: "10 m wind speed", contour: "mean sea level pressure" },
-      z500: { short: "500 hPa", label: "500 hPa: height + wind", wind: "500 hPa wind speed", contour: "500 hPa geopotential height" },
-      jet250: { short: "250 hPa", label: "250 hPa: jet streams", wind: "250 hPa wind speed", contour: "" },
+      surface: { label: "Surface: pressure and wind", wind: "10 m wind speed", contour: "mean sea level pressure" },
+      z500: { label: "500 hPa: height + wind", wind: "500 hPa wind speed", contour: "500 hPa geopotential height" },
+      jet250: { label: "250 hPa: jet streams", wind: "250 hPa wind speed", contour: "" },
     },
     firstTime: "(first time of the track)",
     nearest: (h: string, after: boolean) =>
@@ -534,7 +534,6 @@ export const ui = {
     cursor: (v: string) => `Cursor: ${v}`,
     point: "Point at the map to read the values.",
     windFrom: (v: string, dir: string) => `${v} m/s from ${dir}`,
-    intro: "Pressure and wind around this cyclone, at the selected time.",
   },
 };
 

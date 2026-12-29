@@ -110,6 +110,31 @@ export function nearestEra5Time(iso: string, meta: Era5Meta): string | null {
   return new Date(tk).toISOString().slice(0, 19);
 }
 
+/**
+ * The timesteps to go to for the previous and the next field of a store: the distinct field
+ * times of the track, each at the timestep nearest to it. Null when there is none.
+ */
+export function neighbourFields(
+  dates: string[],
+  meta: Era5Meta,
+  selected: string
+): { prev: number | null; next: number | null } {
+  const stops: { time: string; index: number; gap: number }[] = [];
+  dates.forEach((d, index) => {
+    const time = nearestEra5Time(d, meta);
+    if (!time) return;
+    const gap = Math.abs(isoMs(time) - isoMs(d));
+    const last = stops[stops.length - 1];
+    if (last?.time !== time) stops.push({ time, index, gap });
+    else if (gap < last.gap) Object.assign(last, { index, gap });
+  });
+  const now = nearestEra5Time(selected, meta) ?? selected;
+  return {
+    prev: stops.filter((s) => s.time < now).pop()?.index ?? null,
+    next: stops.find((s) => s.time > now)?.index ?? null,
+  };
+}
+
 /** Inflate (when the server has not already) and undo the row differences. */
 export function decodeBody(bytes: Uint8Array, meta: Era5Meta, f: Era5FieldMeta): Era5Grid {
   const { rows, cols } = meta.grid;

@@ -94,6 +94,8 @@ export default function HomePage() {
   const [era5Busy, setEra5Busy] = useState(false);
   const [oceanMode, setOceanMode] = useState<OceanMode>("value");
   const [oceanBusy, setOceanBusy] = useState(false);
+  /** Side menu in view (from tablets up). */
+  const [menuOpen, setMenuOpen] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<Speed>(6);
   const [pace, setPace] = useState<Pace>("track");
@@ -489,7 +491,13 @@ export default function HomePage() {
           scrolls under it. */}
       <div className="flex flex-col md:flex-row flex-1 md:overflow-hidden">
         {/* ── Left sidebar ───────────────────────────────────────────────── */}
-        <aside className="ui-scale order-last md:order-none w-full md:w-80 xl:w-96 md:flex-shrink-0 bg-white md:border-r border-gray-200 flex flex-col md:overflow-y-auto shadow-sm">
+        {/* Slides out of view from tablets up; hidden, it takes no focus either. */}
+        <aside
+          id="side-menu"
+          className={`ui-scale order-last md:order-none w-full md:w-80 xl:w-96 md:flex-shrink-0 bg-white flex flex-col md:overflow-y-auto shadow-sm md:transition-[margin,visibility] md:duration-300 motion-reduce:transition-none ${
+            menuOpen ? "" : "md:-ml-80 xl:-ml-96 md:invisible"
+          }`}
+        >
           {!selectedTrack && (
             <div className="flex border-b border-gray-200 flex-shrink-0" role="tablist">
               {([null, "all"] as const).map((g) => {
@@ -573,6 +581,19 @@ export default function HomePage() {
         </aside>
 
         {/* ── Map ────────────────────────────────────────────────────────── */}
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-expanded={menuOpen}
+          aria-controls="side-menu"
+          title={menuOpen ? t.page.hideMenu : t.page.showMenu}
+          aria-label={menuOpen ? t.page.hideMenu : t.page.showMenu}
+          className="ui-scale hidden md:flex flex-shrink-0 w-5 flex-col items-center justify-center gap-2 bg-slate-50 hover:bg-slate-200 border-x border-gray-200 text-slate-600 z-[6]"
+          data-testid="menu-toggle"
+        >
+          <span aria-hidden="true">{menuOpen ? "‹" : "›"}</span>
+          {!menuOpen && <span className="text-[11px] font-medium [writing-mode:vertical-rl]">{t.page.menu}</span>}
+        </button>
+
         <main className="h-[52dvh] md:h-auto md:flex-1 sticky top-0 md:static z-[5] flex flex-col min-w-0 bg-white">
           <div className="relative flex-1 overflow-hidden">
           {partialData && (

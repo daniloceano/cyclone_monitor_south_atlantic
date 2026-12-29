@@ -21,9 +21,9 @@
  *   - Timesteps that have a satellite image (00 and 12 UTC) are drawn as stars
  *     in their phase colour instead of circles; the other timesteps stay circles.
  *   - The image nearest the selected timestep is drawn on the map, under the
- *     track and the markers, by SatelliteMapLayer (control in the top-right corner).
+ *     track and the markers, by SatelliteMapLayer (options in FieldsWindow, top-left corner).
  *   ERA5 fields (front CM-11): pressure, height and wind around the cyclone, by
- *     Era5MapLayer (control in the top-left corner), above the satellite image.
+ *     Era5MapLayer (options in the same window), above the satellite image.
  *
  * ─────────────────────────────────────────────────────────────────────────────
  * ## Intensity-Based Track Coloring (unselected state)
@@ -81,6 +81,7 @@ import MapControl from "./MapControl";
 import BandLegend from "./BandLegend";
 import SatelliteMapLayer from "./SatelliteMapLayer";
 import Era5MapLayer from "./Era5MapLayer";
+import FieldsWindow from "./FieldsWindow";
 import OceanMapLayer from "./OceanMapLayer";
 import NotableCasesLayer, { GalleryView, galleryPath } from "./NotableCasesLayer";
 import type { FieldLayerId } from "@/lib/era5";
@@ -444,49 +445,46 @@ export default function CycloneMap({
             })}
         </Pane>
 
-        {/* ── Satellite image of the selected cyclone (front CM-05) ────────── */}
-        {selectedTrack && timesteps && drawLons && satEntries && satEntries.length > 0 && (
-          <SatelliteMapLayer
-            trackId={selectedTrack.id}
-            entries={satEntries}
-            legend={satLegend}
-            timesteps={timesteps}
-            drawLons={drawLons}
-            selectedTimestep={selectedTimestep}
-            onTimestepSelect={(i) => onTimestepSelect(timesteps[i])}
-            follow={follow}
-            view={satellite}
-            onViewChange={onSatelliteChange}
-            onBusyChange={onSatelliteBusy}
-          />
-        )}
-
-        {/* ── ERA5 fields around the selected cyclone (front CM-11) ─────────── */}
+        {/* ── Image layers of the selected cyclone, with one window: satellite (CM-05),
+            ERA5 fields (CM-11), wind at 0.25°, waves and sea temperature (CM-14) ── */}
         {selectedTrack && timesteps && timesteps.length > 0 && drawLons && (
-          <Era5MapLayer
-            trackId={selectedTrack.id}
-            timesteps={timesteps}
-            drawLons={drawLons}
-            selectedTimestep={selectedTimestep}
-            layerId={era5Layer}
-            onLayerChange={onEra5LayerChange}
-            onBusyChange={onEra5Busy}
-          />
-        )}
-
-        {/* ── Wind at 0.25°, waves and sea temperature (front CM-14) ────────── */}
-        {selectedTrack && timesteps && timesteps.length > 0 && drawLons && (
-          <OceanMapLayer
-            trackId={selectedTrack.id}
-            timesteps={timesteps}
-            drawLons={drawLons}
-            selectedTimestep={selectedTimestep}
-            layerId={era5Layer}
-            onLayerChange={onEra5LayerChange}
-            mode={oceanMode}
-            onModeChange={onOceanModeChange}
-            onBusyChange={onOceanBusy}
-          />
+          <FieldsWindow ocean layerId={era5Layer} onLayerChange={onEra5LayerChange}>
+            {satEntries && satEntries.length > 0 && (
+              <SatelliteMapLayer
+                trackId={selectedTrack.id}
+                entries={satEntries}
+                legend={satLegend}
+                timesteps={timesteps}
+                drawLons={drawLons}
+                selectedTimestep={selectedTimestep}
+                onTimestepSelect={(i) => onTimestepSelect(timesteps[i])}
+                follow={follow}
+                view={satellite}
+                onViewChange={onSatelliteChange}
+                onBusyChange={onSatelliteBusy}
+              />
+            )}
+            <Era5MapLayer
+              trackId={selectedTrack.id}
+              timesteps={timesteps}
+              drawLons={drawLons}
+              selectedTimestep={selectedTimestep}
+              onTimestepSelect={(i) => onTimestepSelect(timesteps[i])}
+              layerId={era5Layer}
+              onBusyChange={onEra5Busy}
+            />
+            <OceanMapLayer
+              trackId={selectedTrack.id}
+              timesteps={timesteps}
+              drawLons={drawLons}
+              selectedTimestep={selectedTimestep}
+              onTimestepSelect={(i) => onTimestepSelect(timesteps[i])}
+              layerId={era5Layer}
+              mode={oceanMode}
+              onModeChange={onOceanModeChange}
+              onBusyChange={onOceanBusy}
+            />
+          </FieldsWindow>
         )}
 
         {/* ── Intensity legend (only when no track selected) ─────────────── */}
@@ -512,32 +510,34 @@ export default function CycloneMap({
         )}
 
         {gallery && <NotableCasesLayer {...gallery} />}
-        {gallery?.selected && casePoints && caseEntries && (
-          <SatelliteMapLayer
-            trackId={gallery.selected.id}
-            entries={caseEntries}
-            legend={caseSatellite!.legend}
-            timesteps={casePoints}
-            drawLons={caseLons}
-            selectedTimestep={casePoints[gallery.index] ?? null}
-            onTimestepSelect={gallery.onPick}
-            follow={follow}
-            view={satellite}
-            onViewChange={onSatelliteChange}
-            onBusyChange={onSatelliteBusy}
-          />
-        )}
         {gallery?.selected && casePoints && (
-          <Era5MapLayer
-            trackId={gallery.selected.id}
-            store="notable"
-            timesteps={casePoints}
-            drawLons={caseLons}
-            selectedTimestep={casePoints[gallery.index] ?? null}
-            layerId={era5Layer}
-            onLayerChange={onEra5LayerChange}
-            onBusyChange={onEra5Busy}
-          />
+          <FieldsWindow store="notable" layerId={era5Layer} onLayerChange={onEra5LayerChange}>
+            {caseEntries && (
+              <SatelliteMapLayer
+                trackId={gallery.selected.id}
+                entries={caseEntries}
+                legend={caseSatellite!.legend}
+                timesteps={casePoints}
+                drawLons={caseLons}
+                selectedTimestep={casePoints[gallery.index] ?? null}
+                onTimestepSelect={gallery.onPick}
+                follow={follow}
+                view={satellite}
+                onViewChange={onSatelliteChange}
+                onBusyChange={onSatelliteBusy}
+              />
+            )}
+            <Era5MapLayer
+              trackId={gallery.selected.id}
+              store="notable"
+              timesteps={casePoints}
+              drawLons={caseLons}
+              selectedTimestep={casePoints[gallery.index] ?? null}
+              onTimestepSelect={gallery.onPick}
+              layerId={era5Layer}
+              onBusyChange={onEra5Busy}
+            />
+          </FieldsWindow>
         )}
 
         <MapView
@@ -743,11 +743,11 @@ function MapView({
   useEffect(() => {
     if (!fitKey || !path?.length) return;
     map.invalidateSize();
-    // Room for the map cards on both sides; on phones they start closed.
+    // Room for the window at the left; on phones it starts closed.
     const wide = map.getSize().x >= 900;
     map.fitBounds(L.latLngBounds(path), {
-      paddingTopLeft: [wide ? 290 : 50, 50],
-      paddingBottomRight: [wide ? 310 : 50, 50],
+      paddingTopLeft: [wide ? 330 : 50, 50],
+      paddingBottomRight: [50, 50],
       maxZoom: 6,
     });
     // Only a new request moves the map, not a re-render of the same track.

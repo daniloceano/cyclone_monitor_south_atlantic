@@ -99,6 +99,9 @@ export const ui: UiMessages = {
   },
 
   page: {
+    menu: "Menu",
+    hideMenu: "Esconder o menu lateral",
+    showMenu: "Mostrar o menu lateral",
     initMap: "Preparando o mapa…",
     loadingData: "Carregando os ciclones…",
     loadFailed: "Não foi possível carregar os dados",
@@ -442,17 +445,17 @@ export const ui: UiMessages = {
     expand: "Abrir",
   },
 
+  fields: {
+    title: "Satélite e ERA5",
+    satellite: "Satélite",
+    era5: "ERA5",
+    show: (what) => `Mostrar no mapa: ${what}`,
+    choose: (what) => `${what}: o que mostrar`,
+  },
   sat: {
-    title: "Imagem de satélite",
-    products: { ir: "Infraverm.", wv: "Vapor d'água", tc: "Cor verd." },
+    products: { ir: "Infravermelho", wv: "Vapor d'água", tc: "Cor verdadeira" },
     sources: { goes16: "GOES-16 ABI (NOAA)", gridsat_b1: "GridSat-B1 (NOAA CDR)" },
     sourcesShort: { goes16: "GOES-16, 2018–2020", gridsat_b1: "GridSat-B1, 1980–2017" },
-    hide: "Ocultar",
-    show: "Mostrar",
-    hideTip: "Ocultar a imagem",
-    showTip: "Mostrar a imagem",
-    tcOnly: "Cor verdadeira só existe a partir de 2018 (GOES-16), às 12 UTC",
-    notAvailable: "Não disponível para este ciclone",
     prev: "Imagem anterior",
     next: "Próxima imagem",
     times: (n) => `${n} horários com imagem`,
@@ -466,8 +469,8 @@ export const ui: UiMessages = {
     colours: "Cores",
     colourMap: "Escala de cores do satélite",
     colourMaps: {
-      ir: { catalogue: "Colorida (padrão do infravermelho)", grey: "Cinza (frio = branco, padrão)", turbo: "Turbo (frio = vermelho)" },
-      wv: { catalogue: "Colorida (padrão do vapor d'água)", grey: "Cinza (úmido = branco, padrão)", turbo: "Turbo (úmido = vermelho)" },
+      ir: { catalogue: "Colorida (padrão do infravermelho)", grey: "Cinza (frio = branco)", turbo: "Turbo (frio = vermelho)" },
+      wv: { catalogue: "Colorida (padrão do vapor d'água)", grey: "Cinza (úmido = branco)", turbo: "Turbo (úmido = vermelho)" },
     },
     cursorNoData: "Cursor: sem dados",
     cursor: (v) => `Cursor: ${v}`,
@@ -482,18 +485,17 @@ export const ui: UiMessages = {
     note: (n, src, star) => (
       <>
         {n} horários com imagem ({src}), às 00 e 12 UTC. São as {star} na trajetória: clique em uma para
-        ver a imagem no mapa; a caixa de satélite no mapa troca o produto.
+        ver a imagem no mapa; a janela Satélite e ERA5, no mapa, troca o produto.
       </>
     ),
   },
 
   ocean: {
-    title: "Vento forte, ondas e mar",
-    intro: "Vento detalhado, ondas e temperatura do mar em torno deste ciclone.",
+    show: "Mostrar",
     layers: {
-      wind: { short: "Vento", label: "Vento a 10 m, em 0,25°", value: "Velocidade", compared: "O que é raro", note: "Vento médio, sem rajadas. Mais detalhado que o da camada Superfície (0,7°), por isso os valores não são iguais. O ERA5 costuma subestimar os picos." },
-      waves: { short: "Ondas", label: "Altura significativa das ondas", value: "Altura", compared: "O que é raro", note: "Setas: para onde as ondas vão. Ondas altas podem vir de outro sistema, longe daqui." },
-      sst: { short: "Mar", label: "Temperatura da superfície do mar", value: "Temperatura", compared: "Diferença do normal", note: "Mostra como estava o mar, não que ele causou ou sofreu o efeito do ciclone." },
+      wind: { label: "Vento a 10 m, em 0,25°", value: "Velocidade", note: "Vento médio, sem rajadas. Mais detalhado que o da camada Superfície (0,7°), por isso os valores não são iguais. O ERA5 costuma subestimar os picos." },
+      waves: { label: "Altura significativa das ondas", value: "Altura", note: "Setas: para onde as ondas vão. Ondas altas podem vir de outro sistema, longe daqui." },
+      sst: { label: "Temperatura da superfície do mar", value: "Temperatura", compared: "Diferença do normal", note: "Mostra como estava o mar, não que ele causou ou sofreu o efeito do ciclone." },
     },
     daily: "(um valor por dia)",
     outsideRegion: "Esta trajetória está fora da região destes campos.",
@@ -502,8 +504,8 @@ export const ui: UiMessages = {
     anomaly: (v) => `${v} °C em relação ao normal`,
     anomalyNote: "normal = média desta época em 1991–2020",
     common: "comum aqui",
-    stronger: (p) => `acima de ${p}% dos horários aqui`,
-    rarest: (p) => `entre os ${p}% mais altos deste lugar`,
+    stronger: (p) => `acima do p${p} deste lugar`,
+    rarest: (p) => `acima do p${100 - p}: os ${p}% mais altos deste lugar`,
     passage: "Passagem",
     wholeLife: "Toda a vida do ciclone",
     passages: {
@@ -527,24 +529,22 @@ export const ui: UiMessages = {
       waves: ["aviso de ressaca, se chegarem à costa", "aviso da Marinha, áreas costeiras", "limite para passar óleo da plataforma ao navio", "aviso da Marinha, áreas oceânicas"],
     },
     limitsNote: "Cada limite vale para um aviso ou uma operação. Estar abaixo deles não quer dizer que é seguro: o ERA5 costuma subestimar os picos.",
-    compareWith: "Comparar com:",
-    reference: { compared: "ano todo", month: "este mês" },
+    rare: { compared: "Raro no ano (p90, p95, p99)", month: "Raro no mês (p90, p95, p99)" },
     rarityNote: {
       compared: "Todos os horários de 1979 a 2020 em cada lugar.",
       month: "Só os horários do mesmo mês, de 1979 a 2020, em cada lugar.",
     },
   },
   era5: {
-    title: "Campos do ERA5",
+    prev: "Horário anterior do ERA5",
+    next: "Próximo horário do ERA5",
     grid: "0,7° · 6 em 6 h",
     gridNotable: "0,25°",
     none: "Esta versão ainda não tem campos do ERA5.",
-    off: "Nenhum",
-    offTip: "Sem campo do ERA5",
     layers: {
-      surface: { short: "Superf.", label: "Superfície: pressão + vento a 10 m", wind: "Velocidade do vento a 10 m", contour: "pressão ao nível médio do mar" },
-      z500: { short: "500 hPa", label: "500 hPa: altura + vento", wind: "Velocidade do vento em 500 hPa", contour: "altura geopotencial em 500 hPa" },
-      jet250: { short: "250 hPa", label: "250 hPa: correntes de jato", wind: "Velocidade do vento em 250 hPa", contour: "" },
+      surface: { label: "Superfície: pressão e vento", wind: "Velocidade do vento a 10 m", contour: "pressão ao nível médio do mar" },
+      z500: { label: "500 hPa: altura + vento", wind: "Velocidade do vento em 500 hPa", contour: "altura geopotencial em 500 hPa" },
+      jet250: { label: "250 hPa: correntes de jato", wind: "Velocidade do vento em 250 hPa", contour: "" },
     },
     firstTime: "(primeiro horário da trajetória)",
     nearest: (h, after) => `Horário mais próximo do ERA5: ${h} h ${after ? "depois" : "antes"} do escolhido.`,
@@ -558,6 +558,5 @@ export const ui: UiMessages = {
     cursor: (v) => `Cursor: ${v}`,
     point: "Aponte para o mapa para ler os valores.",
     windFrom: (v, dir) => `${v} m/s de ${dir}`,
-    intro: "Pressão e vento em torno deste ciclone, no horário escolhido.",
   },
 };

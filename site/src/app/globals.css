@@ -125,6 +125,7 @@
  * map container: Leaflet measures its own pixels. */
 html[data-large] .ui-scale {
   zoom: 1.25;
+  --ui-zoom: 1.25;
 }
 html[data-large] .leaflet-tooltip,
 html[data-large] .leaflet-tooltip * {
