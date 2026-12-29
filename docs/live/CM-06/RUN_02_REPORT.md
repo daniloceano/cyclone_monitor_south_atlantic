@@ -171,3 +171,88 @@ queue test in `levels_test/`; start scripts `logs/start_catalogue.sh` and
 - [x] Extractor and scheduler change with tests; PRs open.
 - [x] Both routes running; no cyclone computed twice.
 - [x] This report and the TASKS lines on `main`.
+
+---
+
+# Mandate 03, 2026-12-29: failed CDS cyclones handed to the Google route
+
+[MANDATE-03.md](MANDATE-03.md), by Claude Code on Danilo's Mac. Times in UTC.
+
+**Result:** the CDS route is off and there are no `FAILED_*` cyclones. The 1,427 failed cyclones, and 8 more
+held by the CDS route, are `PENDING` for the Google route. `lec-arco` resumed exactly where it stopped, and no
+cyclone was left behind the walk. **Projected end: between 1 January 22:00 and 2 January 16:30.**
+
+**Connection:** one, 13:19:49 to about 13:39, opened after a query of an MPAS watcher had ended. The watchers went on
+beside it. Nothing of MPAS or of the waves (`cm14finish`) was touched.
+
+## What was done
+
+| Time | Step |
+|---|---|
+| before | Tests on the Mac at `e557ba9` ([PR #2](https://github.com/daniloceano/lec-climatology-rerun/pull/2)): 87 passed, 1 skipped |
+| 13:28 | Checkout on Swell updated from `b5544ca` to `e557ba9`; graceful stop of the scheduler, which left within about 85 s |
+| 13:30 | `config.json` backed up to `config.json.before_m03`; `cds_route_enabled: false` |
+| 13:30 to 13:31 | `retry-failures --to-route arco` |
+| 13:31:19 | `lec-arco` stopped cleanly, no failures, `next_time` 1996-01-08 15:00 |
+| 13:31:32 | Scheduler and `lec-arco` started again with their usual scripts, 64 connections |
+| 13:31:47 | `lec-watch` started |
+
+**One download was ended, with Danilo's authorisation (13:28:35).** The CDS download of 20180341 still needed 3 days
+of data at 3 to 4 h each, so the graceful stop would have taken about 10 h with no cyclone computed meanwhile.
+The mandate said to stop and report in that case; Danilo was asked during the connection and chose to end that
+download only. Its 1.35 GB of daily files are still in `era5/daily/20180341` and are not used.
+
+## Cyclones handed over
+
+| Previous error | Cyclones |
+|---|---:|
+| `HTTPSConnectionPool(host='cds.climate.co…` | 1,422 |
+| `500 Server Error: Internal Server Error` | 5 |
+| 20180341, the download ended above (listed as `OK`) | 1 |
+| **Handed over, CDS claim released** | **1,428** |
+
+**Seven more CDS claims released:** 20180336, 20180339, 20180342, 20180343, 20180344, 20180346 and 20180347 were
+`PENDING`, not failed, but still held a CDS claim. `retry-failures` does not cover that case, and with the CDS route off
+no route would have computed them. None had data. Claims released in total: 1,435.
+
+**Behind the walk:** 0 cyclones, so no hand-over with `extract` was needed.
+
+## Checks at 13:38:47, 7 min after the restart
+
+| State | Source | Cyclones |
+|---|---|---:|
+| `COMPLETE` | arco | 10,094 |
+| `COMPLETE` | cds | 64 |
+| `COMPLETE` | reused | 83 |
+| `DEFERRED` | none | 507 |
+| `PENDING` | none | 14,762 |
+| `FAILED_*` | none | 0 |
+| **Total** | | **25,510** |
+
+- The 1,428 cyclones are `PENDING` without a claim, and no `PENDING` cyclone holds a CDS claim.
+- One extractor (with its 4 packing subprocesses) and one scheduler. 18 cyclones completed since the restart.
+- The first time read after the restart was 1996-01-08 15:00, the `next_time` of `state.json`.
+- `status.txt` was refreshed by the restart (13:31:34); its next 30 min update was not awaited.
+
+## Rate and projected end
+
+`lec-arco` read at 56 MB/s (4.9 s per time) on average before the restart and at 65 MB/s (4.0 s) in the first minutes
+after it; the check of 28 December had found 42 MB/s. The large waves run ended at 08:24 today and its repetition uses only
+2 connections, which fits the idea that the two runs shared the network, but this was not tested.
+72,873 times were left at 13:38: 3.3 days at 4.0 s, 4.1 days at 4.9 s.
+
+## Left on Swell
+
+In `/p1-swell/danilocs/lec_catalogue_v1/logs/`:
+
+- **`m03_followup.log`**: counts, extractor progress and number of processes, every 30 min until 2026-12-31 13:32
+  (`tmux` session `lec-watch`, script `m03_followup.sh`). To be read at the next authorised connection.
+- `m03_requeue.sh` and `m03_requeue.log`: the change of configuration and the hand-over.
+
+## Acceptance criteria
+
+- [x] `lec-arco` restarted at its `next_time`; one extractor; nothing behind the walk.
+- [x] Scheduler restarted with the CDS route off; `cm14ocean` / `cm14finish` untouched.
+- [x] Failed CDS cyclones `PENDING` without claims; no new `FAILED_*`.
+- [x] One connection, now closed; MPAS untouched; `lec-watch` running.
+- [x] Report and TASKS line on `main`. **For the child conversation:** tell the CM-15 thread that the connection is closed.
