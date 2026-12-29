@@ -28,6 +28,9 @@ _Last updated: 2026-12-29 (CM-10 closed; CM-15 can open)._
 >
 > CM-13 is last.
 >
+> **Publishing before CM-14:** since PR #43, `main` shows no cyclone wind over the data that are live today (on purpose, so that old and new
+> values never mix). Until CM-14 is published, any other publication uses a commit up to `e849b04`, or site data built with the new version.
+>
 > **MPAS:** Danilo's MPAS project reads logs on Swell every 10 to 15 minutes and will run for several days. (3) may connect
 > between those reads (Danilo, 2026-12-29). Any other connection: ask him first.
 
