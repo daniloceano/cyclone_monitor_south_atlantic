@@ -37,6 +37,9 @@ connection starts right after a watcher's query has ended, with no other session
 
 Everything else is done on the Mac.
 
+CM-15's copy (`tmux` session `cm15copy`) may be running: it only reads the current data and changes no path. Leave it, and leave its folder
+`cm15_tmp/` and its temporary git worktree. Never have a connection open at the same time as one of CM-15.
+
 ## Do
 
 1. **Space on Swell:** `df -h` of the filesystem of `/home/danilocs/cyclone_monitor_site_data/`. The ocean
