@@ -17,7 +17,7 @@ Rules: `AGENTS.md`; its § 9 (access to Swell) prevails over every step here, an
 3. Site PR #35 is merged on `main`, which includes `756f67d` (CM-10, time steps clickable again). The child conversation of CM-14 does it after condition 2, with #35
    brought up to date after #34 and #36; do not merge it yourself. The registry of sources keeps `cps_notable`,
    `explosive_deepening` and `era5_ocean`.
-4. Site PR #43 (T6c) is merged on `main`.
+4. Site PR #43 (T6c) is merged on `main` (met: `3ab7d82`).
 
 CM-06 (LEC) has priority on Swell: look at its rate before and after, and never stop or slow its jobs.
 No CDS key and no download from outside is needed.
