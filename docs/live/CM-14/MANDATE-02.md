@@ -68,7 +68,7 @@ No CDS key and no download from outside is needed.
    ordinary length and on the longest one of 2019.
 7. **Screenshots**, 1440×900, WebP under 500 kB, in `docs/live/CM-14/screens/`: wind `value`, `compared`, `limits`,
    `max` and `hours`; waves `value`, `limits` and `hours`; sea temperature `value` and `compared`, all of
-   20190612 in Portuguese at its strongest time; wind `hours` in English. No error in the console.
+   20190612 in Portuguese at its strongest time; wind `hours` in English; one with `v=wind10` and no layer (the points by quadrant must not appear). No error in the console.
 8. **Sizes for the publication:** files and bytes of `wind025/`, `waves/` and `sst/` in `$OUT/data`, and of
    everything that is new against `2026-12-23-cm11`. Do not connect to MASTER.
 9. **For CM-08 (read only, light):** for the nine candidates in the table of finding F10 in

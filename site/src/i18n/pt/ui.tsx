@@ -491,8 +491,8 @@ export const ui: UiMessages = {
     colours: "Cores",
     colourMap: "Escala de cores do satélite",
     colourMaps: {
-      ir: { catalogue: "Realçada", grey: "Cinza (frio = branco, padrão)", turbo: "Turbo (frio = vermelho)" },
-      wv: { catalogue: "Cores de vapor d'água", grey: "Cinza (úmido = branco, padrão)", turbo: "Turbo (úmido = vermelho)" },
+      ir: { catalogue: "Colorida (padrão do infravermelho)", grey: "Cinza (frio = branco, padrão)", turbo: "Turbo (frio = vermelho)" },
+      wv: { catalogue: "Colorida (padrão do vapor d'água)", grey: "Cinza (úmido = branco, padrão)", turbo: "Turbo (úmido = vermelho)" },
     },
     cursorNoData: "Cursor: sem dados",
     cursor: (v) => `Cursor: ${v}`,

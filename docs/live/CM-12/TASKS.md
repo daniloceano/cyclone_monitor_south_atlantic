@@ -31,7 +31,7 @@ wave thresholds (CM-14); live data (I-23); LEC, CPS and explosive cyclones.
 | T7 — Projector and phone | done | PR #28. Checked in Chromium (1366 x 768, A+, iPhone 13), not on real devices. |
 | T8 — Danilo's review of the texts | done 2026-12-22 | No change asked. |
 | T9 — Satellite and ERA5 around every notable case | done 2026-12-22 | Below. |
-| T10 — Visual acceptance and publication | done 2026-12-24 | CM-12 published alone with the data already live, because Swell was down ([mandate 02](MANDATE-02.md)), then with the play fix ([mandate 03](MANDATE-03.md), PR #38). Accepted by Danilo. The data of CM-10 and CM-11 are still to be published with [mandate 01](MANDATE-01.md) when Swell is back; followed by CM-10. Details: [PUBLISH_MASTER.md](PUBLISH_MASTER.md). |
+| T10 — Visual acceptance and publication | done 2026-12-24 | CM-12 published alone with the data already live, because Swell was down ([mandate 02](MANDATE-02.md)), then with the play fix ([mandate 03](MANDATE-03.md), PR #38). Accepted by Danilo. The data of CM-10 and CM-11 and the black and white satellite were published on 2026-12-29, 00:07 BRT, with [mandate 01](MANDATE-01.md) (`a656d95`), all checks passed; Danilo's look at the live site is pending. Details: [PUBLISH_MASTER.md](PUBLISH_MASTER.md). |
 
 ## Findings
 
