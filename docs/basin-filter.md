@@ -9,7 +9,7 @@ The basin filter enables users to:
 2. **Select basins** via the filter panel or by clicking on the map
 3. **Filter cyclones** that pass through selected basins, with options for:
    - Cyclone center passes through basin
-   - Maximum wind position passes through basin
+   - Place of the highest 10 m wind (within 6° of the centre) passes through basin
    - Either condition (default)
 
 ## Data Pipeline
@@ -51,7 +51,7 @@ Pre-computes which basins each cyclone track intersects, enabling instant filter
 **Input**:
 - `site/public/data/basins.geojson` — Basin polygons
 - `site/public/data/summary.json` — Track center coordinates
-- `site/public/data/wind100/{year}.json` — Maximum wind positions
+- `site/public/data/details/{year}.json` — `wind10`: speed and place of the highest 10 m wind at every hour
 
 **Output**: `site/public/data/basin_intersections.json`
 
@@ -73,8 +73,7 @@ python3 scripts/compute_basin_intersections.py
 | `basins.geojson` | ~614 KB | GeoJSON FeatureCollection with all 16 basins |
 | `basin_intersections.json` | ~172 KB | Pre-computed track-basin intersections |
 
-> The filter modes and the wind-height dimension are documented under
-> [Two independent dimensions](#two-independent-dimensions) below.
+> The filter modes are documented under [Modes](#modes) below.
 
 ## Frontend Implementation
 
@@ -142,8 +141,8 @@ function filterTracksByBasin(
     // Get relevant basin list based on mode
     const relevantBasins = 
       mode === "center" ? trackData.center :
-      mode === "wind_max" ? trackData.wind_max :
-      trackData.any;
+      mode === "wind_max" ? trackData.wind :
+      [...trackData.center, ...trackData.wind];
     
     // Check if track intersects any selected basin
     return relevantBasins.some(b => selectedBasins.includes(b));
@@ -171,7 +170,7 @@ To add a new basin:
 
 1. **Static intersection data**: Intersections are pre-computed; runtime spatial queries are not performed. This enables fast filtering but requires re-running scripts if track data changes.
 
-2. **Wind coverage**: every cyclone in the catalogue has wind data at both heights (6,789 / 6,789, 100 % of timesteps), so the wind modes exclude nothing on availability grounds. A track with no intersection record simply intersects no basin.
+2. **Wind coverage**: every cyclone has the highest 10 m wind and its place at every hour (front CM-14). A track with no intersection record simply intersects no basin.
 
 3. **Point-in-polygon precision**: The filter tests individual points (cyclone center, wind max position) against basin polygons. It does not consider track segments or buffer zones.
 
@@ -187,70 +186,25 @@ The processing script validates CRS for each shapefile and will reproject if nec
 
 ---
 
-## Two independent dimensions
-
-The filter has two orthogonal controls. Mixing them up is the easy mistake, so
-they are named for what they each decide:
-
-**Mode — WHICH positions are tested**
+## Modes
 
 | Mode | Test |
 |---|---|
-| `center` | the cyclone centre, at any timestep |
-| `wind_max` | the position of the wind maximum, at any timestep |
-| `any` | centre **OR** wind maximum |
+| `center` | the cyclone centre, on the drawn line (one point every 6 hours) |
+| `wind_max` | the place of the highest 10 m wind within 6° of the centre, at any hour |
+| `any` | either of them |
 
-**Wind height — WHICH height supplies the wind positions**
-
-| Height | Test |
-|---|---|
-| `10 m` | the 10 m wind maximum |
-| `100 m` | the 100 m wind maximum |
-| `Any` | the 10 m **OR** the 100 m wind maximum |
-
-`Any` is a logical **OR**, which is why the control is not labelled "Both" —
-"Both" would read as requiring the condition to hold at 10 m *and* at 100 m.
-
-The height is irrelevant when the mode is `center`, which tests no wind position
-at all; the control is disabled there.
-
-The wind position is taken at the quadrant carrying the timestep maximum, using
-the `max` statistic. `p99` is a detailed diagnostic and never drives the spatial
-filter.
+Until front CM-14 (2026-12-29) the wind came from the per-quadrant data of the previous monitor, at 10 m and 100 m, for
+part of the cyclones, and a second control chose the height. That control and the 100 m wind are gone.
 
 ## Precomputed data
 
-`scripts/compute_basin_intersections.py` stores only the three primitive sets per
-track — `center`, `wind10`, `wind100`. Every union the interface needs is derived
-from those in the browser, so adding a wind level means one more array per track
-rather than a combinatorial explosion of precomputed unions.
+`scripts/compute_basin_intersections.py` stores two sets per track, `center` and `wind`; the union is made in the
+browser. Per-basin counts are stored for the three modes (`center`, `wind_max`, `any`); they are counts of the whole
+catalogue, not of the current filter.
 
 ```json
-"19790063": {"center": [], "wind10": ["pelotas"], "wind100": ["pelotas"]}
+"19790063": {"center": [], "wind": ["pelotas"]}
 ```
 
-Per-basin counts are precomputed for each mode × height combination, keyed as
-`center`, `wind_max_10`, `wind_max_100`, `wind_max_any`, `any_10`, `any_100`,
-`any_any` — the same keys `basinStatKey()` builds in `site/src/lib/filters.ts`.
-These are dataset-wide counts shown beside each basin, not counts within the
-currently applied filter.
-
-## Track counts by basin
-
-| Basin | Centre | Wind 10 m | Wind 100 m | Wind any | Any |
-|---|---|---|---|---|---|
-| Bacia de Pelotas | 1188 | 1667 | 1551 | 1724 | 1958 |
-| Bacia de Santos | 444 | 667 | 625 | 717 | 860 |
-| Bacia de Campos | 149 | 393 | 409 | 446 | 492 |
-| Bacia de Espírito Santo | 13 | 84 | 83 | 94 | 100 |
-| Bacia de Mucuri | 4 | 26 | 23 | 27 | 29 |
-| Bacia de Cumuruxatiba | 1 | 16 | 15 | 17 | 18 |
-| Bacia de Jequitinhonha | 2 | 5 | 4 | 5 | 6 |
-| Bacia de Camamu-Almada | 0 | 3 | 1 | 3 | 3 |
-| Bacia de Jacuípe | 0 | 2 | 2 | 2 | 2 |
-| Bacia de Sergipe-Alagoas (SEAL) | 0 | 1 | 1 | 1 | 1 |
-
-Basins north of about 15°S record no intersections: extratropical cyclones and
-their wind maxima do not reach them. The 10 m and 100 m columns differ slightly
-because the strongest wind sits in a marginally different place at each height.
-
+With data of the previous monitor, which have no `wind`, the site tests the centre only.

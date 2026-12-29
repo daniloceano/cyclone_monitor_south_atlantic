@@ -10,7 +10,6 @@ export const ui: UiMessages = {
   siteName: "Monitor de Ciclones do Atlântico Sul",
   months: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
   compass: { N: "N", NE: "NE", E: "L", SE: "SE", S: "S", SW: "SO", W: "O", NW: "NO" },
-  quadrants: { NW: "NO", NE: "NE", SW: "SO", SE: "SE" },
   hemis: { n: "N", s: "S", e: "L", w: "O" },
   language: "Idioma",
   loading: "Carregando…",
@@ -32,8 +31,7 @@ export const ui: UiMessages = {
 
   vars: {
     max_vor42: { label: "Vorticidade relativa central", short: "Vorticidade" },
-    max_wind10: { label: "Vento a 10 m", short: "10 m" },
-    max_wind100: { label: "Vento a 100 m", short: "100 m" },
+    max_wind10_6deg: { label: "Vento a 10 m", short: "Vento a 10 m" },
   },
 
   data: {
@@ -141,19 +139,11 @@ export const ui: UiMessages = {
       wind_max: "A posição do vento máximo passa pela bacia",
       any: "O centro ou o vento máximo passa pela bacia",
     },
-    windHeight: "Altura do vento:",
-    windHeightLabel: { "10": "10 m", "100": "100 m", any: "Qualquer" },
-    windHeightTip: {
-      "10": "Usa a posição do vento máximo a 10 m",
-      "100": "Usa a posição do vento máximo a 100 m",
-      any: "Vale se o vento máximo a 10 m OU a 100 m entra na bacia",
-    },
     clearBasin: "Limpar filtro de bacia",
-    heightPhrase: { "10": "vento máximo a 10 m", "100": "vento máximo a 100 m", any: "vento máximo a 10 m ou a 100 m" },
     basinInfo: {
-      center: () => "Trajetórias cujo centro do ciclone passa pela bacia",
-      wind_max: (h) => `Trajetórias cujo ${h} passa pela bacia`,
-      any: (h) => `Trajetórias cujo centro ou ${h} passa pela bacia`,
+      center: "Trajetórias cujo centro do ciclone passa pela bacia",
+      wind_max: "Trajetórias em que o vento mais forte a 10 m, a até uns 670 km do centro, esteve na bacia em alguma hora",
+      any: "Trajetórias cujo centro ou vento mais forte a 10 m passa pela bacia",
     },
   },
 
@@ -272,13 +262,13 @@ export const ui: UiMessages = {
     peak: "Intensidade máxima",
     rank: (v) => `Posição (${v})`,
     peakNote: (n) =>
-      `O vento é o maior máximo entre os quadrantes em todo o ciclo de vida. Comparação com todos os ${n} ciclones.`,
+      `Vento: o mais forte a até uns 670 km do centro, em qualquer hora. Comparação com todos os ${n} ciclones.`,
     rebuilding: "Dados sendo refeitos",
     noLec:
       "A energética (Ciclo de Energia de Lorenz) está oculta enquanto é recalculada com a fórmula corrigida.",
     noPhases: "O CycloPhaser não identificou fases do ciclo de vida para este ciclone.",
-    noWindCps:
-      "Vento e diagrama de fase (CPS) existem só para os ciclones do catálogo anterior; este ciclone é novo no monitor.",
+    noCps:
+      "O diagrama de fase (CPS) existe só para os ciclones do catálogo anterior; este ciclone é novo no monitor.",
     phases: "Fases do ciclo de vida",
     vorticitySeries: "Vorticidade central ao longo do tempo",
     loading: "Carregando os horários…",
@@ -321,21 +311,11 @@ export const ui: UiMessages = {
   },
 
   wind: {
-    names: { w10: "Vento a 10 m", w100: "Vento a 100 m" },
-    desc: {
-      max: (l) => `Velocidade máxima absoluta em cada quadrante, ${l.toLowerCase()} (ERA5, lagrangiano).`,
-      p99: (l) => `Percentil 99 da velocidade em cada quadrante, ${l.toLowerCase()} (ERA5, lagrangiano).`,
-    },
-    select: "Escolha um horário para ver o vento dele aqui.",
-    noData: (l) => `Sem dados de ${l.toLowerCase()} neste horário.`,
-    noMetric: (m) => `Sem dados de ${m} neste horário.`,
-    dist: "dist.",
-    largestIn: (q, max, l) => (
-      <>
-        ★ Maior valor no quadrante {q}. &ensp;Máximo da escala: {max} m s⁻¹ (todos os ciclones, {l.toLowerCase()}).
-      </>
-    ),
-    metricLong: { max: "máximo", p99: "percentil 99" },
+    title: "Vento mais forte em volta do ciclone, a 10 m",
+    name: "Vento mais forte, 10 m",
+    place: "Onde estava",
+    distance: "Distância do centro",
+    hint: "Clique no gráfico para escolher um horário · maior vento do ERA5 a até 6° (uns 670 km) do centro (m s⁻¹)",
   },
 
   detail: {
@@ -354,11 +334,6 @@ export const ui: UiMessages = {
     radius: "Raio",
     motion: "Direção do deslocamento",
     unavailable: "— não disponível neste horário",
-    largest: "Maior valor",
-    noData: "— sem dados",
-    distance: "Distância",
-    byQuadrant: "Por quadrante",
-    noWind: "Sem dados de vento neste horário.",
     lec: "Ciclo de Energia de Lorenz",
     reservoirs: "Reservatórios de energia (J m⁻²)",
     conversions: "Conversões (W m⁻²)",

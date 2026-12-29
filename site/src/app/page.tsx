@@ -11,10 +11,6 @@ import {
   EMPTY_FILTERS,
   EMPTY_INTENSITY,
   DisplayVariable,
-  WindYearData,
-  WindMeta,
-  WindMetric,
-  WindTimestepEntry,
   BasinCollection,
   BasinIntersections,
   BasinFilterState,
@@ -26,14 +22,11 @@ import {
   loadSummarySubset,
   loadYearDetails,
   getTrackDetail,
-  loadWindMeta,
-  loadWindYear,
   loadBasins,
   loadBasinIntersections,
 } from "@/lib/dataLoader";
 import { useExplosive } from "@/lib/explosive";
 import { filterTracks, filterTracksByBasin } from "@/lib/filters";
-import { windLevelFor } from "@/lib/windQuadrants";
 import { EMPTY_SEARCH, SearchState, searchPoint, searchTracks } from "@/lib/search";
 import { DEFAULT_SATELLITE, SatelliteView, ViewState, parseViewLink, viewQuery } from "@/lib/viewLink";
 import type { FieldLayerId } from "@/lib/era5";
@@ -75,10 +68,7 @@ export default function HomePage() {
 
   // ── Display variable ───────────────────────────────────────────────────────
   // The single source of truth for "what is being shown". It drives the map's
-  // colour ramp, the intensity filter, the marker geometry and the height of
-  // every wind diagnostic. There is deliberately no separate wind-height state:
-  // two independent states could disagree, and a user reading a 10 m number
-  // under a 100 m heading has been misled.
+  // colour ramp and the intensity filter.
   const [displayVariable, setDisplayVariable] = useState<DisplayVariable>("vor42");
 
   // ── Filter state ───────────────────────────────────────────────────────────
@@ -90,12 +80,6 @@ export default function HomePage() {
   const [selectedTimestep, setSelectedTimestep] = useState<Timestep | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState<string | null>(null);
-
-  // ── Wind state ─────────────────────────────────────────────────────────────
-  // Only the statistic is held here; the height comes from displayVariable.
-  const [windMeta, setWindMeta] = useState<WindMeta | null>(null);
-  const [windYearData, setWindYearData] = useState<WindYearData | null>(null);
-  const [windMetric, setWindMetric] = useState<WindMetric>("max");
 
   // ── Basin state ────────────────────────────────────────────────────────────
   const [basinCollection, setBasinCollection] = useState<BasinCollection | null>(null);
@@ -146,7 +130,6 @@ export default function HomePage() {
     const link = parseViewLink(window.location.search);
     linkRef.current = link;
     setDisplayVariable(link.variable);
-    setWindMetric(link.windMetric);
     setBasinFilter(link.basin);
     setSatellite(link.satellite);
     setEra5Layer(link.era5);
@@ -160,7 +143,7 @@ export default function HomePage() {
     setLinkRead(true);
   }, []);
 
-  // ── Load summary + wind meta + basin data on mount ─────────────────────────
+  // ── Load summary + basin data on mount ─────────────────────────
   // The page opens on the cyclones with genesis over South America (Danilo,
   // 2026-12-17). Their small file is drawn first; summary.json (all cyclones)
   // follows in the background and then replaces it. Filters are kept.
@@ -168,7 +151,13 @@ export default function HomePage() {
 
   useEffect(() => {
     let cancelled = false;
-    const defaultRegion = (data: SummaryData) => {
+    const applyDefaults = (data: SummaryData) => {
+      // A link may name a variable that these data do not have.
+      const wanted = linkRef.current?.variable;
+      if (wanted && !data.display_variables[wanted]) {
+        setDisplayVariable("vor42");
+        setFilters((f) => ({ ...f, intensity: EMPTY_INTENSITY }));
+      }
       const key = data.origin_filters?.south_america;
       if (key && data.regions.includes(key)) {
         setDefaultRegions([key]);
@@ -180,17 +169,15 @@ export default function HomePage() {
     };
     Promise.all([
       loadSummarySubset(),
-      loadWindMeta(),
       loadBasins(),
       loadBasinIntersections(),
     ])
-      .then(async ([subset, meta, basins, intersections]) => {
+      .then(async ([subset, basins, intersections]) => {
         if (cancelled) return;
-        setWindMeta(meta); // null-safe: meta is null if file absent
         setBasinCollection(basins); // null-safe
         setBasinIntersections(intersections); // null-safe
         if (subset) {
-          defaultRegion(subset);
+          applyDefaults(subset);
           setSummaryData(subset);
           setPartialData(true);
           setInitialLoading(false);
@@ -198,7 +185,7 @@ export default function HomePage() {
         // Started only now, so it does not share the connection with the first view.
         const data = await loadSummary();
         if (cancelled) return;
-        if (!subset) defaultRegion(data);
+        if (!subset) applyDefaults(data);
         setSummaryData(data);
         setPartialData(false);
         setInitialLoading(false);
@@ -217,18 +204,13 @@ export default function HomePage() {
   // Both the colour ramp and the intensity filter read this one object, which is
   // what makes it impossible for the map to be coloured by one quantity while
   // the filter constrains another.
-  const displayInfo = useMemo(
-    () => summaryData?.display_variables?.[displayVariable] ?? null,
-    [summaryData, displayVariable],
-  );
+  const displayInfo = summaryData?.display_variables?.[displayVariable] ?? null;
 
   /** Which display variables this build actually has data for. */
   const availableVariables = useMemo<DisplayVariable[]>(() => {
     const dv = summaryData?.display_variables;
     if (!dv) return ["vor42"];
-    return (["vor42", "wind10", "wind100"] as DisplayVariable[]).filter(
-      (v) => dv[v] && dv[v].n > 0,
-    );
+    return (["vor42", "wind10"] as DisplayVariable[]).filter((v) => dv[v]?.n);
   }, [summaryData]);
 
   /**
@@ -260,16 +242,6 @@ export default function HomePage() {
     return filterTracksByBasin(tracks, basinFilter, basinIntersections);
   }, [summaryData, displayInfo, filters, search, basinFilter, basinIntersections, explosive]);
 
-  // ── Per-track wind lookup for the selected track ───────────────────────────
-  const windTrackData = useMemo((): Record<string, WindTimestepEntry> | null => {
-    if (!selectedTrack || !windYearData) return null;
-    return windYearData.tracks[String(selectedTrack.id)] ?? null;
-  }, [selectedTrack, windYearData]);
-
-  // Level key ("w10" / "w100") implied by the display variable. Under
-  // vorticity this falls back to 10 m — see windLevelFor().
-  const windLevel = windLevelFor(displayVariable);
-
   // ── Track selection handler ────────────────────────────────────────────────
   const requestRef = useRef(0);
   const openTrack = useCallback(async (track: TrackSummary, time: string | null, fit: boolean) => {
@@ -281,20 +253,13 @@ export default function HomePage() {
     setTimesteps(null);
     setDetailError(null);
     setDetailLoading(true);
-    setWindYearData(null); // clear stale data while loading
     if (fit) setFitKey(`${track.id}/${request}`);
 
     try {
-      // One wind file per year carries both heights, so switching the display
-      // variable later needs no further fetch.
-      const [yearDetails, windYear] = await Promise.all([
-        loadYearDetails(track.year),
-        loadWindYear(track.year), // null if wind data absent
-      ]);
+      const yearDetails = await loadYearDetails(track.year);
       if (request !== requestRef.current) return; // another cyclone was opened meanwhile
       const steps = getTrackDetail(yearDetails, track.id)?.timesteps ?? [];
       setTimesteps(steps);
-      setWindYearData(windYear);
       if (time) setSelectedTimestep(steps.find((s) => s.date.startsWith(time)) ?? null);
     } catch (err) {
       if (request !== requestRef.current) return;
@@ -316,7 +281,6 @@ export default function HomePage() {
     setSelectedTimestep(null);
     setDetailError(null);
     setDetailLoading(false);
-    setWindYearData(null);
   }, []);
 
   /** A time chosen by hand (map, chart, slider) stops the playback. */
@@ -430,7 +394,6 @@ export default function HomePage() {
           cyclone: selectedTrack?.id ?? null,
           time: (selectedCase ? selectedCase.points[caseIndex]?.t : selectedTimestep?.date)?.slice(0, 13) ?? null,
           variable: displayVariable,
-          windMetric,
           filters,
           basin: basinFilter,
           satellite,
@@ -441,7 +404,7 @@ export default function HomePage() {
         defaultRegions,
         lang
       ),
-    [gallery, selectedCase, caseIndex, selectedTrack, selectedTimestep, displayVariable, windMetric, filters, basinFilter, satellite,
+    [gallery, selectedCase, caseIndex, selectedTrack, selectedTimestep, displayVariable, filters, basinFilter, satellite,
       era5Layer, oceanMode, search, defaultRegions, lang]
   );
   const getLink = useCallback(
@@ -605,11 +568,6 @@ export default function HomePage() {
               displayVariable={displayVariable}
               displayInfo={displayInfo}
               explosive={explosive}
-              windTrackData={windTrackData}
-              windMeta={windMeta}
-              windLevel={windLevel}
-              windMetric={windMetric}
-              onWindMetricChange={setWindMetric}
             />
           )}
         </aside>

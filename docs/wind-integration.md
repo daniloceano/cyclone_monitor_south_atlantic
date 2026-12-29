@@ -1,5 +1,11 @@
 # Wind integration (10 m and 100 m)
 
+> **Not on the site since front CM-14 (Danilo, 2026-12-29).** The wind of the cyclones is now one value per hour, for every
+> cyclone: `wind10` of the track database, the highest ERA5 10 m wind (0.25°) within 6° of the centre, with its place.
+> `scripts/build_site_data_from_catalogue.py` writes it as `wind10: [speed, lon, lat]` in `details/{year}.json` and
+> `max_wind10_6deg` in `summary.json`. The field has its own name so that it is never taken for the values described
+> below. The rest of this page documents the previous product, whose files and scripts are kept.
+
 How the cyclone-relative wind diagnostics get from Zenodo into the monitor.
 
 Two datasets, one pipeline. They are companion releases by the same author,

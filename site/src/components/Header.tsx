@@ -12,7 +12,7 @@ import type { DisplayVariable, DisplayVariableInfo } from "@/types/cyclone";
 interface HeaderProps {
   displayVariable: DisplayVariable;
   availableVariables: DisplayVariable[];
-  displayVariables: Record<DisplayVariable, DisplayVariableInfo>;
+  displayVariables: Partial<Record<DisplayVariable, DisplayVariableInfo>>;
   onDisplayVariableChange: (v: DisplayVariable) => void;
   /** Address that opens exactly this view. */
   getLink: () => string;
@@ -24,8 +24,7 @@ interface HeaderProps {
 /**
  * Top bar. The display-variable selector sits here, in the space the period and
  * track count used to occupy, because it governs the whole view: the colour of
- * every track, the intensity filter, the wind height in the sidebar, and the
- * shape of the map markers all follow from it.
+ * every track and the intensity filter follow from it.
  */
 export default function Header({
   displayVariable,

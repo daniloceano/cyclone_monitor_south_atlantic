@@ -15,7 +15,7 @@ export const explain: typeof en = {
       "Clique em uma linha para abrir o ciclone.",
     ],
     peak: [
-      "O momento mais forte deste ciclone, em três medidas: a força do giro do ar perto do centro (vorticidade) e o vento mais forte a 10 m e a 100 m da superfície. 100 m é mais ou menos a altura de uma turbina eólica.",
+      "O momento mais forte deste ciclone, em duas medidas: a força do giro do ar perto do centro (vorticidade) e o vento mais forte a 10 m da superfície.",
       "“Entre os 5% mais intensos” quer dizer que ele foi mais forte que 95 em cada 100 ciclones do catálogo naquela medida.",
     ],
     phases: [
@@ -70,9 +70,9 @@ export const explain: typeof en = {
       "O mapa mostra que as duas coisas aconteceram juntas, não que uma causou a outra. O detalhe destes dados mudou ao longo dos anos: manchas pequenas de décadas diferentes não devem ser comparadas. Junto à Península Antártica, alguns valores são frios demais para água do mar: já vêm assim da fonte.",
     ],
     wind: [
-      "A área em volta do ciclone é dividida em quatro partes. Em cada uma, a marca mostra o vento mais forte e onde ele estava. É um ponto, não a área com vento forte.",
-      "“MAX” é o maior valor. “P99” deixa de fora o 1% de pontos com vento mais forte, por isso muda menos por causa de um único ponto isolado.",
-      "Os valores vêm de uma reanálise (ERA5) e não incluem rajadas.",
+      "Em cada hora, é o vento mais forte a 10 m da superfície a até uns 670 km (6°) do centro. É o valor de um lugar, não da área toda.",
+      "Ele pode ser de um sistema vizinho, se houver um tão perto.",
+      "Os valores vêm de uma reanálise (ERA5), sem rajadas, e costumam ficar abaixo dos picos reais. Em uma conferência de 300 horas, 7 estavam abaixo do próprio ERA5, duas delas por quase 4 m/s. Ainda não sabemos por quê.",
     ],
     cps: [
       "Os dois gráficos mostram que tipo de ciclone é este, pela temperatura. O eixo horizontal diz se o centro é quente (direita) ou frio (esquerda) na parte baixa da atmosfera.",

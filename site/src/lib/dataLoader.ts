@@ -4,8 +4,8 @@
  * Architecture:
  *   - summary_south_america.json (small) is loaded first for the default view,
  *     then summary.json (all cyclones, several MB) in the background.
- *   - details/{year}.json and wind/{year}.json are lazy-loaded when a track is
- *     first clicked and kept in module-level Maps, so subsequent clicks on
+ *   - details/{year}.json is lazy-loaded when a track is
+ *     first clicked and kept in a module-level Map, so subsequent clicks on
  *     tracks from the same year are instant.
  *
  * All files are static assets in public/data/, served as plain files by the web
@@ -24,8 +24,6 @@ import {
   SourcesRegistry,
   SummaryData,
   TrackDetail,
-  WindMeta,
-  WindYearData,
   YearDetails,
 } from "@/types/cyclone";
 
@@ -39,12 +37,24 @@ const DATA_BASE = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/data`;
 let summaryCache: SummaryData | null = null;
 const detailsCache = new Map<number, YearDetails>();
 
+/**
+ * The wind of the previous monitor (per-quadrant maxima at 10 m and 100 m) is not shown any
+ * more (Danilo, 2026-12-29). Data that still have it lose its descriptors here, so it can
+ * never appear under the texts of the new 10 m wind (field max_wind10_6deg).
+ */
+function withoutOldWind(data: SummaryData): SummaryData {
+  const kept = Object.entries(data.display_variables ?? {}).filter(
+    ([, info]) => info.field === "max_vor42" || info.field === "max_wind10_6deg"
+  );
+  return { ...data, display_variables: Object.fromEntries(kept) as SummaryData["display_variables"] };
+}
+
 /** Load summary.json. Subsequent calls return the in-memory cache. */
 export async function loadSummary(): Promise<SummaryData> {
   if (summaryCache) return summaryCache;
   const res = await fetch(`${DATA_BASE}/summary.json`);
   if (!res.ok) throw new Error(`Failed to load summary.json (HTTP ${res.status})`);
-  summaryCache = (await res.json()) as SummaryData;
+  summaryCache = withoutOldWind((await res.json()) as SummaryData);
   return summaryCache;
 }
 
@@ -58,7 +68,7 @@ export async function loadSummarySubset(): Promise<SummaryData | null> {
   try {
     const res = await fetch(`${DATA_BASE}/summary_south_america.json`);
     if (!res.ok) return null;
-    return (await res.json()) as SummaryData;
+    return withoutOldWind((await res.json()) as SummaryData);
   } catch {
     return null;
   }
@@ -81,52 +91,6 @@ export function getTrackDetail(
   trackId: number
 ): TrackDetail | null {
   return yearDetails.tracks[String(trackId)] ?? null;
-}
-
-// ─── Wind loaders ─────────────────────────────────────────────────────────────
-//
-// One file per year holds every wind level, so switching between 10 m and 100 m
-// costs no extra fetch — the data for both is already in hand.
-
-let windMetaCache: WindMeta | null = null;
-const windYearCache = new Map<number, WindYearData>();
-
-/**
- * Load wind/meta.json once per session.
- * Returns null (no throw) if absent — the wind diagnostics are optional.
- */
-export async function loadWindMeta(): Promise<WindMeta | null> {
-  if (windMetaCache) return windMetaCache;
-  try {
-    const res = await fetch(`${DATA_BASE}/wind/meta.json`);
-    if (!res.ok) return null;
-    windMetaCache = (await res.json()) as WindMeta;
-    return windMetaCache;
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Load wind/{year}.json. Cached after first load.
- *
- * `year` is the cyclone's own year (track_id / 10000), which is how the files
- * are keyed — not the genesis year, which can differ by one for a cyclone that
- * forms in late December.
- *
- * Returns null if the file is absent or cannot be parsed.
- */
-export async function loadWindYear(year: number): Promise<WindYearData | null> {
-  if (windYearCache.has(year)) return windYearCache.get(year)!;
-  try {
-    const res = await fetch(`${DATA_BASE}/wind/${year}.json`);
-    if (!res.ok) return null;
-    const data = (await res.json()) as WindYearData;
-    windYearCache.set(year, data);
-    return data;
-  } catch {
-    return null;
-  }
 }
 
 // ─── Provenance ───────────────────────────────────────────────────────────────

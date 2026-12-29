@@ -20,6 +20,8 @@ interface VorticityTimeSeriesProps {
   selectedTimestep?: Timestep | null;
   /** Callback when clicking on the chart to select a timestep */
   onTimestepSelect?: (ts: Timestep) => void;
+  /** What is drawn: central vorticity, or the highest 10 m wind within 6° of the centre. */
+  variable?: "vor42" | "wind10";
 }
 
 interface ChartDataPoint {
@@ -27,14 +29,14 @@ interface ChartDataPoint {
   hour: number;
   date: string;
   dateLabel: string;
-  vor42: number;
+  value: number | null;
   phase?: string;
 }
 
 /**
- * Vorticity Time Series Chart
+ * Time series of the open cyclone: central vorticity, or its 10 m wind.
  *
- * Displays the central vorticity (vor42) over the cyclone's lifecycle with
+ * Displays the variable over the cyclone's lifecycle with
  * colored background regions indicating lifecycle phases (following the
  * CycloPhaser convention from de Souza et al., IJC 2024).
  *
@@ -55,8 +57,11 @@ export default function VorticityTimeSeries({
   timesteps,
   selectedTimestep,
   onTimestepSelect,
+  variable = "vor42",
 }: VorticityTimeSeriesProps) {
   const { t, f } = useI18n();
+  const wind = variable === "wind10";
+  const colour = wind ? "#bd0026" : "#1e40af";
   if (!timesteps || timesteps.length === 0) {
     return (
       <div className="text-center text-gray-500 py-4 text-xs">
@@ -73,7 +78,8 @@ export default function VorticityTimeSeries({
     hour: idx, // Assuming hourly data
     date: ts.date,
     dateLabel: f.datetime(ts.date),
-    vor42: -ts.vor42,  // Negative for Southern Hemisphere
+    // Negative for Southern Hemisphere
+    value: wind ? (ts.wind10?.[0] ?? null) : -ts.vor42,
     phase: ts.phase,
   }));
 
@@ -103,7 +109,7 @@ export default function VorticityTimeSeries({
     : -1;
 
   // Calculate Y-axis domain with padding
-  const vorValues = chartData.map((d) => d.vor42);
+  const vorValues = chartData.flatMap((d) => (d.value === null ? [] : [d.value]));
   const minVor = Math.min(...vorValues);
   const maxVor = Math.max(...vorValues);
   const padding = (maxVor - minVor) * 0.1 || 0.1;
@@ -163,20 +169,20 @@ export default function VorticityTimeSeries({
                 return d.phase ? `${d.dateLabel} · ${t.phases[d.phase] ?? d.phase}` : d.dateLabel;
               }}
               formatter={(value) => [
-                `${f.num(typeof value === "number" ? value : 0, 3)} ×10⁻⁵ s⁻¹`,
-                "ζ",
+                typeof value !== "number" ? "—" : wind ? `${f.num(value, 1)} m s⁻¹` : `${f.num(value, 3)} ×10⁻⁵ s⁻¹`,
+                wind ? t.wind.name : "ζ",
               ]}
             />
 
             {/* Main vorticity line */}
             <Line
               type="monotone"
-              dataKey="vor42"
-              stroke="#1e40af"
+              dataKey="value"
+              stroke={colour}
               strokeWidth={2}
               dot={false}
-              activeDot={{ r: 6, fill: "#1e40af", stroke: "#fff", strokeWidth: 2 }}
-              name={t.vorticity.series}
+              activeDot={{ r: 6, fill: colour, stroke: "#fff", strokeWidth: 2 }}
+              name={wind ? t.wind.name : t.vorticity.series}
             />
 
             {/* Marker for selected timestep */}
@@ -211,7 +217,7 @@ export default function VorticityTimeSeries({
 
       {/* Info text */}
       <p className="text-[11px] text-gray-400 px-1">
-        {t.vorticity.hint}
+        {wind ? t.wind.hint : t.vorticity.hint}
       </p>
     </div>
   );

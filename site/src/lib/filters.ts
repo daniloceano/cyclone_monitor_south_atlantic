@@ -3,9 +3,6 @@ import {
   FilterState,
   BasinFilterState,
   BasinIntersections,
-  BasinTrackEntry,
-  BasinFilterMode,
-  BasinWindHeight,
   DisplayVariableInfo,
   IntensityFilterState,
 } from "@/types/cyclone";
@@ -144,42 +141,12 @@ export function toggleValue<T>(arr: T[], value: T): T[] {
 }
 
 /**
- * The basin list a track's wind maxima intersect, at the requested height.
- *
- * "any" is a union — a logical OR across the two heights — which is why the
- * control is labelled "Any" and not "Both": "Both" would read as requiring the
- * condition to hold at 10 m AND at 100 m.
- */
-function windBasins(
-  entry: BasinTrackEntry,
-  height: BasinWindHeight
-): string[] {
-  switch (height) {
-    case "10":
-      return entry.wind10 ?? [];
-    case "100":
-      return entry.wind100 ?? [];
-    case "any":
-    default:
-      return [...(entry.wind10 ?? []), ...(entry.wind100 ?? [])];
-  }
-}
-
-/**
  * Filter tracks by basin intersection.
  *
- * Two independent dimensions:
- *
- *   mode        WHICH positions are tested
- *     "center"   the cyclone centre along the track
- *     "wind_max" the position of the wind maximum
- *     "any"      centre OR wind maximum
- *
- *   windHeight  WHICH height supplies the wind positions
- *     "10" | "100" | "any"   ("any" = 10 m OR 100 m)
- *
- * windHeight is irrelevant when mode is "center", which tests no wind position
- * at all.
+ * The mode says which positions are tested:
+ *   "center"   the cyclone centre along the track
+ *   "wind_max" the place of the highest 10 m wind within 6° of the centre
+ *   "any"      either of them
  *
  * A track is kept when the selected positions fall inside ANY selected basin.
  */
@@ -188,7 +155,7 @@ export function filterTracksByBasin(
   basinFilter: BasinFilterState,
   intersections: BasinIntersections | null
 ): TrackSummary[] {
-  const { selectedBasins, mode, windHeight } = basinFilter;
+  const { selectedBasins, mode } = basinFilter;
 
   if (selectedBasins.length === 0) return tracks;
   if (!intersections) return tracks;
@@ -207,26 +174,14 @@ export function filterTracksByBasin(
         relevant = entry.center ?? [];
         break;
       case "wind_max":
-        relevant = windBasins(entry, windHeight);
+        relevant = entry.wind ?? entry.center ?? []; // data without places of the wind: centre only
         break;
       case "any":
       default:
-        relevant = [...(entry.center ?? []), ...windBasins(entry, windHeight)];
+        relevant = [...(entry.center ?? []), ...(entry.wind ?? [])];
         break;
     }
 
     return relevant.some((basinId) => selectedSet.has(basinId));
   });
-}
-
-/**
- * Key into the per-basin count table for a given mode + height combination.
- * Mirrors the keys emitted by scripts/compute_basin_intersections.py.
- */
-export function basinStatKey(
-  mode: BasinFilterMode,
-  height: BasinWindHeight
-): string {
-  if (mode === "center") return "center";
-  return `${mode}_${height}`;
 }

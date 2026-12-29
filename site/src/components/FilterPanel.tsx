@@ -8,7 +8,6 @@ import {
   BasinCollection,
   BasinIntersections,
   BasinFilterMode,
-  BasinWindHeight,
   DisplayVariable,
   DisplayVariableInfo,
   EMPTY_BASIN_FILTER,
@@ -17,7 +16,6 @@ import {
 } from "@/types/cyclone";
 import {
   toggleValue,
-  basinStatKey,
   hasActiveFilters,
 } from "@/lib/filters";
 import { named, useI18n } from "@/i18n";
@@ -115,18 +113,18 @@ export default function FilterPanel({
       mode,
     });
   }
-  function setBasinWindHeight(windHeight: BasinWindHeight) {
-    onBasinFilterChange({
-      ...basinFilter,
-      windHeight,
-    });
-  }
   function clearBasinFilter() {
     onBasinFilterChange(EMPTY_BASIN_FILTER);
   }
 
+  // Data of the previous monitor have no place of the 10 m wind: only the centre counts.
+  const basinHasWind = Object.values(basinIntersections?.basins ?? {}).some(
+    (b) => b.stats.wind_max !== undefined
+  );
+  const basinMode: BasinFilterMode = basinHasWind ? basinFilter.mode : "center";
+
   /**
-   * Dataset-wide track count for a basin under the current mode + height.
+   * Dataset-wide track count for a basin under the current mode.
    *
    * These are counts across the whole catalogue, not within the currently
    * applied filter — they exist to show which basins are worth selecting.
@@ -135,12 +133,8 @@ export default function FilterPanel({
     if (!basinIntersections) return 0;
     const basinData = basinIntersections.basins[basinId];
     if (!basinData) return 0;
-    const key = basinStatKey(basinFilter.mode, basinFilter.windHeight);
-    return basinData.stats[key] ?? 0;
+    return basinData.stats[basinMode] ?? 0;
   };
-
-  /** Wording for the basin explainer, matching the selected height. */
-  const heightPhrase = t.filters.heightPhrase[basinFilter.windHeight];
 
   return (
     <div className="flex flex-col border-b border-gray-200 flex-shrink-0">
@@ -411,6 +405,7 @@ export default function FilterPanel({
         >
           <div className="space-y-2">
             {/* Filter mode selector */}
+            {basinHasWind && (
             <div className="flex items-center gap-1 mb-2">
               <span className="text-xs text-gray-500 mr-1">{t.filters.filterBy}</span>
               {(["any", "center", "wind_max"] as BasinFilterMode[]).map((mode) => (
@@ -418,7 +413,7 @@ export default function FilterPanel({
                   key={mode}
                   onClick={() => setBasinMode(mode)}
                   className={`text-[12px] px-1.5 py-0.5 rounded transition ${
-                    basinFilter.mode === mode
+                    basinMode === mode
                       ? "bg-teal-600 text-white"
                       : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
@@ -428,40 +423,7 @@ export default function FilterPanel({
                 </button>
               ))}
             </div>
-
-            {/* Wind height selector — a second, independent dimension: the mode
-                above chooses WHICH positions are tested, this chooses WHICH
-                HEIGHT supplies the wind positions. Irrelevant for "center",
-                which tests no wind position, so it is disabled there. */}
-            <div className="flex items-center gap-1 mb-2">
-              <span
-                className={`text-xs mr-1 ${
-                  basinFilter.mode === "center" ? "text-gray-300" : "text-gray-500"
-                }`}
-              >
-                {t.filters.windHeight}
-              </span>
-              {(["10", "100", "any"] as BasinWindHeight[]).map((h) => {
-                const disabled = basinFilter.mode === "center";
-                return (
-                  <button
-                    key={h}
-                    disabled={disabled}
-                    onClick={() => setBasinWindHeight(h)}
-                    className={`text-[12px] px-1.5 py-0.5 rounded transition ${
-                      disabled
-                        ? "bg-gray-50 text-gray-300 cursor-not-allowed"
-                        : basinFilter.windHeight === h
-                        ? "bg-teal-600 text-white"
-                        : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                    }`}
-                    title={t.filters.windHeightTip[h]}
-                  >
-                    {t.filters.windHeightLabel[h]}
-                  </button>
-                );
-              })}
-            </div>
+            )}
 
             {/* Clear basin filter */}
             {hasBasinFilter && (
@@ -509,7 +471,7 @@ export default function FilterPanel({
 
             {/* Info text */}
             <p className="text-[12px] text-gray-400 mt-1">
-              {t.filters.basinInfo[basinFilter.mode](heightPhrase)}
+              {t.filters.basinInfo[basinMode]}
             </p>
           </div>
         </FilterSection>

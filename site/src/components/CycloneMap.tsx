@@ -29,8 +29,8 @@
  * ## Intensity-Based Track Coloring (unselected state)
  *
  * When no cyclone is selected, track colours reflect the peak value of the
- * ACTIVE display variable — central relative vorticity (×10⁻⁵ s⁻¹), 10 m wind,
- * or 100 m wind (m s⁻¹). The intensity filter reads the same thresholds, so the
+ * ACTIVE display variable — central relative vorticity (×10⁻⁵ s⁻¹) or
+ * 10 m wind (m s⁻¹). The intensity filter reads the same thresholds, so the
  * colours on screen and the filter bounds always describe the same quantity.
  *
  * Color scheme:

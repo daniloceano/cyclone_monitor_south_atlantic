@@ -15,7 +15,6 @@ const SOURCE_GROUPS: { group: keyof AboutMessages["groups"]; keys: string[] }[] 
   { group: "tracking", keys: ["catalogue", "tracking_method", "natural_earth", "genesis_regions"] },
   { group: "lec", keys: ["tracks_lec", "lec_method"] },
   { group: "cps", keys: ["cyclone_phase_space"] },
-  { group: "wind", keys: ["wind10", "wind100"] },
   {
     group: "phases",
     keys: ["lifecycle_phases", "explosive_deepening", "goes16_abi", "gridsat_b1", "era5", "era5_fields", "era5_ocean", "sedimentary_basins"],
@@ -158,20 +157,6 @@ export default function AboutPage() {
                 title="Atlantic extratropical cyclone tracks in 41 years of ERA5 and CFSR/CFSv2 databases, V4 [Data set]"
                 journal="Mendeley Data"
                 doi="10.17632/kwcvfr52hp.4"
-              />
-              <Reference
-                authors="Paredes Quispe, J. A."
-                year="2026"
-                title="Maximum and 99th percentile wind speeds at 10 meters within a Lagrangian domain centered on extratropical cyclones in the South Atlantic (1979–2020) [Data set]"
-                journal="Zenodo"
-                doi="10.5281/zenodo.19378255"
-              />
-              <Reference
-                authors="Paredes Quispe, J. A."
-                year="2026"
-                title="Maximum wind speeds and 99th percentile values at 100 meters associated with extratropical cyclones in the South Atlantic (1979–2020) [Data set]"
-                journal="Zenodo"
-                doi="10.5281/zenodo.19353037"
               />
 
               <p className="text-xs font-medium uppercase tracking-wide text-gray-400 pt-2">
@@ -584,7 +569,6 @@ function CatalogueCoverage() {
         row("lec", c.notShown, c.threeHourly),
         row("cps", pct(stats.with_cps), c.threeHourly),
         row("wind10", pct(stats.with_wind10), c.hourly),
-        row("wind100", pct(stats.with_wind100), c.hourly),
       ]
     : [];
   return (
