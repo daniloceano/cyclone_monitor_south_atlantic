@@ -41,4 +41,4 @@ does not rely on the handoffs alone.
 - **CM-08**, from its handoff: D4 and D5 (24 h starting only at four hours of the day, and the climatology of pressure)
   were Claude's choices, not put to Danilo as decisions; the 995 doubtful cyclones and the two extra runs (P1, P2);
   the share of explosive cyclones above the published one, partly unexplained (N4).
-- **State of the fronts, 2026-12-24:** CM-08 and CM-12 ended; CM-07, CM-10 and CM-14 open, waiting for Swell.
+- **State of the fronts, 2026-12-29:** CM-08, CM-10 and CM-12 ended; CM-07 and CM-14 open.

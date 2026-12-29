@@ -33,7 +33,7 @@
       "id": "satellite_values",
       "name": "Satélite, temperatura medida",
       "front": "CM-10",
-      "state": "running",
+      "state": "done",
       "read_gb": 340,
       "expected_gb": 20.0,
       "paths": [
@@ -44,14 +44,14 @@
         "file": "{catalogue}/processed/satellite_values_work/progress.json",
         "tmux": "cm10val"
       },
-      "expected_end": "22/12 à noite; no pior caso, 24/12 de manhã",
-      "reported_in": "docs/live/CM-10/RUN_01_REPORT.md"
+      "reported_in": "docs/live/CM-10/RUN_01_REPORT.md",
+      "reported_gb": 20.6
     },
     {
       "id": "era5_fields",
       "name": "ERA5 no mapa (0,7°)",
       "front": "CM-11",
-      "state": "running",
+      "state": "done",
       "read_gb": 1028,
       "expected_gb": 26.4,
       "paths": [
@@ -62,8 +62,8 @@
         "file": "{catalogue}/processed/era5_work/progress.json",
         "tmux": "cm11era5"
       },
-      "expected_end": "entre 22/12 às 15h e 23/12 às 2h30",
-      "reported_in": "docs/live/CM-11/RUN_01_REPORT.md"
+      "reported_in": "docs/live/CM-11/RUN_01_REPORT.md",
+      "reported_gb": 26.4
     },
     {
       "id": "lec",
