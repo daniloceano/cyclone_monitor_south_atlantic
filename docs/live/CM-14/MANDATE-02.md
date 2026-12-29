@@ -14,7 +14,7 @@ Rules: `AGENTS.md`; its § 9 (access to Swell) prevails over every step here, an
    accepted that live site: `docs/live/CM-12/PUBLISH_MASTER.md` shows its mandate 01 as published (or the
    mandate of CM-10 that replaced it), and `docs/live/QUEUE.md` agrees. The file already exists for CM-12 alone,
    published on 2026-12-24: that is not enough.
-3. Site PR #35 is merged on `main`, which includes `73eedaa` (live since 2026-12-24 with CM-07 and CM-08). The child conversation of CM-14 does it after condition 2, with #35
+3. Site PR #35 is merged on `main`, which includes `756f67d` (CM-10, time steps clickable again). The child conversation of CM-14 does it after condition 2, with #35
    brought up to date after #34 and #36; do not merge it yourself. The registry of sources keeps `cps_notable`,
    `explosive_deepening` and `era5_ocean`.
 
@@ -69,6 +69,7 @@ No CDS key and no download from outside is needed.
 7. **Screenshots**, 1440×900, WebP under 500 kB, in `docs/live/CM-14/screens/`: wind `value`, `compared`, `limits`,
    `max` and `hours`; waves `value`, `limits` and `hours`; sea temperature `value` and `compared`, all of
    20190612 in Portuguese at its strongest time; wind `hours` in English; one with `v=wind10` and no layer (the points by quadrant must not appear). No error in the console.
+   Also: with a time chosen, a click on another time step of the track opens it, with no layer, with wind and with waves.
 8. **Sizes for the publication:** files and bytes of `wind025/`, `waves/` and `sst/` in `$OUT/data`, and of
    everything that is new against `2026-12-23-cm11`. Do not connect to MASTER.
 9. **For CM-08 (read only, light):** for the nine candidates in the table of finding F10 in
