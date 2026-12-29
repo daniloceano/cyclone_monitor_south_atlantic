@@ -44,6 +44,7 @@
  * the stronger 100 m winds and make weak-wind structure unreadable.
  */
 
+import { useMemo } from "react";
 import { Rectangle, Polyline, CircleMarker, Marker, Tooltip } from "react-leaflet";
 import L from "leaflet";
 
@@ -124,6 +125,10 @@ export default function WindMapOverlay({
   globalMax,
 }: WindMapOverlayProps) {
   const { t, f } = useI18n();
+  // SVG, not the map's canvas: a canvas covers the whole map and would take
+  // every click, so the track's time steps below could not be clicked again
+  // once a time was chosen. With SVG only the drawn points take the pointer.
+  const svgRenderer = useMemo(() => L.svg({ pane: "wind-markers" }), []);
   // Domain bounds: [SW corner, NE corner] in Leaflet [lat, lon]
   const domainBounds: [[number, number], [number, number]] = [
     [cycloneLat - HALF, cycloneLon - HALF],
@@ -285,6 +290,7 @@ export default function WindMapOverlay({
               center={[qLat, qLon]}
               radius={isGlobal ? 12 : 7}
               pane="wind-markers"
+              renderer={svgRenderer}
               pathOptions={pathOptions}
             >
               {tooltip}

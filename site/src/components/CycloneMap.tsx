@@ -550,7 +550,10 @@ export default function CycloneMap({
             no longer be clicked. Panes only take pointer events while they hold
             interactive layers. */}
         <PanePointerEvents name="timestep-markers" enabled={selectedTrack !== null || !!gallery?.selected} />
-        <PanePointerEvents name="wind-markers" enabled={selectedTimestep !== null} />
+        {/* The wind pane itself never takes the pointer: its points are SVG or DOM
+            icons, which take it on their own (Leaflet's .leaflet-interactive), so a
+            click beside them reaches the time steps below (bug of 2026-12-29). */}
+        <PanePointerEvents name="wind-markers" enabled={false} />
 
         {/* ── Place of the search ──────────────────────────────────────────── */}
         {searchArea && !selectedTrack && !gallery && (
