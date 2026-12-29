@@ -14,8 +14,6 @@ export const ui = {
   siteName: "South Atlantic Cyclone Monitor",
   months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   compass: { N: "N", NE: "NE", E: "E", SE: "SE", S: "S", SW: "SW", W: "W", NW: "NW" } as Record<string, string>,
-  /** Quadrant names shown to the user (after the geographic correction). */
-  quadrants: { NW: "NW", NE: "NE", SW: "SW", SE: "SE" } as Record<string, string>,
   hemis: { n: "N", s: "S", e: "E", w: "W" },
   language: "Language",
   loading: "Loading…",
@@ -38,8 +36,7 @@ export const ui = {
   /** Names of the display variables, by summary field. */
   vars: {
     max_vor42: { label: "Central relative vorticity", short: "Vorticity" },
-    max_wind10: { label: "Wind 10 m", short: "10 m" },
-    max_wind100: { label: "Wind 100 m", short: "100 m" },
+    max_wind10_6deg: { label: "Wind 10 m", short: "Wind 10 m" },
   },
 
   /** Translations of names that come from the data files; missing keys show as stored. */
@@ -113,19 +110,11 @@ export const ui = {
       wind_max: "Maximum wind position passes through basin",
       any: "Either center or maximum wind passes through basin",
     },
-    windHeight: "Wind height:",
-    windHeightLabel: { "10": "10 m", "100": "100 m", any: "Any" },
-    windHeightTip: {
-      "10": "Use the 10 m wind maximum position",
-      "100": "Use the 100 m wind maximum position",
-      any: "Satisfied if the 10 m OR the 100 m wind maximum enters the basin",
-    },
     clearBasin: "Clear basin filter",
-    heightPhrase: { "10": "10 m wind", "100": "100 m wind", any: "10 m or 100 m wind" },
     basinInfo: {
-      center: () => "Tracks whose cyclone centre passes through the basin",
-      wind_max: (h: string) => `Tracks whose ${h} maximum passes through the basin`,
-      any: (h: string) => `Tracks whose centre or ${h} maximum passes through the basin`,
+      center: "Tracks whose cyclone centre passes through the basin",
+      wind_max: "Tracks whose strongest 10 m wind, within about 670 km of the centre, was in the basin at some hour",
+      any: "Tracks whose centre or strongest 10 m wind passes through the basin",
     },
   },
 
@@ -246,13 +235,13 @@ export const ui = {
     peak: "Peak intensity",
     rank: (v: string) => `Rank (${v})`,
     peakNote: (n: string) =>
-      `Wind values are the largest quadrant maximum over the life cycle. Ranked against all ${n} cyclones.`,
+      `Wind: the strongest within about 670 km of the centre, at any hour. Ranked against all ${n} cyclones.`,
     rebuilding: "Data being rebuilt",
     noLec:
       "Energetics (Lorenz Energy Cycle) are hidden while they are recomputed with a corrected formula.",
     noPhases: "CycloPhaser gave no life-cycle phases for this cyclone.",
-    noWindCps:
-      "Wind and phase-space (CPS) data exist only for cyclones of the previous catalogue; this cyclone is new to the monitor.",
+    noCps:
+      "Phase-space (CPS) data exist only for cyclones of the previous catalogue; this cyclone is new to the monitor.",
     phases: "Lifecycle phases",
     vorticitySeries: "Central Vorticity Time Series",
     loading: "Loading timesteps…",
@@ -295,21 +284,11 @@ export const ui = {
   },
 
   wind: {
-    names: { w10: "Wind 10 m", w100: "Wind 100 m" },
-    desc: {
-      max: (l: string) => `Absolute maximum ${l.toLowerCase()} speed per quadrant (ERA5, Lagrangian).`,
-      p99: (l: string) => `99th-percentile ${l.toLowerCase()} speed per quadrant (ERA5, Lagrangian).`,
-    },
-    select: "Select a timestep to see its wind here.",
-    noData: (l: string) => `No ${l.toLowerCase()} data for this timestep.`,
-    noMetric: (m: string) => `No ${m} data at this timestep.`,
-    dist: "dist",
-    largestIn: (q: ReactNode, max: string, l: string) => (
-      <>
-        ★ Largest value in {q} quadrant. &ensp;Scale max: {max} m s⁻¹ (dataset-wide, {l.toLowerCase()}).
-      </>
-    ),
-    metricLong: { max: "Maximum", p99: "99th percentile" },
+    title: "Strongest wind around the cyclone, at 10 m",
+    name: "Strongest wind, 10 m",
+    place: "Where it was",
+    distance: "Distance from the centre",
+    hint: "Click on chart to select timestep · highest ERA5 wind within 6° (about 670 km) of the centre (m s⁻¹)",
   },
 
   detail: {
@@ -328,11 +307,6 @@ export const ui = {
     radius: "Radius",
     motion: "Motion direction",
     unavailable: "— not available at this timestep",
-    largest: "Largest value",
-    noData: "— no data",
-    distance: "Distance",
-    byQuadrant: "By quadrant",
-    noWind: "No wind data available for this timestep.",
     lec: "Lorenz Energy Cycle",
     reservoirs: "Energy reservoirs (J m⁻²)",
     conversions: "Conversions (W m⁻²)",

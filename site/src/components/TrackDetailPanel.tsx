@@ -7,23 +7,13 @@ import {
   PHASE_COLORS,
   DisplayVariable,
   DisplayVariableInfo,
-  WindTimestepEntry,
-  WindMeta,
-  WindMetric,
-  WindLevelKey,
-  WindQArray,
 } from "@/types/cyclone";
 import { named, useI18n } from "@/i18n";
-import { quantileRank, getWindColor, windBands } from "@/lib/colors";
-import {
-  GRID_KEYS,
-  QUADRANT_DISPLAY,
-  globalQuadrant,
-  quadrantDistance,
-} from "@/lib/windQuadrants";
+import { quantileRank } from "@/lib/colors";
 import dynamic from "next/dynamic";
 import Explain from "./Explain";
 import type { ExplosiveData } from "@/lib/explosive";
+import { distanceToTrackKm } from "@/lib/search";
 import { useSatelliteEntries } from "@/lib/useSatellite";
 
 // Dynamic imports for chart components (client-side only, no SSR)
@@ -45,13 +35,6 @@ interface TrackDetailPanelProps {
   displayInfo: DisplayVariableInfo | null;
   /** Explosive cyclones; null hides the topic. */
   explosive: ExplosiveData | null;
-  // Wind data for this track (keyed by ISO timestamp), all heights
-  windTrackData: Record<string, WindTimestepEntry> | null;
-  windMeta: WindMeta | null;
-  /** Height to report, derived from displayVariable — never independent. */
-  windLevel: WindLevelKey;
-  windMetric: WindMetric;
-  onWindMetricChange: (m: WindMetric) => void;
 }
 
 export default function TrackDetailPanel({
@@ -65,11 +48,6 @@ export default function TrackDetailPanel({
   displayVariable,
   displayInfo,
   explosive,
-  windTrackData,
-  windMeta,
-  windLevel,
-  windMetric,
-  onWindMetricChange,
 }: TrackDetailPanelProps) {
   const { t, f } = useI18n();
   const trackIdStr = String(track.id);
@@ -94,18 +72,7 @@ export default function TrackDetailPanel({
     ? quantileRank(track[displayInfo.field], displayInfo.quantile_thresholds)
     : null;
 
-  // Wind at the ACTIVE height only. Every wind number in this panel comes from
-  // here, so the panel can never show a height other than the one the display
-  // selector names.
-  const levelKey = windLevel === "w100" ? "wind100" : "wind10";
-  const levelMeta = windMeta?.levels?.[levelKey] ?? null;
-  const levelLabel = t.wind.names[windLevel];
-
-  const windEntryAll =
-    selectedTimestep && windTrackData
-      ? (windTrackData[selectedTimestep.date] ?? null)
-      : null;
-  const w100Entry = windEntryAll?.[windLevel] ?? null;
+  const hasWind = timesteps?.some((s) => s.wind10) ?? false;
 
   return (
     <div className="flex flex-col flex-1 md:overflow-hidden border-t border-gray-200">
@@ -201,16 +168,13 @@ export default function TrackDetailPanel({
             value={f.vorticity(track.max_vor42)}
             highlight={displayVariable === "vor42"}
           />
-          <InfoRow
-            label={t.vars.max_wind10.label}
-            value={f.value(track.max_wind10, { unit: "m s⁻¹", decimals: 2 })}
-            highlight={displayVariable === "wind10"}
-          />
-          <InfoRow
-            label={t.vars.max_wind100.label}
-            value={f.value(track.max_wind100, { unit: "m s⁻¹", decimals: 2 })}
-            highlight={displayVariable === "wind100"}
-          />
+          {track.max_wind10_6deg !== undefined && (
+            <InfoRow
+              label={t.vars.max_wind10_6deg.label}
+              value={f.value(track.max_wind10_6deg, { unit: "m s⁻¹", decimals: 1 })}
+              highlight={displayVariable === "wind10"}
+            />
+          )}
 
           {displayInfo && (
             <InfoRow
@@ -235,7 +199,7 @@ export default function TrackDetailPanel({
             )}
             {phaseCount === 0 && <p>{t.panel.noPhases}</p>}
             {track.old_id === undefined && (
-              <p>{t.panel.noWindCps}</p>
+              <p>{t.panel.noCps}</p>
             )}
           </div>
         )}
@@ -274,6 +238,20 @@ export default function TrackDetailPanel({
           </div>
         )}
 
+        {/* ── 10 m wind (track database, front CM-14) ─────────────────────── */}
+        {timesteps && hasWind && !loading && (
+          <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5" data-testid="wind-series">
+            <p className="text-xs font-semibold text-emerald-800 mb-2">{t.wind.title}</p>
+            <Explain topic="wind" className="mb-2" />
+            <VorticityTimeSeries
+              variable="wind10"
+              timesteps={timesteps}
+              selectedTimestep={selectedTimestep}
+              onTimestepSelect={(ts) => onTimestepSelect(ts)}
+            />
+          </div>
+        )}
+
         {/* ── Loading / error ────────────────────────────────────────────── */}
         {loading && (
           <div className="flex items-center gap-2 text-xs text-gray-500 py-2">
@@ -301,20 +279,6 @@ export default function TrackDetailPanel({
         {/* ── Satellite images (front CM-05) ──────────────────────────────── */}
         {timesteps && timesteps.length > 0 && !loading && (
           <SatelliteNote trackId={track.id} year={track.year} />
-        )}
-
-        {/* ── Wind section ───────────────────────────────────────────────── */}
-        {timesteps && !loading && levelMeta && (
-          <WindSection
-            selectedTimestep={selectedTimestep}
-            entry={w100Entry}
-            levelLabel={levelLabel}
-            globalMaxForMetric={(m) =>
-              m === "max" ? levelMeta.max_global_max : levelMeta.p99_global_max
-            }
-            metric={windMetric}
-            onMetricChange={onWindMetricChange}
-          />
         )}
 
         {/* ── Cyclone Phase Space Section ────────────────────────────────── */}
@@ -414,12 +378,7 @@ export default function TrackDetailPanel({
 
         {/* ── Selected timestep detail ──────────────────────────────────── */}
         {selectedTimestep && (
-          <TimestepDetail
-            ts={selectedTimestep}
-            entry={w100Entry}
-            levelLabel={levelLabel}
-            metric={windMetric}
-          />
+          <TimestepDetail ts={selectedTimestep} />
         )}
       </div>
     </div>
@@ -594,221 +553,12 @@ function TimestepNavigator({ timesteps, selectedTimestep, onSelect, lecCount }: 
   );
 }
 
-// ── Wind section ────────────────────────────────────────────────────────────
-
-/**
- * Per-quadrant wind statistics for the selected timestep.
- *
- * Reports BOTH max and p99 — the MAX/P99 toggle switches which is shown, and
- * both remain available. That the intensity filter uses only `max` is a
- * separate decision about classifying a whole track; it is no reason to hide
- * the percentile here, where the question is what the wind field looked like.
- *
- * The height is not selectable in this panel: it follows the display variable,
- * so the heading and the numbers cannot disagree.
- */
-interface WindSectionProps {
-  selectedTimestep: Timestep | null;
-  entry: WindLevelEntryOrNull;
-  levelLabel: string;
-  globalMaxForMetric: (m: WindMetric) => number;
-  metric: WindMetric;
-  onMetricChange: (m: WindMetric) => void;
-}
-
-type WindLevelEntryOrNull = { max: WindMetricEntryT | null; p99: WindMetricEntryT | null } | null;
-type WindMetricEntryT = NonNullable<
-  NonNullable<WindTimestepEntry["w10"]>["max"]
->;
-
-function WindSection({
-  selectedTimestep,
-  entry,
-  levelLabel,
-  globalMaxForMetric,
-  metric,
-  onMetricChange,
-}: WindSectionProps) {
-  const metricData = entry ? (metric === "max" ? entry.max : entry.p99) : null;
-  const { t, f } = useI18n();
-  const globalMax = globalMaxForMetric(metric);
-  // Recomputed from the values; the source stores it as a label, and the two
-  // agree exactly (verified over 74,242 timestep-metric comparisons).
-  const gq = globalQuadrant(metricData);
-
-  return (
-    <div className="bg-emerald-50 border border-emerald-200 rounded-lg overflow-hidden">
-      {/* Header row */}
-      <div className="flex items-center justify-between px-3 py-2 bg-emerald-50 border-b border-emerald-100">
-        <span className="text-xs font-semibold text-emerald-800 flex items-center gap-1.5">
-          🌬️ {levelLabel}
-        </span>
-
-        {/* Metric toggle */}
-        <div className="flex gap-0.5 bg-white border border-emerald-200 rounded-md p-0.5">
-          <button
-            onClick={() => onMetricChange("max")}
-            className={`px-2 py-0.5 text-[12px] font-semibold rounded transition ${
-              metric === "max"
-                ? "bg-emerald-600 text-white"
-                : "text-emerald-700 hover:bg-emerald-50"
-            }`}
-          >
-            MAX
-          </button>
-          <button
-            onClick={() => onMetricChange("p99")}
-            className={`px-2 py-0.5 text-[12px] font-semibold rounded transition ${
-              metric === "p99"
-                ? "bg-emerald-600 text-white"
-                : "text-emerald-700 hover:bg-emerald-50"
-            }`}
-          >
-            P99
-          </button>
-        </div>
-      </div>
-      <Explain topic="wind" className="px-3 pt-2" />
-
-      <div className="px-3 py-2 space-y-2">
-        {/* Metric description */}
-        <p className="text-[12px] text-emerald-700 leading-tight">
-          {t.wind.desc[metric](levelLabel)}
-        </p>
-
-        {!selectedTimestep ? (
-          <p className="text-xs text-gray-400 italic py-1">
-            {t.wind.select}
-          </p>
-        ) : !entry || (entry.max === null && entry.p99 === null) ? (
-          <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-1.5">
-            {t.wind.noData(levelLabel)}
-          </p>
-        ) : !metricData ? (
-          <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-1.5">
-            {t.wind.noMetric(metric === "max" ? "max" : "P99")}
-          </p>
-        ) : (
-          <>
-            {/* Quadrant grid — GRID_KEYS iterates dataset keys in geographic
-                display order: SW→NW(top-left), SE→NE(top-right),
-                NW→SW(bottom-left), NE→SE(bottom-right). */}
-            <div className="grid grid-cols-2 gap-1.5">
-              {GRID_KEYS.map((qd) => {
-                const q: WindQArray | null = metricData[qd];
-                const isGlobal = gq === qd;
-                const geoLabel = t.quadrants[QUADRANT_DISPLAY[qd]];
-                if (!q) {
-                  return (
-                    <div key={qd} className="bg-white border border-gray-200 rounded-md px-2 py-1.5 opacity-50">
-                      <div className="flex items-center gap-1 mb-0.5">
-                        <span className="text-[12px] font-bold text-gray-500">{geoLabel}</span>
-                      </div>
-                      <span className="text-[12px] text-gray-400">—</span>
-                    </div>
-                  );
-                }
-                const [dLon, dLat, qVal] = q;
-                if (qVal == null) return null;
-                // Euclidean degrees, exactly as the source defines it.
-                const qDist = quadrantDistance(q);
-                const color = getWindColor(qVal, globalMax);
-                return (
-                  <div
-                    key={qd}
-                    className={`bg-white rounded-md px-2 py-1.5 border ${
-                      isGlobal ? "border-emerald-400 ring-1 ring-emerald-300" : "border-gray-200"
-                    }`}
-                  >
-                    <div className="flex items-center gap-1 mb-0.5">
-                      <span
-                        className="w-2.5 h-2.5 rounded-full flex-shrink-0"
-                        style={{ background: color, border: "1px solid #e5e7eb" }}
-                      />
-                      <span className="text-[12px] font-bold text-gray-700">{geoLabel}</span>
-                      {isGlobal && (
-                        <span className="text-[11px] text-emerald-600 font-semibold">★</span>
-                      )}
-                    </div>
-                    <div className="text-[13px] font-semibold text-gray-900">
-                      {f.num(qVal, 2)} <span className="text-[11px] font-normal text-gray-500">m s⁻¹</span>
-                    </div>
-                    {qDist != null && (
-                      <div className="text-[11px] text-gray-500">{t.wind.dist}: {f.num(qDist, 2)}°</div>
-                    )}
-                    {dLon != null && dLat != null && (
-                      <div className="text-[11px] text-gray-400 leading-tight">
-                        Δ{f.num(dLon, 2)}°, Δ{f.num(dLat, 2)}°
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Global quad note */}
-            {gq && (
-              <p className="text-[12px] text-gray-500 leading-tight">
-                {t.wind.largestIn(
-                  <span className="font-semibold text-emerald-700">
-                    {t.quadrants[QUADRANT_DISPLAY[gq]]}
-                  </span>,
-                  f.num(globalMax, 1),
-                  levelLabel
-                )}
-              </p>
-            )}
-
-            {/* Mini color scale */}
-            <MiniColorScale globalMax={globalMax} />
-          </>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// ── Mini color scale for the panel ────────────────────────────────────────────
-
-function MiniColorScale({ globalMax }: { globalMax: number }) {
-  // Nine bands (see windBands in lib/colors).
-  const bands = windBands(globalMax);
-  return (
-    <div className="mt-1">
-      <div className="flex h-2 rounded-sm overflow-hidden border border-gray-200">
-        {bands.map((b) => (
-          <div key={b.name} className="flex-1" style={{ backgroundColor: b.color }} />
-        ))}
-      </div>
-      <div className="relative h-3 mt-0.5">
-        {bands.map((b, i) => (
-          <span
-            key={b.name}
-            className="absolute text-[11px] text-gray-400 leading-none"
-            style={{
-              left: `${(i / bands.length) * 100}%`,
-              transform: i === 0 ? undefined : "translateX(-50%)",
-            }}
-          >
-            {i % 2 === 0 ? String(b.lower) : ""}
-          </span>
-        ))}
-      </div>
-      <p className="text-[11px] text-gray-400 text-right mt-0.5">m s⁻¹</p>
-    </div>
-  );
-}
-
 // ── Timestep detail card ───────────────────────────────────────────────────────
 interface TimestepDetailProps {
   ts: Timestep;
-  /** Wind data at the ACTIVE height only. */
-  entry: WindLevelEntryOrNull;
-  levelLabel: string;
-  metric: WindMetric;
 }
 
-function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) {
+function TimestepDetail({ ts }: TimestepDetailProps) {
   const { t, f } = useI18n();
   const hasEnergetics =
     ts.Az  !== undefined || ts.Ae  !== undefined ||
@@ -816,17 +566,6 @@ function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) 
 
   const fJ  = (v: number | undefined) => v !== undefined ? `${f.num(v, 0)} J m⁻²` : "—";
   const fW  = (v: number | undefined) => v !== undefined ? `${f.num(v, 3)} W m⁻²` : "—";
-
-  // Wind at the active height, for the selected statistic.
-  const metricData = entry ? (metric === "max" ? entry.max : entry.p99) : null;
-  const metricLabel = t.wind.metricLong[metric];
-  const gq = globalQuadrant(metricData);
-
-  // Format wind value
-  const fWind = (v: number | undefined) => v !== undefined ? `${f.num(v, 1)} m s⁻¹` : "—";
-  // Distance is stored as angular distance in degrees, not km
-  const fDist = (v: number | undefined) => v !== undefined ? `${f.num(v, 2)}°` : "—";
-  const fDelta = (v: number | undefined) => v !== undefined ? `${v > 0 ? "+" : ""}${f.num(v, 2)}°` : "—";
 
   return (
     <div className="bg-white border border-orange-200 rounded-lg p-2.5 space-y-1.5 shadow-sm">
@@ -866,82 +605,16 @@ function TimestepDetail({ ts, entry, levelLabel, metric }: TimestepDetailProps) 
         </div>
       )}
 
-      {/* ── Wind at the active height ─────────────────────────────────── */}
-      <div className="pt-1.5 border-t border-gray-200">
-        <p className="text-xs font-semibold text-emerald-700 mb-1.5">
-          🌬️ {levelLabel} ({metricLabel})
-          {!metricData && (
-            <span className="font-normal text-gray-400 ml-1">
-              {t.detail.unavailable}
-            </span>
-          )}
-        </p>
-
-        {metricData ? (
-          <div className="space-y-1">
-            {/* Largest of the four quadrants at this timestep */}
-            {(() => {
-              const globalData = gq ? metricData[gq] : null;
-              const geoLabel = gq ? t.quadrants[QUADRANT_DISPLAY[gq]] : null;
-              if (!globalData || !geoLabel) {
-                return <InfoRow label={t.detail.largest} value={t.detail.noData} />;
-              }
-              // Stored as offsets from the cyclone centre.
-              const [dlon, dlat, val] = globalData;
-              return (
-                <>
-                  <InfoRow label={`${t.detail.largest} (${geoLabel})`} value={fWind(val ?? undefined)} />
-                  <InfoRow
-                    label="  Δlon, Δlat"
-                    value={`${fDelta(dlon ?? undefined)}, ${fDelta(dlat ?? undefined)}`}
-                  />
-                  <InfoRow
-                    label={`  ${t.detail.distance}`}
-                    value={fDist(quadrantDistance(globalData) ?? undefined)}
-                  />
-                </>
-              );
-            })()}
-            
-            {/* Per-quadrant values — GRID_KEYS gives geographic display order */}
-            <p className="text-xs text-gray-400 font-medium mt-1.5">{t.detail.byQuadrant}</p>
-            {GRID_KEYS.map((q) => {
-              const qData = metricData[q];
-              const isGlobal = gq === q;
-              const geoLabel = t.quadrants[QUADRANT_DISPLAY[q]];
-              if (!qData) {
-                return <InfoRow key={q} label={geoLabel} value={t.detail.noData} />;
-              }
-              const [dlon, dlat, val] = qData;
-              return (
-                <div
-                  key={q}
-                  className={`pl-1 border-l-2 ${
-                    isGlobal ? "border-emerald-400" : "border-emerald-100"
-                  } ml-1`}
-                >
-                  <InfoRow
-                    label={`${geoLabel}${isGlobal ? " ★" : ""}`}
-                    value={fWind(val ?? undefined)}
-                  />
-                  <InfoRow
-                    label="  Δlon, Δlat"
-                    value={`${fDelta(dlon ?? undefined)}, ${fDelta(dlat ?? undefined)}`}
-                  />
-                  <InfoRow
-                    label={`  ${t.detail.distance}`}
-                    value={fDist(quadrantDistance(qData) ?? undefined)}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <p className="text-xs text-gray-400 italic">
-            {t.detail.noWind}
-          </p>
-        )}
-      </div>
+      {ts.wind10 && (
+        <div className="pt-1.5 border-t border-gray-200" data-testid="wind-detail">
+          <InfoRow label={t.wind.name} value={`${f.num(ts.wind10[0], 1)} m s⁻¹`} highlight />
+          <InfoRow label={t.wind.place} value={`${f.lat(ts.wind10[2])}, ${f.lon(ts.wind10[1])}`} />
+          <InfoRow
+            label={t.wind.distance}
+            value={`${f.num(distanceToTrackKm([[ts.wind10[1], ts.wind10[2]]], ts.lat, ts.lon), 0)} km`}
+          />
+        </div>
+      )}
 
       {/* ── All LEC terms ──────────────────────────────────────────────── */}
       <div className="pt-1.5 border-t border-gray-200">

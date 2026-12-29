@@ -2,7 +2,7 @@
 
 /**
  * IntensityFilter — select cyclones by peak value of the ACTIVE display
- * variable: central relative vorticity, 10 m wind, or 100 m wind.
+ * variable: central relative vorticity or 10 m wind.
  *
  * Shows the dataset-wide distribution of that variable's track-level peaks as
  * a filled density curve, with the current selection highlighted and the

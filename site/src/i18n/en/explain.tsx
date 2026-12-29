@@ -17,7 +17,7 @@ export const explain = {
       "Click a line to open the cyclone.",
     ],
     peak: [
-      "The strongest moment of this cyclone, in three measures: how fast the air spins near the centre (vorticity) and the strongest wind at 10 m and at 100 m above the surface. 100 m is about the height of a wind turbine.",
+      "The strongest moment of this cyclone, in two measures: how fast the air spins near the centre (vorticity) and the strongest wind at 10 m above the surface.",
       "“Top 5%” means that it was stronger than 95 in every 100 cyclones of the catalogue in that measure.",
     ],
     phases: [
@@ -72,9 +72,9 @@ export const explain = {
       "The map shows that two things happened together, not that one caused the other. The detail of these data changed over the years, so small patches from different decades should not be compared. Beside the Antarctic Peninsula some values are too cold for sea water: they come like this from the source.",
     ],
     wind: [
-      "The area around the cyclone is split into four parts. In each one, the mark shows the strongest wind and where it was. It is one point, not the area with strong wind.",
-      "“MAX” is the strongest value. “P99” leaves out the strongest 1% of the points, so it changes less because of a single isolated point.",
-      "The values come from a reanalysis (ERA5) and do not include gusts.",
+      "For each hour, this is the strongest wind at 10 m above the surface within about 670 km (6°) of the centre. It is the value of one place, not of the whole area.",
+      "It may belong to a neighbouring system, if one is that close.",
+      "The values come from a reanalysis (ERA5), without gusts, and tend to be lower than the real peaks. In a check of 300 hours, 7 were lower than ERA5 itself, two of them by almost 4 m/s. We do not know why yet.",
     ],
     cps: [
       "The two charts show what kind of cyclone it is, by its temperature. The horizontal axis tells if the core is warm (right) or cold (left) in the lower atmosphere.",

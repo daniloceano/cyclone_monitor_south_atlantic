@@ -35,8 +35,7 @@ export interface TrackSummary {
   touches_south_atlantic?: boolean;
   /**
    * Identifier of the same cyclone in the previous monitor catalogue, present only
-   * for an exact, verified match (identical track). Wind and CPS are shown only
-   * for these.
+   * for an exact, verified match (identical track). CPS is shown only for these.
    */
   old_id?: number;
   /**
@@ -45,17 +44,16 @@ export interface TrackSummary {
    * `max_vor42` — maximum of vor42, the relative vorticity at 850 hPa
    * spectrally filtered to T42, stored as a magnitude (×10⁻⁵ s⁻¹).
    *
-   * `max_wind10` / `max_wind100` — maximum, over all timesteps, of the largest
-   * of the four quadrant maxima at that height (m s⁻¹). Built from the `max`
-   * statistic only: p99 is a detailed diagnostic, never an intensity
-   * classifier. Absent when the cyclone has no wind data at that height.
+   * `max_wind10_6deg` — highest 10 m wind within 6° of the centre, over all
+   * timesteps (m s⁻¹; column wind10 of the track database, front CM-14). It is not
+   * the per-quadrant `max_wind10` of the previous monitor: in data that only have
+   * that one, the site shows no wind for the cyclones.
    *
    * The active DisplayVariable picks which of these colours the map and drives
    * the intensity filter — they always move together.
    */
   max_vor42: number;
-  max_wind10?: number;
-  max_wind100?: number;
+  max_wind10_6deg?: number;
   /** CPS phase_class code (EC, SC, ST, SD, EC_like, …). Absent without CPS. */
   cps_class?: string;
   /** Human-readable expansion of cps_class. */
@@ -128,13 +126,7 @@ export interface QuantileThresholds {
  * pipeline and the data files. It is never shown to the user: the interface
  * calls it "Central relative vorticity" (see DISPLAY_VARIABLES below).
  */
-export type DisplayVariable = "vor42" | "wind10" | "wind100";
-
-/** Wind height implied by the active display variable, in metres.
- *  There is deliberately no independent wind-height state: the display
- *  selector is the single source of truth, so no two parts of the interface
- *  can ever disagree about which height they are showing. */
-export type WindHeight = 10 | 100;
+export type DisplayVariable = "vor42" | "wind10";
 
 /** Per-variable distribution and labelling, emitted by scripts/build_site_data.py. */
 export interface DisplayVariableInfo {
@@ -145,7 +137,7 @@ export interface DisplayVariableInfo {
   /** Unit as rendered, e.g. "×10⁻⁵ s⁻¹" or "m s⁻¹". */
   unit: string;
   /** Field on TrackSummary holding this variable's per-track peak. */
-  field: "max_vor42" | "max_wind10" | "max_wind100";
+  field: "max_vor42" | "max_wind10_6deg";
   /** Number of decimals to render. */
   decimals: number;
   /** How many tracks carry a value for this variable. */
@@ -189,7 +181,7 @@ export interface SummaryData {
    * both read the entry for the active variable, which is what keeps them from
    * ever representing different quantities.
    */
-  display_variables: Record<DisplayVariable, DisplayVariableInfo>;
+  display_variables: Partial<Record<DisplayVariable, DisplayVariableInfo>>;
   /** Structural classes present, with counts (empty when CPS is absent). */
   cps_classes?: CpsClassInfo[];
   /** Coarse structural groups present, with counts. */
@@ -210,6 +202,8 @@ export interface Timestep {
   /** Filtered and normalized relative vorticity (×10⁻⁵ s⁻¹). Intensity measure.
    *  Absolute value is used to keep positive values. */
   vor42: number;
+  /** Highest 10 m wind within 6° of the centre: [speed (m s⁻¹), longitude, latitude]. */
+  wind10?: [number, number, number];
   /**
    * Lifecycle phase from CycloPhaser (de Souza et al., JOSS 2025; IJC 2024),
    * computed by the catalogue for every cyclone (front CM-05, params-track).
@@ -424,103 +418,6 @@ export const PHASE_COLORS: Record<string, string> = {
   residual:        "#9e9e9e",   // gray: CycloPhaser "residual"
 };
 
-// ─── Wind types ───────────────────────────────────────────────────────────────
-// These types mirror the JSON produced by scripts/generate_wind_json.py, which
-// derives them from the consolidated per-cyclone base.
-//
-// Sources (both by Paredes Quispe, J. A.):
-//   wind10   Zenodo DOI 10.5281/zenodo.19378255
-//   wind100  Zenodo DOI 10.5281/zenodo.19353037
-//
-// Physical meaning, identical at both heights:
-//   max = absolute maximum wind within each Lagrangian quadrant
-//   p99 = 99th-percentile wind within each Lagrangian quadrant
-//
-// Both are kept: `max` alone classifies track intensity, while the sidebar
-// reports max AND p99 per quadrant as detailed diagnostics.
-//
-// Quadrant keys are the SOURCE's own labels. The producer's N/S labels are
-// inverted relative to the geographic convention, so anything shown to the
-// user must go through QUADRANT_DISPLAY in lib/windQuadrants.ts. Never label a
-// quadrant with its raw key.
-
-/** Prefix identifying a wind level inside the JSON payload. */
-export type WindLevelKey = "w10" | "w100";
-
-/** Which statistic is being shown. */
-export type WindMetric = "max" | "p99";
-
-/**
- * One quadrant entry: [dlon, dlat, val].
- *   0  longitude OFFSET from the cyclone centre (°)
- *   1  latitude OFFSET from the cyclone centre (°)
- *   2  wind speed (m s⁻¹)
- *
- * Offsets, not absolute coordinates: the centre is already on the timestep, so
- * absolute position is centre + offset and the encoding is lossless while
- * costing fewer bytes.
- *
- * The distance to the centre is NOT stored because it is exactly recoverable —
- * the source defines it as the Euclidean hypot(dlon, dlat) in degrees, verified
- * to 1e-14°. Use quadrantDistance() in lib/windQuadrants.ts.
- */
-export type WindQArray = [number | null, number | null, number | null];
-
-/**
- * One metric at one timestep. A quadrant is null when it carries no data.
- *
- * The quadrant holding the timestep extremum is not stored either: it is
- * exactly the argmax of the four values (verified over 74,242 comparisons with
- * zero ties). Use globalQuadrant() in lib/windQuadrants.ts.
- */
-export interface WindMetricEntry {
-  NW: WindQArray | null;
-  NE: WindQArray | null;
-  SW: WindQArray | null;
-  SE: WindQArray | null;
-}
-
-/** Both statistics for one level at one timestep. */
-export interface WindLevelEntry {
-  max: WindMetricEntry | null;
-  p99: WindMetricEntry | null;
-}
-
-/** Every configured level at one timestep. A level is absent without data. */
-export type WindTimestepEntry = Partial<Record<WindLevelKey, WindLevelEntry>>;
-
-/**
- * Per-year wind data, mirroring the structure of details/{year}.json.
- * tracks[String(trackId)][isoDate] = WindTimestepEntry
- */
-export interface WindYearData {
-  year: number;
-  levels: string[];
-  tracks: Record<string, Record<string, WindTimestepEntry>>;
-}
-
-/** Global statistics for one level, used to normalise the colour scale. */
-export interface WindLevelMeta {
-  label: string;
-  unit: string;
-  height_m: number;
-  doi: string;
-  /** Dataset-wide maximum of the per-quadrant `max` values (m s⁻¹). */
-  max_global_max: number;
-  /** Dataset-wide maximum of the per-quadrant `p99` values (m s⁻¹). */
-  p99_global_max: number;
-  max_global_p95: number;
-  p99_global_p95: number;
-}
-
-/** Root structure of site/public/data/wind/meta.json. */
-export interface WindMeta {
-  levels: Record<string, WindLevelMeta>;
-  years: number[];
-  total_tracks: number;
-  generated: string;
-}
-
 // ─── Sedimentary Basin types ──────────────────────────────────────────────────
 // These types support spatial filtering of cyclones by basin intersection.
 // Data is pre-computed by scripts/compute_basin_intersections.py.
@@ -563,14 +460,8 @@ export interface BasinCollection {
 }
 
 /**
- * Per-basin track counts, one per mode + wind-height combination.
- *
- * Keys follow `basinStatKey()` in lib/filters.ts:
- *   "center"        centre positions only (no height involved)
- *   "wind_max_10"   10 m wind maxima          "wind_max_100"  100 m
- *   "wind_max_any"  10 m OR 100 m wind maxima
- *   "any_10"        centre OR 10 m            "any_100"       centre OR 100 m
- *   "any_any"       centre OR either height
+ * Per-basin track counts, one per BasinFilterMode. Data of the previous monitor have
+ * only "center" here (their wind keys had other names).
  *
  * Counts are dataset-wide, not counts within the current filter.
  */
@@ -579,17 +470,13 @@ export type BasinStats = Record<string, number>;
 /**
  * Intersection data for a single track.
  *
- * Only the primitive sets are stored; the unions the filter needs are computed
- * from them, so a new wind height means one more array here rather than a
- * combinatorial explosion of precomputed unions.
+ * Only the two sets are stored; "centre or wind" is computed from them.
  */
 export interface BasinTrackEntry {
   /** Basin IDs the cyclone centre passes through. */
   center: string[];
-  /** Basin IDs the 10 m wind maximum passes through. */
-  wind10: string[];
-  /** Basin IDs the 100 m wind maximum passes through. */
-  wind100: string[];
+  /** Basin IDs the place of the highest 10 m wind passes through. */
+  wind?: string[];
 }
 
 /**
@@ -620,18 +507,6 @@ export interface BasinIntersections {
 export type BasinFilterMode = "center" | "wind_max" | "any";
 
 /**
- * Which height's wind maximum the spatial test uses.
- * - "10"  : the 10 m wind maximum position
- * - "100" : the 100 m wind maximum position
- * - "any" : satisfied if EITHER height satisfies it (a logical OR)
- *
- * Deliberately labelled "Any" rather than "Both", which would read as an AND.
- * Orthogonal to BasinFilterMode: mode picks WHICH positions are tested,
- * this picks WHICH HEIGHT supplies the wind positions.
- */
-export type BasinWindHeight = "10" | "100" | "any";
-
-/**
  * State for basin-based spatial filtering.
  */
 export interface BasinFilterState {
@@ -639,8 +514,6 @@ export interface BasinFilterState {
   selectedBasins: string[];
   /** Which positions are tested. */
   mode: BasinFilterMode;
-  /** Which height supplies the wind positions (ignored when mode is "center"). */
-  windHeight: BasinWindHeight;
 }
 
 /**
@@ -649,7 +522,6 @@ export interface BasinFilterState {
 export const EMPTY_BASIN_FILTER: BasinFilterState = {
   selectedBasins: [],
   mode: "any",
-  windHeight: "any",
 };
 
 // ─── Provenance ───────────────────────────────────────────────────────────────
@@ -710,7 +582,6 @@ export interface CatalogueStats {
   by_region: Record<string, number>;
   linked_old: number;
   with_wind10: number;
-  with_wind100: number;
   with_cps: number;
   with_phases: number;
   /** Cyclones with at least one satellite image (front CM-05); absent in older builds. */

@@ -13,8 +13,11 @@ What is shown (Danilo, 2026-12-15, CM-04):
     catalogue_phases.parquet) for EVERY cyclone (front CM-05; Danilo, 2026-12-17:
     only the new phases are shown, the old ones are set aside);
   * satellite images made by the catalogue (front CM-05), when --satellite is given;
-  * the old wind (10 m, 100 m) and Cyclone Phase Space data ONLY for cyclones
-    linked to an old one by the
+  * the highest 10 m wind within 6 degrees of the centre, with its place, at every
+    hour of EVERY cyclone: column wind10 of the track database, kept by the catalogue
+    (front CM-14; Danilo, 2026-12-29). The per-quadrant 10 m and 100 m winds of the
+    previous monitor are not used any more, and the two are never mixed;
+  * the old Cyclone Phase Space data ONLY for cyclones linked to an old one by the
     catalogue's exact match (old_to_new_ids.csv, status == "matched": same
     timestamps, positions equal to the stored precision). They are copied from
     the old site files under the NEW identifier, timestep by timestep, after
@@ -38,15 +41,14 @@ Inputs
   --from-config     takes the four folders above from config/paths.json, with every
                     layer; a folder given by hand wins
   --old-data DIR    the old site data (default: site/public/data, i.e. the files
-                    currently in Git and on MASTER): summary.json, details/,
-                    wind/ (read only)
+                    currently in Git): summary.json, details/ (read only)
   --sources FILE    provenance registry (default data/metadata/sources.json)
   --out DIR         output folder (must not be the --old-data folder)
 
 Outputs (in --out)
 ------------------
   summary.json, summary_south_america.json (first download, see
-  make_summary_subset.py), details/{year}.json, wind/{year}.json, wind/meta.json,
+  make_summary_subset.py), details/{year}.json,
   sources.json, basins.geojson (copied), build_log.json; with --satellite also
   satellite/legend.json, satellite/index/{year}.json and the images (hard links
   when on the same filesystem, else copies) under satellite/{product}/{year}/;
@@ -107,11 +109,20 @@ ORIGIN_SOUTH_AMERICA = "South America (continent)"
 MAP_STEP_HOURS = 6
 MAX_MAP_POINTS = 120
 
+# Highest 10 m wind within 6 degrees of the centre and its place (track database, stored
+# unchanged by the catalogue). The field has its own name so that it can never be taken for
+# the per-quadrant max_wind10 of the previous monitor.
+WIND_COLUMNS = ("wind10", "wind10_lon_source", "wind10_lat_source")
+WIND_FIELD = "max_wind10_6deg"
+WIND_DECIMALS = 2
+VARIABLES = {"vor42": DISPLAY_VARIABLES["vor42"],
+             "wind10": {**DISPLAY_VARIABLES["wind10"], "field": WIND_FIELD}}
+
 # Per-timestep fields copied from the old details for matched cyclones.
 OLD_TIMESTEP_FIELDS = ("cps_B", "cps_VTL", "cps_VTU", "cps_class", "cps_state",
                        "cps_size_km", "cps_dir", "cps_original")
 # Per-cyclone fields copied from the old summary for matched cyclones.
-OLD_SUMMARY_FIELDS = ("max_wind10", "max_wind100", "cps_class", "cps_label", "cps_group",
+OLD_SUMMARY_FIELDS = ("cps_class", "cps_label", "cps_group",
                       "cps_identified", "cps_seq", "warm_seclusion")
 # Position agreement required between a new point at FULL precision and the old
 # site value, which was rounded to 2 decimals: rounding alone moves it by up to
@@ -154,7 +165,7 @@ def map_coords(lons: np.ndarray, lats: np.ndarray, hours: np.ndarray) -> list:
 
 
 class OldData:
-    """Lazy reader of the old site files (summary, details and wind per year)."""
+    """Lazy reader of the old site files (summary and details per year)."""
 
     def __init__(self, root: Path):
         self.root = root
@@ -162,9 +173,6 @@ class OldData:
             summary = json.load(f)
         self.summary = {int(t["id"]): t for t in summary["tracks"]}
         self._details: dict[int, dict] = {}
-        self._wind: dict[int, dict] = {}
-        meta = root / "wind" / "meta.json"
-        self.wind_meta = json.load(open(meta)) if meta.exists() else None
 
     def details(self, old_id: int) -> list:
         year = int(self.summary[old_id]["year"])
@@ -172,13 +180,6 @@ class OldData:
             with open(self.root / "details" / f"{year}.json") as f:
                 self._details[year] = json.load(f)["tracks"]
         return self._details[year][str(old_id)]["timesteps"]
-
-    def wind(self, old_id: int) -> dict | None:
-        year = int(self.summary[old_id]["year"])
-        if year not in self._wind:
-            path = self.root / "wind" / f"{year}.json"
-            self._wind[year] = json.load(open(path))["tracks"] if path.exists() else {}
-        return self._wind[year].get(str(old_id))
 
 
 SATELLITE_PRODUCTS = ("ir", "wv", "tc")
@@ -377,7 +378,7 @@ def main() -> int:
             return 2
 
     print(f"reading {points_path}")
-    pts = pd.read_parquet(points_path, columns=["track_id", "time", "lon", "lat", "vor42"])
+    pts = pd.read_parquet(points_path, columns=["track_id", "time", "lon", "lat", "vor42", *WIND_COLUMNS])
     pts = pts.sort_values(["track_id", "time"], kind="stable").reset_index(drop=True)
     cyc = pd.read_parquet(cyclones_path).set_index("track_id")
     phases = pd.read_parquet(phases_path, columns=["track_id", "time", "phase"])
@@ -399,11 +400,9 @@ def main() -> int:
     old = OldData(args.old_data)
     out = args.out
     (out / "details").mkdir(parents=True, exist_ok=True)
-    (out / "wind").mkdir(parents=True, exist_ok=True)
 
     summaries: list[dict] = []
     details_by_year: dict[int, dict] = {}
-    wind_by_year: dict[int, dict] = {}
     problems: list[str] = []   # fatal: a link refused
     warnings: list[str] = []   # reported, not fatal
     linked = 0
@@ -416,6 +415,12 @@ def main() -> int:
     lon_arr = pts["lon"].to_numpy()
     lat_arr = pts["lat"].to_numpy()
     vor_arr = pts["vor42"].to_numpy()
+    wind_arr, wlon_arr, wlat_arr = (pts[c].to_numpy(dtype="float64") for c in WIND_COLUMNS)
+    wind_ok = (np.isfinite(wind_arr) & (wind_arr >= 0) & (np.abs(wlat_arr) <= 90)
+               & (wlon_arr >= -180) & (wlon_arr <= 360))
+    wlon_arr = (wlon_arr + 180) % 360 - 180
+    if not wind_ok.all():
+        warnings.append(f"{int((~wind_ok).sum())} points without a 10 m wind or its place")
 
     n_tracks = len(starts)
     print(f"{n_tracks:,} tracks, {len(pts):,} points")
@@ -460,6 +465,14 @@ def main() -> int:
             if isinstance(ph, str):
                 ts["phase"] = ph
 
+        ok_wind = wind_ok[a:b]
+        for i in np.flatnonzero(ok_wind):
+            timesteps[i]["wind10"] = [round(float(wind_arr[a + i]), WIND_DECIMALS),
+                                      round(float(wlon_arr[a + i]), COORD_DECIMALS),
+                                      round(float(wlat_arr[a + i]), COORD_DECIMALS)]
+        if ok_wind.any():
+            entry[WIND_FIELD] = round(float(wind_arr[a:b][ok_wind].max()), WIND_DECIMALS)
+
         old_id = new_to_old.get(tid)
         if old_id is not None and old_id in old.summary:
             old_ts = old.details(old_id)
@@ -483,9 +496,6 @@ def main() -> int:
                     for f in OLD_TIMESTEP_FIELDS:
                         if f in o:
                             ts[f] = o[f]
-                w = old.wind(old_id)
-                if w:
-                    wind_by_year.setdefault(year, {})[str(tid)] = w
         elif old_id is not None:
             linked_not_in_catalogue += 1
 
@@ -499,9 +509,9 @@ def main() -> int:
         for p in problems[:50]:
             print("  " + p)
 
-    # ── Display variables (vorticity for all; wind for the linked cyclones) ──
+    # ── Display variables (vorticity and 10 m wind) ──
     display_variables = {}
-    for var, meta in DISPLAY_VARIABLES.items():
+    for var, meta in VARIABLES.items():
         values = np.array([s[meta["field"]] for s in summaries if s.get(meta["field"]) is not None],
                           dtype="float64")
         if values.size == 0:
@@ -562,17 +572,6 @@ def main() -> int:
     for year, tracks in sorted(details_by_year.items()):
         with open(out / "details" / f"{year}.json", "w") as f:
             json.dump({"year": year, "tracks": tracks}, f, separators=(",", ":"))
-    levels = (old.wind_meta or {}).get("levels")
-    for year in sorted(details_by_year):
-        with open(out / "wind" / f"{year}.json", "w") as f:
-            json.dump({"year": year, "levels": list(levels) if levels else [],
-                       "tracks": wind_by_year.get(year, {})}, f, separators=(",", ":"))
-    if old.wind_meta:
-        meta = dict(old.wind_meta)
-        meta["years"] = sorted(details_by_year)
-        meta["total_tracks"] = sum(len(v) for v in wind_by_year.values())
-        meta["generated"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
-        json.dump(meta, open(out / "wind" / "meta.json", "w"), indent=2)
 
     satellite_counts = None
     if args.satellite:
@@ -610,8 +609,7 @@ def main() -> int:
         "both_criteria": sum(s["genesis_on_continent"] and s["touches_south_atlantic"] for s in summaries),
         "by_region": {r: sum(s["genesis_region"] == r for s in summaries) for r in region_names},
         "linked_old": linked,
-        "with_wind10": sum("max_wind10" in s for s in summaries),
-        "with_wind100": sum("max_wind100" in s for s in summaries),
+        "with_wind10": sum(WIND_FIELD in s for s in summaries),
         "with_cps": sum("cps_class" in s for s in summaries),
         "with_phases": sum(
             any("phase" in ts for ts in details_by_year[s["year"]][str(s["id"])]["timesteps"])
@@ -648,8 +646,7 @@ def main() -> int:
             "genesis_on_continent": sum(s["genesis_on_continent"] for s in summaries),
             "touches_south_atlantic": sum(s["touches_south_atlantic"] for s in summaries),
             "by_region": dict(Counter(s["genesis_region"] or "none" for s in summaries)),
-            "with_wind10": sum("max_wind10" in s for s in summaries),
-            "with_wind100": sum("max_wind100" in s for s in summaries),
+            "with_wind10": sum(WIND_FIELD in s for s in summaries),
             "with_cps": sum("cps_class" in s for s in summaries),
         },
         "problems": problems,
