@@ -86,7 +86,7 @@ No CDS key and no download from outside is needed.
    it with the papers. If a smoke check of the explosive cyclones fails in step 4, say so to CM-08 in
    the same file.
 
-10. **The low wind points (read only, light; same connection as step 2).** In `explosive_verify.csv` take every row with
+10. **The low wind points (read only, light; same connection as step 2).** Skip it if `docs/live/CM-14/LOW_WIND_POINTS.md` already exists. In `explosive_verify.csv` take every row with
    `wind10_minus_era5_6deg` below −0.05 (7 expected). For each, print from `catalogue_points.parquet` the hour of the row and
    the 3 hours before and after: `track_id`, `time`, `lat`, `lon`, `wind10`, `wind10_lon_source`, `wind10_lat_source`,
    `source_file`, `time_shifted` and `time_repaired`, and the difference of the row. Write it in `docs/live/CM-14/LOW_WIND_POINTS.md`

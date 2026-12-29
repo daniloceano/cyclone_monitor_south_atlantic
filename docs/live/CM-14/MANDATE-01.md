@@ -134,6 +134,8 @@ damaged file.
 5. **Close the connection**, the shared one too (`ssh -O exit <alias>`), and see that no ssh to Swell is left on the Mac.
    Write the result in `RUN_01_REPORT.md` on `main` (without addresses), tell Danilo in three lines and stop.
 
+**2026-12-29: to be made by CM-15, in the second connection of [its mandate 01](../CM-15/MANDATE-01.md), if Danilo approves it. No other CM-14 connection is planned for this.**
+
 **Second connection, when the mother says so (one ssh call):** read `finish_waves.state`. If its last line is not `DONE`, bring the
 state, the last 40 lines of the log and stop. If it is `DONE`, bring the log and `waves/climatology/` (step 6 of Part B),
 and write the report of Part B for the waves. Close the connection in the same way.
