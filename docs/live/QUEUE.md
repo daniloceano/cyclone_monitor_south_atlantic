@@ -27,6 +27,9 @@ _Last updated: 2026-12-29 (CM-10 closed; CM-15 can open)._
 > 6. **CPS of the whole catalogue (CM-07)**, when the LEC ends, failures included.
 >
 > CM-13 is last.
+>
+> **MPAS:** Danilo's MPAS project reads logs on Swell every 10 to 15 minutes and will run for several days. (2) and (3) may connect
+> between those reads (Danilo, 2026-12-29). From (4) on, ask him first.
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
