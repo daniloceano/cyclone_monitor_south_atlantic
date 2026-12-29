@@ -33,6 +33,9 @@ Third-party data and folders of other projects are not touched. Out of scope: pu
 - **The catalogue clone on Swell gets no `git pull` while CM-14's script works from it.** The tool of mandate 01 is one file, only standard
   library, and goes alone.
 
+- **CM-14's preview runs beside the copy** (agreed with CM-14 on 2026-12-29; never two connections at once). It makes a new site build in `/home`. No site build is copied, so
+  the copy misses nothing; before T8, the build that is live by then is made again from the storage area and compared, and its folder in `/home` enters the list.
+
 ## Findings (from the reports; nothing measured by this front yet)
 
 ### F1 — Size of the move
