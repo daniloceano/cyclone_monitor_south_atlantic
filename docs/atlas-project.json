@@ -2,7 +2,7 @@
   "format": "atlas-project/1",
   "initiative": "cyclone-monitor",
   "objective": "monitor-ciclones",
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "items": [
     {
       "id": "cyclone-monitor/CM-01",
@@ -246,8 +246,8 @@
       "title": "CM-06 — LEC com a fórmula corrigida",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-06",
-      "summary": "Rodada do LEC corrigido para os 25.508 ciclones iniciada em 22/12/2026 com duas rotas (ERA5 do Google e CDS); previsão era 27–29/12. Desde 24/12 a Swell está inacessível para o responsável, então não se sabe se a rodada continua.",
-      "state": "waiting",
+      "summary": "Rodada do LEC corrigido para os 25.508 ciclones retomada após a queda da Swell (23–28/12): 7.133 completos em 28/12, rota do ERA5 do Google rodando; 1.427 falhas de conexão do CDS voltam à fila (mandato 03). Fim previsto por volta de 04/01/2027.",
+      "state": "active",
       "since": "2026-12-21",
       "authorization": {
         "status": "granted",
@@ -546,9 +546,10 @@
       "title": "CM-16 — Crédito, textos e animação",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-16",
-      "summary": "Crédito da base de trajetórias para a Gramcianinov, \"diagrama de fase\" nos textos, metodologia que abre e fecha e animação pelos horários do satélite ou do ERA5. No ar no MASTER desde 24/12/2026; aguarda o aceite do Danilo.",
-      "state": "waiting",
+      "summary": "Crédito da base de trajetórias para a Gramcianinov, \"diagrama de fase\" nos textos, metodologia que abre e fecha e animação pelos horários do satélite ou do ERA5. No ar no MASTER desde 24/12/2026; aceita pelo Danilo em 28/12/2026.",
+      "state": "done",
       "since": "2026-12-24",
+      "closedOn": "2026-12-28",
       "authorization": {
         "status": "granted",
         "by": "Danilo",
@@ -563,6 +564,20 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-16/TASKS.md",
           "summary": "Tarefas da frente",
           "at": "2026-12-24"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-16/PUBLISH_MASTER.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-16/PUBLISH_MASTER.md",
+          "summary": "Publicação no MASTER",
+          "at": "2026-12-24"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-16/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-16/HANDOFF.md",
+          "summary": "Handoff da frente",
+          "at": "2026-12-28"
         }
       ]
     }

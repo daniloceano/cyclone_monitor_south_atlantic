@@ -10,6 +10,20 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 |---|---|---|
 | _(none at the moment)_ | | |
 
+## 2026-12-29
+
+| Decision | Rationale |
+|---|---|
+| **Take off the map the points of maximum wind by quadrant**, with their box and dividing lines. Goes with CM-14, without urgency. The numbers of the panel and the filter by wind stay (mother's reading, reversible). | Danilo, in the project chat: the ERA5 wind field can be shown now. The panel also has the 100 m wind and the 99th percentile, which the fields do not have. |
+| **Infrared and water vapour: choice between black and white and the usual colours.** Already in the version being published with the CM-10 data (selector in the satellite box, black and white first), so no new work and no new files. | Danilo, in the project chat. Checked in the code of `a656d95`. |
+
+## 2026-12-28
+
+| Decision | Rationale |
+|---|---|
+| **CM-16 accepted and closed** (credit, texts, methods that open and close, play by satellite or ERA5 times). | Danilo, on the live site: "Aceito". |
+| **The LEC (`lec-arco`) may be paused once, for up to 2 hours, for the copy of the CM-10 and CM-11 data**, only if a test piece copied with it running stays below 2 MB/s. The waves are not paused. | Danilo, decision card "Pode pausar, se precisar": without it the copy might not finish; the LEC resumes from the same point and ends at most about 2 hours later. |
+
 ## 2026-12-24
 
 | Decision | Rationale |

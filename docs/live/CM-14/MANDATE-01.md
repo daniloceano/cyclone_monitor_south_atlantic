@@ -104,6 +104,40 @@ only**.
    start it again when Part A2 has ended.
 6. Report: template, comparison table, first `progress` lines, projected end, LEC rate. Stop.
 
+## Part A4 — finish the waves without staying connected (2026-12-28)
+
+**Only when the mother conversation says that it is this front's turn.** [AGENTS.md § 9](../../../AGENTS.md#9-access-to-swell)
+prevails over everything here. The [check of 2026-12-28](../SWELL_CHECK_2026-12-28.md) found the run `cm14ocean` alive, so **it is not
+started again, stopped or touched**. 5,228 times failed during the outage; they have no file, or not all three, and the
+same command makes them again.
+
+[`finish_waves.sh`](finish_waves.sh) does the rest by itself on Swell: it waits for the run to end, repeats the failed times (up to
+three attempts), tests that every file of the three stores is whole, and does steps 1 to 5 and 7 of Part B for the waves.
+It stops at the first problem and changes nothing after it. Tested in the cloud on the year 2009, with missing times and with a
+damaged file.
+
+**First connection (one ssh call; the run may still be going):**
+
+1. `pgrep -af make_ocean_fields`, `tmux ls`, `progress --store waves --processed $OUT`. No `cm14finish` session may exist.
+   If `cm14ocean` has disappeared before the end of the run, start the script all the same: it goes on from
+   the files that exist.
+2. Copy `finish_waves.sh` to `/home/danilocs/cm14_tmp/` through the same call and start it in `tmux` session `cm14finish`, from the
+   catalogue clone (no `git pull` there), in `sacat312`:
+   ```bash
+   OUT=/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed LOG=/home/danilocs/cm14_tmp \
+       bash /home/danilocs/cm14_tmp/finish_waves.sh 2>&1 | tee -a /home/danilocs/cm14_tmp/finish_waves.log
+   ```
+3. See that `finish_waves.state` says that it is waiting or working.
+4. In the same call, read only: the **speed now**, from the `progress` lines of `ocean_run.log` (each has `done` and `at`): times done
+   per hour in the last hour, and the end it gives for what is left plus the failed times; and the errors of
+   `$OUT/ocean_work/waves/failed.jsonl`: how many of each kind (first 80 characters of `error`), first and last `at`.
+5. **Close the connection**, the shared one too (`ssh -O exit <alias>`), and see that no ssh to Swell is left on the Mac.
+   Write the result in `RUN_01_REPORT.md` on `main` (without addresses), tell Danilo in three lines and stop.
+
+**Second connection, when the mother says so (one ssh call):** read `finish_waves.state`. If its last line is not `DONE`, bring the
+state, the last 40 lines of the log and stop. If it is `DONE`, bring the log and `waves/climatology/` (step 6 of Part B),
+and write the report of Part B for the waves. Close the connection in the same way.
+
 ## Part B — after the run
 
 **By store (2026-12-23):** a store that has ended can be done while the others still run: for

@@ -133,3 +133,38 @@ So that this mandate also carries Danilo's black-and-white satellite (CM-10, PR 
   deleted**: the true-colour images stay on MASTER and Swell, and nothing extra has to be copied for them.
 - Access to Swell still follows `AGENTS.md`, section 9.
 
+## Amendment 5 (2026-12-28, CM-10): resuming after Swell's return
+
+Danilo said on 2026-12-28 that Swell is back. **Start only when the mother conversation says it is this mandate's turn**, and not before the unknown login on
+Swell seen on 2026-12-28 has been identified ([check](../SWELL_CHECK_2026-12-28.md)):
+CM-06 makes the first read-only check of Swell for all fronts, and only one connection at a time is allowed.
+
+1. **Commit:** still `a656d95`, unless `main` has a newer commit that changes `site/`, `scripts/` or
+   `data/metadata/sources.json` (on 2026-12-28 there is none: only docs after it). Live today: `c8a6b36` (CM-16,
+   [report](../CM-16/PUBLISH_MASTER.md)); `a656d95` contains it and `73eedaa` (checked with `git merge-base`). Before
+   building, check on the web machine that the live site is still `c8a6b36`; if it is a later one, it must be an
+   ancestor of the commit you build, otherwise stop and ask.
+2. **Read-only first** (AGENTS.md § 9): on the web machine, which pieces are already there and match the manifest (26
+   of 157 according to [the report](PUBLISH_MASTER.md)); on Swell, in the same single connection, what is running
+   (`lec-arco`, `lec-catalogue`, the CM-14 extraction) and the free space. Report this before copying.
+3. **`lec-arco` and the speed test** (mother conversation, 2026-12-28). `lec-arco` and the CM-14 waves keep running.
+   1. Copy **one single piece** (up to 0.4 GB) with them running, and measure the speed.
+   2. **2 MB/s or more:** go on to the end at that pace.
+   3. **Below 2 MB/s:** pause `lec-arco` **once**, for **at most 2 hours** (Danilo, decision card, 2026-12-28 14:29 BRT:
+      "Pode pausar, se precisar"). Tell CM-06 before and after (through Danilo); pause by its own stop command; record
+      the speed measured and the times. The CM-14 waves are **not** paused.
+   4. Start `lec-arco` again with its own script when the copy ends or when the 2 hours are up, whichever comes first,
+      and check that it advances from the saved point. **The copy does not stop in the middle:** pieces left at that
+      moment go on with `lec-arco` running, at the slower pace. No second pause without a new ok from Danilo.
+4. **Copy:** go on from the first piece that is missing or does not match (expected `e_u250_2007-2010`), same route and
+   piece size as amendment 1. Repeat the piece that was cut. The old sending script has already ended on its own, so
+   nothing runs twice. Then remove the incomplete piece in the temporary FTP folder.
+5. **Images:** the hard links of `satellite/{ir,wv,tc}/` may come from the live folder `2026-12-24-cm16` or from
+   `2026-12-20-cm05`; they are the same files. True colour stays in the data even though the site no longer shows it.
+6. **Smoke 10/10; `sources.json` of `a656d95`.** `.prev` is the live CM-16 site.
+7. In the live check of step 6, also: the satellite opens in **black and white** with no true-colour button, and the
+   play of a cyclone with satellite runs a few steps. Also the play **by ERA5 times** on a catalogue cyclone with ERA5 (CM-16
+   could test it only with test files).
+8. **As soon as Swell is no longer needed** (end of the copy, before the build and publication): tell Danilo in one line,
+   so that the mother conversation and CM-14 (next to connect) know, and say whether `lec-arco` is running (if it was
+   paused, that it was started again and advances).
