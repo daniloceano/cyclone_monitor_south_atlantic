@@ -322,12 +322,11 @@ export const ui: UiMessages = {
 
   wind: {
     names: { w10: "Vento a 10 m", w100: "Vento a 100 m" },
-    shownAs: { circle: "Mostrado no mapa como círculos", square: "Mostrado no mapa como quadrados" },
     desc: {
       max: (l) => `Velocidade máxima absoluta em cada quadrante, ${l.toLowerCase()} (ERA5, lagrangiano).`,
       p99: (l) => `Percentil 99 da velocidade em cada quadrante, ${l.toLowerCase()} (ERA5, lagrangiano).`,
     },
-    select: "Escolha um horário para ver o vento no mapa e aqui.",
+    select: "Escolha um horário para ver o vento dele aqui.",
     noData: (l) => `Sem dados de ${l.toLowerCase()} neste horário.`,
     noMetric: (m) => `Sem dados de ${m} neste horário.`,
     dist: "dist.",
@@ -336,14 +335,7 @@ export const ui: UiMessages = {
         ★ Maior valor no quadrante {q}. &ensp;Máximo da escala: {max} m s⁻¹ (todos os ciclones, {l.toLowerCase()}).
       </>
     ),
-    metric: { max: "Vento máximo", p99: "Vento P99" },
     metricLong: { max: "máximo", p99: "percentil 99" },
-    centre: "Centro do ciclone",
-    quadrant: (q) => `Quadrante ${q}`,
-    globalMax: "★ maior dos quatro",
-    speed: "Velocidade do vento",
-    toCentre: "Distância ao centro",
-    scaleMax: (v) => `Máximo da escala: ${v} m s⁻¹ (todos os ciclones).`,
   },
 
   detail: {

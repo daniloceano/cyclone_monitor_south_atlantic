@@ -642,15 +642,10 @@ export default function HomePage() {
             selectedTrack={selectedTrack}
             timesteps={timesteps}
             selectedTimestep={selectedTimestep}
-            displayVariable={displayVariable}
             displayInfo={displayInfo}
             onTrackSelect={handleMapSelect}
             onTimestepSelect={handleTimestepSelect}
             onClearSelection={gallery === null ? handleClearSelection : handleCaseClear}
-            windTrackData={windTrackData}
-            windMeta={windMeta}
-            windLevel={windLevel}
-            windMetric={windMetric}
             basinCollection={basinCollection}
             selectedBasins={basinFilter.selectedBasins}
             satellite={satellite}

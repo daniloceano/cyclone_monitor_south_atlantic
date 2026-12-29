@@ -481,8 +481,7 @@ export const about = {
             inverted relative to geographic convention. The stored data
             keep the original labels so they remain a faithful copy of
             the archive; the correction is applied only where a label is
-            shown, so the label on screen always matches the position of
-            the marker on the map.
+            shown, so the name on screen is always the geographic one.
           </p>
         </>
       ),

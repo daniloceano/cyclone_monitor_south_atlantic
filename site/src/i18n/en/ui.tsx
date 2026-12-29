@@ -296,12 +296,11 @@ export const ui = {
 
   wind: {
     names: { w10: "Wind 10 m", w100: "Wind 100 m" },
-    shownAs: { circle: "Shown on the map as circles", square: "Shown on the map as squares" },
     desc: {
       max: (l: string) => `Absolute maximum ${l.toLowerCase()} speed per quadrant (ERA5, Lagrangian).`,
       p99: (l: string) => `99th-percentile ${l.toLowerCase()} speed per quadrant (ERA5, Lagrangian).`,
     },
-    select: "Select a timestep to see wind data on the map and here.",
+    select: "Select a timestep to see its wind here.",
     noData: (l: string) => `No ${l.toLowerCase()} data for this timestep.`,
     noMetric: (m: string) => `No ${m} data at this timestep.`,
     dist: "dist",
@@ -310,14 +309,7 @@ export const ui = {
         ★ Largest value in {q} quadrant. &ensp;Scale max: {max} m s⁻¹ (dataset-wide, {l.toLowerCase()}).
       </>
     ),
-    metric: { max: "Max wind", p99: "P99 wind" },
     metricLong: { max: "Maximum", p99: "99th percentile" },
-    centre: "Cyclone centre",
-    quadrant: (q: string) => `${q} quadrant`,
-    globalMax: "★ global max",
-    speed: "Wind speed",
-    toCentre: "Distance to centre",
-    scaleMax: (v: string) => `Scale maximum: ${v} m s⁻¹ (all cyclones).`,
   },
 
   detail: {

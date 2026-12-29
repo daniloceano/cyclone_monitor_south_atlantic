@@ -48,11 +48,6 @@ export function windHeightFor(display: DisplayVariable): 10 | 100 {
   return display === "wind100" ? 100 : 10;
 }
 
-/** Marker geometry per height: circle at 10 m, square at 100 m. */
-export function markerShapeFor(display: DisplayVariable): "circle" | "square" {
-  return display === "wind100" ? "square" : "circle";
-}
-
 /** Absolute position of a quadrant extremum, from its offset and the centre. */
 export function quadrantPosition(
   q: WindQArray,

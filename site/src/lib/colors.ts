@@ -1,5 +1,5 @@
 /**
- * Colour scales for the map: per-track intensity bands and wind quadrant bands.
+ * Colour scales: per-track intensity bands (map) and wind quadrant bands (panel).
  *
  * Every scale is DISCRETE (banded), never a continuous ramp (Danilo, 2026-12-18,
  * front CM-09). A value is drawn in the colour of the band it falls in, and the
