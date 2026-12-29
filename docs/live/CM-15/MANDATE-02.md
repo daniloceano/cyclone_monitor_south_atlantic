@@ -1,7 +1,7 @@
 # CM-15 — Mandate 02: copy to the storage area, check, and test build
 
-**Status: ready. Waits for Danilo's ok for two short connections beside the MPAS watchers** (asked by the child on 2026-12-29). Do not run before that ok
-is written here.
+**Status: ready. Danilo allowed two short connections for it beside the MPAS watchers on 2026-12-29** (decision card "Liberar as duas
+conexões"): one to start the copy, one on the next day to bring the result. No third one.
 
 For **Claude Code on Danilo's Mac**. **[AGENTS.md § 9](../../../AGENTS.md#9-access-to-swell) prevails over every step.** The rules of
 [mandate 01](MANDATE-01.md), "Beside the MPAS watchers" and "Before connecting", hold here too. **Nothing is deleted, moved or overwritten.**

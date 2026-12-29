@@ -15,7 +15,7 @@ Third-party data and folders of other projects are not touched. Out of scope: pu
 | T1 — Open the front, read what was measured before | done 2026-12-29 | Findings below. |
 | T2 — One place for the paths, tool to copy and check | done 2026-12-29 (cloud) | Merged: catalogue PR [#24](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/24) and site PR [#42](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/42). The paths are still the present ones. Tested in the cloud with small files; not run on Swell, and no full site build was made. |
 | T3 — Inventory and test of the storage area | done 2026-12-29 | [Report](RUN_01_REPORT.md). **Gate passed:** hard links work, 318 TB free, projected copy 7 h 40 min. Quota and backup not known. |
-| T4 — Copy and check | mandate written 2026-12-29, **waits for Danilo's ok to connect** | [MANDATE-02.md](MANDATE-02.md), [`copy_to_sto.sh`](copy_to_sto.sh). The waves have ended. At most 10 MB/s, lowest priority. |
+| T4 — Copy and check | mandate written 2026-12-29; two connections allowed by Danilo the same day; block handed to him | [MANDATE-02.md](MANDATE-02.md), [`copy_to_sto.sh`](copy_to_sto.sh). The waves have ended. At most 10 MB/s, lowest priority. |
 | T5 — Site data built from the new place, compared with the published build | in mandate 02 | Every file against the manifest of `2026-12-23-cm11`, with the code of that build (`b8ee97b`). |
 | T6 — Switch the paths, provenance, `data_status.json` | to do | |
 | T7 — LEC | to do, last | Only after CM-06's run ends and is checked. |
