@@ -15,21 +15,21 @@ _Last updated: 2026-12-29 (CM-10 closed; CM-15 can open)._
 > **Order (mother, 2026-12-29).** Done: copy and publication of the CM-10 and CM-11 data, live since 2026-12-29 00:07 and accepted;
 > the LEC was not paused.
 >
-> 1. **LEC (CM-06) and waves (CM-14) stay as they are**, running together since before the outage. **No third heavy run starts.**
->    Projected ends given by the runs on 28 December: waves 3 January about 09:00, LEC 3 January about 21:00 (Brasília).
-> 2. **CM-14, now:** leaves on Swell a script that waits for the waves to end, repeats their failed times and checks them
->    ([mandate 01](CM-14/MANDATE-01.md), Part A4). A few minutes. The block is with Danilo since 29 December 00:18.
-> 3. **CM-06's [mandate 03](CM-06/MANDATE-03.md)**, right after and **by 31 December at the latest**: puts the 1,427 cyclones that failed
+> 1. **LEC (CM-06) goes on running.** Projected end given by the run on 28 December: 3 January about 21:00 (Brasília).
+>    No other heavy run starts.
+> 2. **CM-14: waves run ended on 2026-12-29 at 05:24.** Its script is repeating the 5,228 times lost in the outage (expected until about
+>    13:00 the same day), then checks, climatology and passage. Fetching the result is a new connection: ask Danilo.
+> 3. **CM-06's [mandate 03](CM-06/MANDATE-03.md): its turn now**, **by 31 December at the latest**: puts the 1,427 cyclones that failed
 >    in the outage back in the queue of the Google route, before it reaches the 2010s, and turns the CDS route off.
 > 4. **CM-15**, inventory and test of the storage area, read only except for small test files. The copy itself starts only when
 >    the waves end, and gives way to the LEC.
-> 5. **CM-14's preview**, when the waves end.
+> 5. **CM-14's preview**, after the checks of the waves.
 > 6. **CPS of the whole catalogue (CM-07)**, when the LEC ends, failures included.
 >
 > CM-13 is last.
 >
-> **MPAS:** Danilo's MPAS project reads logs on Swell every 10 to 15 minutes and will run for several days. (2) and (3) may connect
-> between those reads (Danilo, 2026-12-29). From (4) on, ask him first.
+> **MPAS:** Danilo's MPAS project reads logs on Swell every 10 to 15 minutes and will run for several days. (3) may connect
+> between those reads (Danilo, 2026-12-29). Any other connection: ask him first.
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
