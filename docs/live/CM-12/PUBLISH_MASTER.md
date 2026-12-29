@@ -1,11 +1,90 @@
 # CM-12 — Publication on MASTER
 
-- **Mandate 03 (the map follows the cyclone during the play): PUBLISHED on 2026-12-24, 10:52 BRT.** This is the live version,
-  accepted by Danilo the same day. One small remark: the first step of a notable case.
-- **Mandate 02 (CM-12 with the previous data): PUBLISHED on 2026-12-24, 08:54 BRT.** Replaced by mandate 03; kept as `.prev`.
-- **Mandate 01 (joint publication with CM-10 and CM-11): not published,** copy interrupted; needs Swell.
+- **Mandate 01 (data of CM-10 and CM-11, black and white satellite): PUBLISHED on 2026-12-29, 00:07 BRT. This is the live
+  version.** Every check passed. Danilo's look at the live site is pending.
+- **Mandate 03 (the map follows the cyclone during the play): published on 2026-12-24, 10:52 BRT.** Replaced since by CM-07 and CM-16.
+- **Mandate 02 (CM-12 with the previous data): published on 2026-12-24, 08:54 BRT.** Replaced by mandate 03.
 
 By Claude Code on Danilo's Mac. Host names, users and server paths are omitted. Times are local (BRT).
+
+# Mandate 01 — published 2026-12-29
+
+[MANDATE-01.md](MANDATE-01.md) with amendments 1 to 5. The interrupted first attempt is [further down](#mandate-01--partial-report).
+
+| Item | Value |
+|---|---|
+| Code | `a656d95`; no later commit on `main` changes `site/`, `scripts/` or `sources.json`. Replaces `c8a6b36` (CM-16), its ancestor |
+| Copy | 157 of 157 pieces, each checked on arrival; the last 131 (39.1 GB) from 15:38 to 20:39 on 2026-12-28 |
+| Data | folder `2026-12-23-cm11`: **1,230,279 of 1,230,279 files match the manifest**, none missing, none extra (check ended 22:37). Afterwards `sources.json` was replaced by the one of `a656d95` |
+| Build | `npm ci`, lint without problems, static build |
+| Smoke test | **10/10** |
+| Rollback copy `.prev` | the CM-16 site: 374,146 files, same list, all hard links; same sha256 for the 1,743 files outside `data/` |
+| `site/out/` against the publish folder | same list, 1,232,022 files; same sha256 for 3,879: all 1,743 outside `data/`, every data file that is not an image or a `.gz`, and 2,000 random data files |
+| Space | 1.2 TB free before and after; all published data files are hard links (publication: about 0.1 GB) |
+
+## Route and speed
+
+Same route as amendment 1 (Swell, temporary FTP folder, Mac as a stream, web machine).
+
+- **Test piece** `e_u250_2007-2010`, with `lec-arco` running: 16.8 MB/s from Swell to the FTP; 2.3 MB/s from the FTP to the web machine
+  through the Mac. Above the 2 MB/s of amendment 5, so the copy went on.
+- **`lec-arco` was not paused.** It was seen advancing at 15:33 (1991-02-14, 46 MB/s, no failures) and not looked at again. The limit was the internet
+  connection of the Mac: about 2.2 MB/s until 17:28, then 1.7; about 2.8 or more after Danilo changed network at 19:42. That change cut one
+  piece, which was repeated; no other piece failed.
+- Swell finished sending at 20:35. The sender ran there by itself; apart from the check and the start, there was no ssh to Swell.
+
+## Live site
+
+`curl -sI`: 200 for `/`, `/about/`, `summary.json`, `era5/meta.json`, `satellite/legend.json`, `notable/cases.json`, `.u8.gz` of 1997 and 2019, `.i16.gz` of
+`data/era5/` (1997 and 2019) and of `notable/era5/`, and one WebP. The `.gz` files come as `Content-Type: application/x-gzip` without
+`Content-Encoding`; the WebP has no `Content-Type` (known since CM-05). `total_tracks` is 25,508, as in `build_log.json`. The public `sources.json` is the one of
+`a656d95`, with `era5_fields`, the `notable_*` entries, `cps_notable` and `explosive_deepening`.
+
+Headless Chrome, 1440 x 900: **no console, page or HTTP error in the map views.** The satellite opens in greyscale and there is no true-colour button in any of them.
+
+| View | Under the cursor |
+|---|---|
+| 20190612, 2019-09-10 12 UTC, infrared and surface ([30](screens/30_live_2019_ir_surface.webp)) | −43.1 °C; 10.0 m/s, 1020.6 hPa |
+| 19970361, 1997-06-15 00 UTC, GridSat and 500 hPa ([31](screens/31_live_1997_ir_500hpa.webp)) | −36.6 °C; 25.1 m/s, 558.1 dam |
+| 20190612, water vapour and 250 hPa, in Portuguese ([32](screens/32_live_2019_wv_jet_pt.webp)) | −50.9 °C; 38.6 m/s |
+| Catarina, 2004-03-27 12 UTC, in Portuguese ([33](screens/33_live_catarina_pt.webp)) | 18.6 °C; 8.0 m/s, 1013.3 hPa |
+| Akará, 2024-02-19 00 UTC, in English ([34](screens/34_live_akara_en.webp)) | −13.9 °C; 7.3 m/s, 1018.9 hPa |
+
+- **Play by satellite times** (20190612): six steps, every 12 h. **Play by ERA5 times** on the same catalogue cyclone: nine steps, every 6 h
+  ([35](screens/35_live_play_era5.webp)).
+- Switching to Portuguese and opening the resulting link again gives the same cyclone, time and layers. An old `sat=tc` link opens in infrared.
+
+**Not checked:** Safari, Firefox and real phones.
+
+## Deviations and mistakes
+
+- **Swell, 15:33:** the read-only check connected for about 12 s while another session of this Mac (MPAS project) was connected, against AGENTS.md § 9,
+  rule 1. The command listed the other connection but did not stop. From then on the start waited for three clear local checks in a row.
+- **About 1 h 15 min lost:** the check, build and smoke test ended at 22:43, but the script that waited for them detected itself and never
+  ended. It was noticed when Danilo asked, at 23:58.
+- Short status checks on the web machine sometimes ran while another connection of this work was open through the shared session.
+- A first re-check of the 26 old pieces counted wrongly (the web machine answers in Portuguese) and was not used; the full check covers them.
+- While files were being replaced (up to 9 min, until 00:07), the site could mix old and new parts.
+
+**Rollback (not needed):** `rsync -a --delete <PUBLISH_DIR>.prev/ <PUBLISH_DIR>/`.
+
+## Clean-up
+
+Removed: the work folder of this mandate on the web machine and the temporary FTP folder, which was empty. **Listed, not deleted:**
+
+| Where | What | Size |
+|---|---|---|
+| Web machine | `2026-12-23-cm11` (**live**) | 54 GB |
+| Web machine | `2026-12-24-cm16` (data of `.prev`) | 7.8 GB |
+| Web machine | `2026-12-24-cm07`, `2026-12-24-cm12`, `2026-12-20-cm05` (older) | 7.8 GB each |
+| Web machine | `2026-12-16-b` (older) | 0.5 GB |
+| Web machine | small work folders `cm12_02`, `cm12_03` and old logs | not measured |
+| Mac | `~/cm10_site_data/`, `~/cm11_site_data/` | 2.0 GB, 1.4 GB |
+| Mac | `~/cm05_site_data/`, `~/cm12_transfer/` (scripts and logs) | 52 MB, 22 MB |
+| Swell | `~/cm12_tmp/` (scripts and logs) | about 300 kB on 2026-12-28 |
+
+The data folders share their images as hard links: together they take 55 GB, so deleting the older ones frees little. The preview folders
+of CM-10 and CM-11 were not searched for beyond the two folders above.
 
 # Mandate 03 — published 2026-12-24
 
@@ -83,7 +162,7 @@ is no image to read), and "pause" was pressed after the animation had ended, whi
 
 # Mandate 01 — partial report
 
-**Not published. Copy interrupted.** State on 2026-12-24, 08:35 BRT, by Claude Code on Danilo's Mac, following
+**Historical: first attempt, 2026-12-23 and 24; finished on 2026-12-29 (above).** Copy interrupted. State on 2026-12-24, 08:35 BRT, by Claude Code on Danilo's Mac, following
 [MANDATE-01.md](MANDATE-01.md) and its amendment 1. At that
 time the live site was still the previous version.
 
