@@ -29,6 +29,9 @@ the part that existed in the previous monitor. The 100 m wind and the numbers by
 reading of his request, to be shown to him in the preview); the files are kept. Known doubt: 7 of 300 checked values
 are lower than ERA5, two by almost 4 m/s, cause not known.
 
+Also asked on 2026-12-29: one window for satellite and ERA5 with checkboxes and dropdowns, arrows for the ERA5 times and a
+side menu that hides. Including wind at 0.25°, waves and sea temperature in the same window was the child's choice.
+
 ### Assumptions and choices
 
 | Assumption | Who decided |

@@ -17,7 +17,7 @@ Rules: `AGENTS.md`; its § 9 (access to Swell) prevails over every step here, an
 3. Site PR #35 is merged on `main`, which includes `756f67d` (CM-10, time steps clickable again). The child conversation of CM-14 does it after condition 2, with #35
    brought up to date after #34 and #36; do not merge it yourself. The registry of sources keeps `cps_notable`,
    `explosive_deepening` and `era5_ocean`.
-4. Site PR #43 (T6c) is merged on `main` (met: `3ab7d82`).
+4. Site PR #43 (T6c) is merged on `main` (met: `3ab7d82`), and so is the one of T6d (one window for satellite and ERA5): `site/src/components/FieldsWindow.tsx` exists.
 
 CM-06 (LEC) has priority on Swell: look at its rate before and after, and never stop or slow its jobs.
 No CDS key and no download from outside is needed.
@@ -75,6 +75,8 @@ No CDS key and no download from outside is needed.
    20190612 in Portuguese at its strongest time; wind `hours` in English; the map with `v=wind10` and no cyclone open (tracks coloured by the
    10 m wind); the panel of 20190612 with the chart "Vento mais forte em volta do ciclone" and the wind of the chosen time. Nowhere
    may "100 m" or values by quadrant appear, except in the history paragraph of the About page. No error in the console.
+   Also one with satellite and the ERA5 Surface layer together, and one with the side menu hidden.
+   The layers are chosen in the window "Satélite e ERA5": check there that the arrows change the satellite and the ERA5 times.
    Also: with a time chosen, a click on another time step of the track opens it, with no layer, with wind and with waves.
 8. **Sizes for the publication:** files and bytes of `wind025/`, `waves/` and `sst/` in `$OUT/data`, and of
    everything that is new against `2026-12-23-cm11`. Do not connect to MASTER.

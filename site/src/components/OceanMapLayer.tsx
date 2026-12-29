@@ -3,8 +3,8 @@
 /**
  * Wind at 0.25°, waves and sea surface temperature around the open cyclone (front CM-14).
  *
- * Data and scales: lib/ocean.ts. One field is shown at a time on the map, so this control
- * shares its selection with the ERA5 one. The window, the time shown (nearest to the
+ * Data and scales: lib/ocean.ts. One field is shown at a time on the map, so the
+ * selection is shared with the ERA5 fields, in the same section of FieldsWindow. The window, the time shown (nearest to the
  * selected timestep) and the drawing follow Era5MapLayer. Arrows: direction of the 10 m
  * wind from the 0.7° store, or where the waves travel to.
  */
@@ -21,6 +21,7 @@ import {
   loadEra5Grid,
   loadEra5Meta,
   nearestEra5Time,
+  neighbourFields,
   sample,
   stampOf,
   windFrom,
@@ -31,6 +32,7 @@ import {
   LIMITS,
   OCEAN_LAYERS,
   OceanLayer,
+  OceanLayerId,
   OceanMode,
   PERCENTILES,
   RARITY_COLORS,
@@ -45,7 +47,7 @@ import {
 import { Passage, loadPassage } from "@/lib/passage";
 import { useI18n } from "@/i18n";
 import Explain from "./Explain";
-import MapControl, { ControlCard } from "./MapControl";
+import { FieldsSection, OptionSelect, TimeStepper } from "./FieldsWindow";
 
 const MARGIN = 15; // degrees around the track
 const MAX_PX = 1500;
@@ -188,8 +190,9 @@ async function draw(f: Fields, box: Box, W: number, H: number, arrows: boolean):
   return URL.createObjectURL(blob);
 }
 
-/** The button a mode belongs to. */
-const family = (m: OceanMode) => (isPassage(m) ? "max" : m === "month" ? "compared" : m);
+/** What each field can show, in the order of the list. */
+const modesOf = (layer: OceanLayerId): OceanMode[] =>
+  layer === "sst" ? ["value", "compared"] : ["value", "compared", "month", "limits", "max", "hours"];
 
 type Point = Pick<Timestep, "date" | "lat" | "lon">;
 
@@ -202,16 +205,16 @@ interface Props {
   /** Drawing longitudes of the timesteps (continuous across ±180°). */
   drawLons: number[];
   selectedTimestep: Point | null;
-  /** The field on the map, shared with the ERA5 control. */
+  /** The field on the map, shared with the ERA5 fields. */
   layerId: FieldLayerId | "off";
-  onLayerChange: (l: FieldLayerId | "off") => void;
+  onTimestepSelect: (index: number) => void;
   mode: OceanMode;
   onModeChange: (m: OceanMode) => void;
   onBusyChange: (busy: boolean) => void;
 }
 
 export default function OceanMapLayer({
-  trackId, timesteps, drawLons, selectedTimestep, layerId, onLayerChange, mode: wantedMode, onModeChange, onBusyChange,
+  trackId, timesteps, drawLons, selectedTimestep, layerId, onTimestepSelect, mode: wantedMode, onModeChange, onBusyChange,
 }: Props) {
   const { t, f: fmt } = useI18n();
   const o = t.ocean;
@@ -268,6 +271,10 @@ export default function OceanMapLayer({
 
   const ref = selectedTimestep ?? timesteps[0] ?? null;
   const time = meta && ref ? nearestEra5Time(ref.date, meta) : null;
+  const near = useMemo(
+    () => (meta && ref ? neighbourFields(timesteps.map((p) => p.date), meta, ref.date) : null),
+    [meta, timesteps, ref]
+  );
   // The passage is one map for the whole life: it does not change with the timestep.
   const key = layer && time ? `${layer.id}/${mode}/${passage ? trackId : stampOf(time)}` : null;
   const at = passage ? (timesteps[0]?.date ?? null) : time;
@@ -283,6 +290,12 @@ export default function OceanMapLayer({
     };
   }, [meta, layer, mode, at, key, trackId, timesteps]);
 
+  const modeLabel = (id: OceanLayerId, m: OceanMode): string => {
+    if (m === "limits") return o.limitsButton;
+    if (isPassage(m)) return id === "sst" ? "" : `${o.passage}: ${o.passages[id].modes[m]}`;
+    if (m === "value") return o.layers[id].value;
+    return id === "sst" ? o.layers.sst.compared : o.rare[m];
+  };
   const words = layer && layer.id !== "sst" ? o.passages[layer.id] : null;
 
   const current = fields && fields.key === key ? fields : null;
@@ -386,65 +399,30 @@ export default function OceanMapLayer({
         )}
       </Pane>
 
-      <MapControl position="topleft">
-        <ControlCard title={o.title} note="ERA5" className="w-64" testId="ocean-control">
-          <div className="grid grid-cols-4 gap-1 mb-1.5">
-            {(["off", ...available.map((l) => l.id)] as const).map((id) => {
-              const on = id === "off" ? layer === null : layer?.id === id;
-              return (
-                <button
-                  key={id}
-                  onClick={() => (id !== "off" || layer) && onLayerChange(id)}
-                  className={`text-[11px] px-1 py-1 rounded border whitespace-nowrap transition-colors ${
-                    on ? "bg-slate-700 text-white border-slate-700" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
-                  }`}
-                  data-testid={`ocean-layer-${id}`}
-                >
-                  {id === "off" ? t.era5.off : o.layers[id].short}
-                </button>
-              );
-            })}
-          </div>
-          {layer && meta && (
-            <>
-              <div className="grid grid-cols-2 gap-1 mb-1.5">
-                {(["value", "compared", ...(layer.id !== "sst" ? (["limits", "max"] as const) : [])] as const).map((m) => (
-                  <button
-                    key={m}
-                    onClick={() => family(mode) !== m && onModeChange(m)}
-                    className={`text-[11px] px-1 py-0.5 rounded border ${
-                      family(mode) === m ? "bg-blue-50 text-blue-800 border-blue-400 font-medium" : "bg-white text-slate-600 border-slate-300"
-                    }`}
-                    data-testid={`ocean-mode-${m}`}
-                  >
-                    {m === "max" ? o.passage : m === "limits" ? o.limitsButton : o.layers[layer.id][m]}
-                  </button>
-                ))}
-              </div>
-              <p className="text-[11px] font-medium">{o.layers[layer.id].label}</p>
-              <Explain key={layer.id} overlay topic={layer.id === "wind" ? "windField" : layer.id} className="my-1" />
-              <p className="text-[11px] tabular-nums text-slate-600">
-                {passage ? o.wholeLife : time ? fmt.datetime(time) : t.era5.outside}
-                {time && layer.id === "sst" && ` ${o.daily}`}
-              </p>
+      {layer && meta && (
+        <FieldsSection name="ocean">
+              <OptionSelect
+                label={o.show}
+                testId="ocean-mode"
+                value={layer.id === "sst" && mode === "month" ? "compared" : mode}
+                onChange={(m) => onModeChange(m as OceanMode)}
+                options={modesOf(layer.id).map((m) => ({ id: m, label: modeLabel(layer.id, m) }))}
+              />
+              {passage ? (
+                <p className="text-[11px] font-medium text-center mt-1.5">{o.wholeLife}</p>
+              ) : (
+                <TimeStepper
+                  text={time ? `${fmt.datetime(time)}${layer.id === "sst" ? ` ${o.daily}` : ""}` : t.era5.outside}
+                  prev={near && near.prev !== null ? () => onTimestepSelect(near.prev!) : null}
+                  next={near && near.next !== null ? () => onTimestepSelect(near.next!) : null}
+                  prevTitle={t.era5.prev}
+                  nextTitle={t.era5.next}
+                  testId="ocean-times"
+                />
+              )}
+              <Explain key={layer.id} topic={layer.id === "wind" ? "windField" : layer.id} className="mt-1.5" />
               {!box && <p className="text-[10px] text-amber-700">{o.outsideRegion}</p>}
               {failed === key && key && <p className="text-[10px] text-amber-700">{t.era5.failed}</p>}
-              {passage && words && (
-                <div className="flex items-center gap-2 pt-1 text-[10px] text-slate-600">
-                  {(["max", "hours"] as const).map((m) => (
-                    <label key={m} className="flex items-center gap-1">
-                      <input
-                        type="radio"
-                        name="ocean-passage"
-                        checked={mode === m}
-                        onChange={() => onModeChange(m)}
-                        data-testid={`ocean-passage-${m}`}
-                      />
-                      {words.modes[m]}
-                    </label>
-                  ))}
-                </div>
-              )}
               {busy && passage && <p className="text-[10px] text-slate-500">{t.loading}</p>}
               {scale && (
                 <div className="mt-1.5" data-testid="ocean-legend">
@@ -494,28 +472,13 @@ export default function OceanMapLayer({
                       {s.label}
                     </p>
                   ))}
-                  <div className="flex items-center gap-2 pt-1 text-[10px] text-slate-600">
-                    <span>{o.compareWith}</span>
-                    {(["compared", "month"] as const).map((m) => (
-                      <label key={m} className="flex items-center gap-1">
-                        <input
-                          type="radio"
-                          name="ocean-reference"
-                          checked={mode === m}
-                          onChange={() => onModeChange(m)}
-                          data-testid={`ocean-reference-${m}`}
-                        />
-                        {o.reference[m]}
-                      </label>
-                    ))}
-                  </div>
                   <p className="text-[10px] text-slate-500">{o.rarityNote[mode === "month" ? "month" : "compared"]}</p>
                 </div>
               )}
               <div className="mt-1.5 flex items-center gap-2 text-[10px] text-slate-600">
                 {layer.id !== "sst" && !passage && (
                   <label className="flex items-center gap-1">
-                    <input type="checkbox" checked={arrows} onChange={(e) => setArrows(e.target.checked)} />
+                    <input type="checkbox" className="accent-slate-700" checked={arrows} onChange={(e) => setArrows(e.target.checked)} />
                     {t.era5.toggles.arrows}
                   </label>
                 )}
@@ -528,16 +491,13 @@ export default function OceanMapLayer({
                     step={0.05}
                     value={opacity}
                     onChange={(e) => setOpacity(Number(e.target.value))}
-                    className="flex-1 min-w-0"
+                    className="flex-1 min-w-0 accent-slate-700"
                   />
                 </label>
               </div>
               <p className="mt-1 text-[10px] text-slate-500 leading-snug">{passage ? words?.note : o.layers[layer.id].note}</p>
-            </>
-          )}
-          {!layer && <p className="text-[10px] text-slate-500 leading-snug">{o.intro}</p>}
-        </ControlCard>
-      </MapControl>
+        </FieldsSection>
+      )}
 
       {hover &&
         createPortal(
