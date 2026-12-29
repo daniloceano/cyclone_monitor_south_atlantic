@@ -2,7 +2,7 @@
   "format": "atlas-project/1",
   "initiative": "cyclone-monitor",
   "objective": "monitor-ciclones",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "items": [
     {
       "id": "cyclone-monitor/CM-01",
@@ -545,8 +545,25 @@
       "title": "CM-15 — Dados na STO",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-15",
-      "summary": "Autorizada, abre quando os dados da CM-10 e da CM-11 estiverem no ar e aceitos: mudança dos dados para a área de armazenamento.",
-      "state": "not-opened"
+      "summary": "Mudança dos dados da Swell para a área de armazenamento, com cópia conferida; nada é apagado sem o ok do Danilo. Preparação no GitHub em andamento; o inventário na Swell espera a vez, depois da CM-06.",
+      "state": "active",
+      "since": "2026-12-29",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-22",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Copiar e conferir os dados na área de armazenamento e atualizar os caminhos; apagar originais só com ok específico"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-15/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-15/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-29"
+        }
+      ]
     },
     {
       "id": "cyclone-monitor/CM-16",
