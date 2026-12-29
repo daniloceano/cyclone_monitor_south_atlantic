@@ -1,0 +1,17 @@
+{
+ "checks": {
+  "problems empty": true,
+  "warnings only wind": true,
+  "wind025 times/files": true,
+  "waves times/files": true,
+  "sst times/files": true,
+  "satellite equal": true,
+  "era5 equal": true,
+  "counts equal but wind": true,
+  "with_wind10 == tracks": true,
+  "no with_wind100": true,
+  "no wind/ folder": true,
+  "sources entries": false
+ },
+ "warnings": []
+}
