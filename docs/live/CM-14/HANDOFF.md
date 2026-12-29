@@ -7,7 +7,7 @@ Only the section below exists so far; it is kept up to date while the front runs
 
 "Checked" = compared by a second method or read in a report with its numbers; "reported" = said by
 one side only. Runs on Swell were made by Claude Code on Danilo's Mac; the child conversation reads
-its reports and cannot see Swell. Last update: 2026-12-24.
+its reports and cannot see Swell. Last update: 2026-12-29.
 
 ### Problems
 
@@ -21,6 +21,13 @@ its reports and cannot see Swell. Last update: 2026-12-24.
 | Twice, a block for Danilo to paste was sent before the file it needed had reached GitHub | He could have run an old mandate; no sign that it happened | Sent to GitHub right after; since then the push is confirmed first | Reported by the child |
 | Swell lost its network on 2026-12-24 (UTC), during the waves run | The run survived; 5,228 times failed and are to be repeated; preview and publication wait | A script repeats them and tests every file | [Check of 2026-12-28](../SWELL_CHECK_2026-12-28.md). The cause of the failures was not read, only inferred |
 | One test of the catalogue code (CPS, not of this front) fails in the cloud | None on this front's data | Left out of the local runs, not fixed; the automatic checks on GitHub pass | Reported by the child |
+
+### Change asked after the scope (2026-12-29)
+
+Danilo asked for the wind of the cyclones only at 10 m. It now comes from the track database, for every cyclone instead of
+the part that existed in the previous monitor. The 100 m wind and the numbers by quadrant left the site (the second is the mother's
+reading of his request, to be shown to him in the preview); the files are kept. Known doubt: 7 of 300 checked values
+are lower than ERA5, two by almost 4 m/s, cause not known.
 
 ### Assumptions and choices
 
