@@ -14,9 +14,9 @@ Third-party data and folders of other projects are not touched. Out of scope: pu
 |---|---|---|
 | T1 — Open the front, read what was measured before | done 2026-12-29 | Findings below. |
 | T2 — One place for the paths, tool to copy and check | done 2026-12-29 (cloud) | Merged: catalogue PR [#24](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/24) and site PR [#42](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/42). The paths are still the present ones. Tested in the cloud with small files; not run on Swell, and no full site build was made. |
-| T3 — Inventory and test of the storage area | run done 2026-12-29, for the child to check and decide the gate | [MANDATE-01.md](MANDATE-01.md), [report](RUN_01_REPORT.md). Hard links work; slowest writing 47.2 files/s, about 7 h 40 min for the 1,301,621 files (56.4 GB) of the catalogue; quota and backup not known; the project does not explain the growth of `/home`; `raw/wind10/` found only in the old clone. Both connections are used up. |
-| T4 — Copy and check | to do | After the waves end, at a pace that does not delay the LEC, never beside another new heavy run. Mandate 02 after T3. |
-| T5 — Site data built from the new place, compared with the published build | to do | Every file against the manifest of `2026-12-23-cm11`. |
+| T3 — Inventory and test of the storage area | done 2026-12-29 | [Report](RUN_01_REPORT.md). **Gate passed:** hard links work, 318 TB free, projected copy 7 h 40 min. Quota and backup not known. |
+| T4 — Copy and check | mandate written 2026-12-29, **waits for Danilo's ok to connect** | [MANDATE-02.md](MANDATE-02.md), [`copy_to_sto.sh`](copy_to_sto.sh). The waves have ended. At most 10 MB/s, lowest priority. |
+| T5 — Site data built from the new place, compared with the published build | in mandate 02 | Every file against the manifest of `2026-12-23-cm11`, with the code of that build (`b8ee97b`). |
 | T6 — Switch the paths, provenance, `data_status.json` | to do | |
 | T7 — LEC | to do, last | Only after CM-06's run ends and is checked. |
 | T8 — List of originals to delete, to Danilo | to do | With the old satellite images (F4) and the old folders of F5. |
@@ -71,3 +71,13 @@ site, so deleting them frees little. On Swell: site builds of 16, 20 and 23 Dece
 One call, 10:49:13 to 10:49:21 (Brasília), no error; `cm15inv` left running, no result yet. Storage area: 318 TB free, ample number of files; quota and
 backup **not known**. LEC at 3.83 s per time, 72,713 times left, no failures. Waves repeating the failed times, first attempt. The load of the machine was 94, so
 the speed test may come out slower than normal. **`/home` lost 77 GB in a day** (356 to 279 GB free), cause not known; the second connection looks at it again.
+
+### F7 — What the child concludes from mandate 01 (2026-12-29)
+
+- **What cannot be made again gets a second copy, and the first stays** while the backup of the storage area is not known: raw databases, received files, safety
+  copy of the Mac. The original is proposed for deletion only if Danilo wants a single copy.
+- **The 10 m wind of the old clone** (`data/raw/wind10/`) is the only one found, but it is not irreplaceable according to [cleanup_inventory.md](../../cleanup_inventory.md), which says
+  that it can be downloaded from Zenodo again. It is copied all the same.
+- **Deleting the originals in `/home` would free about 56 GB, only together with the old site builds,** which share the same files.
+- **`/home` is shrinking for a reason outside this project** (356 to 274 GB free from 28 to 29 December); this front did not look into other folders.
+- **The 31 December of DECISIONS.md is the date for CM-06's mandate 03, done on the 29th, not for the end of the LEC.** The report's remark about a missed date does not apply.
