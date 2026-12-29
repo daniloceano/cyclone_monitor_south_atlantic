@@ -23,7 +23,8 @@ _Last updated: 2026-12-29 (CM-10 closed; CM-15 can open)._
 >    in the outage back in the queue of the Google route, before it reaches the 2010s, and turns the CDS route off.
 > 4. **CM-15**, inventory and test of the storage area, read only except for small test files. The copy itself starts only when
 >    the waves end, and gives way to the LEC.
-> 5. **CM-14's preview**, after the checks of the waves.
+> 5. **CM-14's preview**, after the checks of the waves and of its last site changes: wind only at 10 m (T6c, done), one
+>    window on the left for ERA5 and satellite, and a side menu that can be hidden (T6d, asked for by Danilo on 2026-12-29).
 > 6. **CPS of the whole catalogue (CM-07)**, when the LEC ends, failures included.
 >
 > CM-13 is last.
