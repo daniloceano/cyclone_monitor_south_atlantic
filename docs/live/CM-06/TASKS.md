@@ -50,6 +50,7 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
 
 ## Dependencies
 
+- **CM-15 waits (2026-12-29):** (a) its first Swell connection comes after mandate 03 has ended and its connection is closed: tell the CM-15 thread then; (b) the LEC data move last: tell it when the LEC run has ended and been checked.
 - **CM-07 waits for this run (2026-12-22):** its CPS run on Swell (`docs/live/CM-07/MANDATE-01.md`) starts only after the LEC production ends. When it ends, tell the CM-07 thread.
 
 ## Local decisions (small, reversible; child conversation)
