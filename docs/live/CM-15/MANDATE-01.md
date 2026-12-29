@@ -1,6 +1,7 @@
 # CM-15 — Mandate 01: inventory and test of the storage area
 
-**Status: ready, but do not run before CM-15's child conversation hands it to Danilo** (order of the [queue](../QUEUE.md): CM-14, CM-06, CM-15).
+**Status: CM-06 gave the turn on 2026-12-29 (its connection closed at 13:39 UTC). Waits for Danilo's ok to connect beside the MPAS watchers**
+(asked by the child on 2026-12-29). Do not run before that ok is written here.
 
 For **Claude Code on Danilo's Mac**. **[AGENTS.md § 9](../../../AGENTS.md#9-access-to-swell) prevails over every step:** one connection at a time
 counting every session and project, commands grouped, one retry after 15 minutes, stop at the first authentication error.
@@ -8,9 +9,15 @@ counting every session and project, commands grouped, one retry after 15 minutes
 **Nothing is copied, moved or deleted here.** The only writing on Swell is a work folder in `/home/danilocs/cm15_tmp/` and test folders
 that the tool makes and removes in the storage area.
 
+## Beside the MPAS watchers
+
+Danilo's MPAS project logs into Swell every 10 to 15 minutes, for several days. His exception of 2026-12-29 covers only CM-14 and CM-06, so
+this mandate needs its own: **two short connections, no third one.** Each starts right after a watcher's query has ended and is
+closed before the next one if possible. Never stop, change or read anything of MPAS.
+
 ## Before connecting
 
-1. No other session is connected to Swell (`pgrep -fl ssh` on the Mac; ask Danilo about his own if in doubt).
+1. Apart from the MPAS watchers, no other session is connected to Swell (`pgrep -fl ssh` on the Mac; ask Danilo about his own if in doubt).
 2. `git pull` of the catalogue on the Mac; `scripts/storage/storage.py` must exist (PR #24). It uses only the standard library.
    **Do not `git pull` the catalogue clone on Swell:** CM-14's script works from it.
 
@@ -51,11 +58,18 @@ that the tool makes and removes in the storage area.
    `bash inventory.sh <python> 2>&1 | tee inventory.log`. The LEC deletes files while it is measured: a few "No such file" errors there are normal.
 5. See that the session is alive and **close the connection**, the shared one too.
 
-## Second connection, at least 30 minutes later (one ssh call)
+## Second connection, on 2026-12-29 after 18:30 UTC (15:30 in Brasília), or later (one ssh call)
 
-Bring `inventory.log`, the `.md`, `.json` and `speed_*.json` files, and the LEC's and the waves' last progress. If `DONE` is not there, bring what
-exists, close and look once more after another 30 minutes or later. Check that no `cm15_speed_*` folder is left in `$STO`; if one is, its path goes in the report.
-Close the connection.
+Late on purpose, so that CM-14's script has probably ended and the same connection serves both fronts.
+
+1. **CM-15:** bring `inventory.log`, the `.md`, `.json` and `speed_*.json` files. If `DONE` is not there, bring what exists and say so; the child decides
+   what is next. Check that no `cm15_speed_*` folder is left in `$STO`; if one is, its path goes in the report.
+2. **CM-14, read only:** `/home/danilocs/cm14_tmp/finish_waves.state` and the last 40 lines of `finish_waves.log`. If the last line of the state is `DONE`, also the
+   whole log and `$STO/processed/waves/climatology/`. This is the "second connection" of [CM-14's mandate 01](../CM-14/MANDATE-01.md), Part A4: put
+   the files where it says and write its report of Part B for the waves. If it is not `DONE`, write only the state in CM-14's report.
+3. **CM-06, read only:** the last block of `/p1-swell/danilocs/lec_catalogue_v1/logs/m03_followup.log`, for the LEC's pace.
+
+Close the connection, the shared one too.
 
 ## Report
 
