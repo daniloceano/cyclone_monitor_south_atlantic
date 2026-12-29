@@ -14,7 +14,7 @@ Third-party data and folders of other projects are not touched. Out of scope: pu
 |---|---|---|
 | T1 — Open the front, read what was measured before | done 2026-12-29 | Findings below. |
 | T2 — One place for the paths, tool to copy and check | done 2026-12-29 (cloud) | Merged: catalogue PR [#24](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/24) and site PR [#42](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/42). The paths are still the present ones. Tested in the cloud with small files; not run on Swell, and no full site build was made. |
-| T3 — Inventory and test of the storage area | CM-06 gave the turn on 2026-12-29; Danilo allowed two short connections beside the MPAS watchers the same day; block handed to him | [MANDATE-01.md](MANDATE-01.md). Read only, except small test files. |
+| T3 — Inventory and test of the storage area | run done 2026-12-29, for the child to check and decide the gate | [MANDATE-01.md](MANDATE-01.md), [report](RUN_01_REPORT.md). Hard links work; slowest writing 47.2 files/s, about 7 h 40 min for the 1,301,621 files (56.4 GB) of the catalogue; quota and backup not known; the project does not explain the growth of `/home`; `raw/wind10/` found only in the old clone. Both connections are used up. |
 | T4 — Copy and check | to do | After the waves end, at a pace that does not delay the LEC, never beside another new heavy run. Mandate 02 after T3. |
 | T5 — Site data built from the new place, compared with the published build | to do | Every file against the manifest of `2026-12-23-cm11`. |
 | T6 — Switch the paths, provenance, `data_status.json` | to do | |

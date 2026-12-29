@@ -130,11 +130,11 @@
       "id": "waves",
       "name": "Ondas (altura, período e direção)",
       "front": "CM-14",
-      "state": "running",
+      "state": "done",
       "read_gb": 222,
       "expected_gb": 2.7,
+      "reported_gb": 2.7,
       "reported_in": "docs/live/CM-14/RUN_01_REPORT.md",
-      "expected_end": "download em 29/12, por volta das 13h; depois, as conferências",
       "paths": [
         "{ocean}/waves"
       ]

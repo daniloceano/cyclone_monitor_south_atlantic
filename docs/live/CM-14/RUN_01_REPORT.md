@@ -412,3 +412,88 @@ duration for the waves was not measured (Part B of the wind took 1 h 30 min, wit
 
 Mine is closed and no ssh to Swell was left on the Mac when it ended. Next: the second connection, when
 the mother conversation says so.
+
+## Part B — waves (`waves`), 2026-12-29: done, all checks pass
+
+Made on Swell by [`finish_waves.sh`](finish_waves.sh), without anyone connected, from 12:59:06 to 17:14:29 UTC (state `DONE`). Read in the second connection,
+one ssh call, 18:34:26 to 18:34:29 UTC, shared with [CM-15](../CM-15/RUN_01_REPORT.md) under Danilo's exception of the same day; read only. Log
+`/home/danilocs/cm14_tmp/finish_waves.log`, catalogue clone at `57ac9e8`. Step 10 of [mandate 02](MANDATE-02.md) was not done here.
+
+### 1. Run
+
+**61,392 of 61,392 times** (6-hourly, 1979-01-01 to 2021-01-07), 0 failed, 0 left. The 5,228 times lost in the outage were made at the first attempt, 12:59:06 to
+16:12:47 UTC, about 1,620 per hour. This confirms the repetition that was left open in the first connection.
+
+### 2. Checks (`$OUT/ocean_checks.json`)
+
+| Check | Result |
+|---|---|
+| Every file opened (`gzip -t`) | **whole**: waves 184,176, wind 61,431, sea temperature 15,714; 0 unfinished files |
+| `check` | **pass**: 184,176 files, 2.7 GB, 2,000 times decoded, 0 missing, 0 bad, 0 clipped |
+| `verify --n-times 30` | **pass**: largest difference 0.025 m in height, 0.05 s in period, 1° in direction (the rounding allowed), 0 differences in the points without data |
+
+Points without data change with time: 16,200 to 22,728 of 53,671 for height and direction, 16,197 to 22,738 for period. Sea ice is the probable reason, not
+checked. The three fields do not have exactly the same extremes, so a point may have height without period, or the opposite.
+
+### 3. Climatology
+
+Percentiles 90, 95 and 99 of the significant height for the whole year and each month, 1979–2020, 61,364 times; 39 files and `meta.json`. In every file set the points
+with data are the same and p90 ≤ p95 ≤ p99 at all of them; values from 0.05 to 12.55 m. Points with data: 38,113 for the whole year, from 33,577 (September) to 38,105 (March) by month.
+
+| Place (point used here) | p90 / p95 / p99 (m) |
+|---|---|
+| Santos basin (25° S 44° W) | 2.70 / 3.00 / 3.70 |
+| Rio Grande do Sul shelf (32.5° S 51° W) | 2.85 / 3.25 / 4.25 |
+| Open ocean (40° S 30° W) | 4.65 / 5.30 / 6.75 |
+
+### 4. Passage of each cyclone
+
+42 files, one per year of genesis (1979–2020): **25,508 cyclones, 1,510 without any place** (5.9 %; with the wind there was none), 31,218,428 places.
+
+`times_missing` is empty in every year but 2020: 9 times, 2021-01-08 00 to 2021-01-10 00 UTC, **all after the end of the store (2021-01-07 18 UTC), as expected**. The line
+of each year is in the log. Why the 1,510 have no place was not looked into: with this rule, no wave beyond p95 could be traced back to them.
+
+A `FutureWarning` of pandas (`to_pydatetime`, line 443 of `make_ocean_fields.py`) has no effect on this result.
+
+### 5. Manifest
+
+`$OUT/MANIFEST_ocean.sha256.txt`, now the three stores:
+
+```
+09e4d23a1aeed35c4e52bfe19c0700c89cf350f3e933c02dd25cd47726bebb2c  ocean_checks.json
+2cc037598fc5ef067a13cb4c800669b00127c8c649e77e0c2ee1da03f7d50701  wind025/meta.json
+1738d78bf2bf223d462d0e2dc6806f48cb1bea6d5e65f1c7138ed29adb4c5e98  waves/meta.json
+e593e71a33981ce6c6a20889606f274b41597cb04a7bc775bf6a03ab6f4b0c08  sst/meta.json
+97114f5ab9c90c4b016e7cc4c0a4cabdf456e5b518c39ee61b055796ef78b6de  wind025/climatology/meta.json
+b49aba6eb012d1a855dfb13d1c890dc756f0de3c553eabf3ddf8b7022d71f687  waves/climatology/meta.json
+015b38df525e18ba50561f13aed36489cda01becdb00290b254bc53664b08828  sst/climatology/meta.json
+d13721d41e4b7c477f57a07dac4e008da9dbb500f811eec8cbb79082e65b94a5  passage/wind025/meta.json
+c258491c9d1eca06661255f5a5dc5c1d5531628d0cc0933a94547223016b1841  passage/waves/meta.json
+```
+
+The five `meta.json` files of wind and sea temperature have the same sha256 as before.
+
+### 6. Climatology returned
+
+[`climatology/waves/`](climatology/waves/): 40 files, 0.6 MB, sha256 equal to Swell's. With the wind, 80 files and about 4 MB.
+
+### 7. Sizes
+
+| Folder in `$OUT` | Files | Bytes |
+|---|---|---|
+| `waves/hs/` | 61,392 | 866,500,453 |
+| `waves/tp/` | 61,392 | 909,764,881 |
+| `waves/mwd/` | 61,392 | 924,419,986 |
+| `waves/climatology/` | 40 | 606,193 |
+| `waves/` (with `meta.json`) | 184,217 | 2,701,292,959 |
+| `passage/waves/` | 43 | 83,560,500 |
+
+Bytes include the folder entries.
+
+### LEC rate
+
+15.3 times per minute between 13:48 and 18:34 UTC, a period that includes the whole of these checks; close to the 16 of the first report.
+
+### What failed
+
+Nothing in the waves. **Part B is done for the three stores**, so condition 1 of [mandate 02](MANDATE-02.md) is met.
