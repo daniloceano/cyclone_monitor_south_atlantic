@@ -1,6 +1,7 @@
 # CM-14 — Mandate 02: site data and preview of wind, waves and sea temperature
 
-**Status: ready. Conditions 2 and 3 met on 2026-12-29 (live site accepted by Danilo; PR #35 merged as `308a687`); condition 1, the waves, is missing.** Changed on 2026-12-29 for T6c (wind of the cyclones only at 10 m).
+**Status: ready, all start conditions met on 2026-12-29.** It needs two connections to Swell, which start only with Danilo's
+authorisation in the message that hands this mandate over. Changed on 2026-12-29 for T6c (wind of the cyclones only at 10 m) and T6d (one window for satellite and ERA5).
 
 For **Claude Code on Danilo's Mac**, with ssh to Swell. Preview of the CM-14
 layers only. The CPS of the notable cases (CM-07) and the explosive cyclones (CM-08) are published before it, by
@@ -21,6 +22,20 @@ Rules: `AGENTS.md`; its § 9 (access to Swell) prevails over every step here, an
 
 CM-06 (LEC) has priority on Swell: look at its rate before and after, and never stop or slow its jobs.
 No CDS key and no download from outside is needed.
+
+## Two connections to Swell, no third one
+
+Danilo's MPAS project logs into Swell every 10 to 15 minutes. As in [CM-15's mandate 01](../CM-15/MANDATE-01.md), each
+connection starts right after a watcher's query has ended, with no other session connected; never stop, change or read anything of MPAS.
+
+- **Connection A, short:** read-only check (space, `tmux`, LEC rate), then one script, written and syntax-checked on the Mac before,
+  starts in `tmux` and does alone everything of steps 1, 2, 8, 9 and 10 that is on Swell, stops at the first failure, and writes a state file,
+  a log and its duration. It also prepares the list of files step 3 needs, with their size. Close at once.
+- **Connection B, at least 30 minutes later** (when the script should have ended): state, log, results, `passage/wind025/` and `passage/waves/` of 1997 and 2019
+  for step 5, and the files of step 3, in one transfer limited to 20 MB/s. If the script has not ended, bring the log only, stop and tell Danilo.
+  A transfer that is cut follows § 9: wait 15 minutes, resume once, then stop.
+
+Everything else is done on the Mac.
 
 ## Do
 

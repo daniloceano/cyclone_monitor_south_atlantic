@@ -299,6 +299,11 @@ export default function OceanMapLayer({
   const words = layer && layer.id !== "sst" ? o.passages[layer.id] : null;
 
   const current = fields && fields.key === key ? fields : null;
+  // Waves of the passage are only the rare ones: a cyclone may have none.
+  const emptyPassage = useMemo(
+    () => layer?.id === "waves" && !!current?.passage && current.passage.max.values.every(Number.isNaN),
+    [layer, current]
+  );
   const busy = key !== null && box !== null && failed !== key && overlay?.key !== key;
   useEffect(() => {
     onBusyChange(busy);
@@ -424,6 +429,9 @@ export default function OceanMapLayer({
               {!box && <p className="text-[10px] text-amber-700">{o.outsideRegion}</p>}
               {failed === key && key && <p className="text-[10px] text-amber-700">{t.era5.failed}</p>}
               {busy && passage && <p className="text-[10px] text-slate-500">{t.loading}</p>}
+              {emptyPassage && (
+                <p className="text-[10px] text-amber-700 mt-1 leading-snug" data-testid="ocean-empty">{o.noRareWaves}</p>
+              )}
               {scale && (
                 <div className="mt-1.5" data-testid="ocean-legend">
                   <div className="flex">
