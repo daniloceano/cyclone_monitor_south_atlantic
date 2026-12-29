@@ -66,7 +66,7 @@ Late on purpose, so that CM-14's script has probably ended and the same connecti
    what is next. Check that no `cm15_speed_*` folder is left in `$STO`; if one is, its path goes in the report.
 2. **CM-14, read only:** `/home/danilocs/cm14_tmp/finish_waves.state` and the last 40 lines of `finish_waves.log`. If the last line of the state is `DONE`, also the
    whole log and `$STO/processed/waves/climatology/`. This is the "second connection" of [CM-14's mandate 01](../CM-14/MANDATE-01.md), Part A4: put
-   the files where it says and write its report of Part B for the waves. If it is not `DONE`, write only the state in CM-14's report.
+   the files where it says and write its report of Part B for the waves, with the results of `check` and `verify` and the lines of the passage (cyclones, those without any place, `times_missing`). Step 10 of CM-14's mandate 02 is not done here. If it is not `DONE`, write only the state in CM-14's report.
 3. **CM-06, read only:** the last block of `/p1-swell/danilocs/lec_catalogue_v1/logs/m03_followup.log`, for the LEC's pace.
 
 Close the connection, the shared one too.
