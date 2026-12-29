@@ -20,14 +20,14 @@ The catalogue is defined by the energetics: the LEC computation *is* the filter 
 produced it. Every other diagnostic is joined onto that set.
 
 The map colours tracks by a **display variable**, chosen in the header. The colour scale,
-the intensity filter, the wind markers and the sidebar diagnostics all follow from that
+the intensity filter and the sidebar diagnostics all follow from that
 one choice, so no two parts of the interface can ever describe different quantities:
 
-| Display variable | Track intensity is… | Marker |
-|---|---|---|
-| Central relative vorticity | peak vorticity along the track (×10⁻⁵ s⁻¹) | — |
-| Wind 10 m | largest quadrant maximum over the track (m s⁻¹) | circle |
-| Wind 100 m | largest quadrant maximum over the track (m s⁻¹) | square |
+| Display variable | Track intensity is… |
+|---|---|
+| Central relative vorticity | peak vorticity along the track (×10⁻⁵ s⁻¹) |
+| Wind 10 m | largest quadrant maximum over the track (m s⁻¹) |
+| Wind 100 m | largest quadrant maximum over the track (m s⁻¹) |
 
 Wind intensity uses the **maximum** statistic only. The 99th percentile remains available
 per quadrant in the track panel, where it is the better description of a wind field, but it

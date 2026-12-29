@@ -81,8 +81,6 @@ page.tsx  (state owner)
         │   │   └── TrackPolyline × N  (canvas renderer)
         │   ├── Pane "timestep-markers" (z-index 650)
         │   │   └── CircleMarker × M  (selected track timesteps only)
-        │   ├── Pane "wind100-markers" (z-index 700)
-        │   │   └── Wind100MapOverlay.tsx  (wind quadrant visualization)
         │   └── MapClickHandler
         └── Tooltip (Leaflet native)
 
@@ -105,7 +103,6 @@ The map uses explicit Leaflet Panes to control layer ordering:
 | basins | 400 | Sedimentary basin polygons (below tracks) |
 | tracks | 500 | Cyclone track polylines |
 | timestep-markers | 650 | Timestep circle markers |
-| wind100-markers | 700 | Wind100 quadrant visualization |
 
 This ensures tracks are always clickable above basin polygons, and timestep
 markers are always visible above tracks.
