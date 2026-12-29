@@ -1,6 +1,6 @@
 # CM-14 — Mandate 02: site data and preview of wind, waves and sea temperature
 
-**Status: ready, waits for its start conditions.**
+**Status: ready. Conditions 2 and 3 met on 2026-12-29 (live site accepted by Danilo; PR #35 merged as `308a687`); condition 1, the waves, is missing.**
 
 For **Claude Code on Danilo's Mac**, with ssh to Swell. Preview of the CM-14
 layers only. The CPS of the notable cases (CM-07) and the explosive cyclones (CM-08) are published before it, by

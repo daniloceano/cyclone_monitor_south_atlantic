@@ -132,6 +132,7 @@ export const about: AboutMessages = {
     gridsat_b1: "Satélite 1980–2017",
     era5: "Reanálise",
     era5_fields: "Campos do ERA5 no mapa",
+    era5_ocean: "Vento em 0,25°, ondas e temperatura do mar (ERA5)",
     sedimentary_basins: "Bacias sedimentares",
     notable_navy: "17 casos, do Arani ao Biguá",
     notable_catarina: "Catarina",
@@ -476,7 +477,7 @@ export const about: AboutMessages = {
             <strong>Os nomes dos quadrantes são corrigidos na tela.</strong> Os arquivos de origem nomeiam os
             quadrantes com norte e sul invertidos em relação à convenção geográfica. Os dados guardados mantêm os
             nomes originais, como cópia fiel do arquivo; a correção é aplicada só onde um nome é mostrado, então o
-            nome na tela sempre corresponde à posição do marcador no mapa.
+            nome na tela é sempre o geográfico.
           </p>
         </>
       ),

@@ -309,7 +309,6 @@ export default function TrackDetailPanel({
             selectedTimestep={selectedTimestep}
             entry={w100Entry}
             levelLabel={levelLabel}
-            shape={windLevel === "w100" ? "square" : "circle"}
             globalMaxForMetric={(m) =>
               m === "max" ? levelMeta.max_global_max : levelMeta.p99_global_max
             }
@@ -612,8 +611,6 @@ interface WindSectionProps {
   selectedTimestep: Timestep | null;
   entry: WindLevelEntryOrNull;
   levelLabel: string;
-  /** Marker geometry for this height, echoed in the header. */
-  shape: "circle" | "square";
   globalMaxForMetric: (m: WindMetric) => number;
   metric: WindMetric;
   onMetricChange: (m: WindMetric) => void;
@@ -628,7 +625,6 @@ function WindSection({
   selectedTimestep,
   entry,
   levelLabel,
-  shape,
   globalMaxForMetric,
   metric,
   onMetricChange,
@@ -646,12 +642,6 @@ function WindSection({
       <div className="flex items-center justify-between px-3 py-2 bg-emerald-50 border-b border-emerald-100">
         <span className="text-xs font-semibold text-emerald-800 flex items-center gap-1.5">
           🌬️ {levelLabel}
-          {/* The marker geometry used for this height on the map */}
-          <span
-            className="inline-block border border-emerald-400 bg-emerald-200"
-            style={{ width: 8, height: 8, borderRadius: shape === "circle" ? "50%" : 2 }}
-            title={t.wind.shownAs[shape]}
-          />
         </span>
 
         {/* Metric toggle */}
@@ -781,7 +771,7 @@ function WindSection({
 // ── Mini color scale for the panel ────────────────────────────────────────────
 
 function MiniColorScale({ globalMax }: { globalMax: number }) {
-  // Same nine bands as the map legend (see windBands in lib/colors).
+  // Nine bands (see windBands in lib/colors).
   const bands = windBands(globalMax);
   return (
     <div className="mt-1">

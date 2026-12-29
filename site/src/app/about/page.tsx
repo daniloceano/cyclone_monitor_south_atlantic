@@ -18,7 +18,7 @@ const SOURCE_GROUPS: { group: keyof AboutMessages["groups"]; keys: string[] }[] 
   { group: "wind", keys: ["wind10", "wind100"] },
   {
     group: "phases",
-    keys: ["lifecycle_phases", "explosive_deepening", "goes16_abi", "gridsat_b1", "era5", "era5_fields", "sedimentary_basins"],
+    keys: ["lifecycle_phases", "explosive_deepening", "goes16_abi", "gridsat_b1", "era5", "era5_fields", "era5_ocean", "sedimentary_basins"],
   },
   { group: "notable", keys: ["notable_navy", "notable_catarina", "notable_ibtracs", "cps_notable"] },
 ];

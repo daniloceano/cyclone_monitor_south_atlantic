@@ -131,6 +131,7 @@ export const about = {
     gridsat_b1: "Satellite 1980–2017",
     era5: "Reanalysis",
     era5_fields: "ERA5 fields on the map",
+    era5_ocean: "Wind at 0.25°, waves and sea temperature (ERA5)",
     sedimentary_basins: "Sedimentary basins",
     notable_navy: "17 cases, from Arani to Biguá",
     notable_catarina: "Catarina",
@@ -480,8 +481,7 @@ export const about = {
             inverted relative to geographic convention. The stored data
             keep the original labels so they remain a faithful copy of
             the archive; the correction is applied only where a label is
-            shown, so the label on screen always matches the position of
-            the marker on the map.
+            shown, so the name on screen is always the geographic one.
           </p>
         </>
       ),

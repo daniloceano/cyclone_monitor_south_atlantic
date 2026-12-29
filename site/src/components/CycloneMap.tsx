@@ -13,13 +13,8 @@
  *   - Track coords from the JSON are stored as [lon, lat] (GeoJSON order).
  *   - Leaflet expects [lat, lon], so coords are flipped on use.
  *
- * Wind overlay:
- *   - Shown when selectedTimestep !== null AND windTrackData / windMeta are
- *     provided. Only the height implied by the active display variable is
- *     drawn — there is no combined view, so the geometry on screen always has
- *     one unambiguous meaning: circles are 10 m, squares are 100 m.
- *   - While the overlay is active the track polyline is dimmed to near-
- *     invisibility; non-selected timestep markers are also faded.
+ * Selected time:
+ *   - The other timestep markers are faded.
  *   - The selected timestep gets a larger, bright marker.
  *
  * Satellite images (front CM-05):
@@ -76,11 +71,6 @@ import {
   Timestep,
   PHASE_COLORS,
   QuantileThresholds,
-  WindTimestepEntry,
-  WindMeta,
-  WindMetric,
-  WindLevelKey,
-  DisplayVariable,
   DisplayVariableInfo,
   BasinCollection,
 } from "@/types/cyclone";
@@ -89,12 +79,12 @@ import { named, useI18n } from "@/i18n";
 import { getIntensityColor, quantileRank, intensityBands, COLOR_BELOW } from "@/lib/colors";
 import MapControl from "./MapControl";
 import BandLegend from "./BandLegend";
-import WindMapOverlay, { WindLegend } from "./WindMapOverlay";
-import { markerShapeFor } from "@/lib/windQuadrants";
 import SatelliteMapLayer from "./SatelliteMapLayer";
 import Era5MapLayer from "./Era5MapLayer";
+import OceanMapLayer from "./OceanMapLayer";
 import NotableCasesLayer, { GalleryView, galleryPath } from "./NotableCasesLayer";
-import type { Era5LayerId } from "@/lib/era5";
+import type { FieldLayerId } from "@/lib/era5";
+import type { OceanMode } from "@/lib/ocean";
 import type { SatelliteView } from "@/lib/viewLink";
 import { shownEntries, useNotableSatellite, useSatelliteEntries, useSatelliteLegend } from "@/lib/useSatellite";
 
@@ -116,26 +106,23 @@ interface CycloneMapProps {
   selectedTrack: TrackSummary | null;
   timesteps: Timestep[] | null;
   selectedTimestep: Timestep | null;
-  /** Active display variable and its descriptor (thresholds, label, unit). */
-  displayVariable: DisplayVariable;
+  /** Descriptor of the active display variable (thresholds, label, unit). */
   displayInfo: DisplayVariableInfo | null;
   onTrackSelect: (track: TrackSummary) => void;
   onTimestepSelect: (ts: Timestep) => void;
   onClearSelection: () => void;
-  // Wind overlay — all optional; overlay is silently skipped when absent
-  windTrackData: Record<string, WindTimestepEntry> | null;
-  windMeta: WindMeta | null;
-  /** Height to draw, derived from displayVariable — never independent of it. */
-  windLevel: WindLevelKey;
-  windMetric: WindMetric;
   // Basin overlay — all optional
   basinCollection: BasinCollection | null;
   selectedBasins: string[];
   // Layers of the selected cyclone; their state belongs to the page (direct link)
   satellite: SatelliteView;
   onSatelliteChange: (v: SatelliteView) => void;
-  era5Layer: Era5LayerId | "off";
-  onEra5LayerChange: (l: Era5LayerId | "off") => void;
+  era5Layer: FieldLayerId | "off";
+  onEra5LayerChange: (l: FieldLayerId | "off") => void;
+  /** Wind, wave and sea temperature layers: the value, or compared with the usual. */
+  oceanMode: OceanMode;
+  onOceanModeChange: (m: OceanMode) => void;
+  onOceanBusy: (busy: boolean) => void;
   onSatelliteBusy: (busy: boolean) => void;
   onEra5Busy: (busy: boolean) => void;
   /** Changes when the map should fit the whole selected track (link, list). */
@@ -191,21 +178,19 @@ export default function CycloneMap({
   selectedTrack,
   timesteps,
   selectedTimestep,
-  displayVariable,
   displayInfo,
   onTrackSelect,
   onTimestepSelect,
   onClearSelection,
-  windTrackData,
-  windMeta,
-  windLevel,
-  windMetric,
   basinCollection,
   selectedBasins,
   satellite,
   onSatelliteChange,
   era5Layer,
   onEra5LayerChange,
+  oceanMode,
+  onOceanModeChange,
+  onOceanBusy,
   onSatelliteBusy,
   onEra5Busy,
   fitKey,
@@ -229,26 +214,6 @@ export default function CycloneMap({
     return e ? shownEntries(e) : null;
   }, [galleryCase, caseSatellite]);
   const galleryPoint = gallery?.selected?.points[gallery.index] ?? null;
-
-  // Resolve the wind entry for the selected timestep, at the active height only.
-  const windEntry =
-    selectedTimestep && windTrackData
-      ? (windTrackData[selectedTimestep.date] ?? null)
-      : null;
-  const levelEntry = windEntry?.[windLevel] ?? null;
-  const metricData = levelEntry
-    ? windMetric === "max" ? levelEntry.max : levelEntry.p99
-    : null;
-
-  // Colour normalisation uses the active level's dataset-wide maximum, so the
-  // palette means the same thing at both heights but is not compressed by the
-  // stronger 100 m winds when 10 m is being shown.
-  const levelMeta = windMeta?.levels?.[windLevel === "w100" ? "wind100" : "wind10"] ?? null;
-  const globalMax = levelMeta
-    ? windMetric === "max" ? levelMeta.max_global_max : levelMeta.p99_global_max
-    : 54; // safe fallback
-
-  const markerShape = markerShapeFor(displayVariable);
 
   // Drawing longitudes of the selected track, continuous across ±180° (see
   // unwrapLons). Starts at the genesis longitude like the track line, so the
@@ -354,9 +319,6 @@ export default function CycloneMap({
             })
           )}
         </Pane>
-
-        {/* ── Persistent panes — always in the DOM, never block clicks ───────── */}
-        <Pane name="wind-markers" style={{ zIndex: 700 }} />
 
         {/* ── Timestep markers (only for selected track) ──────────────────── */}
         {/* Wrapped in a Pane to ensure markers render above the track polyline */}
@@ -512,35 +474,24 @@ export default function CycloneMap({
           />
         )}
 
-        {/* ── Wind overlay (only when a timestep is selected) ──────────────── */}
-        {selectedTimestep && (
-          <WindMapOverlay
-            cycloneLat={selectedTimestep.lat}
-            cycloneLon={selectedDrawLon}
-            date={selectedTimestep.date}
-            data={metricData}
-            metric={windMetric}
-            shape={markerShape}
-            levelLabel={t.wind.names[windLevel]}
-            globalMax={globalMax}
+        {/* ── Wind at 0.25°, waves and sea temperature (front CM-14) ────────── */}
+        {selectedTrack && timesteps && timesteps.length > 0 && drawLons && (
+          <OceanMapLayer
+            trackId={selectedTrack.id}
+            timesteps={timesteps}
+            drawLons={drawLons}
+            selectedTimestep={selectedTimestep}
+            layerId={era5Layer}
+            onLayerChange={onEra5LayerChange}
+            mode={oceanMode}
+            onModeChange={onOceanModeChange}
+            onBusyChange={onOceanBusy}
           />
         )}
 
         {/* ── Intensity legend (only when no track selected) ─────────────── */}
         {!gallery && !selectedTrack && thresholds && displayInfo && (
           <IntensityLegend thresholds={thresholds} info={displayInfo} />
-        )}
-
-        {/* ── Wind legend (a Leaflet control, stacked above the attribution) ─ */}
-        {selectedTimestep && windMeta && (
-          <MapControl position="bottomright">
-            <WindLegend
-              globalMax={globalMax}
-              metric={windMetric}
-              shape={markerShape}
-              levelLabel={t.wind.names[windLevel]}
-            />
-          </MapControl>
         )}
 
         {/* ── Empty canvas panes must not swallow clicks (bug fixed in CM-05) ─ */}
@@ -550,10 +501,6 @@ export default function CycloneMap({
             no longer be clicked. Panes only take pointer events while they hold
             interactive layers. */}
         <PanePointerEvents name="timestep-markers" enabled={selectedTrack !== null || !!gallery?.selected} />
-        {/* The wind pane itself never takes the pointer: its points are SVG or DOM
-            icons, which take it on their own (Leaflet's .leaflet-interactive), so a
-            click beside them reaches the time steps below (bug of 2026-12-29). */}
-        <PanePointerEvents name="wind-markers" enabled={false} />
 
         {/* ── Place of the search ──────────────────────────────────────────── */}
         {searchArea && !selectedTrack && !gallery && (

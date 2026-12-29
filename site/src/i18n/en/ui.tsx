@@ -296,12 +296,11 @@ export const ui = {
 
   wind: {
     names: { w10: "Wind 10 m", w100: "Wind 100 m" },
-    shownAs: { circle: "Shown on the map as circles", square: "Shown on the map as squares" },
     desc: {
       max: (l: string) => `Absolute maximum ${l.toLowerCase()} speed per quadrant (ERA5, Lagrangian).`,
       p99: (l: string) => `99th-percentile ${l.toLowerCase()} speed per quadrant (ERA5, Lagrangian).`,
     },
-    select: "Select a timestep to see wind data on the map and here.",
+    select: "Select a timestep to see its wind here.",
     noData: (l: string) => `No ${l.toLowerCase()} data for this timestep.`,
     noMetric: (m: string) => `No ${m} data at this timestep.`,
     dist: "dist",
@@ -310,14 +309,7 @@ export const ui = {
         ★ Largest value in {q} quadrant. &ensp;Scale max: {max} m s⁻¹ (dataset-wide, {l.toLowerCase()}).
       </>
     ),
-    metric: { max: "Max wind", p99: "P99 wind" },
     metricLong: { max: "Maximum", p99: "99th percentile" },
-    centre: "Cyclone centre",
-    quadrant: (q: string) => `${q} quadrant`,
-    globalMax: "★ global max",
-    speed: "Wind speed",
-    toCentre: "Distance to centre",
-    scaleMax: (v: string) => `Scale maximum: ${v} m s⁻¹ (all cyclones).`,
   },
 
   detail: {
@@ -495,6 +487,53 @@ export const ui = {
     ),
   },
 
+  ocean: {
+    title: "Strong wind, waves and sea",
+    intro: "Detailed wind, waves and sea temperature around this cyclone.",
+    layers: {
+      wind: { short: "Wind", label: "10 m wind, at 0.25°", value: "Speed", compared: "What is rare", note: "Mean wind, without gusts. More detailed than in the Surface layer (0.7°), so the values differ. ERA5 tends to underestimate peaks." },
+      waves: { short: "Waves", label: "Significant wave height", value: "Height", compared: "What is rare", note: "Arrows: where the waves travel to. High waves may come from another system, far from here." },
+      sst: { short: "Sea", label: "Sea surface temperature", value: "Temperature", compared: "Departure from normal", note: "Shows how the sea was, not that it caused the cyclone or was changed by it." },
+    },
+    daily: "(one value per day)",
+    outsideRegion: "This track is outside the region of these fields.",
+    from: (dir: string) => `from ${dir}`,
+    period: (s: string) => `peak period ${s} s`,
+    anomaly: (v: string) => `${v} °C from normal`,
+    anomalyNote: "normal = mean of this time of year in 1991–2020",
+    common: "common here",
+    stronger: (p: number) => `above ${p}% of the times here`,
+    rarest: (p: number) => `among the highest ${p}% at this place`,
+    passage: "Passage",
+    wholeLife: "Whole life of the cyclone",
+    passages: {
+      wind: {
+        modes: { max: "strongest wind", hours: "hours of rare wind" },
+        at: (max: string, h: string) => `up to ${max} m/s · ${h} h of rare wind`,
+        hoursUnit: "hours among the strongest 5% of the year at the place, in steps of 6 h",
+        note: "Only wind within 1000 km of the centre. Where two cyclones overlap, the nearest one counts.",
+      },
+      waves: {
+        modes: { max: "highest waves", hours: "hours of rare waves" },
+        at: (max: string, h: string) => `up to ${max} m · ${h} h of rare waves`,
+        hoursUnit: "hours among the highest 5% of the year at the place, in steps of 6 h",
+        note: "An approximation: only waves that are rare at the place and, by their direction and period, left from within 1000 km of the centre of the cyclone, up to 72 h before. Islands and coasts in the way are ignored, and waves of another system can be included.",
+      },
+    },
+    limitsButton: "Limits",
+    belowLimits: "below the limits",
+    limits: {
+      wind: ["Brazilian Navy warning, coastal areas", "Brazilian Navy warning, ocean areas", "limit to pass oil from platform to ship", "reference of this project, not from a norm"],
+      waves: ["storm surf warning, if they reach the coast", "Brazilian Navy warning, coastal areas", "limit to pass oil from platform to ship", "Brazilian Navy warning, ocean areas"],
+    },
+    limitsNote: "Each limit is for one warning or operation. Being below them does not mean it is safe: ERA5 tends to underestimate peaks.",
+    compareWith: "Compare with:",
+    reference: { compared: "whole year", month: "this month" },
+    rarityNote: {
+      compared: "All the times from 1979 to 2020 at each place.",
+      month: "Only the times of the same month, 1979 to 2020, at each place.",
+    },
+  },
   era5: {
     title: "ERA5 fields",
     grid: "0.7° · every 6 h",
