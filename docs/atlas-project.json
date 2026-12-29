@@ -388,8 +388,8 @@
       "title": "CM-10 — Satélite como dado",
       "front": "Macroetapa 3 — Refazer o catálogo",
       "mission": "CM-10",
-      "summary": "No ar no MASTER desde 29/12 00h07: satélite como valores, em preto e branco por padrão, sem cor verdadeira, junto com o ERA5 da CM-11. Todas as conferências passaram. Aguardando o olhar e o aceite final do Danilo.",
-      "state": "waiting",
+      "summary": "Concluída e aceita pelo Danilo em 29/12: satélite como valores no ar no MASTER, em preto e branco por padrão, com as cores padrão como opção e sem cor verdadeira; cliques na trajetória corrigidos. Apagar as imagens antigas fica para decisão dele.",
+      "state": "done",
       "since": "2026-12-21",
       "authorization": {
         "status": "granted",
@@ -405,6 +405,13 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-10/TASKS.md",
           "summary": "Tarefas da frente",
           "at": "2026-12-21"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-10/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-10/HANDOFF.md",
+          "summary": "Handoff final",
+          "at": "2026-12-29"
         }
       ]
     },

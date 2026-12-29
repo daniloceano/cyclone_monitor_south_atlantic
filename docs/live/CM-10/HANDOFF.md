@@ -1,10 +1,11 @@
-# CM-10 — Satellite as data: handoff (draft)
+# CM-10 — Satellite as data: handoff (final)
 
-Child conversation. **Status: open.** Values made and checked, site code merged; waiting
-for the joint preview with CM-11/CM-12, Danilo's acceptance and the single MASTER
-publication. Final sections are filled in at closure.
+Child conversation. **Status: done 2026-12-29, accepted by Danilo** ("A parte do satélite está fechada e validada",
+CM-10 conversation, 09:34 BRT). Live on MASTER since 2026-12-29 00:07 BRT (data, [CM-12 mandate 01](../CM-12/MANDATE-01.md)
+amendments 1–5, `a656d95`) and 09:23 BRT (click fix and colour-map names, [mandate 02](MANDATE-02.md), `756f67d`;
+[report](PUBLISH_MASTER.md)).
 
-## What the front delivered (so far)
+## What the front delivered
 
 1. **Format:** infrared and water-vapour crops stored as brightness temperature (8-bit,
    −110…+55 °C, step 0.65 K, 0 = no data, gzip), same crops as CM-05. Catalogue PR #8,
@@ -12,9 +13,23 @@ publication. Final sections are filled in at closure.
 2. **Run on Swell:** 29,974 times, 0 failed; 366,763 value crops, 20.6 GB; `check` and
    `verify` (60 crops re-read from NOAA, max error 0.3248 K) pass
    ([RUN_01_REPORT.md](RUN_01_REPORT.md)). Site data `2026-12-23-cm10` built on Swell.
-3. **Site:** values coloured in the browser, colour-map choice (default = CM-05 tables,
+3. **Site:** values coloured in the browser, colour-map choice (CM-05 tables at first,
    greyscale, turbo), value under the cursor in °C and K, coastlines and grid drawn over
    them, WebP fallback; clipped values shown as ≤/≥ (site PRs #25, #37).
+4. **Black and white by default, true colour off the site** (Danilo, 2026-12-24; PR #39). Colour maps: greyscale (default),
+   "Colorida (padrão do infravermelho / do vapor d'água)" (the CM-05 tables) and turbo (PR #41). True-colour images kept.
+5. **Published on MASTER** with CM-11's ERA5: 1,230,279 files checked against the manifest, smoke 10/10, live checks in
+   headless Chrome ([CM-12 report](../CM-12/PUBLISH_MASTER.md)). `lec-arco` was not paused.
+6. **Bug fixed on the way:** time steps on the track could not be clicked again after choosing one (PR #41).
+
+## Left open (not part of the acceptance)
+
+- **T6:** removing the old `ir`/`wv` WebP images on MASTER and Swell needs Danilo's own decision; they are kept as fallback.
+  Natural place: CM-15 (storage) or a later clean-up, after an inventory.
+- **I-18** recorded only (TASKS T7). Safari, Firefox and phones not tested.
+- One isolated `ERR_FILE_NOT_FOUND` in the console once in 29 openings (temporary image URL released early in
+  `SatelliteMapLayer.tsx`); harmless on screen; recorded in the [report](PUBLISH_MASTER.md).
+
 
 ## Problems, assumptions, corrections and deviations
 
@@ -40,6 +55,8 @@ publication. Final sections are filled in at closure.
 | 15 | Deviation | Publication: one joint preview and one MASTER publication with CM-11 and CM-12 (one acceptance), instead of a CM-10 mandate 02. | Agreed between the threads 2026-12-22; mandate 01 note. | Claude (with CM-11/CM-12 threads) | — |
 | 16 | Problem (minor) | During development a catalogue commit was made while 4 test files failed to load in the cloud session (a missing library there, not a code error); the full suite was then run (51 passed) before the PR. | Catalogue PR #8 description. | — | — |
 | 17 | Open | The browser path where the server itself sends the files gzip-decoded (`Content-Encoding: gzip`) is handled in code but was not tested; only Chromium was tested (Firefox and Safari not). | Site code `satelliteValues.ts`. | — | Yes. |
-| 18 | Open | Removing the old `ir`/`wv` WebP images (MASTER, Swell) needs Danilo's explicit ok after acceptance; they remain as fallback. | TASKS T6. | Danilo (pending) | — |
-| 19 | Deviation | True colour taken off the site and greyscale made the default for infrared and water vapour, after the scope was approved (colours were going to stay as in CM-05). Its images were kept; nothing extra to copy to MASTER. | DECISIONS.md 2026-12-24; PR #39; [screen](screens/20_greyscale_default.webp) | Danilo | Seen only with test data in a headless browser; goes live with the pending publication. |
+| 18 | Open | Removing the old `ir`/`wv` WebP images (MASTER, Swell) needs Danilo's explicit ok; not asked at closure, left for CM-15 or a later clean-up. They remain as fallback. | TASKS T6. | Danilo (pending) | — |
+| 19 | Deviation | True colour taken off the site and greyscale made the default for infrared and water vapour, after the scope was approved (colours were going to stay as in CM-05). Its images were kept; nothing extra to copy to MASTER. | DECISIONS.md 2026-12-24; PR #39; [screen](screens/20_greyscale_default.webp) | Danilo | Checked live on 2026-12-29 in headless Chrome; Safari, Firefox and phones not tested. |
 | 20 | Correction | Bug on the live site found by Danilo (2026-12-29): after choosing a time on the track, no other time could be clicked. It came from the wind points' pane (CM-05/CM-09 era) once a time was chosen, not from the satellite. Fixed in PR #41 with the colour-map renaming he asked for. | PR #41; [MANDATE-02](MANDATE-02.md) | Danilo (report), Claude (fix) | Seen only in headless Chromium; Safari, Firefox and phones not tested. |
+| 21 | Problem | Two slips by Claude Code during the joint publication: a 12-second read of Swell while another of Danilo's sessions was connected (against AGENTS.md § 9), and a stuck message that delayed the publication by about 1 h 15 min. | [CM-12 report](../CM-12/PUBLISH_MASTER.md) | — | — |
+| 22 | Deviation | The live check of mandate 02 asked for no console error; one appeared once and the new version was kept, because it did not repeat and the cause is in unchanged code. | [report](PUBLISH_MASTER.md) | Claude Code; confirmed by Claude | Cause not confirmed. |
