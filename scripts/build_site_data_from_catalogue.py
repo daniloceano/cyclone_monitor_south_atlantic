@@ -35,6 +35,8 @@ Inputs
                     stores and their climatology/; linked under the same names
   --era5 DIR        optional (CM-11): catalogue folder with era5/meta.json and
                     era5/{field}/{YYYY}/*.i16.gz; every file is linked under era5/
+  --from-config     takes the four folders above from config/paths.json, with every
+                    layer; a folder given by hand wins
   --old-data DIR    the old site data (default: site/public/data, i.e. the files
                     currently in Git and on MASTER): summary.json, details/,
                     wind/ (read only)
@@ -340,7 +342,8 @@ def write_era5(era5_dir: Path, out: Path, name: str = "era5") -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--catalogue", required=True, type=Path)
+    ap.add_argument("--catalogue", type=Path, help="required, unless --from-config")
+    ap.add_argument("--from-config", action="store_true", help="folders of config/paths.json, all layers")
     ap.add_argument("--old-data", type=Path, default=PROJECT_ROOT / "site" / "public" / "data")
     ap.add_argument("--sources", type=Path, default=PROJECT_ROOT / "data" / "metadata" / "sources.json")
     ap.add_argument("--out", required=True, type=Path)
@@ -348,6 +351,15 @@ def main() -> int:
     ap.add_argument("--era5", type=Path, default=None)
     ap.add_argument("--ocean", type=Path, default=None)
     args = ap.parse_args()
+    if args.from_config:
+        paths = json.loads((PROJECT_ROOT / "config" / "paths.json").read_text(encoding="utf-8"))
+        processed = Path(paths["catalogue"]) / "processed"
+        args.catalogue = args.catalogue or processed
+        args.satellite = args.satellite or processed
+        args.era5 = args.era5 or processed
+        args.ocean = args.ocean or Path(paths["ocean"])
+    elif args.catalogue is None:
+        ap.error("give --catalogue or --from-config")
 
     t0 = datetime.now(timezone.utc)
     if args.out.resolve() == args.old_data.resolve():

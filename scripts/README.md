@@ -51,6 +51,9 @@ python scripts/build_site_data_from_catalogue.py \
 python scripts/compute_basin_intersections.py --data-dir <OUT>
 ```
 
+On Swell, `--from-config` instead of `--catalogue` takes every folder (tables, satellite, ERA5, ocean) from
+[`config/paths.json`](../config/paths.json), the one place with the data paths.
+
 `<OUT>` is published to MASTER through the route Swell → Mac → MASTER; it is not
 committed to Git. The script writes `build_log.json` (input sha256, counts, problems)
 and `catalogue_stats.json` (numbers on the About page). It exits non-zero if an old
