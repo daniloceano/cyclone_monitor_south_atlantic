@@ -1,0 +1,30 @@
+# CM-14 — Mandate 03B: the missing data from GitHub instead of Swell
+
+**Status: waiting for the first year on GitHub; not to be run yet.** Danilo chose on 2026-12-30, 18:01 BRT ("Sim, refazer no GitHub"): the fields that are still
+missing on MASTER are made again from the public ERA5 by a GitHub workflow of the catalogue. **No connection to Swell** (the third one is not made). It must
+cost nothing (Danilo, 18:04). Everything else of [MANDATE-03.md](MANDATE-03.md) stays; this replaces its steps 2 and 3.2 to 3.4.
+
+For **Claude Code on Danilo's Mac**, same session as mandate 03. State before it: [PUBLISH_HANDOFF_PROVISIONAL.md](PUBLISH_HANDOFF_PROVISIONAL.md).
+
+1. **Stop on the Mac** only this front's receiver (`~/cm14_publish/down.sh`) and the script waiting for the third connection. The sender on Swell is left alone: it gives up by itself.
+2. **Same bytes?** Compare [`publish_03/sha256_2021_cloud.txt`](publish_03/sha256_2021_cloud.txt) (made in the cloud) with the lines of the manifest for the same files. Report by field how many
+   are equal. Expected: `waves/` and `sst/` all equal; `wind025/` mostly different, because Swell made the wind from ERA5 files on disk (at most 0.0006 m/s
+   apart before rounding to 0.1 m/s). If `waves/` or `sst/` differ, stop and report.
+3. **From the Mac straight to MASTER** (no FTP): the files of `~/cm14_site_data/2026-12-29-cm14/data/` that are in the list of missing files (four years, `meta.json`,
+   the whole `climatology/` of the three stores, the 49 files outside them). Skip what is already there and checked. They are Swell's own files.
+4. **The other years, from GitHub.** List them by what is still missing. In groups of at most 6 years:
+   1. `gh workflow run ocean-fields.yml -R daniloceano/south-atlantic-cyclone-catalogue -f years='[1979,1980,…]'` (needs `gh` signed in on the Mac; if it is not, ask Danilo to sign in);
+   2. when the run ends, `gh run download` one year at a time to a temporary folder; check it against its own `sha256_YYYY.txt`;
+   3. compare with Swell's manifest: `waves/` and `sst/` **must be equal**; for `wind025/` note how many are;
+   4. send to the new data folder only the files still missing (one stream, unlink nothing that is there), check the sha256 on arrival;
+   5. **delete the artifact** (`gh api -X DELETE …/actions/artifacts/ID`) and the local copy before the next year. The free storage of the account is 0.5 GB for a month
+      (360 GB-hours): never leave a group standing. Keep 10 GB free on the Mac.
+   A year that fails is run once more; if it fails again, stop and report.
+5. **Wind against Swell:** for 1996 and 2019, run the workflow too and compare the decoded wind with the Mac's copy: every point within one step (0.1 m/s), no point with data in only one of them.
+   Report the share of points that differ. If any differs by more, **stop: nothing is published**.
+6. **New manifest:** the one of Swell with the sha256 of the wind files that came from GitHub replaced; keep both, and list which wind files have which origin
+   (by year) in the report. Then check all 1,491,602 files, none missing, none extra; then the live folder's three files unchanged, and
+   `sources.json` and `SOURCES.md` from the latest `main` (its text says where the wind came from), as in step 3.4 of mandate 03.
+7. Go on with steps 5 to 7 of mandate 03 and its report. Code: `3aeda71`.
+
+Swell keeps its own wind files. Site and Swell then differ by rounding in some points; the report says so.
