@@ -17,9 +17,11 @@ For **Claude Code on Danilo's Mac**, same session as mandate 03. State before it
 - At each milestone (steps 1 to 3 done, half of the years, copy checked, published) push one line to `PUBLISH_MASTER.md`: the child conversation reads it.
 
 1. **Stop on the Mac** only this front's receiver (`~/cm14_publish/down.sh`) and the script waiting for the third connection. The sender on Swell is left alone: it gives up by itself.
-2. **Same bytes?** Compare [`publish_03/sha256_2021_cloud.txt`](publish_03/sha256_2021_cloud.txt) (made in the cloud) with the lines of the manifest for the same files. Report by field how many
+2. **Repeat, corrected on 2026-12-30, 18:50 BRT.** The first try failed because of byte 9 of the gzip header (operating system: 3 on Swell, 255 with the cloud's newer Python), as found by
+   the run; the content was equal. The catalogue code now always writes 3, and the list below was made again with it. Accepted by the child conversation (technical, no value changes);
+   Danilo's ok is not needed for it. **Same bytes?** Compare [`publish_03/sha256_2021_cloud.txt`](publish_03/sha256_2021_cloud.txt) (made in the cloud) with the lines of the manifest for the same files. Report by field how many
    are equal. Expected: `waves/` and `sst/` all equal; `wind025/` mostly different, because Swell made the wind from ERA5 files on disk (at most 0.0006 m/s
-   apart before rounding to 0.1 m/s). If `waves/` or `sst/` differ, stop and report.
+   apart before rounding to 0.1 m/s): that is no reason to stop. If `waves/` or `sst/` differ, stop and report.
 3. **From the Mac straight to MASTER** (no FTP): the files of `~/cm14_site_data/2026-12-29-cm14/data/` that are in the list of missing files (four years, `meta.json`,
    the whole `climatology/` of the three stores, the 49 files outside them). Skip what is already there and checked. They are Swell's own files.
 4. **The other years, from GitHub.** List them by what is still missing. In groups of at most 6 years:
