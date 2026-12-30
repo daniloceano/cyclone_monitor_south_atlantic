@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { CSSProperties, useState, useEffect, useMemo, useCallback, useRef } from "react";
 import dynamic from "next/dynamic";
 
 import {
@@ -30,10 +30,11 @@ import { filterTracks, filterTracksByBasin } from "@/lib/filters";
 import { EMPTY_SEARCH, SearchState, searchPoint, searchTracks } from "@/lib/search";
 import { DEFAULT_SATELLITE, SatelliteView, ViewState, parseViewLink, viewQuery } from "@/lib/viewLink";
 import type { FieldLayerId } from "@/lib/era5";
-import type { OceanMode } from "@/lib/ocean";
+import { DEFAULT_OCEAN, type OceanView } from "@/lib/ocean";
 import { Pace, usePaceStops } from "@/lib/playback";
 import { useNotableSatellite, useSatelliteEntries } from "@/lib/useSatellite";
 
+import ResizeHandle from "@/components/ResizeHandle";
 import FilterPanel from "@/components/FilterPanel";
 import AvailableTracksList from "@/components/AvailableTracksList";
 import TrackDetailPanel from "@/components/TrackDetailPanel";
@@ -92,10 +93,13 @@ export default function HomePage() {
   const [era5Layer, setEra5Layer] = useState<FieldLayerId | "off">("off");
   const [satelliteBusy, setSatelliteBusy] = useState(false);
   const [era5Busy, setEra5Busy] = useState(false);
-  const [oceanMode, setOceanMode] = useState<OceanMode>("value");
+  const [ocean, setOcean] = useState<OceanView>(DEFAULT_OCEAN);
   const [oceanBusy, setOceanBusy] = useState(false);
   /** Side menu in view (from tablets up). */
   const [menuOpen, setMenuOpen] = useState(true);
+  const menuRef = useRef<HTMLElement>(null);
+  /** Width chosen by dragging its edge (px before the large-text zoom); null: the default. */
+  const [menuWidth, setMenuWidth] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<Speed>(6);
   const [pace, setPace] = useState<Pace>("track");
@@ -135,7 +139,7 @@ export default function HomePage() {
     setBasinFilter(link.basin);
     setSatellite(link.satellite);
     setEra5Layer(link.era5);
-    setOceanMode(link.oceanMode);
+    setOcean(link.ocean);
     setSearch(link.search);
     setFilters({ ...link.filters, regions: link.filters.regions ?? [] });
     if (link.gallery !== null) {
@@ -400,14 +404,14 @@ export default function HomePage() {
           basin: basinFilter,
           satellite,
           era5: era5Layer,
-          oceanMode,
+          ocean,
           search,
         },
         defaultRegions,
         lang
       ),
     [gallery, selectedCase, caseIndex, selectedTrack, selectedTimestep, displayVariable, filters, basinFilter, satellite,
-      era5Layer, oceanMode, search, defaultRegions, lang]
+      era5Layer, ocean, search, defaultRegions, lang]
   );
   const getLink = useCallback(
     () => `${window.location.origin}${window.location.pathname}?${linkQuery()}`,
@@ -494,8 +498,10 @@ export default function HomePage() {
         {/* Slides out of view from tablets up; hidden, it takes no focus either. */}
         <aside
           id="side-menu"
-          className={`ui-scale order-last md:order-none w-full md:w-80 xl:w-96 md:flex-shrink-0 bg-white flex flex-col md:overflow-y-auto shadow-sm md:transition-[margin,visibility] md:duration-300 motion-reduce:transition-none ${
-            menuOpen ? "" : "md:-ml-80 xl:-ml-96 md:invisible"
+          ref={menuRef}
+          style={menuWidth === null ? undefined : ({ "--menu-w": `${menuWidth}px` } as CSSProperties)}
+          className={`ui-scale order-last md:order-none [--menu-w:20rem] xl:[--menu-w:24rem] w-full md:w-[var(--menu-w)] md:flex-shrink-0 bg-white flex flex-col md:overflow-y-auto shadow-sm md:transition-[margin,visibility] md:duration-300 motion-reduce:transition-none ${
+            menuOpen ? "" : "md:ml-[calc(var(--menu-w)*-1)] md:invisible"
           }`}
         >
           {!selectedTrack && (
@@ -581,6 +587,7 @@ export default function HomePage() {
         </aside>
 
         {/* ── Map ────────────────────────────────────────────────────────── */}
+        {menuOpen && <ResizeHandle target={menuRef} onChange={setMenuWidth} />}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           aria-expanded={menuOpen}
@@ -631,8 +638,8 @@ export default function HomePage() {
             onSatelliteChange={setSatellite}
             era5Layer={era5Layer}
             onEra5LayerChange={setEra5Layer}
-            oceanMode={oceanMode}
-            onOceanModeChange={setOceanMode}
+            ocean={ocean}
+            onOceanChange={setOcean}
             onOceanBusy={setOceanBusy}
             onSatelliteBusy={setSatelliteBusy}
             onEra5Busy={setEra5Busy}

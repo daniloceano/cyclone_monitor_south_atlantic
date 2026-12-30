@@ -85,7 +85,7 @@ import FieldsWindow from "./FieldsWindow";
 import OceanMapLayer from "./OceanMapLayer";
 import NotableCasesLayer, { GalleryView, galleryPath } from "./NotableCasesLayer";
 import type { FieldLayerId } from "@/lib/era5";
-import type { OceanMode } from "@/lib/ocean";
+import type { OceanView } from "@/lib/ocean";
 import type { SatelliteView } from "@/lib/viewLink";
 import { shownEntries, useNotableSatellite, useSatelliteEntries, useSatelliteLegend } from "@/lib/useSatellite";
 
@@ -121,8 +121,8 @@ interface CycloneMapProps {
   era5Layer: FieldLayerId | "off";
   onEra5LayerChange: (l: FieldLayerId | "off") => void;
   /** Wind, wave and sea temperature layers: the value, or compared with the usual. */
-  oceanMode: OceanMode;
-  onOceanModeChange: (m: OceanMode) => void;
+  ocean: OceanView;
+  onOceanChange: (m: OceanView) => void;
   onOceanBusy: (busy: boolean) => void;
   onSatelliteBusy: (busy: boolean) => void;
   onEra5Busy: (busy: boolean) => void;
@@ -189,8 +189,8 @@ export default function CycloneMap({
   onSatelliteChange,
   era5Layer,
   onEra5LayerChange,
-  oceanMode,
-  onOceanModeChange,
+  ocean,
+  onOceanChange,
   onOceanBusy,
   onSatelliteBusy,
   onEra5Busy,
@@ -480,8 +480,8 @@ export default function CycloneMap({
               selectedTimestep={selectedTimestep}
               onTimestepSelect={(i) => onTimestepSelect(timesteps[i])}
               layerId={era5Layer}
-              mode={oceanMode}
-              onModeChange={onOceanModeChange}
+              view={ocean}
+              onViewChange={onOceanChange}
               onBusyChange={onOceanBusy}
             />
           </FieldsWindow>

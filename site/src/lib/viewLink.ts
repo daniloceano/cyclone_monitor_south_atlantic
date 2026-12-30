@@ -10,7 +10,8 @@
  *   ex                       filter: explosive cyclones only
  *   i  intensity bounds      "min..max" (range) or "min.." with prefix "c" (cut-off)
  *   b, bm, bh                basins, basin mode
- *   em                       wind, wave and sea layers: "compared" with the year, "month", "limits", "max", "hours"
+ *   em                       wind, wave and sea layers, what is shown: "max", "hours", "anomaly" (missing = the selected time)
+ *   ed, el                   layers of extremes: definition ("month", "limits") and level (0–3) that counts
  *   sat, era                 satellite product ("off" = hidden), ERA5 layer
  *   d, p, km                 search: dates "from..to", place key or "lat,lon", radius
  *   g                        gallery of notable cyclones: case id, or "all" for the list
@@ -32,7 +33,7 @@ import {
   SatelliteProduct,
 } from "@/types/cyclone";
 import { FIELD_LAYERS, type FieldLayerId } from "@/lib/era5";
-import type { OceanMode } from "@/lib/ocean";
+import { DEFAULT_OCEAN, type OceanView } from "@/lib/ocean";
 import { EMPTY_SEARCH, PLACES, SearchState, searchPoint } from "@/lib/search";
 
 export interface SatelliteView {
@@ -51,7 +52,7 @@ export interface ViewState {
   satellite: SatelliteView;
   era5: FieldLayerId | "off";
   /** What the wind, wave and sea temperature layers show. */
-  oceanMode: OceanMode;
+  ocean: OceanView;
   search: SearchState;
   /** Gallery: case id, "all" for its list, null when the catalogue is open. */
   gallery: string | null;
@@ -121,7 +122,11 @@ export function parseViewLink(search: string): ViewState {
       visible: sat !== "off",
     },
     era5: oneOf<FieldLayerId | "off">(q.get("era"), [...FIELD_LAYERS, "off"], "off"),
-    oceanMode: oneOf<OceanMode>(q.get("em"), ["value", "compared", "month", "limits", "max", "hours"], "value"),
+    ocean: {
+      show: oneOf(q.get("em"), ["now", "max", "hours", "anomaly"] as const, DEFAULT_OCEAN.show),
+      def: oneOf(q.get("ed"), ["year", "month", "limits"] as const, DEFAULT_OCEAN.def),
+      level: Number(oneOf(q.get("el"), ["0", "1", "2", "3"] as const, "1")),
+    },
     search: parseSearch(q),
     gallery: /^[a-z]+$/.test(q.get("g") ?? "") ? q.get("g") : null,
   };
@@ -160,7 +165,10 @@ export function viewQuery(view: ViewState, defaultRegions: string[], lang: strin
   if (!view.satellite.visible) put("sat", "off");
   else if (view.satellite.product !== "ir") put("sat", view.satellite.product);
   if (view.era5 !== "off") put("era", view.era5);
-  if (view.oceanMode !== "value") put("em", view.oceanMode);
+  const o = view.ocean;
+  if (o.show !== DEFAULT_OCEAN.show) put("em", o.show);
+  if (o.def !== DEFAULT_OCEAN.def) put("ed", o.def);
+  if (o.level !== DEFAULT_OCEAN.level) put("el", String(o.level));
   if (s.from || s.to) put("d", s.to ? `${s.from}..${s.to}` : s.from);
   const point = searchPoint(s);
   if (point) {
