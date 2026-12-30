@@ -159,3 +159,35 @@ Scripts and raw results of steps 5 to 8: [`run_02/browser/`](run_02/browser/), [
 ## For Danilo at the visual acceptance
 
 - The numbers by quadrant left the panel together with the 100 m wind (T6c). This was the mother's reading, to be confirmed here.
+
+## Run 02B — 2026-12-30: preview refreshed with Danilo's four changes
+
+[Mandate 02B](MANDATE-02B.md). No connection to Swell or MASTER, no data copied. Code `1803446` (same `site/`, `scripts/` and `data/` as `3aeda71`), copy in
+`~/cm14_site_data/_preview_02b/`, data as hard links of the run 02 tree; only `sources.json` and `SOURCES.md` written again from the commit (the copy
+of the registry inside `summary.json` is still the one of the build). `npm ci`, lint, static build ok; smoke **10/10**. The server of run 02 on port 8767
+was stopped and the new build is served on the same address (127.0.0.1, PID 67681). The first build stays on disk.
+
+**Checks** (headless Chrome, 1440×900, 20190612 and 19970361): no console error but the 404 of `favicon.ico`.
+
+- `era=jet250`: blue to purple, legend from 40.
+- Previous and next of `wind`, `windx`, `waves`, `sst`: the time changes, in both cyclones.
+- Side menu dragged 200 px: 384 → 584 → 384 px; map 1026 → 826 → 1026 px.
+- Opacity 100 % in satellite and ERA5 at first load; coast visible over the colours.
+- Hours at the same places (`em=hours`). With `ed` absent, the wind hours of 20190612 (0, 6, 18 h) equal the table of step 5; so do all other default values.
+
+| Cyclone | Place (lat, lon) | Wind: year / month / limits (17.5 m/s) | Waves: year / month / limits (3 m) |
+|---|---|---|---|
+| 20190612 | wind 49.00 S 12.50 W · waves 28.0 S 8.0 W | 0 / 0 / 0 | 18 / 12 / 30 |
+| 20190612 | wind 26.75 S 51.50 W · waves 30.5 S 10.0 W | 6 / 6 / 0 | 24 / 18 / 24 |
+| 20190612 | wind 38.25 S 29.00 W · waves 36.5 S 14.5 W | 18 / 18 / 6 | 30 / 30 / 54 |
+| 19970361 | wind 40.00 S 32.75 W · waves 36.5 S 2.0 E | 0 / 0 / 0 | 12 / 12 / 12 |
+| 19970361 | wind 41.25 S 44.75 W · waves 32.5 S 7.5 W | 6 / 6 / 0 | 24 / 18 / 24 |
+| 19970361 | wind 31.25 S 60.00 W · waves 43.0 S 58.5 W | 48 / 48 / 0 | 72 / 60 / 84 |
+
+The wind hours of year and month are equal at these six places. So that this was not taken on trust, 171 places around 20190612 were compared: 60 have
+hours under either definition and 8 of them differ.
+
+Screenshots: [jet](screens/02b_jet.webp), [wind extremes, hours, month](screens/02b_windx_hours_month.webp),
+[wave extremes, hours, limits](screens/02b_wavesx_hours_limits.webp), [wide menu](screens/02b_menu_wide.webp).
+
+**Failed:** nothing.
