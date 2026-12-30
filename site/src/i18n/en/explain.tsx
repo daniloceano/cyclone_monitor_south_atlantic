@@ -74,7 +74,7 @@ export const explain = {
     wind: [
       "For each hour, this is the strongest wind at 10 m above the surface within about 670 km (6°) of the centre. It is the value of one place, not of the whole area.",
       "It may belong to a neighbouring system, if one is that close.",
-      "The values come from a reanalysis (ERA5), without gusts, and tend to be lower than the real peaks. In a check of 300 hours, 7 were lower than ERA5 itself, two of them by almost 4 m/s. We do not know why yet.",
+      "The values come from a reanalysis (ERA5), without gusts, and tend to be lower than the real peaks. When the centre is just east of Greenwich (0°), far from Brazil, the value can be even lower: the track database leaves out the wind on the other side of the meridian.",
     ],
     cps: [
       "The two charts show what kind of cyclone it is, by its temperature. The horizontal axis tells if the core is warm (right) or cold (left) in the lower atmosphere.",

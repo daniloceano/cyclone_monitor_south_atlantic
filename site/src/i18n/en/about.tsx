@@ -433,7 +433,9 @@ export const about = {
           <p>
             <strong>Check.</strong> On 300 random hours, 293 values were within
             0.05&nbsp;m/s of ERA5 and 7 were lower, two of them by almost
-            4&nbsp;m/s. The cause is not known yet. Earlier versions of this site
+            4&nbsp;m/s. In all 7 the centre was just east of the Greenwich meridian (0°), and the track database had
+            looked for the wind on the eastern side only. We repeated the calculation with ERA5 and it matched. The
+            values were not corrected; cyclones near South America are not affected. Earlier versions of this site
             showed another product, the maximum and the 99th percentile in four
             quadrants at 10 m and 100 m, for part of the cyclones. The two are
             not comparable and are never mixed.
@@ -490,9 +492,9 @@ export const about = {
     </>,
     <>
       <strong>Wind of the cyclones:</strong> the 6° around the centre may
-      include a neighbouring system, and in a check of 300 hours 7 values
-      were lower than ERA5, two of them by almost 4&nbsp;m/s. The cause is
-      not known yet.
+      include a neighbouring system, and when the centre is just east of
+      Greenwich (0°) the value can be low, because the wind west of the
+      meridian is missing (up to 4&nbsp;m/s less in our check).
     </>,
     <>Track detection depends on the tracking algorithm&apos;s sensitivity thresholds; very weak or short-lived systems may be excluded.</>,
     <>The reanalysis data (ERA5/CFSR) inherits limitations of the underlying assimilation systems, particularly in data-sparse oceanic regions.</>,

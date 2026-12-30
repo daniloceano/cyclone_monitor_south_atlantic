@@ -27,7 +27,7 @@ its reports and cannot see Swell. Last update: 2026-12-29.
 Danilo asked for the wind of the cyclones only at 10 m. It now comes from the track database, for every cyclone instead of
 the part that existed in the previous monitor. The 100 m wind and the numbers by quadrant left the site (the second is the mother's
 reading of his request, to be shown to him in the preview); the files are kept. Known doubt: 7 of 300 checked values
-are lower than ERA5, two by almost 4 m/s, cause not known.
+are lower than ERA5, two by almost 4 m/s. Cause found on 2026-12-30: with the centre just east of Greenwich the source leaves out the wind west of the meridian. Explained on the site, not corrected (IDEAS I-42).
 
 Also asked on 2026-12-29: one window for satellite and ERA5 with checkboxes and dropdowns, arrows for the ERA5 times and a
 side menu that hides. Including wind at 0.25°, waves and sea temperature in the same window was the child's choice.

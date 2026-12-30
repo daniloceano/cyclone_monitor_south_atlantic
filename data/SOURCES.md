@@ -41,7 +41,7 @@ The cyclone tracks of the monitor. The selection by South America and the South 
 
 **Conventions to respect**
 
-- wind10: identified as the highest ERA5 10 m wind (0.25 deg) within 6 deg of the centre by comparison with ERA5 (front CM-08), not by a document of the source. 293 of 300 random points agree within 0.05 m/s; 7 are lower than ERA5, two of them by almost 4 m/s, cause not known. The 6 deg may include a neighbouring system.
+- wind10: identified as the highest ERA5 10 m wind (0.25 deg) within 6 deg of the centre by comparison with ERA5 (front CM-08), not by a document of the source. 293 of 300 random points agree within 0.05 m/s; 7 are lower than ERA5, two of them by almost 4 m/s: with the centre just east of Greenwich (0 deg) the source leaves out the wind west of the meridian (checked against ERA5 on 2026-12-30, front CM-14). The 6 deg may include a neighbouring system.
 
 ## Southwestern Atlantic Cyclone Tracks and Semi-Lagrangian LEC diagnostics (1979-2020)
 
