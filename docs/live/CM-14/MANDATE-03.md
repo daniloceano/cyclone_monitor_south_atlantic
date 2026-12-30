@@ -9,7 +9,7 @@ server paths of MASTER in this repository.
 
 ## What is published
 
-- **Code:** `571b984` (merge of PR #46), or a later `main` only if `git diff --stat` between the two is empty for `site/`, `scripts/` and `data/`.
+- **Code:** `3aeda71` (merge of PR #47), or a later `main` only if `git diff --stat` between the two is empty for `site/`, `scripts/` and `data/`.
   The live commit (`a656d95` on 2026-12-29) must be its ancestor: check what is live before building; if it is not, stop.
 - **Data:** Swell `/home/danilocs/cyclone_monitor_site_data/2026-12-29-cm14/data/`: 1,491,602 files, 65.2 GB; `MANIFEST.sha256.txt`, sha256 `879a85ec…79f7`
   ([report](RUN_02_REPORT.md), step 8). The web machine already holds all but **261,415 files, 11.3 GB** (its live folder is `2026-12-23-cm11`).
@@ -35,8 +35,8 @@ server paths of MASTER in this repository.
    smoke test **10/10**, `.prev` as hard links of today's site. Any failure: publish nothing.
 6. **Verify the live site:** files as in CM-12 mandate 01, step 6; 200 for one file of `data/wind025/`, `data/waves/` and `data/sst/` of 1985, 2005 and 2019;
    404 for a file of the old `data/wind/`. In headless Chrome, in Portuguese and in English, no console error and a value under the cursor in:
-   - 20190612 at 2019-09-10 11 UTC: wind (value, rarity, limits, both passages), waves, sea temperature and anomaly;
-     **click the previous and next arrows of each of the three** (not clicked in the preview);
+   - 20190612 at 2019-09-10 11 UTC: wind (this time, highest of the passage), extremes of wind and of waves (the three definitions, this time and hours), waves, sea temperature and anomaly;
+     **click the previous and next arrows of each of the three**; the edge of the side menu dragged;
    - 19970361 with satellite and ERA5 together; one cyclone of the 1980s and one of the 2000s with wind and waves (years never seen in a browser);
    - the gallery with Catarina; the side menu hidden and shown; the first number of the colour scale is whole;
    - the time to open the wind and the wave passage of 20190419, the longest of 2019, over the real network.
