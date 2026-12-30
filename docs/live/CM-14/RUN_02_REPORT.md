@@ -1,6 +1,7 @@
 # CM-14 — Run 02: site data and preview (mandate 02)
 
-**State: in progress.** Stopped at a wrong test (19:12 UTC, 2026-12-29); Danilo then authorised two more connections. Connection C done, D pending.
+**State: done on 2026-12-30. The preview is ready at `http://localhost:8767/monitor/` on Danilo's Mac. Nothing published, MASTER not contacted.**
+It took four connections (two authorised at first, two more after a stop caused by a wrong test). Sections are in the order things happened.
 
 ## Conditions (checked on the Mac, 2026-12-29)
 
@@ -74,3 +75,87 @@ process on the Mac. Sent [`run_02/checks_v2.py`](run_02/checks_v2.py) (only chan
 
 Steps 9 and 10 are written: [`../CM-08/CASES_CHECK.md`](../CM-08/CASES_CHECK.md), [`LOW_WIND_POINTS.md`](LOW_WIND_POINTS.md).
 Connection D is the same `bring.sh` call of connection B.
+
+## Connection D — 2026-12-30, 10:37:50 to 10:44:52 UTC
+
+Right after an MPAS watcher's query, with no other ssh process on the Mac. One stream at up to 20 MB/s: 1.62 GB in 421 s, every part exit 0.
+Last state on Swell: `DONE` (01:56:25 UTC; checks and manifest took 323 s). `cm15copy` was no longer in `tmux`; this front did not touch it.
+
+## Step 8 — build and sizes
+
+`/home/danilocs/cyclone_monitor_site_data/2026-12-29-cm14/` (code `a3196fb`); `MANIFEST.sha256.txt` sha256 `879a85ec…79f7`.
+
+| Part | Files | Bytes |
+|---|---:|---:|
+| `wind025/` | 61,433 | 7,131,378,081 |
+| `waves/` | 184,217 | 2,701,292,959 |
+| `sst/` | 15,716 | 1,086,758,784 |
+| All new or changed against `2026-12-23-cm11` | 261,415 | 11,309,701,685 |
+| Whole `data/` | 1,491,602 | 65,243,501,830 |
+
+Outside the three stores 49 files differ: `SOURCES.md`, `sources.json`, `basin_intersections.json`, `build_log.json`, `catalogue_stats.json`, the two
+`summary` files and the 42 `details/`. The only 43 files of the earlier build that are gone are in `wind/`.
+Space on Swell: `/home` 274 GB free before, 263 GB after (30 GB needed); storage area 318 TB.
+
+## Step 3 — Mac copy
+
+`~/cm14_site_data/2026-12-29-cm14/data/`: hard links of the CM-11 tree without `wind/`, then the 25,336 files brought (1.46 GB) put in place in the new
+tree only. All four years (1996, 1997, 2018, 2019). The files brought and the six passage files match their sha256, and so does the **whole new tree,
+85,991 files, 0 failures**. Mac free space afterwards: 42 GB.
+
+## Step 4 — preview
+
+Copy of `site/` at `a3196fb` in `~/cm14_site_data/_preview/`. `npm ci` ok, `npm run lint` no issues, static build ok, `npm run test:smoke`
+**10 of 10**, the explosive-cyclone check of CM-08 included. Served on 127.0.0.1:8767 by `python3 -m http.server`, until the Mac restarts.
+Only 1996, 1997, 2018 and 2019 have wind, waves and sea temperature here; satellite and ERA5 fields only 1997 and 2019, as in the CM-11 copy.
+
+## Step 5 — passage in the browser against Swell
+
+Headless Chrome, mouse on the grid point (within 0.003°), places at least three grid points inside the cyclone's patch. **All 24 readings equal
+Swell's** (12 places, in `em=max` and `em=hours`): strongest value = array `max`, hours = `steps_p95` × 6.
+
+| Layer | Cyclone | Places (lat, lon): strongest value and hours, equal on Swell and screen |
+|---|---|---|
+| wind | 20190612 | 49.00 S 12.50 W: 7.9 m/s, 0 h · 26.75 S 51.50 W: 7.1 m/s, 6 h · 38.25 S 29.00 W: 20.3 m/s, 18 h |
+| wind | 19970361 | 40.00 S 32.75 W: 10.4 m/s, 0 h · 41.25 S 44.75 W: 16.2 m/s, 6 h · 31.25 S 60.00 W (land): 11.2 m/s, 48 h |
+| waves | 20190612 | 28.0 S 8.0 W: 4.1 m, 18 h · 30.5 S 10.0 W: 4.6 m, 24 h · 36.5 S 14.5 W: 6.6 m, 30 h |
+| waves | 19970361 | 36.5 S 2.0 E: 10.1 m, 12 h · 32.5 S 7.5 W: 5.1 m, 24 h · 43.0 S 58.5 W: 5.4 m, 72 h |
+
+## Step 6 — time to open
+
+Local server, so no network time: on MASTER it will be longer. From choosing the layer until the field is on the map.
+
+| Cyclone | wind `value` | wind `hours` | waves `value` | waves `hours` |
+|---|---|---|---|---|
+| 20190612 (71 time steps) | 0.12 s, 0.48 MB | 0.17 s, 1.65 MB | 0.13 s, 0.08 MB | 0.16 s, 1.06 MB |
+| 20190419 (391 time steps, longest of 2019) | 0.14 s, 0.48 MB | 0.35 s, 7.95 MB | 0.13 s, 0.08 MB | 0.51 s, 3.41 MB |
+
+## Step 7 — screenshots and interface checks
+
+1440×900, all under 180 kB, in [`screens/`](screens/); 20190612 at its strongest hour (2019-09-10 11 UTC, 23.3 m/s).
+
+- Wind: [value](screens/01_wind_value.webp), [compared](screens/02_wind_compared.webp), [limits](screens/03_wind_limits.webp), [max](screens/04_wind_max.webp), [hours](screens/05_wind_hours.webp), [hours, English](screens/11_wind_hours_en.webp).
+- Waves: [value](screens/06_waves_value.webp), [limits](screens/07_waves_limits.webp), [hours](screens/08_waves_hours.webp). Sea temperature: [value](screens/09_sst_value.webp), [compared](screens/10_sst_compared.webp).
+- [Map coloured by the 10 m wind](screens/12_map_wind10.webp), [panel with the chart](screens/13_panel_wind_series.webp), [wind of the chosen time](screens/14_panel_wind_time.webp), [satellite with ERA5 Surface](screens/15_satellite_and_surface.webp), [side menu hidden](screens/16_menu_hidden.webp).
+
+| Check | Result |
+|---|---|
+| Arrows of the satellite and of the ERA5 Surface times, next and previous | change the time |
+| Click on another time step of the track: no layer, wind, waves | opens it in the three |
+| "100 m" or "quadrant" in the text of the screens photographed and of About | not found |
+| Console errors | only the 404 of `favicon.ico` on the local server |
+
+The time arrows of the wind, wave and sea temperature layers were not clicked.
+
+Scripts and raw results of steps 5 to 8: [`run_02/browser/`](run_02/browser/), [`run_02/sizes.json`](run_02/sizes.json),
+[`run_02/differs.txt`](run_02/differs.txt).
+
+## What failed
+
+- The wrong test of the sources (above), which cost two more connections.
+- A first run of the browser comparison put the mouse 40 pixels off the points (a mistake of the script, seen in the recorded position);
+  the table is from the corrected run.
+
+## For Danilo at the visual acceptance
+
+- The numbers by quadrant left the panel together with the 100 m wind (T6c). This was the mother's reading, to be confirmed here.

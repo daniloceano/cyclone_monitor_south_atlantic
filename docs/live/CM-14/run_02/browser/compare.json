@@ -1,0 +1,386 @@
+[
+ {
+  "store": "wind025",
+  "id": 20190612,
+  "lat": -49,
+  "lon": -12.5,
+  "max": 7.9,
+  "hours": 0,
+  "places": 18016,
+  "interior": 15769,
+  "em": "hours",
+  "text": "up to 7.9 m/s · 0 h of rare wind",
+  "at": [
+   -48.99824008113872,
+   -12.502441406250002
+  ]
+ },
+ {
+  "store": "wind025",
+  "id": 20190612,
+  "lat": -26.75,
+  "lon": -51.5,
+  "max": 7.1,
+  "hours": 6,
+  "places": 18016,
+  "interior": 15769,
+  "em": "hours",
+  "text": "up to 7.1 m/s · 6 h of rare wind",
+  "at": [
+   -26.75051574561838,
+   -51.49841308593751
+  ]
+ },
+ {
+  "store": "wind025",
+  "id": 20190612,
+  "lat": -38.25,
+  "lon": -29,
+  "max": 20.3,
+  "hours": 18,
+  "places": 18016,
+  "interior": 15769,
+  "em": "hours",
+  "text": "up to 20.3 m/s · 18 h of rare wind",
+  "at": [
+   -38.25112269630296,
+   -28.998413085937504
+  ]
+ },
+ {
+  "store": "wind025",
+  "id": 20190612,
+  "lat": -49,
+  "lon": -12.5,
+  "max": 7.9,
+  "hours": 0,
+  "places": 18016,
+  "interior": 15769,
+  "em": "max",
+  "text": "up to 7.9 m/s · 0 h of rare wind",
+  "at": [
+   -48.99824008113872,
+   -12.502441406250002
+  ]
+ },
+ {
+  "store": "wind025",
+  "id": 20190612,
+  "lat": -26.75,
+  "lon": -51.5,
+  "max": 7.1,
+  "hours": 6,
+  "places": 18016,
+  "interior": 15769,
+  "em": "max",
+  "text": "up to 7.1 m/s · 6 h of rare wind",
+  "at": [
+   -26.75051574561838,
+   -51.49841308593751
+  ]
+ },
+ {
+  "store": "wind025",
+  "id": 20190612,
+  "lat": -38.25,
+  "lon": -29,
+  "max": 20.3,
+  "hours": 18,
+  "places": 18016,
+  "interior": 15769,
+  "em": "max",
+  "text": "up to 20.3 m/s · 18 h of rare wind",
+  "at": [
+   -38.25112269630296,
+   -28.998413085937504
+  ]
+ },
+ {
+  "store": "wind025",
+  "id": 19970361,
+  "lat": -40,
+  "lon": -32.75,
+  "max": 10.4,
+  "hours": 0,
+  "places": 17565,
+  "interior": 15425,
+  "em": "hours",
+  "text": "up to 10.4 m/s · 0 h of rare wind",
+  "at": [
+   -39.998163944585805,
+   -32.75024414062501
+  ]
+ },
+ {
+  "store": "wind025",
+  "id": 19970361,
+  "lat": -41.25,
+  "lon": -44.75,
+  "max": 16.2,
+  "hours": 6,
+  "places": 17565,
+  "interior": 15425,
+  "em": "hours",
+  "text": "up to 16.2 m/s · 6 h of rare wind",
+  "at": [
+   -41.248902522403206,
+   -44.747314453125
+  ]
+ },
+ {
+  "store": "wind025",
+  "id": 19970361,
+  "lat": -31.25,
+  "lon": -60,
+  "max": 11.2,
+  "hours": 48,
+  "places": 17565,
+  "interior": 15425,
+  "em": "hours",
+  "text": "up to 11.2 m/s · 48 h of rare wind",
+  "at": [
+   -31.25037814985571,
+   -60.00183105468751
+  ]
+ },
+ {
+  "store": "wind025",
+  "id": 19970361,
+  "lat": -40,
+  "lon": -32.75,
+  "max": 10.4,
+  "hours": 0,
+  "places": 17565,
+  "interior": 15425,
+  "em": "max",
+  "text": "up to 10.4 m/s · 0 h of rare wind",
+  "at": [
+   -39.998163944585805,
+   -32.75024414062501
+  ]
+ },
+ {
+  "store": "wind025",
+  "id": 19970361,
+  "lat": -41.25,
+  "lon": -44.75,
+  "max": 16.2,
+  "hours": 6,
+  "places": 17565,
+  "interior": 15425,
+  "em": "max",
+  "text": "up to 16.2 m/s · 6 h of rare wind",
+  "at": [
+   -41.248902522403206,
+   -44.747314453125
+  ]
+ },
+ {
+  "store": "wind025",
+  "id": 19970361,
+  "lat": -31.25,
+  "lon": -60,
+  "max": 11.2,
+  "hours": 48,
+  "places": 17565,
+  "interior": 15425,
+  "em": "max",
+  "text": "up to 11.2 m/s · 48 h of rare wind",
+  "at": [
+   -31.25037814985571,
+   -60.00183105468751
+  ]
+ },
+ {
+  "store": "waves",
+  "id": 20190612,
+  "lat": -28,
+  "lon": -8,
+  "max": 4.1,
+  "hours": 18,
+  "places": 2106,
+  "interior": 597,
+  "em": "hours",
+  "text": "up to 4.1 m · 18 h of rare waves",
+  "at": [
+   -27.999251729858745,
+   -7.998046875000001
+  ]
+ },
+ {
+  "store": "waves",
+  "id": 20190612,
+  "lat": -30.5,
+  "lon": -10,
+  "max": 4.6,
+  "hours": 24,
+  "places": 2106,
+  "interior": 597,
+  "em": "hours",
+  "text": "up to 4.6 m · 24 h of rare waves",
+  "at": [
+   -30.50075098029068,
+   -9.997558593750002
+  ]
+ },
+ {
+  "store": "waves",
+  "id": 20190612,
+  "lat": -36.5,
+  "lon": -14.5,
+  "max": 6.6,
+  "hours": 30,
+  "places": 2106,
+  "interior": 597,
+  "em": "hours",
+  "text": "up to 6.6 m · 30 h of rare waves",
+  "at": [
+   -36.5008053176048,
+   -14.501953125000002
+  ]
+ },
+ {
+  "store": "waves",
+  "id": 20190612,
+  "lat": -28,
+  "lon": -8,
+  "max": 4.1,
+  "hours": 18,
+  "places": 2106,
+  "interior": 597,
+  "em": "max",
+  "text": "up to 4.1 m · 18 h of rare waves",
+  "at": [
+   -27.999251729858745,
+   -7.998046875000001
+  ]
+ },
+ {
+  "store": "waves",
+  "id": 20190612,
+  "lat": -30.5,
+  "lon": -10,
+  "max": 4.6,
+  "hours": 24,
+  "places": 2106,
+  "interior": 597,
+  "em": "max",
+  "text": "up to 4.6 m · 24 h of rare waves",
+  "at": [
+   -30.50075098029068,
+   -9.997558593750002
+  ]
+ },
+ {
+  "store": "waves",
+  "id": 20190612,
+  "lat": -36.5,
+  "lon": -14.5,
+  "max": 6.6,
+  "hours": 30,
+  "places": 2106,
+  "interior": 597,
+  "em": "max",
+  "text": "up to 6.6 m · 30 h of rare waves",
+  "at": [
+   -36.5008053176048,
+   -14.501953125000002
+  ]
+ },
+ {
+  "store": "waves",
+  "id": 19970361,
+  "lat": -36.5,
+  "lon": 2,
+  "max": 10.1,
+  "hours": 12,
+  "places": 2383,
+  "interior": 541,
+  "em": "hours",
+  "text": "up to 10.1 m · 12 h of rare waves",
+  "at": [
+   -36.5008053176048,
+   1.9995117187500002
+  ]
+ },
+ {
+  "store": "waves",
+  "id": 19970361,
+  "lat": -32.5,
+  "lon": -7.5,
+  "max": 5.1,
+  "hours": 24,
+  "places": 2383,
+  "interior": 541,
+  "em": "hours",
+  "text": "up to 5.1 m · 24 h of rare waves",
+  "at": [
+   -32.50049648924482,
+   -7.498168945312501
+  ]
+ },
+ {
+  "store": "waves",
+  "id": 19970361,
+  "lat": -43,
+  "lon": -58.5,
+  "max": 5.4,
+  "hours": 72,
+  "places": 2383,
+  "interior": 541,
+  "em": "hours",
+  "text": "up to 5.4 m · 72 h of rare waves",
+  "at": [
+   -43.00062985445002,
+   -58.50219726562501
+  ]
+ },
+ {
+  "store": "waves",
+  "id": 19970361,
+  "lat": -36.5,
+  "lon": 2,
+  "max": 10.1,
+  "hours": 12,
+  "places": 2383,
+  "interior": 541,
+  "em": "max",
+  "text": "up to 10.1 m · 12 h of rare waves",
+  "at": [
+   -36.5008053176048,
+   1.9995117187500002
+  ]
+ },
+ {
+  "store": "waves",
+  "id": 19970361,
+  "lat": -32.5,
+  "lon": -7.5,
+  "max": 5.1,
+  "hours": 24,
+  "places": 2383,
+  "interior": 541,
+  "em": "max",
+  "text": "up to 5.1 m · 24 h of rare waves",
+  "at": [
+   -32.50049648924482,
+   -7.498168945312501
+  ]
+ },
+ {
+  "store": "waves",
+  "id": 19970361,
+  "lat": -43,
+  "lon": -58.5,
+  "max": 5.4,
+  "hours": 72,
+  "places": 2383,
+  "interior": 541,
+  "em": "max",
+  "text": "up to 5.4 m · 72 h of rare waves",
+  "at": [
+   -43.00062985445002,
+   -58.50219726562501
+  ]
+ }
+]
