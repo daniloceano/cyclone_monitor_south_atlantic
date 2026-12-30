@@ -9,7 +9,7 @@ server paths of MASTER in this repository.
 
 ## What is published
 
-- **Code:** COMMIT_TO_FILL (merge of PR #46), or a later `main` only if `git diff --stat` between the two is empty for `site/`, `scripts/` and `data/`.
+- **Code:** `571b984` (merge of PR #46), or a later `main` only if `git diff --stat` between the two is empty for `site/`, `scripts/` and `data/`.
   The live commit (`a656d95` on 2026-12-29) must be its ancestor: check what is live before building; if it is not, stop.
 - **Data:** Swell `/home/danilocs/cyclone_monitor_site_data/2026-12-29-cm14/data/`: 1,491,602 files, 65.2 GB; `MANIFEST.sha256.txt`, sha256 `879a85ec…79f7`
   ([report](RUN_02_REPORT.md), step 8). The web machine already holds all but **261,415 files, 11.3 GB** (its live folder is `2026-12-23-cm11`).
