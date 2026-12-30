@@ -73,6 +73,11 @@ Check that what is published is exactly the build: compare sha256 of every file 
 `site/out/` and `<PUBLISH_DIR>/` (same file list, same hashes), and record the commit of
 `main` that was built.
 
+## Moving large data
+
+The lab's FTP server can be reached from Swell and from the Mac and is used to move large sets of files to the web machine in pieces, each checked against a
+manifest (route of front CM-12, amendment 1). It has no encryption: public data only. Host, account and password are not written in this repository.
+
 ## Updating data
 
 - Replacing the content of an existing JSON file is enough: no rebuild.
