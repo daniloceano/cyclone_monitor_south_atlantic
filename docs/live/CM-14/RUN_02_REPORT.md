@@ -1,7 +1,6 @@
 # CM-14 — Run 02: site data and preview (mandate 02)
 
-**State: stopped at the checks of step 2 (2026-12-29, 19:12:43 UTC). No preview. Both connections are used.** The stop came from a
-wrong test in `run_02/checks.py`, not from the data (below). Finishing needs Danilo's authorisation for more connections.
+**State: in progress.** Stopped at a wrong test (19:12 UTC, 2026-12-29); Danilo then authorised two more connections. Connection C done, D pending.
 
 ## Conditions (checked on the Mac, 2026-12-29)
 
@@ -65,3 +64,13 @@ The duration of the manifest (about 1.5 million files) was not measured.
 ## LEC pace
 
 3.93 s per time at 19:04 UTC and 3.95 s at 22:04 UTC. `retried_requests` went from 0 to 132, with no failure listed; cause not looked into.
+
+## Connection C — 2026-12-30, 01:51:00 to 01:51:28 UTC
+
+Authorised by Danilo ("Sim" to two more connections, same conditions). Right after an MPAS watcher's query (next one 497 s later), with no other ssh
+process on the Mac. Sent [`run_02/checks_v2.py`](run_02/checks_v2.py) (only change: `["sources"]`; 12 of 12 pass on the Mac and on Swell) and
+[`run_02/resume.sh`](run_02/resume.sh), started in `tmux` session `cm14m02`. Nothing is rebuilt. When the connection closed, the manifest was being made.
+`/home` had 263 GB free. `cm15copy` and the `lec-*` sessions were not touched.
+
+Steps 9 and 10 are written: [`../CM-08/CASES_CHECK.md`](../CM-08/CASES_CHECK.md), [`LOW_WIND_POINTS.md`](LOW_WIND_POINTS.md).
+Connection D is the same `bring.sh` call of connection B.
