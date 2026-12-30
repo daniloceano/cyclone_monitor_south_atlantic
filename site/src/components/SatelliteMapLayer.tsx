@@ -44,6 +44,7 @@ import {
   SatelliteProduct,
   Timestep,
 } from "@/types/cyclone";
+import { coastPath } from "@/lib/coast";
 import { loadCoastlines, satelliteImageUrl, satelliteValueUrl } from "@/lib/dataLoader";
 import {
   DEFAULT_ENCODING,
@@ -173,25 +174,7 @@ function valueCanvas(
   if (rings) {
     ctx.strokeStyle = COAST;
     ctx.beginPath();
-    for (const ring of rings) {
-      let lo0 = Infinity, lo1 = -Infinity, la0 = Infinity, la1 = -Infinity;
-      for (let i = 0; i < ring.length; i += 2) {
-        lo0 = Math.min(lo0, ring[i]);
-        lo1 = Math.max(lo1, ring[i]);
-        la0 = Math.min(la0, ring[i + 1]);
-        la1 = Math.max(la1, ring[i + 1]);
-      }
-      if (la1 < box.south || la0 > box.north) continue;
-      for (const shift of [-360, 0, 360]) {
-        if (lo1 + shift < box.west || lo0 + shift > box.east) continue;
-        for (let i = 0; i < ring.length; i += 2) {
-          const x = (ring[i] + shift - box.west) * sx;
-          const y = (box.north - ring[i + 1]) * sy;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-      }
-    }
+    coastPath(ctx, rings, box, (lat, lon) => [(lon - box.west) * sx, (box.north - lat) * sy]);
     ctx.stroke();
   }
   return canvas;
@@ -246,7 +229,7 @@ export default function SatelliteMapLayer({
 }: Props) {
   const { t, f } = useI18n();
   const { product, visible } = view;
-  const [opacity, setOpacity] = useState(0.85);
+  const [opacity, setOpacity] = useState(1);
   const [overlayUrl, setOverlayUrl] = useState<string | null>(null);
   const [drawnKey, setDrawnKey] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);

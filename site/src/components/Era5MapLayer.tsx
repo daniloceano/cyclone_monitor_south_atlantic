@@ -30,7 +30,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ImageOverlay, Pane, useMap, useMapEvents } from "react-leaflet";
 import { Timestep } from "@/types/cyclone";
-import { WIND_PALETTE } from "@/lib/colors";
+import { drawCoast } from "@/lib/coast";
+import { loadCoastlines } from "@/lib/dataLoader";
 import {
   ERA5_LAYERS,
   Era5Grid,
@@ -68,11 +69,10 @@ const hexRgb = (h: string): [number, number, number] => [
   parseInt(h.slice(3, 5), 16),
   parseInt(h.slice(5, 7), 16),
 ];
-const PALETTE_RGB = WIND_PALETTE.map(hexRgb);
 
 // The switches are kept when another cyclone is opened.
 let lastShow = { shade: true, contours: true, arrows: true };
-let lastOpacity = 0.7;
+let lastOpacity = 1;
 
 interface Box {
   south: number;
@@ -114,6 +114,7 @@ async function drawLayer(
   ];
 
   if (show.shade) {
+    const palette = layer.wind.colors.map(hexRgb);
     const img = ctx.createImageData(W, H);
     const d = img.data;
     for (let r = 0; r < H; r++) {
@@ -123,7 +124,7 @@ async function drawLayer(
         const b = windBand(Math.hypot(u, v), layer.wind);
         if (b < 0) continue;
         const o = (r * W + c) * 4;
-        const [R, G, B] = PALETTE_RGB[b];
+        const [R, G, B] = palette[b];
         d[o] = R;
         d[o + 1] = G;
         d[o + 2] = B;
@@ -131,6 +132,7 @@ async function drawLayer(
       }
     }
     ctx.putImageData(img, 0, 0);
+    drawCoast(ctx, await loadCoastlines(), box, px);
   }
 
   // Contours: marching squares on the grid nodes inside the window.

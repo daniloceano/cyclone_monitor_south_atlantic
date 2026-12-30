@@ -11,6 +11,15 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 | _(none at the moment)_ | | |
 
 
+## 2026-12-30
+
+| Decision | Rationale |
+|---|---|
+| **Opacity 100% by default** in the satellite and ERA5 layers. | Danilo, looking at CM-14's preview. The coast is drawn over the colours, because they now hide the base map (child's choice). |
+| **250 hPa wind in the colours of Alicia Bentley's maps.** | What researchers are used to, and it tells low from high levels at a glance. Bands of 10 m/s from 40 m/s, so 30 to 40 m/s no longer has colour. |
+| **Extremes of 10 m wind apart from the 10 m wind**, with the definition chosen by the user (rare in the year, rare in the month, fixed limits); the hours of the passage follow it. The same for waves. | Danilo proposed it and asked the child's opinion. |
+| **Side menu that can be widened by dragging its edge.** | Asked in the preview. |
+
 ## 2026-12-29
 
 | Decision | Rationale |

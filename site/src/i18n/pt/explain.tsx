@@ -56,13 +56,22 @@ export const explain: typeof en = {
     ],
     windField: [
       "As cores mostram a velocidade do vento a 10 m de altura em cada lugar, e as setas, para onde ele sopra.",
-      "Em “O que é raro”, cada lugar é comparado com ele mesmo: a cor mais escura marca vento que só acontece ali em 1% do tempo. Um vento de 13 m/s é raro na costa de São Paulo e comum no oceano mais ao sul. A comparação pode ser com o ano todo ou só com o mesmo mês.",
       "Os valores vêm de uma reanálise (ERA5): são médias, sem rajadas, e costumam ficar abaixo do pico real, sobretudo em ciclones pequenos.",
+    ],
+    windx: [
+      "O que é um vento extremo depende da definição, e aqui você escolhe. “Raro para o lugar” compara cada ponto com ele mesmo: um vento de 13 m/s é raro na costa de São Paulo e comum no oceano mais ao sul. p95 é o valor que só é passado em 5% do tempo ali. A comparação pode ser com o ano todo ou só com o mesmo mês.",
+      "“Limites fixos” usa o mesmo valor em todos os lugares, como os dos avisos da Marinha.",
+      "“Horas na passagem” soma o tempo que cada lugar passou além do valor escolhido em “Contar”, por isso muda com a definição. Os valores são médias de uma reanálise (ERA5), sem rajadas, e costumam ficar abaixo do pico real.",
     ],
     waves: [
       "A altura significativa é a média do terço mais alto das ondas. Ondas isoladas podem chegar perto do dobro.",
       "O período de pico é o tempo entre duas cristas das ondas com mais energia. Períodos longos indicam ondas que viajaram de longe.",
       "O vento de um ciclone cria ondas que seguem viagem por dias. Por isso pode haver mar alto longe do centro, ou depois que o ciclone já passou.",
+    ],
+    wavesx: [
+      "O que é uma onda extrema depende da definição, e aqui você escolhe. “Raro para o lugar” compara cada ponto com ele mesmo: p95 é a altura que só é passada em 5% do tempo ali, no ano todo ou no mesmo mês. “Limites fixos” usa a mesma altura em todos os lugares, como as dos avisos da Marinha.",
+      "Ondas viajam por dias. Para saber quais são deste ciclone, cada onda alta é seguida de volta, pela direção e pelo período, por até 72 horas. É uma aproximação.",
+      "“Maior valor” e “Horas na passagem” só contam as ondas além do valor escolhido em “Contar”, por isso mudam com a definição.",
     ],
     sst: [
       "É a temperatura da água na superfície, um valor por dia. Na costa da Argentina e do sul do Brasil, uma corrente fria e uma quente se encontram, e a temperatura muda muito em poucos quilômetros.",

@@ -54,6 +54,15 @@ export const WIND_PALETTE: readonly string[] = [
   "#4a0066",
 ];
 
+/**
+ * Jet stream (250 hPa), bands of 10 m/s from 40 to 110 m/s: the shading that researchers know
+ * from Alicia Bentley's maps (University at Albany; Danilo, 2026-12-30). The colours and levels
+ * are the ones public map code uses for the upper-level jet; its last two bands share a colour.
+ */
+export const JET_PALETTE: readonly string[] = [
+  "#99e3fb", "#47b6fb", "#0f77f7", "#ac97f5", "#a267f4", "#9126f5", "#e118f3",
+];
+
 /** WIND_PALETTE sampled at 6 evenly spaced points (linear interpolation). */
 const WIND_TRACK_BANDS = ["#ffeda0", "#fec25d", "#fd8038", "#e8241f", "#a50026", "#4a0066"];
 

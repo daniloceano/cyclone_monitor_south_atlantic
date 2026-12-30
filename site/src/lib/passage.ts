@@ -5,9 +5,10 @@
  * within 1000 km of its centre at that time; where circles of two cyclones of the
  * catalogue overlap, it belongs to the nearest centre. From the 6-hourly fields of the
  * cyclone's life: the strongest wind at each place, and the hours with wind beyond the
- * place's own p95 (each time counts for 6 h, so durations come in steps of 6 h).
+ * chosen definition of an extreme (lib/ocean.ts, loadThreshold; the default is the place's own
+ * p95). Each time counts for 6 h, so durations come in steps of 6 h.
  *
- * Waves travel, so a high wave (beyond the place's p95) is traced back (Danilo, 2026-12-22, as
+ * Waves travel, so a high wave (beyond the same definition) is traced back (Danilo, 2026-12-22, as
  * a first approximation): from the place, against the mean direction, at the deep-water group
  * speed of the peak period, 0 to 72 h in steps of 6 h. It belongs to the cyclone when one of
  * these earlier places was within 1000 km of the centre at that earlier time, and no other
@@ -18,7 +19,7 @@
 import type { Timestep } from "@/types/cyclone";
 import { loadYearDetails } from "@/lib/dataLoader";
 import { Era5Grid, Era5Meta, loadEra5Grid, nearestEra5Time, stampOf } from "@/lib/era5";
-import type { OceanLayer } from "@/lib/ocean";
+import { OceanLayer, Threshold, passes } from "@/lib/ocean";
 
 export const PASSAGE_KM = 1000;
 const EARTH_KM = 6371;
@@ -27,7 +28,7 @@ const RAD = Math.PI / 180;
 export interface Passage {
   /** Strongest value at each place (waves: only the high ones); NaN where nothing is the cyclone's. */
   max: Era5Grid;
-  /** Hours beyond p95; NaN as above. */
+  /** Hours beyond the threshold; NaN as above. */
   hours: Era5Grid;
 }
 
@@ -40,7 +41,7 @@ const hav = (lat: number, lon: number, c: Centre) =>
 
 /** Adds one time to `max` and `hours` (arrays on the grid of `v`). */
 export function addTime(
-  max: Float32Array, hours: Float32Array, v: Era5Grid, p95: Era5Grid, own: Centre, others: Centre[], stepHours: number
+  max: Float32Array, hours: Float32Array, v: Era5Grid, bound: Threshold, own: Centre, others: Centre[], stepHours: number
 ) {
   const limit = Math.sin(PASSAGE_KM / (2 * EARTH_KM)) ** 2;
   const reach = PASSAGE_KM / EARTH_KM / RAD;
@@ -57,7 +58,7 @@ export function addTime(
       const h = hav(lat, lon, own);
       if (h > limit || rivals.some((o) => hav(lat, lon, o) < h)) continue;
       if (!(max[i] >= x)) max[i] = x;
-      hours[i] = (Number.isNaN(hours[i]) ? 0 : hours[i]) + (x > p95.values[i] ? stepHours : 0);
+      hours[i] = (Number.isNaN(hours[i]) ? 0 : hours[i]) + (passes(x, bound, i) ? stepHours : 0);
     }
   }
 }
@@ -70,12 +71,12 @@ export type Lag = { hours: number; own: Centre; others: Centre[] };
 
 /** Adds one time of the waves: `lags` are the cyclone's centres 0 to 72 h before it. */
 export function addWaveTime(
-  max: Float32Array, hours: Float32Array, hs: Era5Grid, tp: Era5Grid, mwd: Era5Grid, p95: Era5Grid, lags: Lag[], stepHours: number
+  max: Float32Array, hours: Float32Array, hs: Era5Grid, tp: Era5Grid, mwd: Era5Grid, bound: Threshold, lags: Lag[], stepHours: number
 ) {
   const limit = Math.sin(PASSAGE_KM / (2 * EARTH_KM)) ** 2;
   for (let i = 0; i < hs.values.length; i++) {
     const x = hs.values[i];
-    if (!(x > p95.values[i]) || Number.isNaN(tp.values[i]) || Number.isNaN(mwd.values[i])) continue;
+    if (!passes(x, bound, i) || Number.isNaN(tp.values[i]) || Number.isNaN(mwd.values[i])) continue;
     const lat = (hs.latFirst + Math.floor(i / hs.cols) * hs.dlat) * RAD;
     const lon = (hs.lonFirst + (i % hs.cols) * hs.dlon) * RAD;
     const from = mwd.values[i] * RAD;
@@ -112,17 +113,21 @@ async function otherCentres(trackId: number | string, dates: string[]): Promise<
 }
 
 export async function loadPassage(
-  layer: OceanLayer, meta: Era5Meta, p95: Era5Grid, trackId: number | string,
+  layer: OceanLayer, meta: Era5Meta, boundAt: (iso: string) => Promise<Threshold>, trackId: number | string,
   timesteps: Pick<Timestep, "date" | "lat" | "lon">[]
 ): Promise<Passage> {
   const steps = timesteps.filter((s) => nearestEra5Time(s.date, meta) === s.date);
   if (!steps.length) throw new Error("no time of the store in this track");
   const step = meta.time.step_hours;
   const others = await otherCentres(trackId, steps.map((s) => s.date));
-  const n = p95.values.length;
+  const g0 = meta.grid;
+  const n = g0.rows * g0.cols;
   const max = new Float32Array(n).fill(NaN);
   const hours = new Float32Array(n).fill(NaN);
-  if (layer.id === "waves") {
+  const grid = (values: Float32Array): Era5Grid => ({
+    values, rows: g0.rows, cols: g0.cols, latFirst: g0.lat_first, lonFirst: g0.lon_first, dlat: g0.dlat, dlon: g0.dlon,
+  });
+  if (layer.base === "waves") {
     const ms = (iso: string) => Date.parse(`${iso}Z`);
     const own = new Map(steps.map((s) => [ms(s.date), s]));
     const times: string[] = [];
@@ -135,22 +140,24 @@ export async function loadPassage(
       const grids = await Promise.all(
         part.map((d) => Promise.all(["hs", "tp", "mwd"].map((f) => loadEra5Grid(layer.store, meta, f, stampOf(d)))))
       );
+      const bounds = await Promise.all(part.map(boundAt));
       grids.forEach(([hs, tp, mwd], k) => {
         const lags: Lag[] = [];
         for (let h = 0; h <= TRACE_HOURS; h += step) {
           const c = own.get(ms(part[k]) - h * 3.6e6);
           if (c) lags.push({ hours: h, own: c, others: others.get(c.date) ?? [] });
         }
-        addWaveTime(max, hours, hs, tp, mwd, p95, lags, step);
+        addWaveTime(max, hours, hs, tp, mwd, bounds[k], lags, step);
       });
     }
-    return { max: { ...p95, values: max }, hours: { ...p95, values: hours } };
+    return { max: grid(max), hours: grid(hours) };
   }
   // A few at a time: long tracks have more than a hundred files.
   for (let i = 0; i < steps.length; i += 6) {
     const part = steps.slice(i, i + 6);
     const grids = await Promise.all(part.map((s) => loadEra5Grid(layer.store, meta, layer.field, stampOf(s.date))));
-    grids.forEach((g, k) => addTime(max, hours, g, p95, part[k], others.get(part[k].date) ?? [], step));
+    const bounds = await Promise.all(part.map((s) => boundAt(s.date)));
+    grids.forEach((g, k) => addTime(max, hours, g, bounds[k], part[k], others.get(part[k].date) ?? [], step));
   }
-  return { max: { ...p95, values: max }, hours: { ...p95, values: hours } };
+  return { max: grid(max), hours: grid(hours) };
 }
