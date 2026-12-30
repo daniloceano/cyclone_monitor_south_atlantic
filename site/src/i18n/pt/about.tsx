@@ -439,7 +439,9 @@ export const about: AboutMessages = {
           </p>
           <p>
             <strong>Conferência.</strong> Em 300 horas sorteadas, 293 valores ficaram a até 0,05&nbsp;m/s do ERA5 e 7
-            ficaram abaixo, dois deles por quase 4&nbsp;m/s. A causa ainda não é conhecida. Versões anteriores deste site
+            ficaram abaixo, dois deles por quase 4&nbsp;m/s. Nos 7, o centro estava logo a leste do meridiano de Greenwich
+            (0°), e o banco de trajetórias só tinha procurado o vento do lado leste. Refizemos a conta com o ERA5 e o
+            resultado bateu. Os valores não foram corrigidos; isso não atinge ciclones perto da América do Sul. Versões anteriores deste site
             mostravam outro produto, o máximo e o percentil 99 em quatro quadrantes a 10 m e a 100 m, para parte dos
             ciclones. Os dois não são comparáveis e nunca são misturados.
           </p>
@@ -484,8 +486,9 @@ export const about: AboutMessages = {
       idêntica no novo.
     </>,
     <>
-      <strong>Vento dos ciclones:</strong> os 6° em volta do centro podem incluir um sistema vizinho e, em uma conferência de
-      300 horas, 7 valores ficaram abaixo do ERA5, dois deles por quase 4&nbsp;m/s. A causa ainda não é conhecida.
+      <strong>Vento dos ciclones:</strong> os 6° em volta do centro podem incluir um sistema vizinho e, quando o
+      centro está logo a leste de Greenwich (0°), o valor pode ficar baixo, porque falta o vento a oeste do meridiano (na
+      conferência, até 4&nbsp;m/s a menos).
     </>,
     <>
       A detecção das trajetórias depende dos limiares de sensibilidade do algoritmo de rastreamento; sistemas muito fracos

@@ -447,9 +447,9 @@ export default function OceanMapLayer({
                   </div>
                   <div className="flex text-[9px] tabular-nums text-slate-600">
                     {scale.below !== null && <span className="flex-1" />}
-                    {scale.edges.map((e) => (
+                    {scale.edges.map((e, i) => (
                       <span key={e} className="flex-1">
-                        <span className="inline-block -translate-x-1/2">{fmt.num(e, Number.isInteger(e) ? 0 : 1)}</span>
+                        <span className={`inline-block ${i || scale.below !== null ? "-translate-x-1/2" : ""}`}>{fmt.num(e, Number.isInteger(e) ? 0 : 1)}</span>
                       </span>
                     ))}
                   </div>

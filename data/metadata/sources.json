@@ -50,7 +50,7 @@
         "Wind (front CM-14): columns wind10, wind10_lon_source and wind10_lat_source of catalogue_points.parquet, for every cyclone; speed rounded to 2 decimals and place to 0.01 deg. The cyclone's value is the highest of its hours (max_wind10_6deg). It is also the place tested by the filter of basins."
       ],
       "conventions": [
-        "wind10: identified as the highest ERA5 10 m wind (0.25 deg) within 6 deg of the centre by comparison with ERA5 (front CM-08), not by a document of the source. 293 of 300 random points agree within 0.05 m/s; 7 are lower than ERA5, two of them by almost 4 m/s, cause not known. The 6 deg may include a neighbouring system."
+        "wind10: identified as the highest ERA5 10 m wind (0.25 deg) within 6 deg of the centre by comparison with ERA5 (front CM-08), not by a document of the source. 293 of 300 random points agree within 0.05 m/s; 7 are lower than ERA5, two of them by almost 4 m/s: with the centre just east of Greenwich (0 deg) the source leaves out the wind west of the meridian (checked against ERA5 on 2026-12-30, front CM-14). The 6 deg may include a neighbouring system."
       ]
     },
     "tracks_lec": {

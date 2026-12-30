@@ -72,7 +72,7 @@ export const explain: typeof en = {
     wind: [
       "Em cada hora, é o vento mais forte a 10 m da superfície a até uns 670 km (6°) do centro. É o valor de um lugar, não da área toda.",
       "Ele pode ser de um sistema vizinho, se houver um tão perto.",
-      "Os valores vêm de uma reanálise (ERA5), sem rajadas, e costumam ficar abaixo dos picos reais. Em uma conferência de 300 horas, 7 estavam abaixo do próprio ERA5, duas delas por quase 4 m/s. Ainda não sabemos por quê.",
+      "Os valores vêm de uma reanálise (ERA5), sem rajadas, e costumam ficar abaixo dos picos reais. Quando o centro está logo a leste de Greenwich (0°), longe do Brasil, o valor pode sair ainda mais baixo: o banco de trajetórias deixa de fora o vento do outro lado do meridiano.",
     ],
     cps: [
       "Os dois gráficos mostram que tipo de ciclone é este, pela temperatura. O eixo horizontal diz se o centro é quente (direita) ou frio (esquerda) na parte baixa da atmosfera.",

@@ -2,7 +2,17 @@
 
 Step 10 of [mandate 02](MANDATE-02.md): the rows of `explosive_verify.csv` with `wind10_minus_era5_6deg` below −0.05 (7 of 300), with 3 hours before and after,
 from `catalogue_points.parquet`, read on Swell on 2026-12-29 by [`tables.py`](run_02/tables.py). Raw table: [`low_wind.csv`](run_02/low_wind.csv).
-Times in UTC, wind in m/s. The hour of the row is in bold. A cyclone has fewer than 7 lines where its track has no point. No conclusion is drawn here.
+Times in UTC, wind in m/s. The hour of the row is in bold. A cyclone has fewer than 7 lines where its track has no point.
+
+## Cause found (child conversation, 2026-12-30)
+
+**When the centre is just east of Greenwich, the source looked for the wind only east of the meridian.** The public ERA5 was read in the cloud for all
+43 hours of the tables below and the highest wind within 6° calculated twice: in the whole circle, and only on the side of the
+meridian where the centre is. The second equals `wind10` in all 43 hours (within 0.01 m/s, the rounding here); the first is higher in the 7 rows and in most hours with the
+centre between 0° and about 9° E. With the centre just west (10 hours) the two agree, so nothing is known to be missing there, but these hours do not prove
+that the eastern side was looked at. The largest difference is 3.98 m/s. Nothing was corrected: the site and the registry of sources explain it.
+
+The same cut may exist in the source's pressure minimum (`mslp`), used by CM-08. **Not checked.** See IDEAS I-42.
 
 ## 19800287 — row of 1980-05-03 13:00, difference -0.33 m/s
 
