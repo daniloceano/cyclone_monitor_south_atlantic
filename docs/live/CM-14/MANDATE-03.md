@@ -1,7 +1,7 @@
 # CM-14 — Mandate 03: publish wind, waves and sea temperature on MASTER
 
-**Status: draft. Not authorised.** Danilo has not accepted the preview yet. Handing this mandate over after his acceptance is the
-authorisation to publish and to make the Swell connections of step 2, and only those.
+**Status: authorised.** Danilo accepted the preview of [run 02B](RUN_02_REPORT.md) on 2026-12-30 at 09:29 BRT and allowed its publication, without the
+numbers by quadrant and with at most two short connections to Swell beside the MPAS watchers (decision card "Aceito, pode publicar").
 
 For **Claude Code on Danilo's Mac**. Rules, access to the web machine, "Do not" list and privacy: [CM-12 mandate 01](../CM-12/MANDATE-01.md)
 and [how it went](../CM-12/PUBLISH_MASTER.md). Access to Swell: `AGENTS.md`, section 9, which prevails over this text. No host names, users or
@@ -22,6 +22,8 @@ server paths of MASTER in this repository.
       in the temporary FTP folder, in pieces of up to 0.4 GB, at most 6 waiting (route of CM-12, amendment 1; scripts in `~/cm12_tmp/` on Swell and `~/cm12_transfer/`
       on the Mac). Make the list by comparing the two manifests, not by date. Send the manifest too. Disconnect.
    2. Second: only if the sender stops before the end, or to confirm its end. Never a third without Danilo's ok.
+   - Before connecting, Danilo must have opened the session to the entry point of the web machine and typed the FTP password on his Mac, as on 2026-12-28: test both
+     first (step 1 and an FTP listing), so that no Swell connection is spent in vain. The upload to the FTP goes on by itself on Swell and needs no ssh.
    - Do not stop or pause LEC, CM-15 or MPAS jobs. If CM-15 is using its connection, wait.
 3. **New data folder** `2026-12-29-cm14` on the web machine, beside the live one:
    1. `cp -al` of the live data folder; then, in the new folder only, remove the links of `wind/` and of the 49 files outside the three stores that differ

@@ -15,6 +15,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **CM-14's preview accepted; publication on MASTER authorised** ([mandate 03](CM-14/MANDATE-03.md)). The numbers by quadrant stay out of the site. Two short connections to Swell are allowed for it, beside the MPAS watchers. | Decision card, 09:29 BRT. The scope of the front is met; the present site is kept for going back. |
 | **Opacity 100% by default** in the satellite and ERA5 layers. | Danilo, looking at CM-14's preview. The coast is drawn over the colours, because they now hide the base map (child's choice). |
 | **250 hPa wind in the colours of Alicia Bentley's maps.** | What researchers are used to, and it tells low from high levels at a glance. Bands of 10 m/s from 40 m/s, so 30 to 40 m/s no longer has colour. |
 | **Extremes of 10 m wind apart from the 10 m wind**, with the definition chosen by the user (rare in the year, rare in the month, fixed limits); the hours of the passage follow it. The same for waves. | Danilo proposed it and asked the child's opinion. |
