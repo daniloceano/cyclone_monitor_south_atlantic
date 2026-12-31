@@ -25,12 +25,13 @@ No CDS key is used: the run reads only the public ARCO-ERA5 bucket (`storage.goo
 1. **Is Swell free?** `tmux ls`, `uptime`, and the CM-06 progress (`lec-arco`, `docs/live/CM-06/`). If its
    production, or any other run of the project, is still going, stop and report in one line. Never stop or slow another job.
 2. **Output folder:** new products go to Danilo's storage area (decision of 2026-12-22). Set
-   `OUT=/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed` (create it; if CM-14 already uses another name for the
-   catalogue's products there, use the same parent and say so). Check with `df -h` that 5 GB are free (the result is under 1 GB) and
+   `OUT=/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed` (it exists: since 2026-12-31 it holds the whole
+   catalogue, checked by CM-15; write only `cps_*` paths there). Check with `df -h` that 5 GB are free (the result is under 1 GB) and
    measure the writing: 500 files of 100 kB in a test folder of your own, then remove that folder. If the area cannot be written to or this takes
-   more than 60 s, use the catalogue clone's `data/processed/` instead (leave `--out` away) and record why.
-   Every `make_cps.py` command below takes `--out $OUT`; the track table is still read from the clone's `data/processed/`.
-3. **Catalogue clone** `/home/danilocs/south-atlantic-cyclone-catalogue/`: `git pull` on `main` (must include PRs #13, #15, #17 and #23).
+   more than 60 s, use `OUT=/home/danilocs/south-atlantic-cyclone-catalogue/data/processed` instead and record why.
+   Every `make_cps.py` command below takes `--out $OUT`; the track table is read from the storage area, the default of
+   `config/paths.yaml` (check that `SACAT_DATA` is not set).
+3. **Catalogue clone** `/home/danilocs/south-atlantic-cyclone-catalogue/`: `git pull` on `main` (must include PRs #13, #15, #17, #23 and #26).
    Env `sacat312`: `pip install -e ".[cps]"`. `pytest -q tests/test_cps.py` must pass **with no skipped test**.
 4. **Plan:** `python scripts/cps/make_cps.py plan --out $OUT`. Record it all. Expected: 25,508 tracks (the 2026-12-16 build),
    first and last time inside 1979-01 to 2021-01, about 1.6 TB. `tracks_crossing_180` counts jumps between 3-hourly positions and should be
