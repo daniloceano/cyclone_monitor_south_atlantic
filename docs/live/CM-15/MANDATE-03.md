@@ -1,7 +1,7 @@
 # CM-15 — Mandate 03: site data made from the storage area, compared with those in `/home`
 
-**Status: ready. Waits for Danilo's ok for two short connections and for the sizes of the folders of `/home/danilocs`** (asked by the child on 2026-12-30). Do not
-run before that ok is written here.
+**Status: ready. Danilo allowed two short connections for it, with MPAS running, and the sizes of the folders of `/home/danilocs`, on 2026-12-30** (decision
+card "Liberar conexões e medição"). No third connection.
 
 For **Claude Code on Danilo's Mac**. **[AGENTS.md § 9](../../../AGENTS.md#9-access-to-swell) prevails over every step.** The rules of
 [mandate 01](MANDATE-01.md), "Beside the MPAS watchers" and "Before connecting", hold here too. **Nothing is deleted, moved or overwritten.**
