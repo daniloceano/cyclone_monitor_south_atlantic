@@ -17,9 +17,9 @@ Third-party data and folders of other projects are not touched. Out of scope: pu
 | T3 — Inventory and test of the storage area | done 2026-12-29 | [Report](RUN_01_REPORT.md). **Gate passed:** hard links work, 318 TB free, projected copy 7 h 40 min. Quota and backup not known. |
 | T4 — Copy and check | done 2026-12-30: 1,339,675 files, 59.16 GB, all equal to the originals ([report](RUN_02_REPORT.md)) | [MANDATE-02.md](MANDATE-02.md), [`copy_to_sto.sh`](copy_to_sto.sh). It stopped at the end of the last check because of a mistake of the child in the script: the catalogue and the site each have a `build_log.json`, and the two were compared. |
 | T5 — Site data built from the new place, compared with the build in `/home` | done 2026-12-31: 1,491,602 files in each, none missing or extra; only dates, folder names and link counts differ ([report](RUN_03_REPORT.md)) | [MANDATE-03.md](MANDATE-03.md), [`finish_copy.sh`](finish_copy.sh). Reference: `2026-12-29-cm14` (code `a3196fb`), the build being published. |
-| T6 — Switch the paths, provenance, `data_status.json` | to do | |
+| T6 — Switch the paths, provenance, `data_status.json` | done on GitHub 2026-12-31; on Swell, waits for the `git pull` of the two clones | Catalogue PR [#26](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/26) (150 tests passed) and site PR [#50](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/50). `data_status.py --refresh` tested only with a stand-in for Swell: the real one goes in the next connection. |
 | T7 — LEC | to do, last | Only after CM-06's run ends and is checked. |
-| T8 — List of originals to delete, to Danilo | to do | With the old satellite images (F4) and the old folders of F5. |
+| T8 — List of originals to delete, to Danilo | list ready 2026-12-31, nothing authorised | [DELETE_LIST.md](DELETE_LIST.md). About 70 GB, only after CM-14 is accepted and the LEC ends. |
 
 ## Plan (small decisions of the child, reversible)
 
@@ -88,5 +88,6 @@ the speed test may come out slower than normal. **`/home` lost 77 GB in a day** 
 ### F8 — `/home` goes on filling up (2026-12-30)
 
 356 GB free on the 28th, 274 on the 29th, 240 on the 30th (22:09, Brasília). CM-14's build explains about 11 GB. At 34 GB in 30 hours it would be full in about 9 days, if the pace holds. Mandate
-03 adds up the sizes by folder, with Danilo's ok. On the web machine, some wind files of `2026-12-29-cm14` may come from GitHub and differ from Swell's by rounding (CM-14, mandate 03B);
+03 adds up the sizes by folder, with Danilo's ok. **Result (31st, 06:01, Brasília): 227 GB free.** The whole project has 75.6 GB there and at least 2.6 GB of it changed since the 28th, so most of the loss comes from
+elsewhere. Danilo has the list of folders in his Claude Code conversation. On the web machine, some wind files of `2026-12-29-cm14` may come from GitHub and differ from Swell's by rounding (CM-14, mandate 03B);
 the comparison here is with Swell's.

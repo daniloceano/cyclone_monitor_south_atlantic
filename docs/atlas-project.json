@@ -553,7 +553,7 @@
       "title": "CM-15 — Dados na STO",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-15",
-      "summary": "Mudança dos dados da Swell para a área de armazenamento, com cópia conferida; nada é apagado sem o ok do Danilo. Preparação no GitHub em andamento; o inventário na Swell espera a vez, depois da CM-06.",
+      "summary": "Mudança dos dados da Swell para a área de armazenamento, com cópia conferida; nada é apagado sem o ok do Danilo. Cópia de 59 GB conferida, site de teste igual ao publicado e caminhos trocados em 31/12/2026. Falta mover o LEC, depois da CM-06, e decidir o que apagar.",
       "state": "active",
       "since": "2026-12-29",
       "authorization": {

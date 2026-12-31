@@ -18,8 +18,8 @@ _Last updated: 2026-12-31 (CM-14 being published; CM-17 opened)._
 >    on GitHub and pass through Danilo's Mac. It does not need Swell any more. Then: live check and his acceptance.
 > 2. **CM-06 (LEC):** 10,241 of 25,510 cyclones on 29 December, failures of the outage back in the queue; projected end between the evening of
 >    1 January and the afternoon of 2 January, **from before the slow network of 30 December**. Then: checks, site, and the two decisions of I-40.
-> 3. **CM-15:** copy to the storage area done and checked (59.16 GB). Test build next, with two connections allowed
->    ([mandate 03](CM-15/MANDATE-03.md)). Nothing deleted.
+> 3. **CM-15:** copy checked, test build equal, paths switched on GitHub. Nothing deleted: [the list](CM-15/DELETE_LIST.md) waits for CM-14's acceptance and
+>    the end of the LEC. The clones on Swell still need a `git pull`.
 > 4. **CM-07:** CPS of the whole catalogue, when the LEC ends and is checked.
 > 5. **CM-17:** promotional video in English, opened on 2026-12-31. Its statistics scene waits for CM-13. It must not go out saying that the
 >    LEC and the CPS exist for every cyclone before that is true.
@@ -76,7 +76,7 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 | CM-12 | Classroom and sharing (I-24, I-25, search of I-27, I-30) | `done` 2026-12-24 (accepted by Danilo; live on MASTER; [handoff](CM-12/HANDOFF.md)) | 2026-12-22 | [CM-12/](CM-12/) |
 | CM-14 | Extreme-wind field, waves and sea surface temperature (I-28, I-29, I-32) | `active` (opened 2026-12-22; preview accepted 2026-12-30, publication on MASTER running) | 2026-12-22 | [CM-14/](CM-14/) |
 | CM-16 | Credit of the catalogue, texts and animation (authorship of the source database; "diagrama de fase"; Methods that open and close; play by the times of the satellite or of ERA5) | `done` (live on MASTER since 2026-12-24, accepted by Danilo 2026-12-28; [handoff](CM-16/HANDOFF.md)) | 2026-12-24 | CM-16/ |
-| CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `active` (opened 2026-12-29; copy done and checked 2026-12-30; test build next) | 2026-12-29 | [CM-15/](CM-15/) |
+| CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `active` (opened 2026-12-29; copied, tested and paths switched 2026-12-31; waits for CM-14 and CM-06 to delete the originals and move the LEC) | 2026-12-29 | [CM-15/](CM-15/) |
 | CM-17 | Promotional video of the tool, in English | `active` (opened 2026-12-31; first version delivered for review; statistics scene waits for CM-13, release waits for CM-06 and CM-07) | 2026-12-31 | [CM-17/](CM-17/) |
 | CM-18 | Period, energy and origin of the waves (I-43, I-38) | `not-opened` (authorised 2026-12-30; opens when CM-14 is accepted on the live site) | — | — |
 | CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `not-opened` (last in the queue: after CM-06, CM-07, CM-08, CM-14 and CM-18, and after the two decisions of I-40) | — | — |
