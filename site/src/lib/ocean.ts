@@ -8,27 +8,35 @@
  *     values exceeded at most 10, 5 and 1 % of the time at that place (00 = whole year, 01–12 = month);
  *   sst/climatology/sst_mean_{001..366}   usual temperature of that day of the year.
  *
- * Each layer shows the value itself or the value compared with what is usual there:
- * rarity bands for wind and waves, the anomaly for the sea temperature.
+ * Wind and waves are two layers each (Danilo, 2026-12-30): the value, and the extremes, where the
+ * definition of an extreme is chosen (the place's own percentiles, of the year or of the month,
+ * or fixed limits) and is the same for the selected time and for the hours of the passage.
  */
 
 import { WIND_PALETTE } from "@/lib/colors";
-import { Era5Grid, Era5Meta, Era5Store, isGlobal, loadClimatology, sample } from "@/lib/era5";
+import { Era5Grid, Era5Meta, Era5Store, FieldLayerId, isGlobal, loadClimatology, sample } from "@/lib/era5";
 
-export type OceanLayerId = "wind" | "waves" | "sst";
-/**
- * The value, or the value compared with what is usual: with the whole year ("compared") or,
- * for wind and waves, with the same month ("month"; Danilo, 2026-12-22: both, by a button).
- * The sea temperature is always compared with the same time of year.
- * "limits": wind and waves beyond the fixed limits of LIMITS.
- */
-export type OceanMode = "value" | "compared" | "month" | "limits" | PassageMode;
-/** Whole passage of the cyclone (lib/passage.ts), wind and waves: strongest value, hours beyond p95. */
-export type PassageMode = "max" | "hours";
-export const isPassage = (m: OceanMode): m is PassageMode => m === "max" || m === "hours";
-/** The mode a layer can really show: the sea temperature has no passage and no limits. */
-export const modeFor = (layer: OceanLayerId, m: OceanMode): OceanMode =>
-  (isPassage(m) || m === "limits") && layer === "sst" ? "value" : m;
+export type OceanBase = "wind" | "waves" | "sst";
+export type OceanLayerId = Exclude<FieldLayerId, "surface" | "z500" | "jet250">;
+
+/** What defines an extreme: percentiles of the whole year, of the same month, or fixed limits. */
+export type ExtremeDef = "year" | "month" | "limits";
+export const EXTREME_DEFS: ExtremeDef[] = ["year", "month", "limits"];
+/** The selected time, the strongest value or the hours of the passage, the sea's departure from normal. */
+export type OceanShow = "now" | "max" | "hours" | "anomaly";
+
+/** What the user chose, shared by the layers of wind, waves and sea temperature. */
+export interface OceanView {
+  show: OceanShow;
+  def: ExtremeDef;
+  /** Which percentile or limit counts in the passage (index in PERCENTILES or LIMITS). */
+  level: number;
+}
+export const DEFAULT_OCEAN: OceanView = { show: "now", def: "year", level: 1 }; // p95, or the second limit
+
+/** What a layer draws for a choice. */
+export type OceanMode = "value" | "anomaly" | "max" | "hours" | ExtremeDef;
+export const isPassage = (m: OceanMode): m is "max" | "hours" => m === "max" || m === "hours";
 
 /** Discrete scale: colours[i] fills edges[i] ≤ v < edges[i + 1]; the last is open-ended. */
 export interface Scale {
@@ -40,6 +48,11 @@ export interface Scale {
 
 export interface OceanLayer {
   id: OceanLayerId;
+  base: OceanBase;
+  /** What it can show, in the order of the list; the first is the default. */
+  shows: OceanShow[];
+  /** Only what is beyond the chosen definition. */
+  extreme: boolean;
   store: Era5Store;
   field: string;
   unit: string;
@@ -55,20 +68,36 @@ const SEA_PALETTE = [
   "#96203a",
 ];
 
+type Shared = Omit<OceanLayer, "id" | "extreme" | "shows">;
+const WIND: Shared = {
+  base: "wind", store: "wind025", field: "ws10", unit: "m/s", decimals: 1,
+  value: { edges: [8, 10, 12, 14, 16, 18, 20, 22, 24], colors: WIND_PALETTE, below: null },
+};
+const WAVES: Shared = {
+  base: "waves", store: "waves", field: "hs", unit: "m", decimals: 1,
+  value: { edges: [2, 3, 4, 5, 6, 7, 8, 9, 10], colors: WAVE_PALETTE, below: null },
+};
+
 export const OCEAN_LAYERS: OceanLayer[] = [
+  { ...WIND, id: "wind", extreme: false, shows: ["now", "max"] },
+  { ...WIND, id: "windx", extreme: true, shows: ["now", "hours"] },
+  { ...WAVES, id: "waves", extreme: false, shows: ["now"] },
+  // Only high waves are traced back to the cyclone, so their maximum depends on the definition.
+  { ...WAVES, id: "wavesx", extreme: true, shows: ["now", "max", "hours"] },
   {
-    id: "wind", store: "wind025", field: "ws10", unit: "m/s", decimals: 1,
-    value: { edges: [8, 10, 12, 14, 16, 18, 20, 22, 24], colors: WIND_PALETTE, below: null },
-  },
-  {
-    id: "waves", store: "waves", field: "hs", unit: "m", decimals: 1,
-    value: { edges: [2, 3, 4, 5, 6, 7, 8, 9, 10], colors: WAVE_PALETTE, below: null },
-  },
-  {
-    id: "sst", store: "sst", field: "sst", unit: "°C", decimals: 1,
+    id: "sst", base: "sst", extreme: false, shows: ["now", "anomaly"],
+    store: "sst", field: "sst", unit: "°C", decimals: 1,
     value: { edges: [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30], colors: SEA_PALETTE, below: "#1c1240" },
   },
 ];
+
+/** What a layer really shows for a choice that may come from another layer. */
+export const showFor = (layer: OceanLayer, v: OceanView): OceanShow =>
+  layer.shows.includes(v.show) ? v.show : layer.shows[0];
+export const modeFor = (layer: OceanLayer, v: OceanView): OceanMode => {
+  const show = showFor(layer, v);
+  return show === "now" ? (layer.extreme ? v.def : "value") : show;
+};
 
 /** Percentiles of the rarity bands and their colours (beyond p90, p95 and p99). */
 export const PERCENTILES = [90, 95, 99] as const;
@@ -81,7 +110,7 @@ export const ANOMALY: Scale = {
   below: "#1f4e94",
 };
 
-/** Hours with rare wind (steps of 6 h). */
+/** Hours beyond the chosen definition (steps of 6 h). */
 export const HOURS: Scale = {
   edges: [6, 12, 18, 24, 36, 48],
   colors: ["#fde8a6", "#fdbb5c", "#f07f3c", "#cf3a2c", "#8c1330", "#4a0a3a"],
@@ -97,16 +126,19 @@ export const HOURS: Scale = {
  *   wind 25 m/s: reference given by Danilo, without a norm behind it.
  */
 const LIMIT_COLORS = ["#fde08a", "#f5a742", "#d9482b", "#7a1230"] as const;
-export const LIMITS: Record<"wind" | "waves", Scale> = {
+export const LIMITS: Record<Exclude<OceanBase, "sst">, Scale> = {
   wind: { edges: [14.4, 17.5, 20, 25], colors: LIMIT_COLORS, below: null },
   waves: { edges: [2.5, 3, 3.5, 4], colors: LIMIT_COLORS, below: null },
 };
+
+/** v ≥ edge in 32 bits, as the fields are kept: a stored 14.4 is a little below the 64-bit one. */
+export const reaches = (v: number, edge: number) => Math.fround(v) >= Math.fround(edge);
 
 /** Colour of a value, or null when nothing is drawn. */
 export function scaleColor(v: number, s: Scale): string | null {
   if (Number.isNaN(v)) return null;
   let i = -1;
-  while (i + 1 < s.edges.length && v >= s.edges[i + 1]) i++;
+  while (i + 1 < s.edges.length && reaches(v, s.edges[i + 1])) i++;
   return (i < 0 ? s.below : s.colors[i]) || null;
 }
 
@@ -119,10 +151,32 @@ export function dayOfYear(iso: string): string {
 /** The usual values a time is compared with: three percentiles, or the mean of the day. */
 export function loadUsual(layer: OceanLayer, meta: Era5Meta, iso: string, mode: OceanMode): Promise<Era5Grid[]> {
   const names =
-    layer.id === "sst"
+    layer.base === "sst"
       ? [`sst_mean_${dayOfYear(iso)}`]
       : PERCENTILES.map((p) => `${layer.field}_p${p}_${mode === "month" ? iso.slice(5, 7) : "00"}`);
   return Promise.all(names.map((n) => loadClimatology(layer.store, meta, layer.field, n)));
+}
+
+/** The bound a value must pass to count in the passage, at every grid point. */
+export interface Threshold {
+  values: ArrayLike<number>;
+  /** Fixed limits count from the value itself (≥), percentiles beyond it (>), as in the colours. */
+  inclusive: boolean;
+}
+export const passes = (x: number, t: Threshold, i: number) => (t.inclusive ? reaches(x, t.values[i]) : x > t.values[i]);
+
+export const levelsOf = (base: OceanBase, def: ExtremeDef): readonly number[] =>
+  def === "limits" && base !== "sst" ? LIMITS[base].edges : PERCENTILES;
+
+/** The chosen definition at a time (only the month's percentiles change along the passage). */
+export async function loadThreshold(layer: OceanLayer, meta: Era5Meta, v: OceanView, iso: string): Promise<Threshold> {
+  const levels = levelsOf(layer.base, v.def);
+  const level = levels[Math.min(v.level, levels.length - 1)];
+  if (v.def === "limits") {
+    return { values: new Float32Array(meta.grid.rows * meta.grid.cols).fill(level), inclusive: true };
+  }
+  const name = `${layer.field}_p${level}_${v.def === "month" ? iso.slice(5, 7) : "00"}`;
+  return { values: (await loadClimatology(layer.store, meta, layer.field, name)).values, inclusive: false };
 }
 
 /** Bilinear value, or the nearest grid point where a neighbour has no data (coasts). */

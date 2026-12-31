@@ -31,7 +31,7 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
 | T1 — Open the front: Atlas item `active`, this folder, queue line | done 2026-12-21 | |
 | T2 — Mandate 01 (Swell): catalogue population in the rerun workflow, key preflight, pilots, start of the full run | Part A done 2026-12-22; run in progress | Production since 2026-12-22 12:41 UTC, projected end about 2026-12-28 ([RUN_01_REPORT.md](RUN_01_REPORT.md)); 83 reused, 507 deferred (antimeridian). [MANDATE-01.md](MANDATE-01.md). Part A starts the run; Part B (re-executions) reports progress. |
 | T2b — Mandate 02 (Swell): second ERA5 route without the CDS queue (ARCO-ERA5 0.25°, 37 levels), equivalence gate, both routes in parallel | both routes running since 2026-12-22; queue test (step 1b) in progress | Equivalence gate passed ([RUN_02_REPORT.md](RUN_02_REPORT.md)). [MANDATE-02.md](MANDATE-02.md); see L3. |
-| T2c — Mandate 03 (Swell, when CM-06 gets its turn): the 1,427 CDS connection failures back to the queue for the Google route; CDS route off | mandate written 2026-12-28 | [MANDATE-03.md](MANDATE-03.md); see L5 and [SWELL_CHECK_2026-12-28.md](../SWELL_CHECK_2026-12-28.md). Must run before `lec-arco` reaches the 2010s (a few days). |
+| T2c — Mandate 03 (Swell): the 1,427 CDS connection failures back to the queue for the Google route; CDS route off | done 2026-12-29 | 1,428 failures handed over and 7 more CDS claims released; 0 `FAILED_*`; nothing behind the walk; projected end 1 to 2 January ([RUN_02_REPORT.md](RUN_02_REPORT.md), last section). [MANDATE-03.md](MANDATE-03.md); see L5. Connection closed: tell the CM-15 thread. |
 | T3 — Population decision (Q1) and, if a subset, stop line for the run | done 2026-12-21 | All cyclones: **no stop line**, every tier runs. |
 | T4 — Reuse decision (Q2), checked on pilot evidence | decided 2026-12-21; pilot check in mandate 01 | |
 | T5 — Phase aggregation decision (Q3) | done 2026-12-21 | New CycloPhaser phases; article windows only in the article repository. |
@@ -50,6 +50,7 @@ decision; CPS (CM-07); explosive cyclones (CM-08); satellite (CM-10); ERA5 on th
 
 ## Dependencies
 
+- **CM-15 waits (2026-12-29):** (a) its first Swell connection comes after mandate 03 has ended and its connection is closed: tell the CM-15 thread then; (b) the LEC data move last: tell it when the LEC run has ended and been checked.
 - **CM-07 waits for this run (2026-12-22):** its CPS run on Swell (`docs/live/CM-07/MANDATE-01.md`) starts only after the LEC production ends. When it ends, tell the CM-07 thread.
 
 ## Local decisions (small, reversible; child conversation)

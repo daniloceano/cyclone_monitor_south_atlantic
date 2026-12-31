@@ -9,14 +9,14 @@
  *
  * Time: the field shown is the 6-hourly ERA5 time nearest the timestep selected on
  * the track or in the panel (at most 3 h away; the control says so when it is not
- * exact). With no timestep selected, the cyclone's first timestep is used.
+ * exact); arrows go to the previous and the next one, as for the satellite. With no timestep selected, the cyclone's first timestep is used.
  *
  * Window: the cyclone's whole track plus a 15° margin, fixed while the cyclone is
  * open, so stepping in time does not move the picture. It is drawn on a canvas
  * directly in Web Mercator (every pixel samples the plate carrée grid bilinearly),
  * at the map's current resolution, and redrawn after zooming.
  *
- * Layers (one at a time, chosen in the top-left control):
+ * Layers (one at a time, chosen in the map's window, FieldsWindow):
  *   Surface  — mean sea level pressure (contours every 4 hPa) + 10 m wind;
  *   500 hPa  — geopotential height (contours every 6 dam) + wind;
  *   250 hPa  — wind (jet streams).
@@ -30,7 +30,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ImageOverlay, Pane, useMap, useMapEvents } from "react-leaflet";
 import { Timestep } from "@/types/cyclone";
-import { WIND_PALETTE } from "@/lib/colors";
+import { drawCoast } from "@/lib/coast";
+import { loadCoastlines } from "@/lib/dataLoader";
 import {
   ERA5_LAYERS,
   Era5Grid,
@@ -44,6 +45,7 @@ import {
   loadEra5Grid,
   loadEra5Meta,
   nearestEra5Time,
+  neighbourFields,
   sample,
   stampOf,
   windBand,
@@ -52,7 +54,7 @@ import {
 } from "@/lib/era5";
 import { useI18n } from "@/i18n";
 import Explain from "./Explain";
-import MapControl, { ControlCard } from "./MapControl";
+import { FieldsSection, TimeStepper } from "./FieldsWindow";
 
 const MARGIN = 15; // degrees around the track
 const MERC_LIMIT = 85;
@@ -67,11 +69,10 @@ const hexRgb = (h: string): [number, number, number] => [
   parseInt(h.slice(3, 5), 16),
   parseInt(h.slice(5, 7), 16),
 ];
-const PALETTE_RGB = WIND_PALETTE.map(hexRgb);
 
 // The switches are kept when another cyclone is opened.
 let lastShow = { shade: true, contours: true, arrows: true };
-let lastOpacity = 0.7;
+let lastOpacity = 1;
 
 interface Box {
   south: number;
@@ -113,6 +114,7 @@ async function drawLayer(
   ];
 
   if (show.shade) {
+    const palette = layer.wind.colors.map(hexRgb);
     const img = ctx.createImageData(W, H);
     const d = img.data;
     for (let r = 0; r < H; r++) {
@@ -122,7 +124,7 @@ async function drawLayer(
         const b = windBand(Math.hypot(u, v), layer.wind);
         if (b < 0) continue;
         const o = (r * W + c) * 4;
-        const [R, G, B] = PALETTE_RGB[b];
+        const [R, G, B] = palette[b];
         d[o] = R;
         d[o + 1] = G;
         d[o + 2] = B;
@@ -130,6 +132,7 @@ async function drawLayer(
       }
     }
     ctx.putImageData(img, 0, 0);
+    drawCoast(ctx, await loadCoastlines(), box, px);
   }
 
   // Contours: marching squares on the grid nodes inside the window.
@@ -243,7 +246,7 @@ interface Props {
   selectedTimestep: Era5Point | null;
   /** Layer drawn, held by the page (it is part of the direct link). */
   layerId: FieldLayerId | "off";
-  onLayerChange: (l: FieldLayerId | "off") => void;
+  onTimestepSelect: (index: number) => void;
   /** True while the field of the current time is being fetched or drawn. */
   onBusyChange: (busy: boolean) => void;
 }
@@ -255,7 +258,7 @@ export default function Era5MapLayer({
   drawLons,
   selectedTimestep,
   layerId,
-  onLayerChange,
+  onTimestepSelect,
   onBusyChange,
 }: Props) {
   const { t, f } = useI18n();
@@ -312,6 +315,11 @@ export default function Era5MapLayer({
     era5Time && refTs
       ? Math.round((Date.parse(`${era5Time}Z`) - Date.parse(`${refTs.date}Z`)) / 3.6e6)
       : null;
+
+  const near = useMemo(
+    () => (meta && refTs ? neighbourFields(timesteps.map((p) => p.date), meta, refTs.date) : null),
+    [meta, timesteps, refTs]
+  );
 
   // Fetch the fields of the current layer and time (+ neighbours in the background).
   useEffect(() => {
@@ -443,40 +451,19 @@ export default function Era5MapLayer({
         )}
       </Pane>
 
-      <MapControl position="topleft">
-        <ControlCard title={t.era5.title} note={store === "notable" ? t.era5.gridNotable : t.era5.grid} className="w-64" testId="era5-control">
-          {meta === null ? (
-            <p className="text-[10px] text-slate-500 leading-snug">
-              {t.era5.none}
-            </p>
-          ) : (
-            <>
-              <div className="grid grid-cols-4 gap-1 mb-1.5">
-                {(["off", ...ERA5_LAYERS.map((l) => l.id)] as const).map((id) => (
-                  <button
-                    key={id}
-                    onClick={() => onLayerChange(id)}
-                    title={id === "off" ? t.era5.offTip : t.era5.layers[id].label}
-                    className={`text-[11px] px-1 py-1 rounded border whitespace-nowrap transition-colors ${
-                      layerId === id
-                        ? "bg-slate-700 text-white border-slate-700"
-                        : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
-                    }`}
-                    data-testid={`era5-layer-${id}`}
-                  >
-                    {id === "off" ? t.era5.off : t.era5.layers[id].short}
-                  </button>
-                ))}
-              </div>
-
-              {layer && (
-                <>
-                  <p className="text-[11px] font-medium">{t.era5.layers[layer.id].label}</p>
-                  <Explain key={layer.id} overlay topic={layer.id} className="my-1" />
-                  <p className="text-[11px] tabular-nums text-slate-600">
-                    {era5Time ? f.datetime(era5Time) : "—"}
-                    {!selectedTimestep && ` ${t.era5.firstTime}`}
-                  </p>
+      {layer && meta && (
+        <FieldsSection name="era5">
+                  <TimeStepper
+                    text={era5Time ? f.datetime(era5Time) : "—"}
+                    prev={near && near.prev !== null ? () => onTimestepSelect(near.prev!) : null}
+                    next={near && near.next !== null ? () => onTimestepSelect(near.next!) : null}
+                    prevTitle={t.era5.prev}
+                    nextTitle={t.era5.next}
+                    testId="era5-times"
+                  />
+                  {!selectedTimestep && <p className="text-[10px] text-slate-500 text-center">{t.era5.firstTime}</p>}
+                  <Explain key={layer.id} topic={layer.id} className="mt-1.5" />
+                  <p className="text-[10px] text-slate-500 mt-1">{store === "notable" ? t.era5.gridNotable : t.era5.grid}</p>
                   {offsetH !== null && offsetH !== 0 && (
                     <p className="text-[10px] text-amber-700 leading-snug">
                       {t.era5.nearest(String(Math.abs(offsetH)), offsetH > 0)}
@@ -559,17 +546,8 @@ export default function Era5MapLayer({
                   <p className="text-[10px] text-slate-400 mt-1 leading-snug">
                     {hover ? t.era5.cursor(hover.text) : t.era5.point}
                   </p>
-                </>
-              )}
-              {!layer && (
-                <p className="text-[10px] text-slate-500 leading-snug">
-                  {t.era5.intro}
-                </p>
-              )}
-            </>
-          )}
-        </ControlCard>
-      </MapControl>
+        </FieldsSection>
+      )}
 
       {hover &&
         createPortal(

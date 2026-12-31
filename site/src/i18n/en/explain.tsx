@@ -17,7 +17,7 @@ export const explain = {
       "Click a line to open the cyclone.",
     ],
     peak: [
-      "The strongest moment of this cyclone, in three measures: how fast the air spins near the centre (vorticity) and the strongest wind at 10 m and at 100 m above the surface. 100 m is about the height of a wind turbine.",
+      "The strongest moment of this cyclone, in two measures: how fast the air spins near the centre (vorticity) and the strongest wind at 10 m above the surface.",
       "“Top 5%” means that it was stronger than 95 in every 100 cyclones of the catalogue in that measure.",
     ],
     phases: [
@@ -58,13 +58,22 @@ export const explain = {
     ],
     windField: [
       "The colours show the wind speed at 10 m above the surface at each place, and the arrows show where it blows to.",
-      "In “What is rare”, each place is compared with itself: the darkest colour marks wind that happens there only 1% of the time. A wind of 13 m/s is rare off São Paulo and common in the ocean further south. The comparison can be with the whole year or only with the same month.",
       "The values come from a reanalysis (ERA5): they are means, without gusts, and are usually below the real peak, above all in small cyclones.",
+    ],
+    windx: [
+      "What counts as extreme wind depends on the definition, and here you choose it. “Rare at the place” compares each point with itself: a wind of 13 m/s is rare off São Paulo and common in the ocean further south. p95 is the value exceeded only 5% of the time there. The comparison can be with the whole year or only with the same month.",
+      "“Fixed limits” use the same value everywhere, like those of the Brazilian Navy warnings.",
+      "“Hours of the passage” adds up the time each place spent beyond the value chosen in “Count”, so it changes with the definition. The values are means from a reanalysis (ERA5), without gusts, and are usually below the real peak.",
     ],
     waves: [
       "Significant height is the mean of the highest third of the waves. Single waves can be close to twice as high.",
       "The peak period is the time between two crests of the waves with most energy. Long periods mean waves that travelled from far away.",
       "The wind of a cyclone makes waves that travel for days. So the sea can be high far from the centre, or after the cyclone has gone.",
+    ],
+    wavesx: [
+      "What counts as extreme waves depends on the definition, and here you choose it. “Rare at the place” compares each point with itself: p95 is the height exceeded only 5% of the time there, in the whole year or in the same month. “Fixed limits” use the same height everywhere, like those of the Brazilian Navy warnings.",
+      "Waves travel for days. To know which ones are of this cyclone, each high wave is followed back, by its direction and period, for up to 72 hours. It is an approximation.",
+      "“Highest value” and “Hours of the passage” only count the waves beyond the value chosen in “Count”, so they change with the definition.",
     ],
     sst: [
       "This is the temperature of the water at the surface, one value per day. Off Argentina and southern Brazil a cold and a warm current meet, and the temperature changes a lot in a few kilometres.",
@@ -72,9 +81,9 @@ export const explain = {
       "The map shows that two things happened together, not that one caused the other. The detail of these data changed over the years, so small patches from different decades should not be compared. Beside the Antarctic Peninsula some values are too cold for sea water: they come like this from the source.",
     ],
     wind: [
-      "The area around the cyclone is split into four parts. In each one, the mark shows the strongest wind and where it was. It is one point, not the area with strong wind.",
-      "“MAX” is the strongest value. “P99” leaves out the strongest 1% of the points, so it changes less because of a single isolated point.",
-      "The values come from a reanalysis (ERA5) and do not include gusts.",
+      "For each hour, this is the strongest wind at 10 m above the surface within about 670 km (6°) of the centre. It is the value of one place, not of the whole area.",
+      "It may belong to a neighbouring system, if one is that close.",
+      "The values come from a reanalysis (ERA5), without gusts, and tend to be lower than the real peaks. When the centre is just east of Greenwich (0°), far from Brazil, the value can be even lower: the track database leaves out the wind on the other side of the meridian.",
     ],
     cps: [
       "The two charts show what kind of cyclone it is, by its temperature. The horizontal axis tells if the core is warm (right) or cold (left) in the lower atmosphere.",

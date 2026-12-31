@@ -15,7 +15,7 @@ export const explain: typeof en = {
       "Clique em uma linha para abrir o ciclone.",
     ],
     peak: [
-      "O momento mais forte deste ciclone, em três medidas: a força do giro do ar perto do centro (vorticidade) e o vento mais forte a 10 m e a 100 m da superfície. 100 m é mais ou menos a altura de uma turbina eólica.",
+      "O momento mais forte deste ciclone, em duas medidas: a força do giro do ar perto do centro (vorticidade) e o vento mais forte a 10 m da superfície.",
       "“Entre os 5% mais intensos” quer dizer que ele foi mais forte que 95 em cada 100 ciclones do catálogo naquela medida.",
     ],
     phases: [
@@ -56,13 +56,22 @@ export const explain: typeof en = {
     ],
     windField: [
       "As cores mostram a velocidade do vento a 10 m de altura em cada lugar, e as setas, para onde ele sopra.",
-      "Em “O que é raro”, cada lugar é comparado com ele mesmo: a cor mais escura marca vento que só acontece ali em 1% do tempo. Um vento de 13 m/s é raro na costa de São Paulo e comum no oceano mais ao sul. A comparação pode ser com o ano todo ou só com o mesmo mês.",
       "Os valores vêm de uma reanálise (ERA5): são médias, sem rajadas, e costumam ficar abaixo do pico real, sobretudo em ciclones pequenos.",
+    ],
+    windx: [
+      "O que é um vento extremo depende da definição, e aqui você escolhe. “Raro para o lugar” compara cada ponto com ele mesmo: um vento de 13 m/s é raro na costa de São Paulo e comum no oceano mais ao sul. p95 é o valor que só é passado em 5% do tempo ali. A comparação pode ser com o ano todo ou só com o mesmo mês.",
+      "“Limites fixos” usa o mesmo valor em todos os lugares, como os dos avisos da Marinha.",
+      "“Horas na passagem” soma o tempo que cada lugar passou além do valor escolhido em “Contar”, por isso muda com a definição. Os valores são médias de uma reanálise (ERA5), sem rajadas, e costumam ficar abaixo do pico real.",
     ],
     waves: [
       "A altura significativa é a média do terço mais alto das ondas. Ondas isoladas podem chegar perto do dobro.",
       "O período de pico é o tempo entre duas cristas das ondas com mais energia. Períodos longos indicam ondas que viajaram de longe.",
       "O vento de um ciclone cria ondas que seguem viagem por dias. Por isso pode haver mar alto longe do centro, ou depois que o ciclone já passou.",
+    ],
+    wavesx: [
+      "O que é uma onda extrema depende da definição, e aqui você escolhe. “Raro para o lugar” compara cada ponto com ele mesmo: p95 é a altura que só é passada em 5% do tempo ali, no ano todo ou no mesmo mês. “Limites fixos” usa a mesma altura em todos os lugares, como as dos avisos da Marinha.",
+      "Ondas viajam por dias. Para saber quais são deste ciclone, cada onda alta é seguida de volta, pela direção e pelo período, por até 72 horas. É uma aproximação.",
+      "“Maior valor” e “Horas na passagem” só contam as ondas além do valor escolhido em “Contar”, por isso mudam com a definição.",
     ],
     sst: [
       "É a temperatura da água na superfície, um valor por dia. Na costa da Argentina e do sul do Brasil, uma corrente fria e uma quente se encontram, e a temperatura muda muito em poucos quilômetros.",
@@ -70,9 +79,9 @@ export const explain: typeof en = {
       "O mapa mostra que as duas coisas aconteceram juntas, não que uma causou a outra. O detalhe destes dados mudou ao longo dos anos: manchas pequenas de décadas diferentes não devem ser comparadas. Junto à Península Antártica, alguns valores são frios demais para água do mar: já vêm assim da fonte.",
     ],
     wind: [
-      "A área em volta do ciclone é dividida em quatro partes. Em cada uma, a marca mostra o vento mais forte e onde ele estava. É um ponto, não a área com vento forte.",
-      "“MAX” é o maior valor. “P99” deixa de fora o 1% de pontos com vento mais forte, por isso muda menos por causa de um único ponto isolado.",
-      "Os valores vêm de uma reanálise (ERA5) e não incluem rajadas.",
+      "Em cada hora, é o vento mais forte a 10 m da superfície a até uns 670 km (6°) do centro. É o valor de um lugar, não da área toda.",
+      "Ele pode ser de um sistema vizinho, se houver um tão perto.",
+      "Os valores vêm de uma reanálise (ERA5), sem rajadas, e costumam ficar abaixo dos picos reais. Quando o centro está logo a leste de Greenwich (0°), longe do Brasil, o valor pode sair ainda mais baixo: o banco de trajetórias deixa de fora o vento do outro lado do meridiano.",
     ],
     cps: [
       "Os dois gráficos mostram que tipo de ciclone é este, pela temperatura. O eixo horizontal diz se o centro é quente (direita) ou frio (esquerda) na parte baixa da atmosfera.",

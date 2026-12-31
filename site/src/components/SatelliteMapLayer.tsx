@@ -18,9 +18,9 @@
  *
  * Interaction: times with an image are drawn as stars on the track (CycloneMap).
  * The image shown is the one nearest the selected timestep (within 12 h), at its
- * own position; a note says when it is not exactly the selected time. The control
- * in the top-right corner chooses the product, steps between image times (which
- * selects that timestep on the timeline), sets the opacity and hides the image.
+ * own position; a note says when it is not exactly the selected time. Its section of
+ * the map's window (FieldsWindow) shows or hides the image, chooses the product, steps
+ * between image times (which selects that timestep on the timeline) and sets the opacity.
  * The first image shown for a cyclone brings the map to it (once per cyclone);
  * stepping with the arrows re-centres the map on each new image, keeping the zoom;
  * "Zoom to image" fits it again.
@@ -44,6 +44,7 @@ import {
   SatelliteProduct,
   Timestep,
 } from "@/types/cyclone";
+import { coastPath } from "@/lib/coast";
 import { loadCoastlines, satelliteImageUrl, satelliteValueUrl } from "@/lib/dataLoader";
 import {
   DEFAULT_ENCODING,
@@ -60,7 +61,7 @@ import { SHOWN_PRODUCTS, isoMs } from "@/lib/useSatellite";
 import type { SatelliteView } from "@/lib/viewLink";
 import { Formatters, named, useI18n } from "@/i18n";
 import Explain from "./Explain";
-import MapControl, { ControlCard } from "./MapControl";
+import { FieldsSection, LayerChoice, OptionSelect, TimeStepper } from "./FieldsWindow";
 
 const PRODUCTS: SatelliteProduct[] = SHOWN_PRODUCTS;
 
@@ -173,25 +174,7 @@ function valueCanvas(
   if (rings) {
     ctx.strokeStyle = COAST;
     ctx.beginPath();
-    for (const ring of rings) {
-      let lo0 = Infinity, lo1 = -Infinity, la0 = Infinity, la1 = -Infinity;
-      for (let i = 0; i < ring.length; i += 2) {
-        lo0 = Math.min(lo0, ring[i]);
-        lo1 = Math.max(lo1, ring[i]);
-        la0 = Math.min(la0, ring[i + 1]);
-        la1 = Math.max(la1, ring[i + 1]);
-      }
-      if (la1 < box.south || la0 > box.north) continue;
-      for (const shift of [-360, 0, 360]) {
-        if (lo1 + shift < box.west || lo0 + shift > box.east) continue;
-        for (let i = 0; i < ring.length; i += 2) {
-          const x = (ring[i] + shift - box.west) * sx;
-          const y = (box.north - ring[i + 1]) * sy;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-      }
-    }
+    coastPath(ctx, rings, box, (lat, lon) => [(lon - box.west) * sx, (box.north - lat) * sy]);
     ctx.stroke();
   }
   return canvas;
@@ -206,8 +189,8 @@ function fmtValue(v: number, f: Formatters, b?: number): string {
   return `${sign}${f.num(v, 1).replace("-", "−")} °C (${sign}${f.num(v + 273.15, 1)} K)`;
 }
 
-/** Width kept free for the control: none on phones, where it is closed by default. */
-const controlRoom = (map: L.Map) => (map.getSize().x < 700 ? 30 : 300);
+/** Width kept free at the left for the window: none on phones, where it is closed by default. */
+const controlRoom = (map: L.Map) => (map.getSize().x < 700 ? 30 : 310);
 
 /** All the layer needs of a cyclone: where and when (UTC, no zone). */
 type SatellitePoint = Pick<Timestep, "date" | "lat" | "lon">;
@@ -246,7 +229,7 @@ export default function SatelliteMapLayer({
 }: Props) {
   const { t, f } = useI18n();
   const { product, visible } = view;
-  const [opacity, setOpacity] = useState(0.85);
+  const [opacity, setOpacity] = useState(1);
   const [overlayUrl, setOverlayUrl] = useState<string | null>(null);
   const [drawnKey, setDrawnKey] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
@@ -424,13 +407,12 @@ export default function SatelliteMapLayer({
 
   const zoomToImage = useCallback(() => {
     if (!box) return;
-    // Room on the right for this control, which sits over the map's top-right corner.
     map.fitBounds(
       [
         [box.s, box.west],
         [box.n, box.east],
       ],
-      { paddingTopLeft: [30, 30], paddingBottomRight: [controlRoom(map), 30], maxZoom: 6 }
+      { paddingTopLeft: [controlRoom(map), 30], paddingBottomRight: [30, 30], maxZoom: 6 }
     );
   }, [map, box]);
 
@@ -444,7 +426,7 @@ export default function SatelliteMapLayer({
         return;
       }
       // During the play only the zoom is taken from the image: fitting it beside this
-      // control would move the cyclone off the centre (IDEAS I-39).
+      // window would move the cyclone off the centre (IDEAS I-39).
       const image = L.latLngBounds([box.s, box.west], [box.n, box.east]);
       const zoom = Math.min(6, map.getBoundsZoom(image, false, L.point(controlRoom(map) + 30, 60)));
       map.setView([timesteps[i].lat, drawLons[i]], zoom);
@@ -452,14 +434,14 @@ export default function SatelliteMapLayer({
   }, [overlayUrl, box, trackId, zoomToImage, follow, selectedTimestep, tsIndex, timesteps, drawLons, map]);
 
   // Stepping with the arrows re-centres the map on the new image (zoom kept), offset
-  // so the image sits in the middle of the area left of this control.
+  // so the image sits in the middle of the area right of the window.
   const recenterNext = useRef(false);
   useEffect(() => {
     if (!box || !recenterNext.current) return;
     recenterNext.current = false;
     const centre = L.latLng((box.s + box.n) / 2, (box.west + box.east) / 2);
     const z = map.getZoom();
-    const target = map.unproject(map.project(centre, z).add([controlRoom(map) / 2 - 15, 0]), z);
+    const target = map.unproject(map.project(centre, z).subtract([controlRoom(map) / 2 - 15, 0]), z);
     map.panTo(target, { animate: true, duration: 0.4 });
   }, [map, box]);
 
@@ -528,77 +510,40 @@ export default function SatelliteMapLayer({
         )}
       </Pane>
 
-      <MapControl position="topright">
-        <ControlCard title={t.sat.title} className="w-72" testId="satellite-control">
-          <div className="flex items-center justify-between gap-2 mb-1.5">
-            <div className="min-w-0">
-              {src && <p className="text-[10px] text-slate-500 truncate">{t.sat.sources[src]}</p>}
-            </div>
-            <button
-              onClick={() => onViewChange({ product, visible: !visible })}
-              className="text-[11px] px-2 py-0.5 rounded border border-slate-300 hover:bg-slate-100 flex-shrink-0"
-              title={visible ? t.sat.hideTip : t.sat.showTip}
-            >
-              {visible ? t.sat.hide : t.sat.show}
-            </button>
-          </div>
-
-          <div className="flex gap-1 mb-2">
-            {PRODUCTS.map((key) => {
-              const label = t.sat.products[key];
-              const enabled = hasProduct(key);
-              return (
-                <button
-                  key={key}
-                  disabled={!enabled}
-                  onClick={() => onViewChange({ product: key, visible: true })}
-                  title={
-                    enabled
-                      ? label
-                      : key === "tc"
-                        ? t.sat.tcOnly
-                        : t.sat.notAvailable
-                  }
-                  className={`flex-1 whitespace-nowrap text-[11px] px-1 py-1 rounded border transition-colors ${
-                    product === key
-                      ? "bg-slate-700 text-white border-slate-700"
-                      : enabled
-                        ? "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
-                        : "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed"
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-
-          <Explain key={product} overlay topic={product} className="mb-2" />
+      <FieldsSection name="satellite">
+        <LayerChoice
+          name={t.fields.satellite}
+          testId="satellite"
+          shown={visible}
+          onShownChange={(v) => onViewChange({ product, visible: v })}
+          value={product}
+          onValueChange={(id) => onViewChange({ product: id as SatelliteProduct, visible: true })}
+          options={PRODUCTS.map((id) => ({ id, label: t.sat.products[id], disabled: !hasProduct(id) }))}
+        />
+        {visible && (
+          <>
+          {valueProduct && colourMaps.length > 1 && (
+            <OptionSelect
+              label={t.sat.colours}
+              title={t.sat.colourMap}
+              testId="satellite-colour-map"
+              value={colourMap?.id}
+              onChange={(id) => setMapIds((m) => ({ ...m, [valueProduct]: id }))}
+              options={colourMaps.map((m) => ({ id: m.id, label: t.sat.colourMaps[valueProduct][m.id] }))}
+            />
+          )}
 
           {/* Image time with previous / next; stepping selects that timestep. */}
-          <div className="flex items-center gap-1">
-            <button
-              onClick={() => prevEntry && selectImageTime(prevEntry.t, true)}
-              disabled={!prevEntry}
-              className="text-sm leading-none px-2 py-1 rounded border border-slate-300 disabled:opacity-40 hover:bg-slate-100"
-              title={t.sat.prev}
-              aria-label={t.sat.prev}
-            >
-              ‹
-            </button>
-            <div className="flex-1 text-center text-[11px] font-medium tabular-nums">
-              {current ? f.datetime(current.t) : t.sat.times(f.int(available.length))}
-            </div>
-            <button
-              onClick={() => nextEntry && selectImageTime(nextEntry.t, true)}
-              disabled={!nextEntry}
-              className="text-sm leading-none px-2 py-1 rounded border border-slate-300 disabled:opacity-40 hover:bg-slate-100"
-              title={t.sat.next}
-              aria-label={t.sat.next}
-            >
-              ›
-            </button>
-          </div>
+          <TimeStepper
+            text={current ? f.datetime(current.t) : t.sat.times(f.int(available.length))}
+            prev={prevEntry ? () => selectImageTime(prevEntry.t, true) : null}
+            next={nextEntry ? () => selectImageTime(nextEntry.t, true) : null}
+            prevTitle={t.sat.prev}
+            nextTitle={t.sat.next}
+            testId="satellite-times"
+          />
+          <Explain key={product} topic={product} className="mt-1.5" />
+          {src && <p className="text-[10px] text-slate-500 mt-1">{t.sat.sources[src]}</p>}
 
           {!current && (
             <p className="text-[10px] text-slate-500 mt-1.5 leading-snug">
@@ -656,24 +601,6 @@ export default function SatelliteMapLayer({
                   : null}
                 {legendItem?.units ? ` (${legendItem.units})` : ""}
               </p>
-              {valueProduct && colourMaps.length > 1 && (
-                <label className="flex items-center gap-2 mt-1.5 text-[10px] text-slate-500">
-                  {t.sat.colours}
-                  <select
-                    value={colourMap?.id}
-                    onChange={(e) => setMapIds((m) => ({ ...m, [valueProduct]: e.target.value }))}
-                    className="flex-1 text-[11px] border border-slate-300 rounded px-1 py-0.5 bg-white text-slate-700"
-                    aria-label={t.sat.colourMap}
-                    data-testid="satellite-colour-map"
-                  >
-                    {colourMaps.map((m) => (
-                      <option key={m.id} value={m.id}>
-                        {t.sat.colourMaps[valueProduct][m.id]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
               {valueProduct && (
                 <p className="text-[10px] text-slate-400 mt-1 leading-snug">
                   {hover
@@ -715,8 +642,9 @@ export default function SatelliteMapLayer({
               </button>
             </div>
           )}
-        </ControlCard>
-      </MapControl>
+          </>
+        )}
+      </FieldsSection>
 
       {hover &&
         createPortal(

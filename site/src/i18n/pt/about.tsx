@@ -76,20 +76,6 @@ export const about: AboutMessages = {
         </>
       ),
     },
-    wind: {
-      title: "Diagnósticos de vento",
-      lead: (
-        <>
-          Extremos de vento por quadrante a <strong>10&nbsp;m</strong> e a <strong>100&nbsp;m</strong>
-          . São dois conjuntos de dados do mesmo autor, feitos com o mesmo método: para cada ciclone,
-          um domínio de 20°×20° é centrado no núcleo e, dentro de uma máscara circular de 9,5° de raio,
-          depois de uma suavização gaussiana (σ&nbsp;=&nbsp;0,25), são extraídos o máximo absoluto e o
-          percentil 99 em cada um dos quatro quadrantes, a cada hora do ciclo de vida. As duas
-          estatísticas aparecem no painel da trajetória; só o máximo é usado para comparar ciclones
-          inteiros.
-        </>
-      ),
-    },
     phases: {
       title: "Fases do ciclo de vida, satélite e reanálise de base",
       lead: (
@@ -124,8 +110,6 @@ export const about: AboutMessages = {
     tracks_lec: "Catálogo anterior",
     lec_method: "Método e climatologia",
     cyclone_phase_space: "Dados da classificação",
-    wind10: "10 m",
-    wind100: "100 m",
     lifecycle_phases: "Fases do ciclo de vida",
     explosive_deepening: "Ciclones explosivos",
     goes16_abi: "Satélite 2018–2020",
@@ -156,7 +140,7 @@ export const about: AboutMessages = {
         Esta versão tem <strong>{v.total}</strong> ciclones com gênese de {v.first} a {v.last}: {v.ocean}{" "}
         cruzam o Atlântico Sul e {v.continent} têm gênese sobre a América do Sul ({v.both} atendem aos
         dois critérios). Destes, {v.linked} são os mesmos ciclones do catálogo anterior (trajetória
-        idêntica, conferida ponto a ponto) e mantêm os dados de vento e de diagrama de fase daquele
+        idêntica, conferida ponto a ponto) e mantêm os dados de diagrama de fase daquele
         catálogo. As linhas no mapa são desenhadas de {v.step} em {v.step} horas; o painel da trajetória
         usa todas as posições horárias.
       </>
@@ -173,8 +157,7 @@ export const about: AboutMessages = {
       ],
       lec: ["Energética (LEC)", "sendo recalculada"],
       cps: ["Diagrama de Fase de Ciclones", "só o catálogo anterior (trajetórias idênticas)"],
-      wind10: ["Vento a 10 m (quadrantes)", "só o catálogo anterior (trajetórias idênticas)"],
-      wind100: ["Vento a 100 m (quadrantes)", "só o catálogo anterior (trajetórias idênticas)"],
+      wind10: ["Vento mais forte a 10 m, a até 6° do centro", "todos os ciclones, do banco de trajetórias"],
     },
     satelliteStep: "12 h (00 e 12 UTC)",
     notShown: "não mostrada",
@@ -440,44 +423,27 @@ export const about: AboutMessages = {
       ),
     },
     {
-      title: "Diagnósticos de vento (10 m e 100 m)",
+      title: "Vento mais forte de cada ciclone (10 m)",
       content: (
         <>
           <p className="mb-3">
-            Para cada ciclone e cada hora do seu ciclo de vida, um domínio de 20°×20° é centrado no núcleo. Dentro
-            de uma máscara circular de 9,5° de raio, depois de uma suavização gaussiana com σ&nbsp;=&nbsp;0,25, duas
-            estatísticas são extraídas <strong>separadamente em cada um dos quatro quadrantes</strong>: a velocidade
-            máxima absoluta do vento e o percentil 99. O mesmo procedimento é aplicado nas duas alturas, então elas
-            são diretamente comparáveis.
+            Para cada hora de cada ciclone, o banco de trajetórias traz o{" "}
+            <strong>maior vento a 10 m a até 6°</strong> do centro (uns 670&nbsp;km), do ERA5 em 0,25°, e o lugar onde
+            ele estava. O vento de um ciclone inteiro é o maior entre as suas horas. Ele colore as trajetórias e é
+            usado no filtro de intensidade e no filtro de bacias.
           </p>
           <p className="mb-3">
-            <strong>O máximo e o percentil 99 respondem a perguntas diferentes.</strong> O máximo é o ponto de grade
-            mais forte e, por isso, é sensível a artefatos isolados da grade da reanálise; o percentil 99 é mais
-            robusto e descreve melhor a força geral do campo de vento. Os dois são mostrados por quadrante no painel
-            da trajetória, e o botão MAX / P99 troca entre eles.
-          </p>
-          <div className="bg-blue-50 border border-blue-200 rounded p-3 mb-3">
-            <p className="text-blue-900 font-medium mb-1">
-              Para comparar ciclones inteiros, usa-se só o máximo
-            </p>
-            <p className="text-blue-800 leading-relaxed">
-              Quando o vento é a variável mostrada, a intensidade de um ciclone é o maior dos quatro máximos por
-              quadrante, considerando todos os seus horários. É o mesmo princípio da intensidade por vorticidade, o
-              valor de pico ao longo da trajetória, então as três variáveis comparam os ciclones da mesma forma. O
-              percentil 99 nunca é usado para isso: ele descreve um campo de vento em um instante, não a força que o
-              sistema atingiu.
-            </p>
-          </div>
-          <p className="mb-3">
-            <strong>As distâncias são graus euclidianos.</strong> A distância entre o extremo de um quadrante e o
-            centro do ciclone é a hipotenusa simples das diferenças de longitude e latitude, não uma distância de
-            círculo máximo. Ela é mostrada como foi publicada.
+            <strong>O que ele não diz.</strong> É um ponto, não a área com vento forte; a camada de vento do mapa mostra
+            a área. Os 6° podem incluir o vento de um sistema vizinho. É o vento médio de uma reanálise, sem rajadas, e
+            o ERA5 costuma subestimar os picos.
           </p>
           <p>
-            <strong>Os nomes dos quadrantes são corrigidos na tela.</strong> Os arquivos de origem nomeiam os
-            quadrantes com norte e sul invertidos em relação à convenção geográfica. Os dados guardados mantêm os
-            nomes originais, como cópia fiel do arquivo; a correção é aplicada só onde um nome é mostrado, então o
-            nome na tela é sempre o geográfico.
+            <strong>Conferência.</strong> Em 300 horas sorteadas, 293 valores ficaram a até 0,05&nbsp;m/s do ERA5 e 7
+            ficaram abaixo, dois deles por quase 4&nbsp;m/s. Nos 7, o centro estava logo a leste do meridiano de Greenwich
+            (0°), e o banco de trajetórias só tinha procurado o vento do lado leste. Refizemos a conta com o ERA5 e o
+            resultado bateu. Os valores não foram corrigidos; isso não atinge ciclones perto da América do Sul. Versões anteriores deste site
+            mostravam outro produto, o máximo e o percentil 99 em quatro quadrantes a 10 m e a 100 m, para parte dos
+            ciclones. Os dois não são comparáveis e nunca são misturados.
           </p>
         </>
       ),
@@ -516,8 +482,13 @@ export const about: AboutMessages = {
   limits: [
     <>
       <strong>Catálogo em reconstrução.</strong> A energética fica oculta até ser recalculada. As fases do ciclo de vida
-      cobrem todos os ciclones; vento e diagrama de fase existem só para os ciclones do catálogo anterior cuja trajetória é
+      e o vento cobrem todos os ciclones; o diagrama de fase existe só para os ciclones do catálogo anterior cuja trajetória é
       idêntica no novo.
+    </>,
+    <>
+      <strong>Vento dos ciclones:</strong> os 6° em volta do centro podem incluir um sistema vizinho e, quando o
+      centro está logo a leste de Greenwich (0°), o valor pode ficar baixo, porque falta o vento a oeste do meridiano (na
+      conferência, até 4&nbsp;m/s a menos).
     </>,
     <>
       A detecção das trajetórias depende dos limiares de sensibilidade do algoritmo de rastreamento; sistemas muito fracos

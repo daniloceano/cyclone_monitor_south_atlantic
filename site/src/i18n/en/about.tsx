@@ -70,22 +70,6 @@ export const about = {
         </>
       ),
     },
-    wind: {
-      title: "Wind diagnostics",
-      lead: (
-        <>
-          Per-quadrant wind extrema at <strong>10&nbsp;m</strong> and{" "}
-          <strong>100&nbsp;m</strong>. Two companion datasets by the
-          same author, built with the same method: for every cyclone a
-          20°×20° domain is centred on the core, and within a circular
-          mask of 9.5° radius — after Gaussian smoothing (σ&nbsp;=&nbsp;0.25)
-          — the absolute maximum and the 99th percentile are taken in
-          each of the four quadrants, at every hour of the life cycle.
-          Both statistics are shown in the track panel; only the maximum
-          is used to rank a whole cyclone.
-        </>
-      ),
-    },
     phases: {
       title: "Lifecycle phases, satellite and underlying reanalysis",
       lead: (
@@ -123,8 +107,6 @@ export const about = {
     tracks_lec: "Previous catalogue",
     lec_method: "Method and climatology",
     cyclone_phase_space: "Classification dataset",
-    wind10: "10 m",
-    wind100: "100 m",
     lifecycle_phases: "Lifecycle phases",
     explosive_deepening: "Explosive cyclones",
     goes16_abi: "Satellite 2018–2020",
@@ -159,7 +141,7 @@ export const about = {
         This build holds <strong>{v.total}</strong> cyclones with genesis from {v.first} to {v.last}:{" "}
         {v.ocean} cross the South Atlantic, {v.continent} have their genesis over South America (
         {v.both} both). {v.linked} of them are the same cyclones as in the previous catalogue
-        (identical track, checked point by point) and keep that catalogue&apos;s wind and phase-space
+        (identical track, checked point by point) and keep that catalogue&apos;s phase-space
         data. Map lines are drawn every {v.step} hours; the track panel uses every hourly position.
       </>
     ),
@@ -175,8 +157,7 @@ export const about = {
       ],
       lec: ["Energetics (LEC)", "being recomputed"],
       cps: ["Cyclone Phase Space", "previous catalogue only (identical tracks)"],
-      wind10: ["10 m wind (quadrants)", "previous catalogue only (identical tracks)"],
-      wind100: ["100 m wind (quadrants)", "previous catalogue only (identical tracks)"],
+      wind10: ["Strongest 10 m wind within 6° of the centre", "every cyclone, from the track database"],
     },
     satelliteStep: "12-hourly (00, 12 UTC)",
     notShown: "not shown",
@@ -432,56 +413,32 @@ export const about = {
       ),
     },
     {
-      title: "Wind diagnostics (10 m and 100 m)",
+      title: "Strongest wind of each cyclone (10 m)",
       content: (
         <>
           <p className="mb-3">
-            For every cyclone and every hour of its life cycle, a
-            20°×20° domain is centred on the core. Within a circular
-            mask of 9.5° radius — after Gaussian smoothing with
-            σ&nbsp;=&nbsp;0.25 — two statistics are extracted{" "}
-            <strong>separately in each of the four quadrants</strong>:
-            the absolute maximum wind speed and the 99th percentile.
-            The same procedure is applied at both heights, so the two
-            levels are directly comparable.
+            For every hour of every cyclone, the track database gives the{" "}
+            <strong>highest 10 m wind within 6°</strong> of the centre (about
+            670&nbsp;km), from ERA5 at 0.25°, and the place where it was. The
+            wind of a whole cyclone is the highest of its hours. It colours the
+            tracks, and it is used by the intensity filter and by the filter of
+            basins.
           </p>
           <p className="mb-3">
-            <strong>Maximum and 99th percentile answer different
-            questions.</strong> The maximum is the single strongest grid
-            point and is therefore sensitive to isolated artefacts of the
-            reanalysis grid; the 99th percentile is more robust and better
-            describes the broad strength of the wind field. Both are
-            reported per quadrant in the track panel, and the MAX / P99
-            toggle switches between them.
-          </p>
-          <div className="bg-blue-50 border border-blue-200 rounded p-3 mb-3">
-            <p className="text-blue-900 font-medium mb-1">
-              Ranking a whole cyclone uses the maximum only
-            </p>
-            <p className="text-blue-800 leading-relaxed">
-              When wind is the display variable, a cyclone&apos;s intensity
-              is the largest of the four quadrant maxima, taken over all
-              of its timesteps. That mirrors exactly how the vorticity
-              intensity is defined — the peak value along the track — so
-              the three display variables rank cyclones on the same
-              principle. The 99th percentile is never used for this: it is
-              a description of a wind field at an instant, not a measure
-              of how strong a system got.
-            </p>
-          </div>
-          <p className="mb-3">
-            <strong>Distances are Euclidean degrees.</strong> The
-            distance from a quadrant extremum to the cyclone centre is
-            the plain hypotenuse of the longitude and latitude offsets,
-            not a great-circle distance. It is reported as published.
+            <strong>What it does not say.</strong> It is one point, not the area
+            with strong wind; the wind layer of the map shows the area. The 6°
+            may include the wind of a neighbouring system. It is the mean wind of
+            a reanalysis, without gusts, and ERA5 tends to underestimate peaks.
           </p>
           <p>
-            <strong>Quadrant labels are corrected for display.</strong>{" "}
-            The source files label quadrants with north and south
-            inverted relative to geographic convention. The stored data
-            keep the original labels so they remain a faithful copy of
-            the archive; the correction is applied only where a label is
-            shown, so the name on screen is always the geographic one.
+            <strong>Check.</strong> On 300 random hours, 293 values were within
+            0.05&nbsp;m/s of ERA5 and 7 were lower, two of them by almost
+            4&nbsp;m/s. In all 7 the centre was just east of the Greenwich meridian (0°), and the track database had
+            looked for the wind on the eastern side only. We repeated the calculation with ERA5 and it matched. The
+            values were not corrected; cyclones near South America are not affected. Earlier versions of this site
+            showed another product, the maximum and the 99th percentile in four
+            quadrants at 10 m and 100 m, for part of the cyclones. The two are
+            not comparable and are never mixed.
           </p>
         </>
       ),
@@ -529,9 +486,15 @@ export const about = {
   limits: [
     <>
       <strong>Catalogue being rebuilt.</strong> Energetics are hidden until
-      they are recomputed. Life-cycle phases cover every cyclone; wind and
+      they are recomputed. Life-cycle phases and wind cover every cyclone;
       phase-space data exist only for cyclones of the previous catalogue
       whose track is identical in the new one.
+    </>,
+    <>
+      <strong>Wind of the cyclones:</strong> the 6° around the centre may
+      include a neighbouring system, and when the centre is just east of
+      Greenwich (0°) the value can be low, because the wind west of the
+      meridian is missing (up to 4&nbsp;m/s less in our check).
     </>,
     <>Track detection depends on the tracking algorithm&apos;s sensitivity thresholds; very weak or short-lived systems may be excluded.</>,
     <>The reanalysis data (ERA5/CFSR) inherits limitations of the underlying assimilation systems, particularly in data-sparse oceanic regions.</>,

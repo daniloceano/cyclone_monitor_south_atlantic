@@ -16,7 +16,7 @@
  * Only the times of the open cyclone are fetched; each file is ≈ 30–60 kB.
  */
 
-import { WIND_PALETTE } from "@/lib/colors";
+import { JET_PALETTE, WIND_PALETTE } from "@/lib/colors";
 
 export interface Era5FieldMeta {
   label: string;
@@ -108,6 +108,31 @@ export function nearestEra5Time(iso: string, meta: Era5Meta): string | null {
   const tk = t0 + k * stepMs;
   if (tk < t0 || tk > t1) return null;
   return new Date(tk).toISOString().slice(0, 19);
+}
+
+/**
+ * The timesteps to go to for the previous and the next field of a store: the distinct field
+ * times of the track, each at the timestep nearest to it. Null when there is none.
+ */
+export function neighbourFields(
+  dates: string[],
+  meta: Era5Meta,
+  selected: string
+): { prev: number | null; next: number | null } {
+  const stops: { time: string; index: number; gap: number }[] = [];
+  dates.forEach((d, index) => {
+    const time = nearestEra5Time(d, meta);
+    if (!time) return;
+    const gap = Math.abs(isoMs(time) - isoMs(d));
+    const last = stops[stops.length - 1];
+    if (last?.time !== time) stops.push({ time, index, gap });
+    else if (gap < last.gap) Object.assign(last, { index, gap });
+  });
+  const now = nearestEra5Time(selected, meta) ?? selected;
+  return {
+    prev: stops.filter((s) => s.time < now).pop()?.index ?? null,
+    next: stops.find((s) => s.time > now)?.index ?? null,
+  };
 }
 
 /** Inflate (when the server has not already) and undo the row differences. */
@@ -216,14 +241,16 @@ export function sample(g: Era5Grid, lat: number, lon: number): number {
 
 export type Era5LayerId = "surface" | "z500" | "jet250";
 /** Everything that can be drawn as a field on the map, one at a time ("off" = none). */
-export type FieldLayerId = Era5LayerId | "wind" | "waves" | "sst";
-export const FIELD_LAYERS: FieldLayerId[] = ["surface", "z500", "jet250", "wind", "waves", "sst"];
+export type FieldLayerId = Era5LayerId | "wind" | "windx" | "waves" | "wavesx" | "sst";
+export const FIELD_LAYERS: FieldLayerId[] = ["surface", "z500", "jet250", "wind", "windx", "waves", "wavesx", "sst"];
 
 export interface WindBands {
   /** Lower edge of the first band (m s⁻¹); below it nothing is shaded. */
   start: number;
-  /** Band width (m s⁻¹); WIND_PALETTE has 9 colours, the last is open-ended. */
+  /** Band width (m s⁻¹). */
   step: number;
+  /** One colour per band; the last is open-ended. */
+  colors: readonly string[];
 }
 
 /** What a layer draws; its names are interface text (i18n, era5.layers). */
@@ -242,33 +269,33 @@ export const ERA5_LAYERS: Era5Layer[] = [
     u: "u10",
     v: "v10",
     contour: { field: "msl", interval: 4, emphasise: 1000, unitScale: 1, unit: "hPa" },
-    wind: { start: 10, step: 5 },
+    wind: { start: 10, step: 5, colors: WIND_PALETTE },
   },
   {
     id: "z500",
     u: "u500",
     v: "v500",
     contour: { field: "z500", interval: 60, emphasise: 5640, unitScale: 0.1, unit: "dam" },
-    wind: { start: 20, step: 10 },
+    wind: { start: 20, step: 10, colors: WIND_PALETTE },
   },
   {
     id: "jet250",
     u: "u250",
     v: "v250",
-    wind: { start: 30, step: 10 },
+    wind: { start: 40, step: 10, colors: JET_PALETTE },
   },
 ];
 
-/** Band index (0–8) of a speed, −1 below the first band. */
+/** Band index of a speed, −1 below the first band. */
 export function windBand(speed: number, b: WindBands): number {
   if (!(speed >= b.start)) return -1;
-  return Math.min(WIND_PALETTE.length - 1, Math.floor((speed - b.start) / b.step));
+  return Math.min(b.colors.length - 1, Math.floor((speed - b.start) / b.step));
 }
 
 export function windBandsLegend(b: WindBands): { color: string; label: string }[] {
-  return WIND_PALETTE.map((color, i) => {
+  return b.colors.map((color, i) => {
     const lo = b.start + i * b.step;
-    return { color, label: i === WIND_PALETTE.length - 1 ? `≥ ${lo}` : `${lo}–${lo + b.step}` };
+    return { color, label: i === b.colors.length - 1 ? `≥ ${lo}` : `${lo}–${lo + b.step}` };
   });
 }
 

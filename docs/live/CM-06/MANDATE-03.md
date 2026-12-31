@@ -5,6 +5,21 @@ follow it** (one connection, grouped commands, one retry after 15 min, stop on a
 only when the mother conversation gives CM-06 its turn on Swell. Background:
 [SWELL_CHECK_2026-12-28.md](../SWELL_CHECK_2026-12-28.md).
 
+## One connection, beside the MPAS watchers (Danilo, 2026-12-29)
+
+Danilo's MPAS project has watchers that log into Swell every 10 and 15 minutes, and MPAS runs for
+several days. He allowed **this one short connection** of CM-06 while they run (decision card in the
+mother conversation, 2026-12-29: "Só agora: CM-14 e CM-06"). So:
+
+- Start **right after a watcher query has ended** (if the watchers run from this Mac, watch for one to
+  finish; otherwise, once connected, check with `who` and `ps` that no watcher command is running and
+  wait for it if one is).
+- **Never stop, change or read into anything of MPAS.**
+- **Everything in one connection** (one ssh session with connection sharing; commands grouped). There is
+  **no** second connection for a later check: do the essential checks before leaving (step 4) and leave a
+  log on Swell to be read at the next authorised connection.
+- Wait in the CM-06 turn: start only after the CM-14 thread says its connection has ended.
+
 ## Why
 
 - 1,427 cyclones are `FAILED_FINAL`, 1,422 of them with `HTTPSConnectionPool(host='cds.climate.co…` and 5
@@ -51,14 +66,20 @@ only when the mother conversation gives CM-06 its turn on Swell. Background:
    walk never goes back) would be left out. Count them (read-only query + track files). If there are
    any, hand them over with `python -m scripts.lec_climatology_rerun.arco_extract extract --hand-over`
    on those ids (small batches, same machine, after the restart) and list them in the report.
-4. Check after 30 min (one short check, § 9 rule 2): `status.txt`, counts by state and source, no new
-   `FAILED_*`, `lec-arco` advancing, one extractor process. Also note why `lec-arco` reads at ~42 MB/s
-   against 72 before (sharing the network with `cm14ocean` is the likely cause; change nothing).
+4. **Before leaving (same connection):** wait ~5–10 min after the restarts, then check and record:
+   scheduler (`lec-catalogue`) alive and `status.txt` refreshed; `config.json` has
+   `cds_route_enabled: false`; the failed CDS cyclones now `PENDING` without claims (counts by state and
+   source); exactly one `arco_extract` process; its first `progress` line resumed at the `next_time` of
+   `state.json`; no new `FAILED_*`. Then start, in `tmux` session `lec-watch`, a small read-only logger
+   that appends every 30 min, for 48 h, to `$RUN/logs/m03_followup.log`: time, counts by state and
+   source, `arco/progress.json`, number of `arco_extract` processes (no network, no writes elsewhere;
+   it ends by itself). Note also why `lec-arco` reads at ~42 MB/s against 72 before (sharing with
+   `cm14ocean` is the likely cause; change nothing). Close the connection.
 
 ## Report
 
-Append to `docs/live/CM-06/RUN_02_REPORT.md` (section "Mandate 03, 2026-12-…"): PR commit, counts requeued
-by error, claims released, new counts by state and source, projected end, `lec-arco` rate. A line in
+Append to `docs/live/CM-06/RUN_02_REPORT.md` (section "Mandate 03, 2026-12-…"): connection start/end times, PR commit, counts requeued
+by error, claims released, cyclones behind the walk, new counts by state and source, projected end, `lec-arco` rate, the `lec-watch` logger path. A line in
 [TASKS.md](TASKS.md). Then tell Danilo in Portuguese in two lines.
 
 ## Acceptance criteria
@@ -67,4 +88,5 @@ by error, claims released, new counts by state and source, projected end, `lec-a
 - [ ] `lec-arco` restarted gracefully at its `next_time`; one extractor process; cyclones behind the walk handed over.
 - [ ] Scheduler restarted with the CDS route off; `cm14ocean` untouched.
 - [ ] The failed CDS cyclones back to `PENDING` without claims; 0 new `FAILED_*` from the CDS.
-- [ ] Report and TASKS line on `main`.
+- [ ] One connection only, MPAS untouched; `lec-watch` logger left running.
+- [ ] Report and TASKS line on `main`. Tell the CM-15 thread (through the child conversation) that the connection is closed.

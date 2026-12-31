@@ -10,7 +10,6 @@ export const ui: UiMessages = {
   siteName: "Monitor de Ciclones do Atlântico Sul",
   months: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
   compass: { N: "N", NE: "NE", E: "L", SE: "SE", S: "S", SW: "SO", W: "O", NW: "NO" },
-  quadrants: { NW: "NO", NE: "NE", SW: "SO", SE: "SE" },
   hemis: { n: "N", s: "S", e: "L", w: "O" },
   language: "Idioma",
   loading: "Carregando…",
@@ -32,8 +31,7 @@ export const ui: UiMessages = {
 
   vars: {
     max_vor42: { label: "Vorticidade relativa central", short: "Vorticidade" },
-    max_wind10: { label: "Vento a 10 m", short: "10 m" },
-    max_wind100: { label: "Vento a 100 m", short: "100 m" },
+    max_wind10_6deg: { label: "Vento a 10 m", short: "Vento a 10 m" },
   },
 
   data: {
@@ -101,6 +99,10 @@ export const ui: UiMessages = {
   },
 
   page: {
+    menu: "Menu",
+    hideMenu: "Esconder o menu lateral",
+    showMenu: "Mostrar o menu lateral",
+    resizeMenu: "Arraste para alargar ou estreitar o menu (dois cliques: largura padrão)",
     initMap: "Preparando o mapa…",
     loadingData: "Carregando os ciclones…",
     loadFailed: "Não foi possível carregar os dados",
@@ -141,19 +143,11 @@ export const ui: UiMessages = {
       wind_max: "A posição do vento máximo passa pela bacia",
       any: "O centro ou o vento máximo passa pela bacia",
     },
-    windHeight: "Altura do vento:",
-    windHeightLabel: { "10": "10 m", "100": "100 m", any: "Qualquer" },
-    windHeightTip: {
-      "10": "Usa a posição do vento máximo a 10 m",
-      "100": "Usa a posição do vento máximo a 100 m",
-      any: "Vale se o vento máximo a 10 m OU a 100 m entra na bacia",
-    },
     clearBasin: "Limpar filtro de bacia",
-    heightPhrase: { "10": "vento máximo a 10 m", "100": "vento máximo a 100 m", any: "vento máximo a 10 m ou a 100 m" },
     basinInfo: {
-      center: () => "Trajetórias cujo centro do ciclone passa pela bacia",
-      wind_max: (h) => `Trajetórias cujo ${h} passa pela bacia`,
-      any: (h) => `Trajetórias cujo centro ou ${h} passa pela bacia`,
+      center: "Trajetórias cujo centro do ciclone passa pela bacia",
+      wind_max: "Trajetórias em que o vento mais forte a 10 m, a até uns 670 km do centro, esteve na bacia em alguma hora",
+      any: "Trajetórias cujo centro ou vento mais forte a 10 m passa pela bacia",
     },
   },
 
@@ -272,13 +266,13 @@ export const ui: UiMessages = {
     peak: "Intensidade máxima",
     rank: (v) => `Posição (${v})`,
     peakNote: (n) =>
-      `O vento é o maior máximo entre os quadrantes em todo o ciclo de vida. Comparação com todos os ${n} ciclones.`,
+      `Vento: o mais forte a até uns 670 km do centro, em qualquer hora. Comparação com todos os ${n} ciclones.`,
     rebuilding: "Dados sendo refeitos",
     noLec:
       "A energética (Ciclo de Energia de Lorenz) está oculta enquanto é recalculada com a fórmula corrigida.",
     noPhases: "O CycloPhaser não identificou fases do ciclo de vida para este ciclone.",
-    noWindCps:
-      "Vento e diagrama de fase (CPS) existem só para os ciclones do catálogo anterior; este ciclone é novo no monitor.",
+    noCps:
+      "O diagrama de fase (CPS) existe só para os ciclones do catálogo anterior; este ciclone é novo no monitor.",
     phases: "Fases do ciclo de vida",
     vorticitySeries: "Vorticidade central ao longo do tempo",
     loading: "Carregando os horários…",
@@ -321,21 +315,11 @@ export const ui: UiMessages = {
   },
 
   wind: {
-    names: { w10: "Vento a 10 m", w100: "Vento a 100 m" },
-    desc: {
-      max: (l) => `Velocidade máxima absoluta em cada quadrante, ${l.toLowerCase()} (ERA5, lagrangiano).`,
-      p99: (l) => `Percentil 99 da velocidade em cada quadrante, ${l.toLowerCase()} (ERA5, lagrangiano).`,
-    },
-    select: "Escolha um horário para ver o vento dele aqui.",
-    noData: (l) => `Sem dados de ${l.toLowerCase()} neste horário.`,
-    noMetric: (m) => `Sem dados de ${m} neste horário.`,
-    dist: "dist.",
-    largestIn: (q, max, l) => (
-      <>
-        ★ Maior valor no quadrante {q}. &ensp;Máximo da escala: {max} m s⁻¹ (todos os ciclones, {l.toLowerCase()}).
-      </>
-    ),
-    metricLong: { max: "máximo", p99: "percentil 99" },
+    title: "Vento mais forte em volta do ciclone, a 10 m",
+    name: "Vento mais forte, 10 m",
+    place: "Onde estava",
+    distance: "Distância do centro",
+    hint: "Clique no gráfico para escolher um horário · maior vento do ERA5 a até 6° (uns 670 km) do centro (m s⁻¹)",
   },
 
   detail: {
@@ -354,11 +338,6 @@ export const ui: UiMessages = {
     radius: "Raio",
     motion: "Direção do deslocamento",
     unavailable: "— não disponível neste horário",
-    largest: "Maior valor",
-    noData: "— sem dados",
-    distance: "Distância",
-    byQuadrant: "Por quadrante",
-    noWind: "Sem dados de vento neste horário.",
     lec: "Ciclo de Energia de Lorenz",
     reservoirs: "Reservatórios de energia (J m⁻²)",
     conversions: "Conversões (W m⁻²)",
@@ -467,17 +446,17 @@ export const ui: UiMessages = {
     expand: "Abrir",
   },
 
+  fields: {
+    title: "Satélite e ERA5",
+    satellite: "Satélite",
+    era5: "ERA5",
+    show: (what) => `Mostrar no mapa: ${what}`,
+    choose: (what) => `${what}: o que mostrar`,
+  },
   sat: {
-    title: "Imagem de satélite",
-    products: { ir: "Infraverm.", wv: "Vapor d'água", tc: "Cor verd." },
+    products: { ir: "Infravermelho", wv: "Vapor d'água", tc: "Cor verdadeira" },
     sources: { goes16: "GOES-16 ABI (NOAA)", gridsat_b1: "GridSat-B1 (NOAA CDR)" },
     sourcesShort: { goes16: "GOES-16, 2018–2020", gridsat_b1: "GridSat-B1, 1980–2017" },
-    hide: "Ocultar",
-    show: "Mostrar",
-    hideTip: "Ocultar a imagem",
-    showTip: "Mostrar a imagem",
-    tcOnly: "Cor verdadeira só existe a partir de 2018 (GOES-16), às 12 UTC",
-    notAvailable: "Não disponível para este ciclone",
     prev: "Imagem anterior",
     next: "Próxima imagem",
     times: (n) => `${n} horários com imagem`,
@@ -491,8 +470,8 @@ export const ui: UiMessages = {
     colours: "Cores",
     colourMap: "Escala de cores do satélite",
     colourMaps: {
-      ir: { catalogue: "Colorida (padrão do infravermelho)", grey: "Cinza (frio = branco, padrão)", turbo: "Turbo (frio = vermelho)" },
-      wv: { catalogue: "Colorida (padrão do vapor d'água)", grey: "Cinza (úmido = branco, padrão)", turbo: "Turbo (úmido = vermelho)" },
+      ir: { catalogue: "Colorida (padrão do infravermelho)", grey: "Cinza (frio = branco)", turbo: "Turbo (frio = vermelho)" },
+      wv: { catalogue: "Colorida (padrão do vapor d'água)", grey: "Cinza (úmido = branco)", turbo: "Turbo (úmido = vermelho)" },
     },
     cursorNoData: "Cursor: sem dados",
     cursor: (v) => `Cursor: ${v}`,
@@ -507,19 +486,26 @@ export const ui: UiMessages = {
     note: (n, src, star) => (
       <>
         {n} horários com imagem ({src}), às 00 e 12 UTC. São as {star} na trajetória: clique em uma para
-        ver a imagem no mapa; a caixa de satélite no mapa troca o produto.
+        ver a imagem no mapa; a janela Satélite e ERA5, no mapa, troca o produto.
       </>
     ),
   },
 
   ocean: {
-    title: "Vento forte, ondas e mar",
-    intro: "Vento detalhado, ondas e temperatura do mar em torno deste ciclone.",
+    show: "Mostrar",
     layers: {
-      wind: { short: "Vento", label: "Vento a 10 m, em 0,25°", value: "Velocidade", compared: "O que é raro", note: "Vento médio, sem rajadas. Mais detalhado que o da camada Superfície (0,7°), por isso os valores não são iguais. O ERA5 costuma subestimar os picos." },
-      waves: { short: "Ondas", label: "Altura significativa das ondas", value: "Altura", compared: "O que é raro", note: "Setas: para onde as ondas vão. Ondas altas podem vir de outro sistema, longe daqui." },
-      sst: { short: "Mar", label: "Temperatura da superfície do mar", value: "Temperatura", compared: "Diferença do normal", note: "Mostra como estava o mar, não que ele causou ou sofreu o efeito do ciclone." },
+      wind: { label: "Vento a 10 m, em 0,25°", note: "Vento médio, sem rajadas. Mais detalhado que o da camada Superfície (0,7°), por isso os valores não são iguais. O ERA5 costuma subestimar os picos." },
+      windx: { label: "Extremos de vento a 10 m", note: "Vento médio, sem rajadas. O ERA5 costuma subestimar os picos." },
+      waves: { label: "Altura significativa das ondas", note: "Setas: para onde as ondas vão. Ondas altas podem vir de outro sistema, longe daqui." },
+      wavesx: { label: "Extremos de ondas", note: "Setas: para onde as ondas vão. Ondas altas podem vir de outro sistema, longe daqui." },
+      sst: { label: "Temperatura da superfície do mar", note: "Mostra como estava o mar, não que ele causou ou sofreu o efeito do ciclone." },
     },
+    shows: { now: "Neste horário", max: "Maior valor na passagem", hours: "Horas na passagem", anomaly: "Diferença do normal" },
+    definition: "Definição",
+    defs: { year: "Raro para o lugar, no ano", month: "Raro para o lugar, no mês", limits: "Limites fixos" },
+    level: "Contar",
+    percentile: (p) => `acima do p${p} (${100 - p}% do tempo)`,
+    beyond: { year: (v) => `acima do p${v} do ano`, month: (v) => `acima do p${v} do mês`, limits: (v) => `de ${v} ou mais` },
     daily: "(um valor por dia)",
     outsideRegion: "Esta trajetória está fora da região destes campos.",
     from: (dir) => `de ${dir}`,
@@ -527,49 +513,44 @@ export const ui: UiMessages = {
     anomaly: (v) => `${v} °C em relação ao normal`,
     anomalyNote: "normal = média desta época em 1991–2020",
     common: "comum aqui",
-    stronger: (p) => `acima de ${p}% dos horários aqui`,
-    rarest: (p) => `entre os ${p}% mais altos deste lugar`,
-    passage: "Passagem",
+    stronger: (p) => `acima do p${p} deste lugar`,
+    rarest: (p) => `acima do p${100 - p}: os ${p}% mais altos deste lugar`,
     wholeLife: "Toda a vida do ciclone",
+    upTo: (v) => `até ${v}`,
+    hoursAt: (h, beyond) => `${h} h ${beyond}`,
     passages: {
       wind: {
-        modes: { max: "vento mais forte", hours: "horas de vento raro" },
-        at: (max, h) => `até ${max} m/s · ${h} h de vento raro`,
-        hoursUnit: "horas entre os 5% mais fortes do lugar no ano, em passos de 6 h",
+        none: (beyond) => `Nenhum lugar teve vento ${beyond} por causa deste ciclone.`,
+        hoursUnit: (beyond) => `horas com vento ${beyond}, em passos de 6 h`,
         note: "Só o vento a até 1000 km do centro. Onde dois ciclones se cruzam, vale o mais próximo.",
       },
       waves: {
-        modes: { max: "ondas mais altas", hours: "horas de ondas raras" },
-        at: (max, h) => `até ${max} m · ${h} h de ondas raras`,
-        hoursUnit: "horas entre os 5% mais altos do lugar no ano, em passos de 6 h",
-        note: "Aproximação: só ondas raras no lugar que, pela direção e pelo período, saíram de até 1000 km do centro do ciclone, em até 72 h. Não considera ilhas e costas no caminho e pode incluir ondas de outro sistema.",
+        none: (beyond) => `Nenhuma onda ${beyond} foi ligada a este ciclone.`,
+        hoursUnit: (beyond) => `horas com ondas ${beyond}, em passos de 6 h`,
+        note: "Aproximação: só ondas além da definição escolhida que, pela direção e pelo período, saíram de até 1000 km do centro do ciclone, em até 72 h. Não considera ilhas e costas no caminho e pode incluir ondas de outro sistema.",
       },
     },
-    limitsButton: "Limites",
     belowLimits: "abaixo dos limites",
     limits: {
       wind: ["aviso da Marinha, áreas costeiras", "aviso da Marinha, áreas oceânicas", "limite para passar óleo da plataforma ao navio", "referência do projeto, sem norma"],
       waves: ["aviso de ressaca, se chegarem à costa", "aviso da Marinha, áreas costeiras", "limite para passar óleo da plataforma ao navio", "aviso da Marinha, áreas oceânicas"],
     },
     limitsNote: "Cada limite vale para um aviso ou uma operação. Estar abaixo deles não quer dizer que é seguro: o ERA5 costuma subestimar os picos.",
-    compareWith: "Comparar com:",
-    reference: { compared: "ano todo", month: "este mês" },
     rarityNote: {
-      compared: "Todos os horários de 1979 a 2020 em cada lugar.",
+      year: "Todos os horários de 1979 a 2020 em cada lugar.",
       month: "Só os horários do mesmo mês, de 1979 a 2020, em cada lugar.",
     },
   },
   era5: {
-    title: "Campos do ERA5",
+    prev: "Horário anterior do ERA5",
+    next: "Próximo horário do ERA5",
     grid: "0,7° · 6 em 6 h",
     gridNotable: "0,25°",
     none: "Esta versão ainda não tem campos do ERA5.",
-    off: "Nenhum",
-    offTip: "Sem campo do ERA5",
     layers: {
-      surface: { short: "Superf.", label: "Superfície: pressão + vento a 10 m", wind: "Velocidade do vento a 10 m", contour: "pressão ao nível médio do mar" },
-      z500: { short: "500 hPa", label: "500 hPa: altura + vento", wind: "Velocidade do vento em 500 hPa", contour: "altura geopotencial em 500 hPa" },
-      jet250: { short: "250 hPa", label: "250 hPa: correntes de jato", wind: "Velocidade do vento em 250 hPa", contour: "" },
+      surface: { label: "Superfície: pressão e vento", wind: "Velocidade do vento a 10 m", contour: "pressão ao nível médio do mar" },
+      z500: { label: "500 hPa: altura + vento", wind: "Velocidade do vento em 500 hPa", contour: "altura geopotencial em 500 hPa" },
+      jet250: { label: "250 hPa: correntes de jato", wind: "Velocidade do vento em 250 hPa", contour: "" },
     },
     firstTime: "(primeiro horário da trajetória)",
     nearest: (h, after) => `Horário mais próximo do ERA5: ${h} h ${after ? "depois" : "antes"} do escolhido.`,
@@ -583,6 +564,5 @@ export const ui: UiMessages = {
     cursor: (v) => `Cursor: ${v}`,
     point: "Aponte para o mapa para ler os valores.",
     windFrom: (v, dir) => `${v} m/s de ${dir}`,
-    intro: "Pressão e vento em torno deste ciclone, no horário escolhido.",
   },
 };

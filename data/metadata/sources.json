@@ -39,13 +39,18 @@
         "vor42",
         "genesis_on_continent",
         "touches_south_atlantic",
-        "genesis_region"
+        "genesis_region",
+        "wind10 (highest 10 m wind within 6 degrees of the centre, every hour) and its longitude and latitude"
       ],
       "transforms": [
         "Selection, criteria flags, genesis region and the documented date corrections of 85 monthly files: selection_repository (metadata/sources.json, gramcianinov_tracks_update).",
         "Read by scripts/build_site_data_from_catalogue.py; values are copied (positions rounded to 0.01 deg, vor42 to 4 decimals for display).",
         "Map lines thinned to one point every 6 hours plus the last point; the track panel keeps every hourly point.",
-        "Genesis region shown only for the three hotspots SE-BR, LA-PLATA and ARG (Danilo, 2026-12-15)."
+        "Genesis region shown only for the three hotspots SE-BR, LA-PLATA and ARG (Danilo, 2026-12-15).",
+        "Wind (front CM-14): columns wind10, wind10_lon_source and wind10_lat_source of catalogue_points.parquet, for every cyclone; speed rounded to 2 decimals and place to 0.01 deg. The cyclone's value is the highest of its hours (max_wind10_6deg). It is also the place tested by the filter of basins."
+      ],
+      "conventions": [
+        "wind10: identified as the highest ERA5 10 m wind (0.25 deg) within 6 deg of the centre by comparison with ERA5 (front CM-08), not by a document of the source. 293 of 300 random points agree within 0.05 m/s; 7 are lower than ERA5, two of them by almost 4 m/s: with the centre just east of Greenwich (0 deg) the source leaves out the wind west of the meridian (checked against ERA5 on 2026-12-30, front CM-14). The 6 deg may include a neighbouring system."
       ]
     },
     "tracks_lec": {
@@ -60,7 +65,7 @@
       "url": "https://doi.org/10.5281/zenodo.18133432",
       "repository": "Zenodo",
       "license": "CC-BY-4.0",
-      "role": "The previous monitor catalogue (until front CM-04). Since CM-04 it is used only to carry wind, phase-space and life-cycle data over to cyclones whose track is identical in the new catalogue (exact match, old_to_new_ids.csv of the catalogue). Its LEC terms are not shown: the formula had an error (recomputed in CM-06).",
+      "role": "The previous monitor catalogue (until front CM-04). Since CM-04 it is used only to carry phase-space data over to cyclones whose track is identical in the new catalogue (exact match, old_to_new_ids.csv of the catalogue). Its LEC terms are not shown: the formula had an error (recomputed in CM-06).",
       "variables": [
         "track_id",
         "date",
@@ -402,7 +407,7 @@
       "repository": "Zenodo",
       "license": "CC-BY-4.0",
       "md5": "753030a447d337e6375bd14463ac3a23",
-      "role": "Per-quadrant 10 m wind extrema at every timestep: the Wind 10 m display variable, its intensity filter, the map markers and the sidebar quadrant statistics.",
+      "role": "Until front CM-14: Per-quadrant 10 m wind extrema at every timestep: the Wind 10 m display variable, its intensity filter, the map markers and the sidebar quadrant statistics. NOT SHOWN since front CM-14 (Danilo, 2026-12-29): the wind of the cyclones is wind10 of the track database. The files are kept and nothing of them is mixed with it.",
       "variables": [
         "w10max_* (16 quadrant fields + global quadrant)",
         "w10p99_* (idem)"
@@ -443,7 +448,7 @@
       "repository": "Zenodo",
       "license": "CC-BY-4.0",
       "md5": "4eaef49b4c53b5ef81cece06680fca31",
-      "role": "Per-quadrant 100 m wind extrema at every timestep: the Wind 100 m display variable, its intensity filter, the map markers, the sidebar quadrant statistics and the sedimentary-basin wind filter.",
+      "role": "Until front CM-14: Per-quadrant 100 m wind extrema at every timestep: the Wind 100 m display variable, its intensity filter, the map markers, the sidebar quadrant statistics and the sedimentary-basin wind filter. NOT SHOWN since front CM-14 (Danilo, 2026-12-29): the wind of the cyclones is wind10 of the track database. The files are kept and nothing of them is mixed with it.",
       "variables": [
         "w100max_* (16 quadrant fields + global quadrant)",
         "w100p99_* (idem)"
@@ -545,7 +550,7 @@
       ],
       "transforms": [
         "Whole days of the catalogue's time range; wind and waves every 6 h, SST at 12 UTC",
-        "Wind speed made from the monthly CDS files of u10 and v10 already on Swell (reanalysis-era5-single-levels, same grid), sqrt(u10^2 + v10^2), and compared with the ARCO-ERA5 copy (catalogue registry: era5_cds_hourly_wind_swell)",
+        "Wind speed made from the monthly CDS files of u10 and v10 already on Swell (reanalysis-era5-single-levels, same grid), sqrt(u10^2 + v10^2), and compared with the ARCO-ERA5 copy (catalogue registry: era5_cds_hourly_wind_swell). On the site this holds for the years 1996, 1997, 2018 and 2019 and for the percentiles; the wind fields of the other years were made on 2026-12-30 from the ARCO-ERA5 copy (10m_wind_speed) by the catalogue's workflow ocean-fields.yml on GitHub, because the copy from Swell was too slow. In 2019 the two differ in 0.19 % of the points, never by more than 0.1 m s-1 (one step); waves and SST are identical",
         "Region 20 N - 75 S, 100 W - 40 E. Wind and SST at 0.25 deg; waves at 0.5 deg (every second point of the 0.25 deg copy, whose other points are interpolated from these)",
         "Packed as int16 (steps 0.1 m s-1, 0.05 m, 0.1 s, 2 deg, 0.05 degC; error <= step / 2), row differences, gzip (format i16-delta-gzip/1)",
         "Climatologies computed from the packed values: percentiles 90, 95 and 99 of ws10 and hs (whole year and each month); daily mean SST of a reference period (docs/ocean-fields.md)",
@@ -553,7 +558,7 @@
       ],
       "measured": "2026-12-22, cloud: stored values equal the source within step / 2; wind speed equals sqrt(u10^2 + v10^2) within 2e-6 m s-1; SST is constant within the day at more than 99 % of the points",
       "access": "No key or account (no CDS API). Read with scripts/era5/make_ocean_fields.py",
-      "swell_path": "/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed/{wind025,waves,sst}/ (being filled by the CM-14 run)",
+      "swell_path": "/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed/{wind025,waves,sst}/",
       "files": null
     },
     "sedimentary_basins": {

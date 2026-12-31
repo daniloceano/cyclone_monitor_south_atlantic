@@ -6,27 +6,27 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-29 (CM-10 closed; CM-15 can open)._
+_Last updated: 2026-12-31 (CM-14 being published; CM-17 opened)._
 
-> **Swell is back; it only lost its network, about 22:35 (Brasília) on 23 December to 28 December, and did not reboot.**
-> Cause unknown. [Check of 2026-12-28](SWELL_CHECK_2026-12-28.md). Rule: [AGENTS.md § 9](../../AGENTS.md#9-access-to-swell).
-> The login seen at 14:13 was Danilo's own. **One front connects at a time, in the order below;** each one tells the next when it ends.
+> **Swell:** back since 2026-12-28 ([check](SWELL_CHECK_2026-12-28.md)). Rule: [AGENTS.md § 9](../../AGENTS.md#9-access-to-swell), one front at a
+> time. Danilo's MPAS project also reads logs there every 10 to 15 minutes, for several days: **every connection needs his ok.** On
+> 2026-12-30 at 10:16 its network was very slow (about 47 kB/s in), cause unknown; the effect on the LEC was not looked at.
 >
-> **Order (mother, 2026-12-29).** Done: copy and publication of the CM-10 and CM-11 data, live since 2026-12-29 00:07 and accepted;
-> the LEC was not paused.
+> **What is going on (mother, 2026-12-31):**
 >
-> 1. **LEC (CM-06) and waves (CM-14) stay as they are**, running together since before the outage. **No third heavy run starts.**
->    Projected ends given by the runs on 28 December: waves 3 January about 09:00, LEC 3 January about 21:00 (Brasília).
-> 2. **CM-14, now:** leaves on Swell a script that waits for the waves to end, repeats their failed times and checks them
->    ([mandate 01](CM-14/MANDATE-01.md), Part A4). A few minutes. The block is with Danilo since 29 December 00:18.
-> 3. **CM-06's [mandate 03](CM-06/MANDATE-03.md)**, right after and **by 31 December at the latest**: puts the 1,427 cyclones that failed
->    in the outage back in the queue of the Google route, before it reaches the 2010s, and turns the CDS route off.
-> 4. **CM-15**, inventory and test of the storage area, read only except for small test files. The copy itself starts only when
->    the waves end, and gives way to the LEC.
-> 5. **CM-14's preview**, when the waves end.
-> 6. **CPS of the whole catalogue (CM-07)**, when the LEC ends, failures included.
+> 1. **CM-14:** preview accepted, publication on MASTER running unattended ([mandates 03 and 03B](CM-14/)); the missing fields are made again
+>    on GitHub and pass through Danilo's Mac. It does not need Swell any more. Then: live check and his acceptance.
+> 2. **CM-06 (LEC):** 10,241 of 25,510 cyclones on 29 December, failures of the outage back in the queue; projected end between the evening of
+>    1 January and the afternoon of 2 January, **from before the slow network of 30 December**. Then: checks, site, and the two decisions of I-40.
+> 3. **CM-15:** copy to the storage area done and checked (59.16 GB). Test build next, with two connections allowed
+>    ([mandate 03](CM-15/MANDATE-03.md)). Nothing deleted.
+> 4. **CM-07:** CPS of the whole catalogue, when the LEC ends and is checked.
+> 5. **CM-17:** promotional video in English, opened on 2026-12-31. Its statistics scene waits for CM-13. It must not go out saying that the
+>    LEC and the CPS exist for every cyclone before that is true.
+> 6. **CM-13:** last.
 >
-> CM-13 is last.
+> **Publishing before CM-14 is live:** `main` shows no cyclone wind over the older data (on purpose, since PR #43). Use a commit up to `e849b04`,
+> or site data built with the new version.
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
@@ -73,9 +73,9 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 | Front | Title | State | Opened | Folder |
 |---|---|---|---|---|
 | CM-12 | Classroom and sharing (I-24, I-25, search of I-27, I-30) | `done` 2026-12-24 (accepted by Danilo; live on MASTER; [handoff](CM-12/HANDOFF.md)) | 2026-12-22 | [CM-12/](CM-12/) |
-| CM-14 | Extreme-wind field, waves and sea surface temperature (I-28, I-29, I-32) | `active` (opened 2026-12-22; large run after CM-11, without delaying CM-06) | 2026-12-22 | [CM-14/](CM-14/) |
+| CM-14 | Extreme-wind field, waves and sea surface temperature (I-28, I-29, I-32) | `active` (opened 2026-12-22; preview accepted 2026-12-30, publication on MASTER running) | 2026-12-22 | [CM-14/](CM-14/) |
 | CM-16 | Credit of the catalogue, texts and animation (authorship of the source database; "diagrama de fase"; Methods that open and close; play by the times of the satellite or of ERA5) | `done` (live on MASTER since 2026-12-24, accepted by Danilo 2026-12-28; [handoff](CM-16/HANDOFF.md)) | 2026-12-24 | CM-16/ |
-| CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `not-opened` (authorised 2026-12-22; its condition was met on 2026-12-29, opening asked for) | — | — |
+| CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `active` (opened 2026-12-29; copy done and checked 2026-12-30; test build next) | 2026-12-29 | [CM-15/](CM-15/) |
 | CM-17 | Promotional video of the tool, in English | `active` (opened 2026-12-31; first version delivered for review; statistics scene waits for CM-13, release waits for CM-06 and CM-07) | 2026-12-31 | [CM-17/](CM-17/) |
 | CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `not-opened` (last in the queue: after CM-06, CM-07, CM-08 and CM-14, and after the two decisions of I-40) | — | — |
 

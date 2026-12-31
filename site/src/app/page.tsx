@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { CSSProperties, useState, useEffect, useMemo, useCallback, useRef } from "react";
 import dynamic from "next/dynamic";
 
 import {
@@ -11,10 +11,6 @@ import {
   EMPTY_FILTERS,
   EMPTY_INTENSITY,
   DisplayVariable,
-  WindYearData,
-  WindMeta,
-  WindMetric,
-  WindTimestepEntry,
   BasinCollection,
   BasinIntersections,
   BasinFilterState,
@@ -26,21 +22,19 @@ import {
   loadSummarySubset,
   loadYearDetails,
   getTrackDetail,
-  loadWindMeta,
-  loadWindYear,
   loadBasins,
   loadBasinIntersections,
 } from "@/lib/dataLoader";
 import { useExplosive } from "@/lib/explosive";
 import { filterTracks, filterTracksByBasin } from "@/lib/filters";
-import { windLevelFor } from "@/lib/windQuadrants";
 import { EMPTY_SEARCH, SearchState, searchPoint, searchTracks } from "@/lib/search";
 import { DEFAULT_SATELLITE, SatelliteView, ViewState, parseViewLink, viewQuery } from "@/lib/viewLink";
 import type { FieldLayerId } from "@/lib/era5";
-import type { OceanMode } from "@/lib/ocean";
+import { DEFAULT_OCEAN, type OceanView } from "@/lib/ocean";
 import { Pace, usePaceStops } from "@/lib/playback";
 import { useNotableSatellite, useSatelliteEntries } from "@/lib/useSatellite";
 
+import ResizeHandle from "@/components/ResizeHandle";
 import FilterPanel from "@/components/FilterPanel";
 import AvailableTracksList from "@/components/AvailableTracksList";
 import TrackDetailPanel from "@/components/TrackDetailPanel";
@@ -75,10 +69,7 @@ export default function HomePage() {
 
   // ── Display variable ───────────────────────────────────────────────────────
   // The single source of truth for "what is being shown". It drives the map's
-  // colour ramp, the intensity filter, the marker geometry and the height of
-  // every wind diagnostic. There is deliberately no separate wind-height state:
-  // two independent states could disagree, and a user reading a 10 m number
-  // under a 100 m heading has been misled.
+  // colour ramp and the intensity filter.
   const [displayVariable, setDisplayVariable] = useState<DisplayVariable>("vor42");
 
   // ── Filter state ───────────────────────────────────────────────────────────
@@ -91,12 +82,6 @@ export default function HomePage() {
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState<string | null>(null);
 
-  // ── Wind state ─────────────────────────────────────────────────────────────
-  // Only the statistic is held here; the height comes from displayVariable.
-  const [windMeta, setWindMeta] = useState<WindMeta | null>(null);
-  const [windYearData, setWindYearData] = useState<WindYearData | null>(null);
-  const [windMetric, setWindMetric] = useState<WindMetric>("max");
-
   // ── Basin state ────────────────────────────────────────────────────────────
   const [basinCollection, setBasinCollection] = useState<BasinCollection | null>(null);
   const [basinIntersections, setBasinIntersections] = useState<BasinIntersections | null>(null);
@@ -108,8 +93,13 @@ export default function HomePage() {
   const [era5Layer, setEra5Layer] = useState<FieldLayerId | "off">("off");
   const [satelliteBusy, setSatelliteBusy] = useState(false);
   const [era5Busy, setEra5Busy] = useState(false);
-  const [oceanMode, setOceanMode] = useState<OceanMode>("value");
+  const [ocean, setOcean] = useState<OceanView>(DEFAULT_OCEAN);
   const [oceanBusy, setOceanBusy] = useState(false);
+  /** Side menu in view (from tablets up). */
+  const [menuOpen, setMenuOpen] = useState(true);
+  const menuRef = useRef<HTMLElement>(null);
+  /** Width chosen by dragging its edge (px before the large-text zoom); null: the default. */
+  const [menuWidth, setMenuWidth] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<Speed>(6);
   const [pace, setPace] = useState<Pace>("track");
@@ -146,11 +136,10 @@ export default function HomePage() {
     const link = parseViewLink(window.location.search);
     linkRef.current = link;
     setDisplayVariable(link.variable);
-    setWindMetric(link.windMetric);
     setBasinFilter(link.basin);
     setSatellite(link.satellite);
     setEra5Layer(link.era5);
-    setOceanMode(link.oceanMode);
+    setOcean(link.ocean);
     setSearch(link.search);
     setFilters({ ...link.filters, regions: link.filters.regions ?? [] });
     if (link.gallery !== null) {
@@ -160,7 +149,7 @@ export default function HomePage() {
     setLinkRead(true);
   }, []);
 
-  // ── Load summary + wind meta + basin data on mount ─────────────────────────
+  // ── Load summary + basin data on mount ─────────────────────────
   // The page opens on the cyclones with genesis over South America (Danilo,
   // 2026-12-17). Their small file is drawn first; summary.json (all cyclones)
   // follows in the background and then replaces it. Filters are kept.
@@ -168,7 +157,13 @@ export default function HomePage() {
 
   useEffect(() => {
     let cancelled = false;
-    const defaultRegion = (data: SummaryData) => {
+    const applyDefaults = (data: SummaryData) => {
+      // A link may name a variable that these data do not have.
+      const wanted = linkRef.current?.variable;
+      if (wanted && !data.display_variables[wanted]) {
+        setDisplayVariable("vor42");
+        setFilters((f) => ({ ...f, intensity: EMPTY_INTENSITY }));
+      }
       const key = data.origin_filters?.south_america;
       if (key && data.regions.includes(key)) {
         setDefaultRegions([key]);
@@ -180,17 +175,15 @@ export default function HomePage() {
     };
     Promise.all([
       loadSummarySubset(),
-      loadWindMeta(),
       loadBasins(),
       loadBasinIntersections(),
     ])
-      .then(async ([subset, meta, basins, intersections]) => {
+      .then(async ([subset, basins, intersections]) => {
         if (cancelled) return;
-        setWindMeta(meta); // null-safe: meta is null if file absent
         setBasinCollection(basins); // null-safe
         setBasinIntersections(intersections); // null-safe
         if (subset) {
-          defaultRegion(subset);
+          applyDefaults(subset);
           setSummaryData(subset);
           setPartialData(true);
           setInitialLoading(false);
@@ -198,7 +191,7 @@ export default function HomePage() {
         // Started only now, so it does not share the connection with the first view.
         const data = await loadSummary();
         if (cancelled) return;
-        if (!subset) defaultRegion(data);
+        if (!subset) applyDefaults(data);
         setSummaryData(data);
         setPartialData(false);
         setInitialLoading(false);
@@ -217,18 +210,13 @@ export default function HomePage() {
   // Both the colour ramp and the intensity filter read this one object, which is
   // what makes it impossible for the map to be coloured by one quantity while
   // the filter constrains another.
-  const displayInfo = useMemo(
-    () => summaryData?.display_variables?.[displayVariable] ?? null,
-    [summaryData, displayVariable],
-  );
+  const displayInfo = summaryData?.display_variables?.[displayVariable] ?? null;
 
   /** Which display variables this build actually has data for. */
   const availableVariables = useMemo<DisplayVariable[]>(() => {
     const dv = summaryData?.display_variables;
     if (!dv) return ["vor42"];
-    return (["vor42", "wind10", "wind100"] as DisplayVariable[]).filter(
-      (v) => dv[v] && dv[v].n > 0,
-    );
+    return (["vor42", "wind10"] as DisplayVariable[]).filter((v) => dv[v]?.n);
   }, [summaryData]);
 
   /**
@@ -260,16 +248,6 @@ export default function HomePage() {
     return filterTracksByBasin(tracks, basinFilter, basinIntersections);
   }, [summaryData, displayInfo, filters, search, basinFilter, basinIntersections, explosive]);
 
-  // ── Per-track wind lookup for the selected track ───────────────────────────
-  const windTrackData = useMemo((): Record<string, WindTimestepEntry> | null => {
-    if (!selectedTrack || !windYearData) return null;
-    return windYearData.tracks[String(selectedTrack.id)] ?? null;
-  }, [selectedTrack, windYearData]);
-
-  // Level key ("w10" / "w100") implied by the display variable. Under
-  // vorticity this falls back to 10 m — see windLevelFor().
-  const windLevel = windLevelFor(displayVariable);
-
   // ── Track selection handler ────────────────────────────────────────────────
   const requestRef = useRef(0);
   const openTrack = useCallback(async (track: TrackSummary, time: string | null, fit: boolean) => {
@@ -281,20 +259,13 @@ export default function HomePage() {
     setTimesteps(null);
     setDetailError(null);
     setDetailLoading(true);
-    setWindYearData(null); // clear stale data while loading
     if (fit) setFitKey(`${track.id}/${request}`);
 
     try {
-      // One wind file per year carries both heights, so switching the display
-      // variable later needs no further fetch.
-      const [yearDetails, windYear] = await Promise.all([
-        loadYearDetails(track.year),
-        loadWindYear(track.year), // null if wind data absent
-      ]);
+      const yearDetails = await loadYearDetails(track.year);
       if (request !== requestRef.current) return; // another cyclone was opened meanwhile
       const steps = getTrackDetail(yearDetails, track.id)?.timesteps ?? [];
       setTimesteps(steps);
-      setWindYearData(windYear);
       if (time) setSelectedTimestep(steps.find((s) => s.date.startsWith(time)) ?? null);
     } catch (err) {
       if (request !== requestRef.current) return;
@@ -316,7 +287,6 @@ export default function HomePage() {
     setSelectedTimestep(null);
     setDetailError(null);
     setDetailLoading(false);
-    setWindYearData(null);
   }, []);
 
   /** A time chosen by hand (map, chart, slider) stops the playback. */
@@ -430,19 +400,18 @@ export default function HomePage() {
           cyclone: selectedTrack?.id ?? null,
           time: (selectedCase ? selectedCase.points[caseIndex]?.t : selectedTimestep?.date)?.slice(0, 13) ?? null,
           variable: displayVariable,
-          windMetric,
           filters,
           basin: basinFilter,
           satellite,
           era5: era5Layer,
-          oceanMode,
+          ocean,
           search,
         },
         defaultRegions,
         lang
       ),
-    [gallery, selectedCase, caseIndex, selectedTrack, selectedTimestep, displayVariable, windMetric, filters, basinFilter, satellite,
-      era5Layer, oceanMode, search, defaultRegions, lang]
+    [gallery, selectedCase, caseIndex, selectedTrack, selectedTimestep, displayVariable, filters, basinFilter, satellite,
+      era5Layer, ocean, search, defaultRegions, lang]
   );
   const getLink = useCallback(
     () => `${window.location.origin}${window.location.pathname}?${linkQuery()}`,
@@ -526,7 +495,15 @@ export default function HomePage() {
           scrolls under it. */}
       <div className="flex flex-col md:flex-row flex-1 md:overflow-hidden">
         {/* ── Left sidebar ───────────────────────────────────────────────── */}
-        <aside className="ui-scale order-last md:order-none w-full md:w-80 xl:w-96 md:flex-shrink-0 bg-white md:border-r border-gray-200 flex flex-col md:overflow-y-auto shadow-sm">
+        {/* Slides out of view from tablets up; hidden, it takes no focus either. */}
+        <aside
+          id="side-menu"
+          ref={menuRef}
+          style={menuWidth === null ? undefined : ({ "--menu-w": `${menuWidth}px` } as CSSProperties)}
+          className={`ui-scale order-last md:order-none [--menu-w:20rem] xl:[--menu-w:24rem] w-full md:w-[var(--menu-w)] md:flex-shrink-0 bg-white flex flex-col md:overflow-y-auto shadow-sm md:transition-[margin,visibility] md:duration-300 motion-reduce:transition-none ${
+            menuOpen ? "" : "md:ml-[calc(var(--menu-w)*-1)] md:invisible"
+          }`}
+        >
           {!selectedTrack && (
             <div className="flex border-b border-gray-200 flex-shrink-0" role="tablist">
               {([null, "all"] as const).map((g) => {
@@ -605,16 +582,25 @@ export default function HomePage() {
               displayVariable={displayVariable}
               displayInfo={displayInfo}
               explosive={explosive}
-              windTrackData={windTrackData}
-              windMeta={windMeta}
-              windLevel={windLevel}
-              windMetric={windMetric}
-              onWindMetricChange={setWindMetric}
             />
           )}
         </aside>
 
         {/* ── Map ────────────────────────────────────────────────────────── */}
+        {menuOpen && <ResizeHandle target={menuRef} onChange={setMenuWidth} />}
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-expanded={menuOpen}
+          aria-controls="side-menu"
+          title={menuOpen ? t.page.hideMenu : t.page.showMenu}
+          aria-label={menuOpen ? t.page.hideMenu : t.page.showMenu}
+          className="ui-scale hidden md:flex flex-shrink-0 w-5 flex-col items-center justify-center gap-2 bg-slate-50 hover:bg-slate-200 border-x border-gray-200 text-slate-600 z-[6]"
+          data-testid="menu-toggle"
+        >
+          <span aria-hidden="true">{menuOpen ? "‹" : "›"}</span>
+          {!menuOpen && <span className="text-[11px] font-medium [writing-mode:vertical-rl]">{t.page.menu}</span>}
+        </button>
+
         <main className="h-[52dvh] md:h-auto md:flex-1 sticky top-0 md:static z-[5] flex flex-col min-w-0 bg-white">
           <div className="relative flex-1 overflow-hidden">
           {partialData && (
@@ -652,8 +638,8 @@ export default function HomePage() {
             onSatelliteChange={setSatellite}
             era5Layer={era5Layer}
             onEra5LayerChange={setEra5Layer}
-            oceanMode={oceanMode}
-            onOceanModeChange={setOceanMode}
+            ocean={ocean}
+            onOceanChange={setOcean}
             onOceanBusy={setOceanBusy}
             onSatelliteBusy={setSatelliteBusy}
             onEra5Busy={setEra5Busy}

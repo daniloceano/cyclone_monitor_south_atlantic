@@ -14,8 +14,6 @@ export const ui = {
   siteName: "South Atlantic Cyclone Monitor",
   months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   compass: { N: "N", NE: "NE", E: "E", SE: "SE", S: "S", SW: "SW", W: "W", NW: "NW" } as Record<string, string>,
-  /** Quadrant names shown to the user (after the geographic correction). */
-  quadrants: { NW: "NW", NE: "NE", SW: "SW", SE: "SE" } as Record<string, string>,
   hemis: { n: "N", s: "S", e: "E", w: "W" },
   language: "Language",
   loading: "Loading…",
@@ -38,8 +36,7 @@ export const ui = {
   /** Names of the display variables, by summary field. */
   vars: {
     max_vor42: { label: "Central relative vorticity", short: "Vorticity" },
-    max_wind10: { label: "Wind 10 m", short: "10 m" },
-    max_wind100: { label: "Wind 100 m", short: "100 m" },
+    max_wind10_6deg: { label: "Wind 10 m", short: "Wind 10 m" },
   },
 
   /** Translations of names that come from the data files; missing keys show as stored. */
@@ -73,6 +70,10 @@ export const ui = {
   } as Record<string, string>,
 
   page: {
+    menu: "Menu",
+    hideMenu: "Hide the side menu",
+    showMenu: "Show the side menu",
+    resizeMenu: "Drag to make the menu wider or narrower (double click: default width)",
     initMap: "Initialising map…",
     loadingData: "Loading cyclone dataset…",
     loadFailed: "Failed to load data",
@@ -113,19 +114,11 @@ export const ui = {
       wind_max: "Maximum wind position passes through basin",
       any: "Either center or maximum wind passes through basin",
     },
-    windHeight: "Wind height:",
-    windHeightLabel: { "10": "10 m", "100": "100 m", any: "Any" },
-    windHeightTip: {
-      "10": "Use the 10 m wind maximum position",
-      "100": "Use the 100 m wind maximum position",
-      any: "Satisfied if the 10 m OR the 100 m wind maximum enters the basin",
-    },
     clearBasin: "Clear basin filter",
-    heightPhrase: { "10": "10 m wind", "100": "100 m wind", any: "10 m or 100 m wind" },
     basinInfo: {
-      center: () => "Tracks whose cyclone centre passes through the basin",
-      wind_max: (h: string) => `Tracks whose ${h} maximum passes through the basin`,
-      any: (h: string) => `Tracks whose centre or ${h} maximum passes through the basin`,
+      center: "Tracks whose cyclone centre passes through the basin",
+      wind_max: "Tracks whose strongest 10 m wind, within about 670 km of the centre, was in the basin at some hour",
+      any: "Tracks whose centre or strongest 10 m wind passes through the basin",
     },
   },
 
@@ -246,13 +239,13 @@ export const ui = {
     peak: "Peak intensity",
     rank: (v: string) => `Rank (${v})`,
     peakNote: (n: string) =>
-      `Wind values are the largest quadrant maximum over the life cycle. Ranked against all ${n} cyclones.`,
+      `Wind: the strongest within about 670 km of the centre, at any hour. Ranked against all ${n} cyclones.`,
     rebuilding: "Data being rebuilt",
     noLec:
       "Energetics (Lorenz Energy Cycle) are hidden while they are recomputed with a corrected formula.",
     noPhases: "CycloPhaser gave no life-cycle phases for this cyclone.",
-    noWindCps:
-      "Wind and phase-space (CPS) data exist only for cyclones of the previous catalogue; this cyclone is new to the monitor.",
+    noCps:
+      "Phase-space (CPS) data exist only for cyclones of the previous catalogue; this cyclone is new to the monitor.",
     phases: "Lifecycle phases",
     vorticitySeries: "Central Vorticity Time Series",
     loading: "Loading timesteps…",
@@ -295,21 +288,11 @@ export const ui = {
   },
 
   wind: {
-    names: { w10: "Wind 10 m", w100: "Wind 100 m" },
-    desc: {
-      max: (l: string) => `Absolute maximum ${l.toLowerCase()} speed per quadrant (ERA5, Lagrangian).`,
-      p99: (l: string) => `99th-percentile ${l.toLowerCase()} speed per quadrant (ERA5, Lagrangian).`,
-    },
-    select: "Select a timestep to see its wind here.",
-    noData: (l: string) => `No ${l.toLowerCase()} data for this timestep.`,
-    noMetric: (m: string) => `No ${m} data at this timestep.`,
-    dist: "dist",
-    largestIn: (q: ReactNode, max: string, l: string) => (
-      <>
-        ★ Largest value in {q} quadrant. &ensp;Scale max: {max} m s⁻¹ (dataset-wide, {l.toLowerCase()}).
-      </>
-    ),
-    metricLong: { max: "Maximum", p99: "99th percentile" },
+    title: "Strongest wind around the cyclone, at 10 m",
+    name: "Strongest wind, 10 m",
+    place: "Where it was",
+    distance: "Distance from the centre",
+    hint: "Click on chart to select timestep · highest ERA5 wind within 6° (about 670 km) of the centre (m s⁻¹)",
   },
 
   detail: {
@@ -328,11 +311,6 @@ export const ui = {
     radius: "Radius",
     motion: "Motion direction",
     unavailable: "— not available at this timestep",
-    largest: "Largest value",
-    noData: "— no data",
-    distance: "Distance",
-    byQuadrant: "By quadrant",
-    noWind: "No wind data available for this timestep.",
     lec: "Lorenz Energy Cycle",
     reservoirs: "Energy reservoirs (J m⁻²)",
     conversions: "Conversions (W m⁻²)",
@@ -442,17 +420,17 @@ export const ui = {
     expand: "Open",
   },
 
+  fields: {
+    title: "Satellite and ERA5",
+    satellite: "Satellite",
+    era5: "ERA5",
+    show: (what: string) => `Show on the map: ${what}`,
+    choose: (what: string) => `${what}: what to show`,
+  },
   sat: {
-    title: "Satellite image",
     products: { ir: "Infrared", wv: "Water vapour", tc: "True colour" },
     sources: { goes16: "GOES-16 ABI (NOAA)", gridsat_b1: "GridSat-B1 (NOAA CDR)" } as Record<string, string>,
     sourcesShort: { goes16: "GOES-16, 2018–2020", gridsat_b1: "GridSat-B1, 1980–2017" } as Record<string, string>,
-    hide: "Hide",
-    show: "Show",
-    hideTip: "Hide the image",
-    showTip: "Show the image",
-    tcOnly: "True colour exists only from 2018 on (GOES-16), at 12 UTC",
-    notAvailable: "Not available for this cyclone",
     prev: "Previous image",
     next: "Next image",
     times: (n: string) => `${n} image times`,
@@ -466,8 +444,8 @@ export const ui = {
     colours: "Colours",
     colourMap: "Satellite colour map",
     colourMaps: {
-      ir: { catalogue: "Colour (standard infrared table)", grey: "Greyscale (cold = white, default)", turbo: "Turbo (cold = red)" },
-      wv: { catalogue: "Colour (standard water vapour table)", grey: "Greyscale (moist = white, default)", turbo: "Turbo (moist = red)" },
+      ir: { catalogue: "Colour (standard infrared table)", grey: "Greyscale (cold = white)", turbo: "Turbo (cold = red)" },
+      wv: { catalogue: "Colour (standard water vapour table)", grey: "Greyscale (moist = white)", turbo: "Turbo (moist = red)" },
     } as Record<string, Record<string, string>>,
     cursorNoData: "Cursor: no data",
     cursor: (v: string) => `Cursor: ${v}`,
@@ -482,18 +460,29 @@ export const ui = {
     note: (n: string, src: string, star: ReactNode) => (
       <>
         {n} image times ({src}), at 00 and 12 UTC. They are the {star} on the track: click one to see
-        the image on the map; the satellite box on the map changes the product.
+        the image on the map; the Satellite and ERA5 window on the map changes the product.
       </>
     ),
   },
 
   ocean: {
-    title: "Strong wind, waves and sea",
-    intro: "Detailed wind, waves and sea temperature around this cyclone.",
+    show: "Show",
     layers: {
-      wind: { short: "Wind", label: "10 m wind, at 0.25°", value: "Speed", compared: "What is rare", note: "Mean wind, without gusts. More detailed than in the Surface layer (0.7°), so the values differ. ERA5 tends to underestimate peaks." },
-      waves: { short: "Waves", label: "Significant wave height", value: "Height", compared: "What is rare", note: "Arrows: where the waves travel to. High waves may come from another system, far from here." },
-      sst: { short: "Sea", label: "Sea surface temperature", value: "Temperature", compared: "Departure from normal", note: "Shows how the sea was, not that it caused the cyclone or was changed by it." },
+      wind: { label: "10 m wind, at 0.25°", note: "Mean wind, without gusts. More detailed than in the Surface layer (0.7°), so the values differ. ERA5 tends to underestimate peaks." },
+      windx: { label: "Extremes of 10 m wind", note: "Mean wind, without gusts. ERA5 tends to underestimate peaks." },
+      waves: { label: "Significant wave height", note: "Arrows: where the waves travel to. High waves may come from another system, far from here." },
+      wavesx: { label: "Extremes of waves", note: "Arrows: where the waves travel to. High waves may come from another system, far from here." },
+      sst: { label: "Sea surface temperature", note: "Shows how the sea was, not that it caused the cyclone or was changed by it." },
+    },
+    shows: { now: "At this time", max: "Highest value of the passage", hours: "Hours of the passage", anomaly: "Departure from normal" },
+    definition: "Definition",
+    defs: { year: "Rare at the place, in the year", month: "Rare at the place, in the month", limits: "Fixed limits" },
+    level: "Count",
+    percentile: (p: number) => `above p${p} (${100 - p}% of the time)`,
+    beyond: {
+      year: (v: string) => `above p${v} of the year`,
+      month: (v: string) => `above p${v} of the month`,
+      limits: (v: string) => `of ${v} or more`,
     },
     daily: "(one value per day)",
     outsideRegion: "This track is outside the region of these fields.",
@@ -502,49 +491,44 @@ export const ui = {
     anomaly: (v: string) => `${v} °C from normal`,
     anomalyNote: "normal = mean of this time of year in 1991–2020",
     common: "common here",
-    stronger: (p: number) => `above ${p}% of the times here`,
-    rarest: (p: number) => `among the highest ${p}% at this place`,
-    passage: "Passage",
+    stronger: (p: number) => `above p${p} of this place`,
+    rarest: (p: number) => `above p${100 - p}: the highest ${p}% at this place`,
     wholeLife: "Whole life of the cyclone",
+    upTo: (v: string) => `up to ${v}`,
+    hoursAt: (h: string, beyond: string) => `${h} h ${beyond}`,
     passages: {
       wind: {
-        modes: { max: "strongest wind", hours: "hours of rare wind" },
-        at: (max: string, h: string) => `up to ${max} m/s · ${h} h of rare wind`,
-        hoursUnit: "hours among the strongest 5% of the year at the place, in steps of 6 h",
+        none: (beyond: string) => `No place had wind ${beyond} because of this cyclone.`,
+        hoursUnit: (beyond: string) => `hours with wind ${beyond}, in steps of 6 h`,
         note: "Only wind within 1000 km of the centre. Where two cyclones overlap, the nearest one counts.",
       },
       waves: {
-        modes: { max: "highest waves", hours: "hours of rare waves" },
-        at: (max: string, h: string) => `up to ${max} m · ${h} h of rare waves`,
-        hoursUnit: "hours among the highest 5% of the year at the place, in steps of 6 h",
-        note: "An approximation: only waves that are rare at the place and, by their direction and period, left from within 1000 km of the centre of the cyclone, up to 72 h before. Islands and coasts in the way are ignored, and waves of another system can be included.",
+        none: (beyond: string) => `No waves ${beyond} were linked to this cyclone.`,
+        hoursUnit: (beyond: string) => `hours with waves ${beyond}, in steps of 6 h`,
+        note: "An approximation: only waves beyond the chosen definition that, by their direction and period, left from within 1000 km of the centre of the cyclone, up to 72 h before. Islands and coasts in the way are ignored, and waves of another system can be included.",
       },
     },
-    limitsButton: "Limits",
     belowLimits: "below the limits",
     limits: {
       wind: ["Brazilian Navy warning, coastal areas", "Brazilian Navy warning, ocean areas", "limit to pass oil from platform to ship", "reference of this project, not from a norm"],
       waves: ["storm surf warning, if they reach the coast", "Brazilian Navy warning, coastal areas", "limit to pass oil from platform to ship", "Brazilian Navy warning, ocean areas"],
     },
     limitsNote: "Each limit is for one warning or operation. Being below them does not mean it is safe: ERA5 tends to underestimate peaks.",
-    compareWith: "Compare with:",
-    reference: { compared: "whole year", month: "this month" },
     rarityNote: {
-      compared: "All the times from 1979 to 2020 at each place.",
+      year: "All the times from 1979 to 2020 at each place.",
       month: "Only the times of the same month, 1979 to 2020, at each place.",
     },
   },
   era5: {
-    title: "ERA5 fields",
+    prev: "Previous ERA5 time",
+    next: "Next ERA5 time",
     grid: "0.7° · every 6 h",
     gridNotable: "0.25°",
     none: "This build has no ERA5 fields yet.",
-    off: "Off",
-    offTip: "No ERA5 field",
     layers: {
-      surface: { short: "Surface", label: "Surface: pressure + 10 m wind", wind: "10 m wind speed", contour: "mean sea level pressure" },
-      z500: { short: "500 hPa", label: "500 hPa: height + wind", wind: "500 hPa wind speed", contour: "500 hPa geopotential height" },
-      jet250: { short: "250 hPa", label: "250 hPa: jet streams", wind: "250 hPa wind speed", contour: "" },
+      surface: { label: "Surface: pressure and wind", wind: "10 m wind speed", contour: "mean sea level pressure" },
+      z500: { label: "500 hPa: height + wind", wind: "500 hPa wind speed", contour: "500 hPa geopotential height" },
+      jet250: { label: "250 hPa: jet streams", wind: "250 hPa wind speed", contour: "" },
     },
     firstTime: "(first time of the track)",
     nearest: (h: string, after: boolean) =>
@@ -560,7 +544,6 @@ export const ui = {
     cursor: (v: string) => `Cursor: ${v}`,
     point: "Point at the map to read the values.",
     windFrom: (v: string, dir: string) => `${v} m/s from ${dir}`,
-    intro: "Pressure and wind around this cyclone, at the selected time.",
   },
 };
 

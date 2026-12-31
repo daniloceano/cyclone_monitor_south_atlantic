@@ -2,7 +2,8 @@
 """
 Table of the datasets the project downloads: size, progress and state.
 
-The list of datasets is docs/live/data_status.json. Without options the script
+The list of datasets is docs/live/data_status.json and their folders are in
+config/paths.json. Without options the script
 prints the table (in Portuguese, for Danilo) from the last recorded state, so it
 works anywhere, including where Swell cannot be reached.
 
@@ -27,6 +28,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REGISTRY = Path(__file__).resolve().parents[1] / "docs" / "live" / "data_status.json"
+PATHS = Path(__file__).resolve().parents[1] / "config" / "paths.json"
 BRT = timezone(timedelta(hours=-3))
 STATES = {"done": "completo", "running": "em andamento", "waiting": "aguardando", "proposed": "proposto"}
 
@@ -78,10 +80,10 @@ print("DATA_STATUS " + json.dumps(result))
 '''
 
 
-def build_request(registry: dict) -> list[dict]:
+def build_request(registry: dict, roots: dict) -> list[dict]:
     """Items that can be measured on Swell, with their paths written out."""
     def fill(text: str) -> str:
-        for name, root in registry["roots"].items():
+        for name, root in roots.items():
             text = text.replace("{" + name + "}", root)
         return text
 
@@ -193,7 +195,7 @@ def main() -> None:
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     if args.refresh:
         print(f"Measuring on {args.host}; large folders can take a few minutes.", file=sys.stderr)
-        items = probe(args.host, build_request(registry))
+        items = probe(args.host, build_request(registry, json.loads(PATHS.read_text(encoding="utf-8"))))
         registry["measured"] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": items}
         REGISTRY.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(table(registry))

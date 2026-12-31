@@ -2,7 +2,7 @@
 
 Interactive web monitor for extratropical cyclones in the Southwestern Atlantic: tracks,
 Lorenz Energy Cycle diagnostics, Cyclone Phase Space classification, and cyclone-relative
-wind extrema at 10 m and 100 m.
+strongest 10 m wind.
 
 Built as a private scientific demonstration for the IAG-USP / Petrobras–CENPES cooperation.
 
@@ -26,12 +26,10 @@ one choice, so no two parts of the interface can ever describe different quantit
 | Display variable | Track intensity is… |
 |---|---|
 | Central relative vorticity | peak vorticity along the track (×10⁻⁵ s⁻¹) |
-| Wind 10 m | largest quadrant maximum over the track (m s⁻¹) |
-| Wind 100 m | largest quadrant maximum over the track (m s⁻¹) |
+| Wind 10 m | highest ERA5 10 m wind within 6° of the centre, over the track (m s⁻¹) |
 
-Wind intensity uses the **maximum** statistic only. The 99th percentile remains available
-per quadrant in the track panel, where it is the better description of a wind field, but it
-never classifies a whole cyclone.
+The wind is `wind10` of the track database, for every cyclone (front CM-14). The per-quadrant winds at 10 m and 100 m of
+the previous monitor, described further down with its pipeline, are no longer shown.
 
 ---
 

@@ -42,7 +42,7 @@ scripts/
 The population now comes from the
 [South Atlantic Cyclone Catalogue](https://github.com/daniloceano/south-atlantic-cyclone-catalogue)
 (built on Swell). One command builds every site file from a catalogue build and the
-previous site files (which supply wind, CPS and life-cycle phases for cyclones whose
+previous site files (which supply the CPS for cyclones whose
 track is identical, through the catalogue's `old_to_new_ids.csv`):
 
 ```bash
@@ -50,6 +50,9 @@ python scripts/build_site_data_from_catalogue.py \
     --catalogue <catalogue>/data/processed --old-data site/public/data --out <OUT>
 python scripts/compute_basin_intersections.py --data-dir <OUT>
 ```
+
+On Swell, `--from-config` instead of `--catalogue` takes every folder (tables, satellite, ERA5, ocean) from
+[`config/paths.json`](../config/paths.json), the one place with the data paths.
 
 `<OUT>` is published to MASTER through the route Swell → Mac → MASTER; it is not
 committed to Git. The script writes `build_log.json` (input sha256, counts, problems)

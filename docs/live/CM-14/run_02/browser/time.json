@@ -1,0 +1,66 @@
+[
+ {
+  "id": 20190612,
+  "era": "wind",
+  "em": "value",
+  "seconds": 0.123,
+  "MB": 0.48,
+  "files": 6
+ },
+ {
+  "id": 20190612,
+  "era": "wind",
+  "em": "hours",
+  "seconds": 0.171,
+  "MB": 1.65,
+  "files": 15
+ },
+ {
+  "id": 20190612,
+  "era": "waves",
+  "em": "value",
+  "seconds": 0.126,
+  "MB": 0.08,
+  "files": 6
+ },
+ {
+  "id": 20190612,
+  "era": "waves",
+  "em": "hours",
+  "seconds": 0.156,
+  "MB": 1.06,
+  "files": 75
+ },
+ {
+  "id": 20190419,
+  "era": "wind",
+  "em": "value",
+  "seconds": 0.142,
+  "MB": 0.48,
+  "files": 6
+ },
+ {
+  "id": 20190419,
+  "era": "wind",
+  "em": "hours",
+  "seconds": 0.348,
+  "MB": 7.95,
+  "files": 68
+ },
+ {
+  "id": 20190419,
+  "era": "waves",
+  "em": "value",
+  "seconds": 0.13,
+  "MB": 0.08,
+  "files": 6
+ },
+ {
+  "id": 20190419,
+  "era": "waves",
+  "em": "hours",
+  "seconds": 0.506,
+  "MB": 3.41,
+  "files": 234
+ }
+]

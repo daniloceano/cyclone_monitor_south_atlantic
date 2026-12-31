@@ -1,5 +1,5 @@
 /**
- * Colour scales: per-track intensity bands (map) and wind quadrant bands (panel).
+ * Colour scales: per-track intensity bands (map).
  *
  * Every scale is DISCRETE (banded), never a continuous ramp (Danilo, 2026-12-18,
  * front CM-09). A value is drawn in the colour of the band it falls in, and the
@@ -8,7 +8,7 @@
  * ## Track intensity bands
  *
  * Tracks are coloured by their peak in the ACTIVE display variable — central
- * relative vorticity (×10⁻⁵ s⁻¹), 10 m wind or 100 m wind (m s⁻¹) — using that
+ * relative vorticity (×10⁻⁵ s⁻¹), or 10 m wind (m s⁻¹) — using that
  * variable's own quantile thresholds, pre-computed in the site data build and
  * stored in `summary.json` under `display_variables[v].quantile_thresholds`.
  * The intensity filter reads the same object, which is what guarantees the map
@@ -22,7 +22,7 @@
  *
  * ## Palettes
  *
- * - Wind (10 m and 100 m): `EXTREMES_COLORS` of the cyclone report
+ * - Wind: `EXTREMES_COLORS` of the cyclone report
  *   (github.com/daniloceano/relatorio_ciclones_irb,
  *   `scripts/comum/figure_style.py`), the scale used there for every wind speed
  *   and number-of-hits figure. Nine colours; the six track bands sample it
@@ -52,6 +52,15 @@ export const WIND_PALETTE: readonly string[] = [
   "#bd0026",
   "#800026",
   "#4a0066",
+];
+
+/**
+ * Jet stream (250 hPa), bands of 10 m/s from 40 to 110 m/s: the shading that researchers know
+ * from Alicia Bentley's maps (University at Albany; Danilo, 2026-12-30). The colours and levels
+ * are the ones public map code uses for the upper-level jet; its last two bands share a colour.
+ */
+export const JET_PALETTE: readonly string[] = [
+  "#99e3fb", "#47b6fb", "#0f77f7", "#ac97f5", "#a267f4", "#9126f5", "#e118f3",
 ];
 
 /** WIND_PALETTE sampled at 6 evenly spaced points (linear interpolation). */
@@ -116,37 +125,6 @@ export function getIntensityColor(
     if (value >= bands[i].lower) return bands[i].color;
   }
   return COLOR_BELOW;
-}
-
-// ── Wind quadrant bands ──────────────────────────────────────────────────────
-
-/**
- * Nine equal wind bands starting at 0, one per WIND_PALETTE colour, with a
- * whole-number step of ceil(scaleMax / 9) m s⁻¹, so the legend edges are round
- * and the top band reaches the scale maximum.
- *
- * @param scaleMax dataset-wide maximum of the active level and statistic
- *                 (never a local or per-timestep maximum).
- */
-export function windBands(scaleMax: number): ColourBand[] {
-  const n = WIND_PALETTE.length;
-  const step = Number.isFinite(scaleMax) && scaleMax > 0 ? Math.max(1, Math.ceil(scaleMax / n)) : 6;
-  return WIND_PALETTE.map((color, i) => ({
-    lower: i * step,
-    upper: i + 1 < n ? (i + 1) * step : null,
-    color,
-    name: `${i * step}`,
-  }));
-}
-
-/** Colour of a wind speed (m s⁻¹) on the banded scale of `scaleMax`. */
-export function getWindColor(value: number, scaleMax: number): string {
-  const bands = windBands(scaleMax);
-  if (!Number.isFinite(value)) return bands[0].color;
-  for (let i = bands.length - 1; i >= 0; i--) {
-    if (value >= bands[i].lower) return bands[i].color;
-  }
-  return bands[0].color;
 }
 
 /** Rank labels, strongest first. */

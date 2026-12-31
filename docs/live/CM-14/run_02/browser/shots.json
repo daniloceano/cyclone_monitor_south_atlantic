@@ -1,0 +1,150 @@
+{
+ "strongest": {
+  "time": "2019-09-10T11",
+  "wind10": [
+   23.33,
+   -46.5,
+   -41.5
+  ]
+ },
+ "shots": [
+  [
+   "01_wind_value",
+   130
+  ],
+  [
+   "02_wind_compared",
+   123
+  ],
+  [
+   "03_wind_limits",
+   119
+  ],
+  [
+   "04_wind_max",
+   108
+  ],
+  [
+   "05_wind_hours",
+   105
+  ],
+  [
+   "06_waves_value",
+   114
+  ],
+  [
+   "07_waves_limits",
+   123
+  ],
+  [
+   "08_waves_hours",
+   104
+  ],
+  [
+   "09_sst_value",
+   106
+  ],
+  [
+   "10_sst_compared",
+   126
+  ],
+  [
+   "11_wind_hours_en",
+   101
+  ],
+  [
+   "12_map_wind10",
+   176
+  ],
+  [
+   "13_panel_wind_series",
+   80
+  ],
+  [
+   "14_panel_wind_time",
+   90
+  ],
+  [
+   "15_satellite_and_surface",
+   155
+  ],
+  [
+   "16_menu_hidden",
+   117
+  ]
+ ],
+ "checks": [
+  [
+   "chart title present",
+   true
+  ],
+  [
+   "wind of the time",
+   "Vento mais forte, 10 m | 23,3 m s⁻¹ | Onde estava | 41,50° S, 46,50° O | Distância do centro | 253 km"
+  ],
+  [
+   "satellite-times",
+   "next",
+   "‹ 10 set 2019 12:00 UTC ›",
+   "->",
+   "‹ 11 set 2019 00:00 UTC ›",
+   true
+  ],
+  [
+   "satellite-times",
+   "previous",
+   "‹ 11 set 2019 00:00 UTC ›",
+   "->",
+   "‹ 10 set 2019 12:00 UTC ›",
+   true
+  ],
+  [
+   "era5-times",
+   "next",
+   "‹ 10 set 2019 12:00 UTC ›",
+   "->",
+   "‹ 10 set 2019 18:00 UTC ›",
+   true
+  ],
+  [
+   "era5-times",
+   "previous",
+   "‹ 10 set 2019 18:00 UTC ›",
+   "->",
+   "‹ 10 set 2019 12:00 UTC ›",
+   true
+  ],
+  [
+   "click other step",
+   "no layer",
+   "wanted",
+   "2019-09-10T23",
+   "got",
+   "2019-09-10T23",
+   true
+  ],
+  [
+   "click other step",
+   "wind",
+   "wanted",
+   "2019-09-10T23",
+   "got",
+   "2019-09-10T23",
+   true
+  ],
+  [
+   "click other step",
+   "waves",
+   "wanted",
+   "2019-09-10T23",
+   "got",
+   "2019-09-10T23",
+   true
+  ]
+ ],
+ "text": [],
+ "about": [],
+ "errors": [
+  "?c=20190612&t=2019-09-10T11&sat=off&lang=pt&era=wind: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ]
+}

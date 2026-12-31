@@ -1,0 +1,33 @@
+{
+ "wind025": {
+  "files": 61433,
+  "bytes": 7131378081
+ },
+ "waves": {
+  "files": 184217,
+  "bytes": 2701292959
+ },
+ "sst": {
+  "files": 15716,
+  "bytes": 1086758784
+ },
+ "new_against_cm11": {
+  "files": 261415,
+  "bytes": 11309701685
+ },
+ "all": {
+  "files": 1491602,
+  "bytes": 65243501830
+ },
+ "transfer": {
+  "files": 25336,
+  "bytes": 1464791424
+ },
+ "passage_transfer_bytes": 61856865,
+ "differs_outside_stores": 49,
+ "missing_from_cm11": {
+  "files": 43,
+  "outside_wind": []
+ },
+ "manifest_sha256": "879a85ec51b794c567c2bc6f7c9286c3dedcb7852f450620518daa4b33ec79f7"
+}

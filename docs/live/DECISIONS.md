@@ -11,10 +11,34 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 | _(none at the moment)_ | | |
 
 
+## 2026-12-31
+
+| Decision | Rationale |
+|---|---|
+| **CM-17 opened: a promotional video of the tool, in English**, showing all its uses, made from the local site. LEC and CPS are shown on cyclones that have them, as if finished; the statistics scene is edited in when ready. Skills for video and marketing are to be searched for. | Danilo, in the project chat. He refines the video with the child while the other fronts finish. |
+
+## 2026-12-30
+
+| Decision | Rationale |
+|---|---|
+| **Exception to AGENTS.md § 9, two short connections for the test build in the storage area:** CM-15 ([mandate 03](CM-15/MANDATE-03.md)), with MPAS running. It also adds up the sizes of the folders of `/home/danilocs`, other projects included, without opening files. The second connection may be scheduled once, for the early morning of 31 December. | Danilo, decision card "Liberar conexões e medição": `/home` lost 34 GB in 30 hours; the schedule, in the CM-15 conversation, so that it ends while he sleeps. Any other connection asks again. |
+| **CM-14's preview accepted; publication on MASTER authorised** ([mandate 03](CM-14/MANDATE-03.md)). The numbers by quadrant stay out of the site. Two short connections to Swell are allowed for it, beside the MPAS watchers. | Decision card, 09:29 BRT. The scope of the front is met; the present site is kept for going back. |
+| **Opacity 100% by default** in the satellite and ERA5 layers. | Danilo, looking at CM-14's preview. The coast is drawn over the colours, because they now hide the base map (child's choice). |
+| **250 hPa wind in the colours of Alicia Bentley's maps.** | What researchers are used to, and it tells low from high levels at a glance. Bands of 10 m/s from 40 m/s, so 30 to 40 m/s no longer has colour. |
+| **Extremes of 10 m wind apart from the 10 m wind**, with the definition chosen by the user (rare in the year, rare in the month, fixed limits); the hours of the passage follow it. The same for waves. | Danilo proposed it and asked the child's opinion. |
+| **Side menu that can be widened by dragging its edge.** | Asked in the preview. |
+| CM-14: the fields still missing on MASTER are made again from the public ERA5 by a GitHub workflow, without a third connection to Swell; it must cost nothing; the run and the publication go on unattended. | The copy from Swell was too slow (30 to 135 KB/s). |
+
 ## 2026-12-29
 
 | Decision | Rationale |
 |---|---|
+| **One window for satellite and ERA5** at the left of the map, "show" as a checkbox and the options as dropdowns; arrows for the previous and next ERA5 time; **side menu that can be hidden**. To be in the next version published. | Danilo, in the project chat, 2026-12-29. Details: [CM-14's tasks](CM-14/TASKS.md), T6d. |
+| **Weak wind stays without colour** (from 10 m/s in the Surface layer, 8 m/s at 0.25°). There is no land mask: the continent looks empty because the wind there is weak. | Danilo asked for no mask; told that there is none, answered "Podemos deixar como está". |
+| **Wind of the cyclones on the site: only 10 m, for every cyclone, from the `wind10` column of the track database** (highest ERA5 wind at 0.25° within 6° of the centre, hourly). **The 100 m wind leaves the site.** The previous values (6,059 cyclones, 9.5° mask, smoothed) are not mixed with the new ones. Data files are kept. In CM-14. | Danilo: "usar só 10m então e remover 100m". One definition for the 25,508 cyclones, without any download. Limits to state on the site: 6° may include a neighbouring system; 7 of 300 points checked were lower than ERA5, two by almost 4 m/s, cause unknown. |
+| **Exception to AGENTS.md § 9, two short connections for the copy to the storage area:** CM-15 ([mandate 02](CM-15/MANDATE-02.md)) may connect beside the MPAS watchers once to start the copy and once on the next day to bring the result. Nothing is deleted. | Danilo, decision card "Liberar as duas conexões". Any other connection asks again. |
+| **Exception to AGENTS.md § 9, two more short connections:** CM-15 ([mandate 01](CM-15/MANDATE-01.md)) may connect twice on 2026-12-29 beside the MPAS watchers: one starts the inventory and the test of the storage area, the other (after 15:30, Brasília) brings the result and that of CM-14's waves. Nothing of MPAS is touched. | Danilo, decision card "Liberar as duas conexões". Any other connection asks again. |
+| **Exception to AGENTS.md § 9, for two short connections only:** CM-14 (script that finishes the waves) and CM-06 (mandate 03) may connect to Swell while the watchers of Danilo's MPAS project go on, in the interval between their reads. The MPAS runs and watchers are not stopped. Any other connection asks again. | Danilo, decision card "Só agora: CM-14 e CM-06": MPAS will run for several days, and CM-06 has a deadline (31 December). |
 | **Take off the map the points of maximum wind by quadrant**, with their box and dividing lines. Goes with CM-14, without urgency. The numbers of the panel and the filter by wind stay (mother's reading, reversible). | Danilo, in the project chat: the ERA5 wind field can be shown now. The panel also has the 100 m wind and the 99th percentile, which the fields do not have. |
 | **CM-10 accepted and closed** (satellite as data, black and white by default, colour maps as option, click fix), on the live site. Removing the old WebP images stays for Danilo's own decision. | Danilo, CM-10 conversation: "A parte do satélite está fechada e validada". |
 

@@ -5,12 +5,13 @@
  * link works when opened directly or reloaded under any base path. Short keys:
  *
  *   c  cyclone id            t   time (YYYY-MM-DDTHH, UTC)
- *   v  display variable      wm  wind statistic (p99; max is the default)
+ *   v  display variable (links with the former 100 m wind open the 10 m one)
  *   y, m, r, cg, cc, ws      filters: years, months, regions, CPS groups, CPS codes, warm seclusion
  *   ex                       filter: explosive cyclones only
  *   i  intensity bounds      "min..max" (range) or "min.." with prefix "c" (cut-off)
- *   b, bm, bh                basins, basin mode, wind height
- *   em                       wind, wave and sea layers: "compared" with the year, "month", "limits", "max", "hours"
+ *   b, bm, bh                basins, basin mode
+ *   em                       wind, wave and sea layers, what is shown: "max", "hours", "anomaly" (missing = the selected time)
+ *   ed, el                   layers of extremes: definition ("month", "limits") and level (0–3) that counts
  *   sat, era                 satellite product ("off" = hidden), ERA5 layer
  *   d, p, km                 search: dates "from..to", place key or "lat,lon", radius
  *   g                        gallery of notable cyclones: case id, or "all" for the list
@@ -23,7 +24,6 @@
 import {
   BasinFilterMode,
   BasinFilterState,
-  BasinWindHeight,
   DisplayVariable,
   EMPTY_BASIN_FILTER,
   EMPTY_FILTERS,
@@ -31,10 +31,9 @@ import {
   FilterState,
   IntensityFilterState,
   SatelliteProduct,
-  WindMetric,
 } from "@/types/cyclone";
 import { FIELD_LAYERS, type FieldLayerId } from "@/lib/era5";
-import type { OceanMode } from "@/lib/ocean";
+import { DEFAULT_OCEAN, type OceanView } from "@/lib/ocean";
 import { EMPTY_SEARCH, PLACES, SearchState, searchPoint } from "@/lib/search";
 
 export interface SatelliteView {
@@ -47,14 +46,13 @@ export interface ViewState {
   /** ISO time to the hour, e.g. "2001-05-03T06". */
   time: string | null;
   variable: DisplayVariable;
-  windMetric: WindMetric;
   /** `regions` is null in a parsed link that leaves the site's default. */
   filters: Omit<FilterState, "regions"> & { regions: string[] | null };
   basin: BasinFilterState;
   satellite: SatelliteView;
   era5: FieldLayerId | "off";
   /** What the wind, wave and sea temperature layers show. */
-  oceanMode: OceanMode;
+  ocean: OceanView;
   search: SearchState;
   /** Gallery: case id, "all" for its list, null when the catalogue is open. */
   gallery: string | null;
@@ -99,11 +97,11 @@ export function parseViewLink(search: string): ViewState {
   const cyclone = Number(q.get("c"));
   const r = q.get("r");
   const sat = q.get("sat");
+  const wind100 = q.get("v") === "wind100"; // no longer on the site
   return {
     cyclone: Number.isInteger(cyclone) && cyclone > 0 ? cyclone : null,
     time: /^\d{4}-\d{2}-\d{2}T\d{2}$/.test(q.get("t") ?? "") ? q.get("t") : null,
-    variable: oneOf(q.get("v"), ["vor42", "wind10", "wind100"] as const, "vor42"),
-    windMetric: oneOf(q.get("wm"), ["max", "p99"] as const, "max"),
+    variable: wind100 ? "wind10" : oneOf(q.get("v"), ["vor42", "wind10"] as const, "vor42"),
     filters: {
       ...EMPTY_FILTERS,
       years: ints(q.get("y")),
@@ -113,19 +111,22 @@ export function parseViewLink(search: string): ViewState {
       cpsClasses: list(q.get("cc")),
       warmSeclusionOnly: q.get("ws") === "1",
       explosiveOnly: q.get("ex") === "1",
-      intensity: parseIntensity(q.get("i")),
+      intensity: parseIntensity(wind100 ? null : q.get("i")), // its bounds were for 100 m
     },
     basin: {
       selectedBasins: list(q.get("b")),
       mode: oneOf<BasinFilterMode>(q.get("bm"), ["center", "wind_max", "any"], EMPTY_BASIN_FILTER.mode),
-      windHeight: oneOf<BasinWindHeight>(q.get("bh"), ["10", "100", "any"], EMPTY_BASIN_FILTER.windHeight),
     },
     satellite: {
       product: oneOf<SatelliteProduct>(sat, ["ir", "wv"], "ir"), // "tc" is no longer shown: falls back to ir
       visible: sat !== "off",
     },
     era5: oneOf<FieldLayerId | "off">(q.get("era"), [...FIELD_LAYERS, "off"], "off"),
-    oceanMode: oneOf<OceanMode>(q.get("em"), ["value", "compared", "month", "limits", "max", "hours"], "value"),
+    ocean: {
+      show: oneOf(q.get("em"), ["now", "max", "hours", "anomaly"] as const, DEFAULT_OCEAN.show),
+      def: oneOf(q.get("ed"), ["year", "month", "limits"] as const, DEFAULT_OCEAN.def),
+      level: Number(oneOf(q.get("el"), ["0", "1", "2", "3"] as const, "1")),
+    },
     search: parseSearch(q),
     gallery: /^[a-z]+$/.test(q.get("g") ?? "") ? q.get("g") : null,
   };
@@ -145,7 +146,6 @@ export function viewQuery(view: ViewState, defaultRegions: string[], lang: strin
   put("c", view.cyclone);
   if (view.cyclone !== null || view.gallery !== null) put("t", view.time);
   if (view.variable !== "vor42") put("v", view.variable);
-  if (view.windMetric !== "max") put("wm", view.windMetric);
   put("y", f.years.join(SEP));
   put("m", f.months.join(SEP));
   const regions = f.regions ?? defaultRegions;
@@ -161,12 +161,14 @@ export function viewQuery(view: ViewState, defaultRegions: string[], lang: strin
   if (b.selectedBasins.length > 0) {
     put("b", b.selectedBasins.join(SEP));
     if (b.mode !== EMPTY_BASIN_FILTER.mode) put("bm", b.mode);
-    if (b.windHeight !== EMPTY_BASIN_FILTER.windHeight) put("bh", b.windHeight);
   }
   if (!view.satellite.visible) put("sat", "off");
   else if (view.satellite.product !== "ir") put("sat", view.satellite.product);
   if (view.era5 !== "off") put("era", view.era5);
-  if (view.oceanMode !== "value") put("em", view.oceanMode);
+  const o = view.ocean;
+  if (o.show !== DEFAULT_OCEAN.show) put("em", o.show);
+  if (o.def !== DEFAULT_OCEAN.def) put("ed", o.def);
+  if (o.level !== DEFAULT_OCEAN.level) put("el", String(o.level));
   if (s.from || s.to) put("d", s.to ? `${s.from}..${s.to}` : s.from);
   const point = searchPoint(s);
   if (point) {

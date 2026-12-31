@@ -130,7 +130,6 @@ test("data files fetched by the pages exist and parse", async () => {
   const year = summary.years[0];
   for (const p of [
     `/data/details/${year}.json`,
-    "/data/wind/meta.json",
     "/data/sources.json",
     "/data/basins.geojson",
     "/data/basin_intersections.json",
