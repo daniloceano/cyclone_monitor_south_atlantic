@@ -1,5 +1,14 @@
 # CM-14 — Publication on MASTER (mandate 03)
 
+**2026-12-30, 22:50 BRT — stopped: the MASTER session dropped. Waiting for Danilo to reopen it. Nothing published; the live site is unchanged (`756f67d`; the publish folder was never touched).**
+
+- The connection to the web machine closed while 1988 was being sent, and the shared session was found gone at 22:51. No login was tried (mandate 03B). Cause not known.
+- Complete and verified on MASTER: the Swell files (steps 1 to 3) and, from GitHub, 1979–1983 and 1985–1987 (23,368 files). 1996 also passed step 5 (wind differs in 0.1860% of points, never by more than 0.1 m/s; 2019: 0.1858%).
+- Waves and SST were equal to Swell byte by byte in every year checked.
+- Still to send: 31 years (1984, 1988–1995, 1998–2017, 2020, 2021). 1988 may be partly written in the new data folder; it is sent again whole and verified.
+- 1982 and 1984 each had one download cut by the network; 1982 passed on the second run, 1984 is still to be fetched.
+- Artifacts left on GitHub: 1984, 1988, 1989 (about 0.8 GB, gone by themselves on 2026-12-31 about 22:30 BRT; far below the free 360 GB-hours).
+
 **2026-12-30, 21:50 BRT — mandate 03B, steps 1 to 3 done.** Step 2 passes (waves and SST 91/91 equal to Swell; wind 0/28, as expected). Step 3: 14,649 Swell files (817 MB) sent from the Mac and verified on MASTER. Step 4 started: 2019 from GitHub equals Swell byte by byte in waves and SST (4,745 files); wind differs in 0.1858% of points, never by more than 0.1 m/s.
 
 ## 2026-12-30, evening — mandate 03B stopped at step 2; waiting for Danilo
