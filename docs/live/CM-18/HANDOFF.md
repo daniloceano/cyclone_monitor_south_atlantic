@@ -7,8 +7,8 @@ English, with explanation; stripes where the water is too shallow for the formul
 a notice where the ERA5 fields end (I-45). **Origin of the waves (I-38):** separate swell and wind sea were tested and do not help; the present method stays.
 **For CM-13:** no percentiles, extremes or passage hours exist for period and energy; statistics of them would have to be computed first.
 
-**Open question for Danilo:** some waves are traced to a cyclone across land (13 % in one of eight cyclones tested, 0 to 2 % in the others;
-[F4](TASKS.md)). Stopping the trace at land needs only code, no new data, but changes his rule and which waves the site shows for each cyclone.
+**Approved by Danilo, not done:** the trace of the waves of a cyclone stops at land (13 % of the place-times cross it in one of eight cyclones tested, 0 to 2 % in
+the others; [F4](TASKS.md)). Site code only; goes with the next site change of any open front ([I-46](../IDEAS.md)).
 
 **Left, none of it needed by the site:**
 

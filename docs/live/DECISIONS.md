@@ -15,6 +15,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **Waves of a cyclone: the trace back stops at land**; done with the next site change, not in a publication of its own ([I-46](IDEAS.md)). | "Ok concordo", 18:45 BRT. A wave does not cross land; the effect is small (0 to 2 % in seven of eight cyclones, 13 % in one). |
 | **CM-18 accepted on the live site and closed.** | Decision card "Aceitar", 2026-12-31, 18:31 BRT, after the publication of 16:19. |
 | **CM-18: preview accepted, publication on MASTER authorised** ([mandate 01](CM-18/MANDATE-01.md)); near the coast the energy stays on the map, striped as not reliable. | Decision card "Publicar, costa com listras", 11:30 BRT. Hiding it could look like missing data. |
 | **Energy flux of the waves with ERA5's own energy period**, read from the public copy, not estimated from the peak period. | Decision card, 11:23 BRT: the estimate is off by more than 20 % in about one sea point in five ([F2](CM-18/TASKS.md)). |

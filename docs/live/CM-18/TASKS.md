@@ -77,8 +77,8 @@ lot between the two dates (20090774: 43,617 and 6,742). No comparison with buoys
 
 In the present method 0 to 2 % of the place-times reach the cyclone only after a point without sea, and **13 % in 20091007**, a cyclone
 that starts beside Patagonia: mostly places around the southern tip of South America (42–62° S). "Without sea" is no wave data
-in ERA5, so sea ice counts too. Stopping the trace at land needs no new field, only code, but changes Danilo's rule: to be offered to
-him at the end of the front, not done.
+in ERA5, so sea ice counts too. Stopping the trace at land needs no new field, only code, but changes Danilo's rule: approved by him
+on 2026-12-31 for the next site change (I-46), not done.
 
 ### F5 — Where the deep-water formula fails (2026-12-31)
 

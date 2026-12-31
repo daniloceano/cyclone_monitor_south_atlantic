@@ -25,7 +25,7 @@ _Last updated: 2026-12-31 (CM-14 closed; CM-17 opened)._
 > 6. **CM-18:** period, energy and origin of the waves. Done: live on MASTER since 2026-12-31, 16:19 BRT, and accepted by Danilo ([handoff](CM-18/HANDOFF.md)).
 > 7. **CM-13:** last.
 >
-> **Small, without priority:** none left: I-44 (whole track line) and I-45 (notice where the fields end) went live with CM-18 on 2026-12-31.
+> **Small, without priority:** I-46 (waves of a cyclone do not cross land, approved by Danilo) goes with the next site change of any open front. I-44 (whole track line) and I-45 (notice where the fields end) went live with CM-18 on 2026-12-31.
 >
 > **Publishing:** `main` can be published again over the data that are live since CM-14.
 
