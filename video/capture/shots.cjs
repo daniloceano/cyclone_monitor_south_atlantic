@@ -1,5 +1,5 @@
 const c=require('./cap.cjs'); const O='/tmp/film/public/s/'; const which=process.argv[2];
-const j=(p,n,o={})=>p.screenshot({path:O+n+'.jpg',type:'jpeg',quality:93,...o}); const w=(p,ms)=>p.waitForTimeout(ms);
+const j=async(p,n,o={})=>(await c.ready(p),p.screenshot({path:O+n+'.jpg',type:'jpeg',quality:93,...o})); const w=(p,ms)=>p.waitForTimeout(ms);
 const hide=async p=>{await p.getByTestId('menu-toggle').click(); await w(p,900)}; 
 const view=async(p,la,lo,z)=>{await p.evaluate(([a,b,z])=>window.__map.setView([a,b],z,{animate:false}),[la,lo,z]); await p.waitForLoadState('networkidle'); await w(p,1500)};
 const C='c=20200575&t=2020-07-01T12', L='?lang=en&';

@@ -1,5 +1,5 @@
 const c=require('./cap.cjs'); const O='/tmp/film/public/s/'; const which=process.argv[2]; if(which==='panel4')c.dsf=3;
-const w=(p,ms)=>p.waitForTimeout(ms), j=(p,n,o={})=>p.screenshot({path:O+n+'.jpg',type:'jpeg',quality:93,...o});
+const w=(p,ms)=>p.waitForTimeout(ms), j=async(p,n,o={})=>(await c.ready(p),p.screenshot({path:O+n+'.jpg',type:'jpeg',quality:93,...o}));
 const hide=async p=>{await p.getByTestId('menu-toggle').click(); await w(p,900)};
 const view=async(p,la,lo,z)=>{await p.evaluate(([a,b,z])=>window.__map.setView([a,b],z,{animate:false}),[la,lo,z]); await p.waitForLoadState('networkidle'); await w(p,2500)};
 const L='?lang=en&',C='c=20200575&t=2020-07-01T12';
