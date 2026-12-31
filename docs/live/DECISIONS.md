@@ -15,6 +15,8 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **CM-18: preview accepted, publication on MASTER authorised** ([mandate 01](CM-18/MANDATE-01.md)); near the coast the energy stays on the map, striped as not reliable. | Decision card "Publicar, costa com listras", 11:30 BRT. Hiding it could look like missing data. |
+| **Energy flux of the waves with ERA5's own energy period**, read from the public copy, not estimated from the peak period. | Decision card, 11:23 BRT: the estimate is off by more than 20 % in about one sea point in five ([F2](CM-18/TASKS.md)). |
 | **CM-14 accepted on the live site and closed.** | Decision card, 2026-12-31, 11:06 BRT, after the publication of 10:38. |
 | **CM-17 opened: a promotional video of the tool, in English**, showing all its uses, made from the local site. LEC and CPS are shown on cyclones that have them, as if finished; the statistics scene is edited in when ready. Skills for video and marketing are to be searched for. | Danilo, in the project chat. He refines the video with the child while the other fronts finish. |
 

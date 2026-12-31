@@ -11,13 +11,13 @@ final acceptance.
 | Task | State | Notes |
 |---|---|---|
 | T1 — Which ERA5 period is the energy period; is it public | done 2026-12-31 | F1 |
-| T2 — Energy flux with the right period against the estimate from the peak period | done 2026-12-31; choice asked to Danilo | F2. Work goes on with the recommended option (read `mwp`) |
+| T2 — Energy flux with the right period against the estimate from the peak period | done 2026-12-31 | F2. Danilo, 2026-12-31: read `mwp` |
 | T3 — Origin of the waves: present rule against separate swell and wind sea, 8 cyclones of 2009 | done 2026-12-31: no gain, the present rule stays | F3, F4 |
 | T4 — List of variables, size, time, cost | done 2026-12-31 | One field, `mean_wave_period`, about 0.9 GB kept, and the model's depth once (F5). No swell or wind-sea field is needed |
-| T5 — Provenance and catalogue code | to do | |
-| T6 — Site: period and energy layers, texts, whole track line (I-44), edge of the data (I-45) | to do | |
-| T7 — Fields for all years, on GitHub | to do | |
-| T8 — Preview, acceptance, publication | to do | |
+| T5 — Provenance and catalogue code | done 2026-12-31 | Catalogue PR [#27](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/27); registries of both repositories |
+| T6 — Site: period and energy layers, texts, whole track line (I-44), edge of the data (I-45) | done 2026-12-31, not live | PR [#51](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/51). The period is drawn by the nearest point, because it jumps between groups of waves |
+| T7 — Fields for all years, on GitHub | tried with 2019; all years with the mandate | Read apart in the cloud on 2026-12-31: 61,392 of 61,392 times, 0.92 GB, `check` passes and 60 random times equal the source within rounding. Checksums: [publish/te_years.txt](publish/te_years.txt) |
+| T8 — Preview, acceptance, publication | preview accepted 2026-12-31; publication: [MANDATE-01.md](MANDATE-01.md) |
 
 ## Findings
 
@@ -78,7 +78,7 @@ lot between the two dates (20090774: 43,617 and 6,742). No comparison with buoys
 In the present method 0 to 2 % of the place-times reach the cyclone only after a point without sea, and **13 % in 20091007**, a cyclone
 that starts beside Patagonia: mostly places around the southern tip of South America (42–62° S). "Without sea" is no wave data
 in ERA5, so sea ice counts too. Stopping the trace at land needs no new field, only code, but changes Danilo's rule: to be offered to
-him after the energy, not done.
+him at the end of the front, not done.
 
 ### F5 — Where the deep-water formula fails (2026-12-31)
 
@@ -89,3 +89,10 @@ Argentina). Outside those, the difference is at most 1.9 %; inside, the formula 
 the coast was not measured.
 
 Scripts of F2 to F5: [tests/](tests/), with paths of the cloud machine; 13,000 fields read from the public ARCO-ERA5 copy.
+
+## Small decisions taken by the child (reversible)
+
+- Peak period for the period layer (it is what CM-14 already showed under the cursor); the energy period only under the cursor of the energy layer.
+- Water density 1025 kg/m³. Colours of the energy from 10 kW/m, in steps that grow (10 to 500).
+- The track line is drawn over the faded dots when a time is chosen; the dots can still be clicked (tested).
+- No extremes nor passage for period and energy: not asked, and they would need percentiles.

@@ -1,0 +1,75 @@
+{
+ "format": "i16-delta-gzip/1",
+ "path": "waves/{field}/{YYYY}/{YYYYMMDDHH}.i16.gz",
+ "time": {
+  "start": "1979-01-01T00:00:00",
+  "end": "2021-01-07T18:00:00",
+  "step_hours": 6
+ },
+ "grid": {
+  "rows": 191,
+  "cols": 281,
+  "lat_first": 20.0,
+  "lat_last": -75.0,
+  "dlat": -0.5,
+  "lon_first": -100.0,
+  "dlon": 0.5,
+  "note": "grid points; row 0 north; column j at lon_first + j*dlon degrees east"
+ },
+ "fields": {
+  "hs": {
+   "label": "Significant height of combined wind waves and swell",
+   "units": "m",
+   "offset": 0.0,
+   "step": 0.05,
+   "nodata": -32768,
+   "source_variable": "significant_height_of_combined_wind_waves_and_swell",
+   "level_hPa": null
+  },
+  "tp": {
+   "label": "Peak wave period",
+   "units": "s",
+   "offset": 0.0,
+   "step": 0.1,
+   "nodata": -32768,
+   "source_variable": "peak_wave_period",
+   "level_hPa": null
+  },
+  "mwd": {
+   "label": "Mean wave direction",
+   "units": "degrees (coming from)",
+   "offset": 0.0,
+   "step": 2.0,
+   "nodata": -32768,
+   "source_variable": "mean_wave_direction",
+   "level_hPa": null
+  },
+  "te": {
+   "label": "Energy period (mean wave period)",
+   "units": "s",
+   "offset": 0.0,
+   "step": 0.1,
+   "nodata": -32768,
+   "source_variable": "mean_wave_period",
+   "level_hPa": null
+  }
+ },
+ "decode": "gzip; int16 little-endian rows x cols; per row cumulative sum modulo 2^16; value = offset + step * code; code -32768 = no data",
+ "source": {
+  "store": "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
+  "registry_key": "era5_arco_0p25_ocean"
+ },
+ "generated_by": "scripts/era5/make_ocean_fields.py",
+ "generated_at": "2026-12-31T14:17:11Z",
+ "static": {
+  "depth": {
+   "label": "Depth of the wave model (999 = 999 m or more)",
+   "units": "m",
+   "offset": 0.0,
+   "step": 1.0,
+   "nodata": -32768,
+   "source_variable": "model_bathymetry",
+   "level_hPa": null
+  }
+ }
+}
