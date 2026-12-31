@@ -9,7 +9,7 @@ const lerp=(f:number,a:number[],b:number[],e=io)=>interpolate(f,a,b,{extrapolate
 const S=(n:string)=>staticFile(`s/${n}.jpg`); const F="Inter, sans-serif";
 
 // ---- order and length of the scenes, in bars of 2.4 s. The statistics scene goes between "named" and "share".
-const PLAN:[string,number][]=[["hook",3],["ask",1],["tracks",4],["search",3],["filters",2],["life",3],["space",2],["atmos",3],["impact",4],["cps",3],["lec",3],["named",3],["share",2],["end",3]];
+const PLAN:[string,number][]=[["hook",3],["ask",1],["tracks",4],["search",3],["filters",4],["life",3],["space",2],["atmos",3],["impact",4],["cps",3],["lec",3],["named",3],["share",2],["end",3]];
 export const FRAMES=PLAN.reduce((a,[,n])=>a+n,0)*BAR;
 
 /** A captured screen (1920×1080 CSS px, 2× pixels) with a camera: [frame, centre x, centre y, zoom]. */
@@ -63,7 +63,9 @@ const Search=()=>{const f=useCurrentFrame(); const n=f<36?"S_1":f<90?"S_2":f<144
   <Title t="Search by date and place" sub="30 June 2020, near Rio Grande, Brazil" at="tr" to={166}/></AbsoluteFill>};
 
 const FI:[string,string,string][]=[["F_lp","Filter by region","Genesis at the La Plata basin: 1,886 cyclones"],["F_win","by season","June, July and August: 6,966"],["F_sub","by type","Subtropical: 132 of those classified so far"],["F_exp","by how fast they grew","Explosive cyclones: 2,570"]];
-const Filters=()=>{const f=useCurrentFrame(); const i=Math.min(3,Math.floor(f/36)); const [n,t,s]=FI[i]; return <AbsoluteFill><Cam keys={[[0,960,540,1]]}><Shot n={n}/></Cam><Sequence from={i*36} layout="none"><Title t={t} sub={s} from={0} at="br" key={i}/></Sequence></AbsoluteFill>};
+// One bar for each filter; the camera stays near the menu and a frame marks the filter in use (y of its row, CSS px).
+const FY=[235,200,305,340];
+const Filters=()=>{const f=useCurrentFrame(); const i=Math.min(3,Math.floor(f/72)), g=f-i*72; const [n,t,s]=FI[i]; return <AbsoluteFill><Cam keys={[[0,960,540,1],[22,711,400,1.35]]}><Shot n={n}/><div style={{position:"absolute",left:3,top:FY[i]-17,width:378,height:34,border:`4px solid ${AMBER}`,boxSizing:"border-box",opacity:lerp(g,[6,14],[0,1])}}/></Cam><Sequence from={i*72} layout="none"><Title t={t} sub={s} from={0} at="tr" key={i}/></Sequence></AbsoluteFill>};
 
 const Panel:React.FC<{n:string;w:number;x:number;y:number;h?:number;top?:number;from?:number;children?:any}>=({n,w,x,y,h,top=0,from=0,children})=>{const f=useCurrentFrame(); const s=lerp(f,[from,from+16],[0,1],out); return <div style={{position:"absolute",left:x,top:y,width:w,height:h,overflow:"hidden",background:"#fff",boxShadow:"0 0 0 1px #c4d0d9",clipPath:`inset(${(1-s)*100}% 0 0 0)`}}><Img src={S(n)} style={{width:w,display:"block",marginTop:-top}}/>{children}</div>};
 const Life=()=>{const f=useCurrentFrame(); const i=Math.round(lerp(f,[10,200],[0,56],Easing.linear)); const W=540; return <AbsoluteFill><Cam keys={[[0,786,473,1.27]]} ease={Easing.linear}>{[Math.max(0,i-1),i].map(k=><Shot key={k} n={`P_${String(k).padStart(2,"0")}`}/>)}</Cam>

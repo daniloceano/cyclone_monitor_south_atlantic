@@ -6,9 +6,11 @@ The scripts expect this folder at `/tmp/film` and `capture/` at `/tmp/scripts`.
 
 1. `npm ci` in `/tmp/film`.
 2. `public/` (captures, soundtrack, tracks, logos) is not in the repository. Unpack
-   `capturas-v1.tar.gz`, from the project's files (`frentes/CM-17/`), or make it again:
+   `capturas-v2.tar.gz`, from the project's files (`frentes/CM-17/`), or make it again:
    - `capture/serve.mjs` serves a static build of the site (`/tmp/site/site/out`) on port 8767, with the
      files of `/tmp/work/overlay` over it and the remaining data from the published site.
+   - `capture/line_style.sh` makes the track line visible in that copy of the build. The site dims it to 12%
+     once a time is selected.
    - `capture/shots.cjs <job>` and `capture/shots2.cjs <job>` take the captures with Playwright.
    - `capture/arco_lec.py` gets ERA5 for the LEC, `capture/overlay_lec.py` puts the
      result of LorenzCycleToolkit in the overlay, `capture/sst_nodata.py` makes the

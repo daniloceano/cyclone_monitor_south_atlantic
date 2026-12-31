@@ -15,6 +15,16 @@ that shows what the tool does. He refines it with the child conversation.
 | T6. Statistics scene (between the named storms and the sharing scene) | waits for CM-13 |
 | T7. Release | waits for CM-06 and CM-07; date to be confirmed by Danilo |
 
+## Second version (2026-12-31)
+
+98.4 s. Danilo's comments on the first version:
+
+- **Track line missing over the satellite images.** Not a fault of the captures: the site dims the line
+  of the selected cyclone to 12% once a time is selected, and draws the line of the named cases in
+  dark grey. In the video, the line is clear in all scenes and goes through the 57 hourly positions
+  (the site's line joins 11 of them). The site was not changed; whether to change it is Danilo's choice.
+- **Filters too fast.** From 1.2 s to 2.4 s each, closer to the menu, with a frame around the filter in use.
+
 ## First version
 
 93.6 s, 1920×1080, 30 fps, no narration, original soundtrack. Video and captures are
