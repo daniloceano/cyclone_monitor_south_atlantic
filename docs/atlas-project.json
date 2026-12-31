@@ -618,8 +618,8 @@
       "title": "CM-17 — Vídeo de divulgação",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-17",
-      "summary": "Vídeo institucional em inglês com as utilidades da ferramenta. Primeira versão pronta para o Danilo comentar. A cena de estatística espera a CM-13; a divulgação espera o LEC (CM-06) e o CPS (CM-07).",
-      "state": "active",
+      "summary": "Vídeo institucional em inglês com as utilidades da ferramenta. Segunda versão aceita pelo Danilo em 31/12/2026. A cena de estatística espera a CM-13; a divulgação espera o LEC (CM-06) e o CPS (CM-07).",
+      "state": "waiting",
       "since": "2026-12-31",
       "authorization": {
         "status": "granted",
