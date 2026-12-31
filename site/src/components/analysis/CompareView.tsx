@@ -189,7 +189,9 @@ function Fit({ paths }: { paths: [number, number][][] }) {
   const map = useMap();
   useEffect(() => {
     const all = paths.flat();
-    if (all.length) map.fitBounds(all, { padding: [24, 24], maxZoom: 6 });
+    // Without animation: the second cyclone can arrive while the map still moves to the first, and Leaflet
+    // leaves out a zoom asked for during another one.
+    if (all.length) map.fitBounds(all, { padding: [24, 24], maxZoom: 6, animate: false });
   }, [map, paths]);
   return null;
 }
