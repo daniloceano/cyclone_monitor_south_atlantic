@@ -8,7 +8,7 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-29 13:03:31._
+_Generated 2026-12-31 01:03:45._
 
 ## Updated ERA5 extratropical cyclone tracks, South Atlantic (ExSAt), Gramcianinov et al.
 
@@ -429,7 +429,7 @@ Extreme wind, waves and sea surface temperature around the cyclone (front CM-14)
 **Local transformations**
 
 - Whole days of the catalogue's time range; wind and waves every 6 h, SST at 12 UTC
-- Wind speed made from the monthly CDS files of u10 and v10 already on Swell (reanalysis-era5-single-levels, same grid), sqrt(u10^2 + v10^2), and compared with the ARCO-ERA5 copy (catalogue registry: era5_cds_hourly_wind_swell)
+- Wind speed made from the monthly CDS files of u10 and v10 already on Swell (reanalysis-era5-single-levels, same grid), sqrt(u10^2 + v10^2), and compared with the ARCO-ERA5 copy (catalogue registry: era5_cds_hourly_wind_swell). On the site this holds for the years 1996, 1997, 2018 and 2019 and for the percentiles; the wind fields of the other years were made on 2026-12-30 from the ARCO-ERA5 copy (10m_wind_speed) by the catalogue's workflow ocean-fields.yml on GitHub, because the copy from Swell was too slow. In 2019 the two differ in 0.19 % of the points, never by more than 0.1 m s-1 (one step); waves and SST are identical
 - Region 20 N - 75 S, 100 W - 40 E. Wind and SST at 0.25 deg; waves at 0.5 deg (every second point of the 0.25 deg copy, whose other points are interpolated from these)
 - Packed as int16 (steps 0.1 m s-1, 0.05 m, 0.1 s, 2 deg, 0.05 degC; error <= step / 2), row differences, gzip (format i16-delta-gzip/1)
 - Climatologies computed from the packed values: percentiles 90, 95 and 99 of ws10 and hs (whole year and each month); daily mean SST of a reference period (docs/ocean-fields.md)
