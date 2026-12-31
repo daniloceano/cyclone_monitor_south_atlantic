@@ -1,5 +1,7 @@
 # CM-14 — Publication on MASTER (mandate 03)
 
+**2026-12-30, 21:50 BRT — mandate 03B, steps 1 to 3 done.** Step 2 passes (waves and SST 91/91 equal to Swell; wind 0/28, as expected). Step 3: 14,649 Swell files (817 MB) sent from the Mac and verified on MASTER. Step 4 started: 2019 from GitHub equals Swell byte by byte in waves and SST (4,745 files); wind differs in 0.1858% of points, never by more than 0.1 m/s.
+
 ## 2026-12-30, evening — mandate 03B stopped at step 2; waiting for Danilo
 
 **Nothing published; the live site is unchanged (`756f67d`).** Times are local (BRT).
