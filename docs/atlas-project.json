@@ -558,8 +558,25 @@
       "title": "CM-13 — Mapas e estatísticas",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-13",
-      "summary": "No fim da fila, depois das frentes que baixam ou calculam dados: densidade de trajetórias, estatísticas por filtro e About com dados e métodos.",
-      "state": "not-opened"
+      "summary": "Primeira etapa: mapas de densidade, estatísticas das trajetórias, comparação e download de ciclones, e Sobre dividido em Dados e Métodos. A segunda etapa (LEC, CPS e explosivos) espera a CM-06, a CM-07 e as duas decisões sobre os explosivos.",
+      "state": "active",
+      "since": "2026-12-31",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-31",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Primeira etapa: mapas, estatísticas das trajetórias, Dados e Métodos no Sobre, downloads e I-46; definições científicas, publicação no MASTER e aceite são decisão do responsável"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-13/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-13/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-31"
+        }
+      ]
     },
     {
       "id": "cyclone-monitor/CM-14",

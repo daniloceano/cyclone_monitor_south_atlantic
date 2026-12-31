@@ -80,7 +80,7 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 | CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `waiting` (opened 2026-12-29; copied, tested and paths switched 2026-12-31; waits for CM-14 and CM-06 to delete the originals and move the LEC) | 2026-12-29 | [CM-15/](CM-15/) |
 | CM-17 | Promotional video of the tool, in English | `waiting` (opened 2026-12-31; second version accepted by Danilo 2026-12-31; checked against CM-14 live; waits for CM-06, CM-07 and CM-13 for the last scenes and the release) | 2026-12-31 | [CM-17/](CM-17/) |
 | CM-18 | Period, energy and origin of the waves (I-43, I-38) | `done` 2026-12-31 (accepted by Danilo; [handoff](CM-18/HANDOFF.md)); live on MASTER | 2026-12-31 | [CM-18/](CM-18/) |
-| CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `not-opened` (first step authorised 2026-12-31, being opened; second step after CM-06, CM-07 and the two decisions of I-40) | — | — |
+| CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `active` (first step opened 2026-12-31; second step after CM-06, CM-07 and the two decisions of I-40) | 2026-12-31 | [CM-13/](CM-13/) |
 
 ### Review report of the parallel fronts (not a front)
 
