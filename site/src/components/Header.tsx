@@ -44,7 +44,7 @@ export default function Header({
   return (
     <header className="ui-scale flex-shrink-0 min-h-12 bg-white border-b border-gray-200 flex flex-wrap md:flex-nowrap items-center px-3 md:px-4 gap-x-3 md:gap-x-4 gap-y-1 py-1 md:py-0 z-10 shadow-sm">
       {/* Title */}
-      <div className="flex items-center gap-2 min-w-0 flex-1 md:flex-initial">
+      <div className="flex items-center gap-2 min-w-0 sm:flex-1 md:flex-initial">
         {/* Spiral icon */}
         <svg
           viewBox="0 0 24 24"
@@ -60,13 +60,13 @@ export default function Header({
           />
           <circle cx="12" cy="12" r="1.5" />
         </svg>
-        <span className="text-sm font-semibold text-gray-900 truncate">
+        <span className="hidden sm:inline text-sm font-semibold text-gray-900 truncate">
           {t.siteName}
         </span>
       </div>
 
       {/* ── Display variable ──────────────────────────────────────────────── */}
-      <div className="flex items-center gap-2 min-w-0 order-last md:order-none w-full md:w-auto">
+      <div className="flex items-center gap-2 min-w-0 ">
         <span className="hidden lg:block text-xs text-gray-400 flex-shrink-0">
           {t.header.display}
         </span>
@@ -103,7 +103,7 @@ export default function Header({
         </div>
       </div>
 
-      <div className="hidden md:block flex-1" />
+      <div className="flex-1" />
 
       <ShareButton getLink={getLink} />
 
@@ -120,7 +120,8 @@ export default function Header({
         A+
       </button>
 
-      <nav className="flex items-center text-xs whitespace-nowrap">
+      {/* On a phone the pages take a line of their own. */}
+      <nav className="order-last md:order-none w-full md:w-auto flex items-center -ml-2 md:ml-0 text-xs whitespace-nowrap">
         {(["map", "analysis"] as const).map((x) => {
           const label = x === "map" ? t.header.map : m.analysis.title;
           return x === page ? (

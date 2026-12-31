@@ -145,7 +145,7 @@ export default function StatsView({
             <Bars bars={directions} format={(v) => f.num(v, 1)} unit={a.units.share}
               mark={oneIndex === null ? null : sectorOf(tracks.direction[oneIndex])} testId="chart-direction" />
           </Card>
-          <Card title={a.phases} note={a.phasesNote} className="xl:col-span-2">
+          <Card title={a.phases} note={a.phasesNote} className="2xl:col-span-3">
             <p className="text-xs text-gray-600 mb-2" data-testid="classic-share">
               {a.classic(f.num((100 * (sequences.find(([c]) => c === CLASSIC_SEQUENCE)?.[1] ?? 0)) / n, 1))}
             </p>

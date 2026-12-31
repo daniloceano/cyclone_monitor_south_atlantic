@@ -9,7 +9,7 @@ import { MapContainer, Polyline, CircleMarker, TileLayer, useMap } from "react-l
 import "leaflet/dist/leaflet.css";
 
 import { named, useI18n } from "@/i18n";
-import { SECTORS, Tracks, sectorOf, shareBelow } from "@/lib/analysis";
+import { LETTER_PHASE, PhaseLetter, SECTORS, Tracks, sectorOf, shareBelow } from "@/lib/analysis";
 import { getTrackDetail, loadYearDetails } from "@/lib/dataLoader";
 import { downloadCyclone } from "@/lib/download";
 import { unwrapLons } from "@/lib/utils";
@@ -78,7 +78,10 @@ export default function CompareView({
       },
     ]),
     [a.compare.rows.direction, (s) => t.compass[SECTORS[sectorOf(tracks.direction[tracks.index.get(s.id)!])]]],
-    [a.compare.rows.phases, (s) => <Sequence code={tracks.sequences[tracks.sequence[tracks.index.get(s.id)!]]} />],
+    [a.compare.rows.phases, (s) => {
+      const code = tracks.sequences[tracks.sequence[tracks.index.get(s.id)!]];
+      return <><Sequence code={code} /><span className="block text-gray-500">{[...code].map((l) => t.phases[LETTER_PHASE[l as PhaseLetter]]).join(", ")}</span></>;
+    }],
   ];
 
   return (

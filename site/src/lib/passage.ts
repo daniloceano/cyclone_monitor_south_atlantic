@@ -12,13 +12,16 @@
  * a first approximation): from the place, against the mean direction, at the deep-water group
  * speed of the peak period, 0 to 72 h in steps of 6 h. It belongs to the cyclone when one of
  * these earlier places was within 1000 km of the centre at that earlier time, and no other
- * cyclone was nearer. Limits: direction and period describe the whole sea, not one wave
- * train; land in the way is ignored; waves of systems outside the catalogue can enter.
+ * cyclone was nearer. The way back ends at land (idea I-46, Danilo, 2026-12-31): a wave that would
+ * have crossed it does not count. Land is a point without water depth in the store; sea ice has
+ * depth and does not end the way. Limits: direction and period describe the whole sea, not one wave
+ * train; islands smaller than the grid (0.5°) are not seen; waves of systems outside the catalogue
+ * can enter.
  */
 
 import type { Timestep } from "@/types/cyclone";
 import { loadYearDetails } from "@/lib/dataLoader";
-import { Era5Grid, Era5Meta, loadEra5Grid, nearestEra5Time, stampOf } from "@/lib/era5";
+import { Era5Grid, Era5Meta, loadEra5Grid, loadStatic, nearestEra5Time, stampOf } from "@/lib/era5";
 import { OceanLayer, Threshold, passes } from "@/lib/ocean";
 
 export const PASSAGE_KM = 1000;
@@ -69,9 +72,35 @@ const GROUP_KMH = (9.81 / (4 * Math.PI)) * 3.6;
 
 export type Lag = { hours: number; own: Centre; others: Centre[] };
 
-/** Adds one time of the waves: `lags` are the cyclone's centres 0 to 72 h before it. */
+/** Point at angular distance d (radians) from (lat, lon) on the great circle that starts towards `from`; all in radians. */
+function along(lat: number, lon: number, from: number, d: number): [number, number] {
+  const la = Math.asin(Math.sin(lat) * Math.cos(d) + Math.cos(lat) * Math.sin(d) * Math.cos(from));
+  return [la, lon + Math.atan2(Math.sin(from) * Math.sin(d) * Math.cos(lat), Math.cos(d) - Math.sin(lat) * Math.sin(la))];
+}
+
+/** Longest step between two looks at the way back: less than a cell of the wave grid (0.5°) down to 45° S. */
+const LOOK_KM = 25;
+
+/** The way back over `d` meets no land; outside the grid nothing is known, and it goes on. */
+function clearOfLand(depth: Era5Grid, lat: number, lon: number, from: number, d: number): boolean {
+  const n = Math.ceil((d * EARTH_KM) / LOOK_KM);
+  for (let k = 1; k <= n; k++) {
+    const [la, lo] = along(lat, lon, from, (d * k) / n);
+    const r = Math.round((la / RAD - depth.latFirst) / depth.dlat);
+    const c = Math.round((lo / RAD - depth.lonFirst) / depth.dlon);
+    if (r < 0 || r >= depth.rows || c < 0 || c >= depth.cols) continue;
+    if (Number.isNaN(depth.values[r * depth.cols + c])) return false;
+  }
+  return true;
+}
+
+/**
+ * Adds one time of the waves: `lags` are the cyclone's centres 0 to 72 h before it. `depth` (NaN on
+ * land) ends the way back at land; null, for a store without it, ignores land.
+ */
 export function addWaveTime(
-  max: Float32Array, hours: Float32Array, hs: Era5Grid, tp: Era5Grid, mwd: Era5Grid, bound: Threshold, lags: Lag[], stepHours: number
+  max: Float32Array, hours: Float32Array, hs: Era5Grid, tp: Era5Grid, mwd: Era5Grid, bound: Threshold, lags: Lag[], stepHours: number,
+  depth: Era5Grid | null = null
 ) {
   const limit = Math.sin(PASSAGE_KM / (2 * EARTH_KM)) ** 2;
   for (let i = 0; i < hs.values.length; i++) {
@@ -82,11 +111,9 @@ export function addWaveTime(
     const from = mwd.values[i] * RAD;
     const mine = lags.some((l) => {
       const d = (GROUP_KMH * tp.values[i] * l.hours) / EARTH_KM;
-      const la = Math.asin(Math.sin(lat) * Math.cos(d) + Math.cos(lat) * Math.sin(d) * Math.cos(from));
-      const lo =
-        lon + Math.atan2(Math.sin(from) * Math.sin(d) * Math.cos(lat), Math.cos(d) - Math.sin(lat) * Math.sin(la));
+      const [la, lo] = along(lat, lon, from, d);
       const h = hav(la / RAD, lo / RAD, l.own);
-      return h <= limit && !l.others.some((o) => hav(la / RAD, lo / RAD, o) < h);
+      return h <= limit && !l.others.some((o) => hav(la / RAD, lo / RAD, o) < h) && (!depth || clearOfLand(depth, lat, lon, from, d));
     });
     if (!mine) continue;
     if (!(max[i] >= x)) max[i] = x;
@@ -129,6 +156,7 @@ export async function loadPassage(
   });
   if (layer.base === "waves") {
     const ms = (iso: string) => Date.parse(`${iso}Z`);
+    const depth = meta.static?.depth ? await loadStatic("waves", meta, "depth") : null;
     const own = new Map(steps.map((s) => [ms(s.date), s]));
     const times: string[] = [];
     for (let t = ms(steps[0].date); t <= ms(steps[steps.length - 1].date) + TRACE_HOURS * 3.6e6; t += step * 3.6e6) {
@@ -147,7 +175,7 @@ export async function loadPassage(
           const c = own.get(ms(part[k]) - h * 3.6e6);
           if (c) lags.push({ hours: h, own: c, others: others.get(c.date) ?? [] });
         }
-        addWaveTime(max, hours, hs, tp, mwd, bounds[k], lags, step);
+        addWaveTime(max, hours, hs, tp, mwd, bounds[k], lags, step, depth);
       });
     }
     return { max: grid(max), hours: grid(hours) };

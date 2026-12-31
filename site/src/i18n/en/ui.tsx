@@ -513,7 +513,7 @@ export const ui = {
       waves: {
         none: (beyond: string) => `No waves ${beyond} were linked to this cyclone.`,
         hoursUnit: (beyond: string) => `hours with waves ${beyond}, in steps of 6 h`,
-        note: "An approximation: only waves beyond the chosen definition that, by their direction and period, left from within 1000 km of the centre of the cyclone, up to 72 h before. Islands and coasts in the way are ignored, and waves of another system can be included.",
+        note: "An approximation: only waves beyond the chosen definition that, by their direction and period, left from within 1000 km of the centre of the cyclone, up to 72 h before. Waves that would have crossed land do not count. Waves of another system can be included.",
       },
     },
     belowLimits: "below the limits",

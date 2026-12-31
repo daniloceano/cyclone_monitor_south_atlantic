@@ -72,7 +72,7 @@ export const explain = {
     ],
     wavesx: [
       "What counts as extreme waves depends on the definition, and here you choose it. “Rare at the place” compares each point with itself: p95 is the height exceeded only 5% of the time there, in the whole year or in the same month. “Fixed limits” use the same height everywhere, like those of the Brazilian Navy warnings.",
-      "Waves travel for days. To know which ones are of this cyclone, each high wave is followed back, by its direction and period, for up to 72 hours. It is an approximation.",
+      "Waves travel for days. To know which ones are of this cyclone, each high wave is followed back, by its direction and period, for up to 72 hours, and stops where it meets land. It is an approximation.",
       "“Highest value” and “Hours of the passage” only count the waves beyond the value chosen in “Count”, so they change with the definition.",
     ],
     period: [

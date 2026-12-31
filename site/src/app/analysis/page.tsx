@@ -151,7 +151,7 @@ export default function AnalysisPage() {
 
   const ready = list !== null && tracks !== null && chosen !== null && info !== null;
   const mapBusy = !map || map.key !== key;
-  const select = "border border-gray-300 rounded bg-white px-1.5 py-1 text-xs max-w-[14rem]";
+  const select = "border border-gray-300 rounded bg-white px-1.5 py-1 text-xs w-full md:w-auto md:max-w-[14rem]";
 
   return (
     <div className="flex flex-col min-h-dvh md:h-dvh md:overflow-hidden bg-gray-50">
@@ -241,26 +241,26 @@ export default function AnalysisPage() {
           {ready && view.tab === "maps" && (
             <div className="flex-1 flex flex-col lg:flex-row md:overflow-y-auto lg:overflow-hidden">
               <div className="flex flex-col flex-1 min-w-0">
-                <div className="ui-scale bg-white border-b border-gray-200 px-3 py-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-600">
-                  <label className="inline-flex items-center gap-1.5">{a.map.show}
+                <div className="ui-scale bg-white border-b border-gray-200 px-3 py-2 grid grid-cols-2 md:flex md:flex-wrap items-end md:items-center gap-x-4 gap-y-2 text-xs text-gray-600">
+                  <label className="flex flex-col md:flex-row md:items-center gap-x-1.5 min-w-0">{a.map.show}
                     <select className={select} value={view.kind} onChange={(e) => set({ kind: e.target.value as AnalysisView["kind"] })} data-testid="kind">
                       {DENSITY_KINDS.map((k) => <option key={k} value={k}>{a.map.kinds[k]}</option>)}
                     </select>
                   </label>
                   {view.kind === "track" && (
-                    <label className="inline-flex items-center gap-1.5">{a.map.phase}
+                    <label className="flex flex-col md:flex-row md:items-center gap-x-1.5 min-w-0">{a.map.phase}
                       <select className={select} value={view.phase ?? ""} onChange={(e) => set({ phase: (e.target.value || null) as PhaseLetter | null })} data-testid="phase">
                         <option value="">{a.map.allPhases}</option>
                         {(Object.keys(LETTER_PHASE) as PhaseLetter[]).map((l) => <option key={l} value={l}>{t.phases[LETTER_PHASE[l]]}</option>)}
                       </select>
                     </label>
                   )}
-                  <label className="inline-flex items-center gap-1.5">{a.map.distance}
+                  <label className="flex flex-col md:flex-row md:items-center gap-x-1.5 min-w-0">{a.map.distance}
                     <select className={select} value={view.km} onChange={(e) => set({ km: Number(e.target.value) })} data-testid="km">
                       {DISTANCES.map((km) => <option key={km} value={km}>{f.int(km)} km</option>)}
                     </select>
                   </label>
-                  <label className="inline-flex items-center gap-1.5">{a.place.choose}
+                  <label className="flex flex-col md:flex-row md:items-center gap-x-1.5 min-w-0">{a.place.choose}
                     <select className={select} value={/^-?\d/.test(view.place) ? "clicked" : view.place} onChange={(e) => e.target.value !== "clicked" && set({ place: e.target.value })} data-testid="place">
                       <option value="">{a.place.none}</option>
                       {/^-?\d/.test(view.place) && <option value="clicked">{a.place.clicked}</option>}
