@@ -22,7 +22,7 @@ _Last updated: 2026-12-31, evening (CM-18 closed)._
 > 3. **CM-07:** CPS of the whole catalogue, when the LEC ends and is checked.
 > 4. **CM-17:** video, second version accepted; last scenes and release wait for CM-06, CM-07 and CM-13. It must not go out saying that the
 >    LEC and the CPS exist for every cyclone before that is true.
-> 5. **CM-13:** first step authorised on 2026-12-31, being opened. Takes I-46 along. Second step (LEC, CPS, explosive cyclones) after 1, 3 and I-40.
+> 5. **CM-13:** first step live since 2026-12-31, with I-46; waits for acceptance. Second step (LEC, CPS, explosive cyclones) after 1, 3 and I-40.
 >
 > Done on 2026-12-31: CM-14 and CM-18, live on MASTER and accepted.
 >
@@ -80,7 +80,7 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 | CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `waiting` (opened 2026-12-29; copied, tested and paths switched 2026-12-31; waits for CM-14 and CM-06 to delete the originals and move the LEC) | 2026-12-29 | [CM-15/](CM-15/) |
 | CM-17 | Promotional video of the tool, in English | `waiting` (opened 2026-12-31; second version accepted by Danilo 2026-12-31; checked against CM-14 live; waits for CM-06, CM-07 and CM-13 for the last scenes and the release) | 2026-12-31 | [CM-17/](CM-17/) |
 | CM-18 | Period, energy and origin of the waves (I-43, I-38) | `done` 2026-12-31 (accepted by Danilo; [handoff](CM-18/HANDOFF.md)); live on MASTER | 2026-12-31 | [CM-18/](CM-18/) |
-| CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `active` (first step opened 2026-12-31; second step after CM-06, CM-07 and the two decisions of I-40) | 2026-12-31 | [CM-13/](CM-13/) |
+| CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `waiting` (first step live since 2026-12-31, waits for Danilo's acceptance; second step after CM-06, CM-07 and the two decisions of I-40) | 2026-12-31 | [CM-13/](CM-13/) |
 
 ### Review report of the parallel fronts (not a front)
 

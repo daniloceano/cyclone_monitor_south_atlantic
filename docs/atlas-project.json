@@ -558,8 +558,8 @@
       "title": "CM-13 — Mapas e estatísticas",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-13",
-      "summary": "Primeira etapa: mapas de densidade, estatísticas das trajetórias, comparação e download de ciclones, e Sobre dividido em Dados e Métodos. A segunda etapa (LEC, CPS e explosivos) espera a CM-06, a CM-07 e as duas decisões sobre os explosivos.",
-      "state": "active",
+      "summary": "Primeira etapa no ar desde 31/12/2026, esperando o aceite do Danilo: mapas de densidade, estatísticas das trajetórias, comparação e download de ciclones, e Sobre dividido em Dados e Métodos. A segunda etapa (LEC, CPS e explosivos) espera a CM-06, a CM-07 e as duas decisões sobre os explosivos.",
+      "state": "waiting",
       "since": "2026-12-31",
       "authorization": {
         "status": "granted",
