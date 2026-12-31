@@ -15,8 +15,8 @@ Third-party data and folders of other projects are not touched. Out of scope: pu
 | T1 — Open the front, read what was measured before | done 2026-12-29 | Findings below. |
 | T2 — One place for the paths, tool to copy and check | done 2026-12-29 (cloud) | Merged: catalogue PR [#24](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/24) and site PR [#42](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/42). The paths are still the present ones. Tested in the cloud with small files; not run on Swell, and no full site build was made. |
 | T3 — Inventory and test of the storage area | done 2026-12-29 | [Report](RUN_01_REPORT.md). **Gate passed:** hard links work, 318 TB free, projected copy 7 h 40 min. Quota and backup not known. |
-| T4 — Copy and check | copy done 2026-12-30, for the child to check: 1,339,675 files, 59.16 GB, all equal to the originals ([report](RUN_02_REPORT.md)) | [MANDATE-02.md](MANDATE-02.md), [`copy_to_sto.sh`](copy_to_sto.sh). The script stopped at the end of the last check by a false alarm: the catalogue and the site each have a `build_log.json`. Both connections are used up. The waves have ended. At most 10 MB/s, lowest priority. |
-| T5 — Site data built from the new place, compared with the published build | not made in mandate 02 (the script stopped before it); needs a corrected script and another connection | Every file against the manifest of `2026-12-23-cm11`, with the code of that build (`b8ee97b`). |
+| T4 — Copy and check | done 2026-12-30: 1,339,675 files, 59.16 GB, all equal to the originals ([report](RUN_02_REPORT.md)) | [MANDATE-02.md](MANDATE-02.md), [`copy_to_sto.sh`](copy_to_sto.sh). It stopped at the end of the last check because of a mistake of the child in the script: the catalogue and the site each have a `build_log.json`, and the two were compared. |
+| T5 — Site data built from the new place, compared with the build in `/home` | mandate written 2026-12-30, **waits for Danilo's ok to connect** | [MANDATE-03.md](MANDATE-03.md), [`finish_copy.sh`](finish_copy.sh). Reference: `2026-12-29-cm14` (code `a3196fb`), the build being published. |
 | T6 — Switch the paths, provenance, `data_status.json` | to do | |
 | T7 — LEC | to do, last | Only after CM-06's run ends and is checked. |
 | T8 — List of originals to delete, to Danilo | to do | With the old satellite images (F4) and the old folders of F5. |
@@ -84,3 +84,9 @@ the speed test may come out slower than normal. **`/home` lost 77 GB in a day** 
 - **Deleting the originals in `/home` would free about 56 GB, only together with the old site builds,** which share the same files.
 - **`/home` is shrinking for a reason outside this project** (356 to 274 GB free from 28 to 29 December); this front did not look into other folders.
 - **The 31 December of DECISIONS.md is the date for CM-06's mandate 03, done on the 29th, not for the end of the LEC.** The report's remark about a missed date does not apply.
+
+### F8 — `/home` goes on filling up (2026-12-30)
+
+356 GB free on the 28th, 274 on the 29th, 240 on the 30th (22:09, Brasília). CM-14's build explains about 11 GB. At 34 GB in 30 hours it would be full in about 9 days, if the pace holds. Mandate
+03 adds up the sizes by folder, with Danilo's ok. On the web machine, some wind files of `2026-12-29-cm14` may come from GitHub and differ from Swell's by rounding (CM-14, mandate 03B);
+the comparison here is with Swell's.
