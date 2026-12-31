@@ -11,9 +11,16 @@ that shows what the tool does. He refines it with the child conversation.
 | T2. Script, captures, soundtrack, first version | done |
 | T3. Refine with Danilo | done for now: second version accepted on 2026-12-31 ("Está bom assim") |
 | T4. Replace the LEC of the video by CM-06's official values | waits for CM-06 |
-| T5. Wind scenes again if what CM-14 publishes differs from the captures | waits for CM-14 |
+| T5. Compare the wind, wave and sea scenes with the site published by CM-14 | done 2026-12-31: same fields; nothing to replace |
+| T5b. New with CM-14: chart of the strongest wind beside the vorticity one, and "Wind 10 m" in the header | in the next version, with T4 |
 | T6. Statistics scene (between the named storms and the sharing scene) | waits for CM-13 |
 | T7. Release | waits for CM-06 and CM-07; date to be confirmed by Danilo |
+
+## Check against the published site (2026-12-31)
+
+Seven layers captured again from MASTER (10 m wind, hours of extremes, waves, sea temperature, surface,
+500 and 250 hPa) and compared with those of the video: they differ in about 0.1% of the pixels or less, all
+around the track line, which the video draws on purpose. The counts of the four filters are the same.
 
 ## Second version (2026-12-31)
 
