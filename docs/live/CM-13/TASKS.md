@@ -17,7 +17,7 @@ Danilo decides the scientific definitions (how to count, normalise, season, regi
 | T5 — Download of one cyclone and of the filtered list, with citation and licence | made, waiting for preview | |
 | T6 — About split into Data and Methods (I-34) | made, waiting for preview | |
 | T7 — Waves of a cyclone stop at land (I-46) | made, waiting for preview | |
-| T8 — Preview, publication, acceptance | publication authorised 2026-12-31, 19:35 BRT: [MANDATE-01.md](MANDATE-01.md) | |
+| T8 — Preview, publication, acceptance | published 2026-12-31, 20:00 BRT: [PUBLISH_MASTER.md](PUBLISH_MASTER.md); waiting for acceptance | Comparison map cuts the second cyclone: fix in the next site change |
 
 ## Findings
 
