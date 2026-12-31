@@ -1,5 +1,13 @@
 # CM-14 — Publication on MASTER (mandate 03)
 
+**2026-12-31, 01:30 BRT — stopped again: the MASTER session dropped a second time. Waiting for Danilo to reopen it. Nothing published; the live site is unchanged.**
+
+- Resumed at 23:27 on 2026-12-30 after Danilo reopened the session. No login was tried.
+- Half of the years passed: 19 of 40 complete (1979–1996, 1998). Waves and SST equal to Swell byte by byte in every year checked.
+- Still to send: 21 years (1999–2017, 2020, 2021). 1999 is checked on the Mac and ready to send; 2000–2003 are on GitHub until about 01:00 BRT on 2027-01-01.
+- The download of 1999 timed out once in the same minutes (it passed on the second try); an unstable network on the Mac's side is a possible cause, not confirmed.
+- Pace in the second stretch: about 13 minutes per year, so about 4.5 h for what is left.
+
 **2026-12-30, 22:50 BRT — stopped: the MASTER session dropped. Waiting for Danilo to reopen it. Nothing published; the live site is unchanged (`756f67d`; the publish folder was never touched).**
 
 - The connection to the web machine closed while 1988 was being sent, and the shared session was found gone at 22:51. No login was tried (mandate 03B). Cause not known.
