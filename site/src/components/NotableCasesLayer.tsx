@@ -75,13 +75,18 @@ export default function NotableCasesLayer({ cases, selected, index, onSelect, on
               </CircleMarker>,
             ];
           })}
-        {selected && (
-          <Polyline
-            key={`line-${selected.id}`}
-            positions={positionsOf(selected)}
-            pathOptions={{ color: "#334155", weight: 2, opacity: 0.8, dashArray: "5 5", interactive: false }}
-          />
-        )}
+        {/* White over a dark edge, to be seen over the satellite and over the base map. */}
+        {selected &&
+          [
+            { color: "#334155", weight: 5, opacity: 0.7 },
+            { color: "#ffffff", weight: 2.5, opacity: 0.95 },
+          ].map((s) => (
+            <Polyline
+              key={`line-${selected.id}-${s.weight}`}
+              positions={positionsOf(selected)}
+              pathOptions={{ ...s, dashArray: "8 8", interactive: false }}
+            />
+          ))}
         {selected?.points.map((p, i) => {
           const s = classStyle(p.c);
           const on = i === index;

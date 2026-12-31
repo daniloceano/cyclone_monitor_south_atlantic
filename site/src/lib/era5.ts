@@ -29,6 +29,8 @@ export interface Era5FieldMeta {
 
 export interface Era5Meta {
   format: string;
+  /** Fields that do not change with time: {store}/static/{field}.i16.gz. */
+  static?: Record<string, Era5FieldMeta>;
   /** Only in a store with scattered times: the times it has (ISO, UTC, no zone). */
   times?: string[];
   time: { start: string; end: string; step_hours: number };
@@ -190,10 +192,14 @@ export function loadEra5Grid(
 export const loadClimatology = (store: Era5Store, meta: Era5Meta, field: string, name: string) =>
   loadGridFile(`${BASE[store]}/climatology/${name}.i16.gz`, meta, field);
 
+/** A field that does not change with time. */
+export const loadStatic = (store: Era5Store, meta: Era5Meta, field: string) =>
+  loadGridFile(`${BASE[store]}/static/${field}.i16.gz`, meta, field);
+
 function loadGridFile(key: string, meta: Era5Meta, field: string): Promise<Era5Grid> {
   const hit = gridCache.get(key);
   if (hit) return hit;
-  const f = meta.fields[field];
+  const f = meta.fields[field] ?? meta.static?.[field];
   if (!f) return Promise.reject(new Error(`unknown field ${field}`));
   const p = fetch(key)
     .then((r) => {
@@ -241,8 +247,8 @@ export function sample(g: Era5Grid, lat: number, lon: number): number {
 
 export type Era5LayerId = "surface" | "z500" | "jet250";
 /** Everything that can be drawn as a field on the map, one at a time ("off" = none). */
-export type FieldLayerId = Era5LayerId | "wind" | "windx" | "waves" | "wavesx" | "sst";
-export const FIELD_LAYERS: FieldLayerId[] = ["surface", "z500", "jet250", "wind", "windx", "waves", "wavesx", "sst"];
+export type FieldLayerId = Era5LayerId | "wind" | "windx" | "waves" | "wavesx" | "period" | "energy" | "sst";
+export const FIELD_LAYERS: FieldLayerId[] = ["surface", "z500", "jet250", "wind", "windx", "waves", "wavesx", "period", "energy", "sst"];
 
 export interface WindBands {
   /** Lower edge of the first band (m s⁻¹); below it nothing is shaded. */

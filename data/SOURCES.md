@@ -8,7 +8,7 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-31 01:03:45._
+_Generated 2026-12-31 14:22:07._
 
 ## Updated ERA5 extratropical cyclone tracks, South Atlantic (ExSAt), Gramcianinov et al.
 
@@ -424,6 +424,8 @@ Extreme wind, waves and sea surface temperature around the cyclone (front CM-14)
 - `significant_height_of_combined_wind_waves_and_swell (m) -> hs`
 - `peak_wave_period (s) -> tp`
 - `mean_wave_direction (degrees, coming from) -> mwd`
+- `mean_wave_period (s; m-1/m0 of the spectrum, the energy period) -> te (front CM-18, read 2026-12-31)`
+- `model_bathymetry (m, constant; 999 = 999 m or more) -> depth (front CM-18, read 2026-12-31)`
 - `sea_surface_temperature (K) -> sst (degC, K - 273.15)`
 
 **Local transformations**
@@ -434,6 +436,7 @@ Extreme wind, waves and sea surface temperature around the cyclone (front CM-14)
 - Packed as int16 (steps 0.1 m s-1, 0.05 m, 0.1 s, 2 deg, 0.05 degC; error <= step / 2), row differences, gzip (format i16-delta-gzip/1)
 - Climatologies computed from the packed values: percentiles 90, 95 and 99 of ws10 and hs (whole year and each month); daily mean SST of a reference period (docs/ocean-fields.md)
 - Site (CM-14): the browser fetches only the times of the open cyclone, samples the grid bilinearly (nearest point beside the coast) and shades the value, or the value compared with the climatology: percentile bands for wind and waves, difference from the daily mean for the sea temperature (display only, values unchanged)
+- Site (CM-18): peak period shown as stored, by the nearest grid point; energy flux per metre of crest calculated in the browser from hs and te with the deep-water formula of ECMWF's note on wave parameters, P = rho g^2 Hs^2 Te / 64 pi (rho = 1025 kg m-3); places where the depth is less than half the deep-water wavelength g Te^2 / 2 pi are striped as not reliable
 
 ## Brazilian offshore sedimentary basins
 

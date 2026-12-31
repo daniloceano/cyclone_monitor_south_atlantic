@@ -75,6 +75,16 @@ export const explain = {
       "Waves travel for days. To know which ones are of this cyclone, each high wave is followed back, by its direction and period, for up to 72 hours. It is an approximation.",
       "“Highest value” and “Hours of the passage” only count the waves beyond the value chosen in “Count”, so they change with the definition.",
     ],
+    period: [
+      "The period is the time between two crests going by. Here you see the peak period: that of the waves with most energy at the place.",
+      "The longer the period, the faster a wave travels in the open sea. Long periods usually mean waves made far away; short ones, waves made by the local wind.",
+      "The colour can change suddenly from one place to the next. This happens where waves of different origins mix and another one comes to have most energy.",
+    ],
+    energy: [
+      "This is the energy that the waves carry, per second, through each metre of crest. It grows with the square of the height: with the same period, waves twice as high carry four times more energy.",
+      "It is calculated from the significant height (Hs) and the energy period (Te) of ERA5: P = ρ g² Hs² Te / 64π, with ρ = 1025 kg/m³. The energy period is a mean of the whole sea and is usually shorter than the peak period.",
+      "The formula holds only in deep water. The stripes mark where the depth is less than half the wavelength. Besides, the data have one point every 0.5° (about 55 km) and do not see the details of the coast.",
+    ],
     sst: [
       "This is the temperature of the water at the surface, one value per day. Off Argentina and southern Brazil a cold and a warm current meet, and the temperature changes a lot in a few kilometres.",
       "“Departure from normal” compares the day with the mean of the same time of year: red is warmer than normal, blue is colder. The mean is from 1991 to 2020 and the warming of the ocean was not removed, so early years tend to look colder.",

@@ -14,7 +14,7 @@ import { CSSProperties, ReactNode, createContext, useContext, useEffect, useRef,
 import { createPortal } from "react-dom";
 import { useMap, useMapEvents } from "react-leaflet";
 import { ERA5_LAYERS, Era5Store, FieldLayerId, loadEra5Meta } from "@/lib/era5";
-import { OCEAN_LAYERS, OceanLayerId } from "@/lib/ocean";
+import { OCEAN_LAYERS, OceanLayerId, offered } from "@/lib/ocean";
 import { useI18n } from "@/i18n";
 import MapControl, { ControlCard } from "./MapControl";
 
@@ -58,7 +58,7 @@ export default function FieldsWindow({
   useEffect(() => {
     let alive = true;
     const has = (s: Era5Store) => loadEra5Meta(s).then((m) => m !== null);
-    Promise.all([has(store), ...(ocean ? OCEAN_LAYERS.map((l) => has(l.store)) : [])]).then(([era5, ...sea]) => {
+    Promise.all([has(store), ...(ocean ? OCEAN_LAYERS.map((l) => loadEra5Meta(l.store).then((m) => offered(l, m))) : [])]).then(([era5, ...sea]) => {
       if (!alive) return;
       setAvailable([
         ...(era5 ? ERA5_LAYERS.map((l) => l.id) : []),
