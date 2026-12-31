@@ -21,6 +21,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **Front CM-18 — Period, energy and origin of the waves — authorised**, to open when CM-14 is accepted on the live site (IDEAS I-43 and I-38). Before CM-13. | Danilo's idea; "sim" to the proposal in the project chat. The two ideas read the same ERA5 wave archive, so they go together. |
 | **Exception to AGENTS.md § 9, two short connections for the test build in the storage area:** CM-15 ([mandate 03](CM-15/MANDATE-03.md)), with MPAS running. It also adds up the sizes of the folders of `/home/danilocs`, other projects included, without opening files. The second connection may be scheduled once, for the early morning of 31 December. | Danilo, decision card "Liberar conexões e medição": `/home` lost 34 GB in 30 hours; the schedule, in the CM-15 conversation, so that it ends while he sleeps. Any other connection asks again. |
 | **CM-14's preview accepted; publication on MASTER authorised** ([mandate 03](CM-14/MANDATE-03.md)). The numbers by quadrant stay out of the site. Two short connections to Swell are allowed for it, beside the MPAS watchers. | Decision card, 09:29 BRT. The scope of the front is met; the present site is kept for going back. |
 | **Opacity 100% by default** in the satellite and ERA5 layers. | Danilo, looking at CM-14's preview. The coast is drawn over the colours, because they now hide the base map (child's choice). |

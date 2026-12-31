@@ -508,6 +508,14 @@
       }
     },
     {
+      "id": "cyclone-monitor/CM-18",
+      "title": "CM-18 — Período, energia e origem das ondas",
+      "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
+      "mission": "CM-18",
+      "summary": "Autorizada, abre depois do aceite da CM-14 no ar: período e fluxo de energia das ondas no mapa e um jeito melhor de saber quais ondas são de cada ciclone.",
+      "state": "not-opened"
+    },
+    {
       "id": "cyclone-monitor/CM-13",
       "title": "CM-13 — Mapas e estatísticas",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
