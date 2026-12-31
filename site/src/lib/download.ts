@@ -10,10 +10,10 @@ import { loadSources } from "@/lib/dataLoader";
 import type { SourceEntry, Timestep, TrackSummary } from "@/types/cyclone";
 
 /**
- * Shows the download buttons. Off until C. B. Gramcianinov agrees or publishes the updated tracks,
- * which are her data and have no DOI yet (docs/live/CM-13/TASKS.md).
+ * Shows the download buttons and their text in About. On by decision of Danilo (2026-12-31), although the
+ * updated tracks, data of C. B. Gramcianinov, have no DOI yet: each file says so in its first lines.
  */
-export const DOWNLOADS: boolean = false;
+export const DOWNLOADS: boolean = true;
 
 const SITE = "https://master.iag.usp.br/monitor/";
 const REGISTRY_KEYS: [string, string][] = [

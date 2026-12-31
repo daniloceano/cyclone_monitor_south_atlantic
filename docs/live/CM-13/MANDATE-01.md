@@ -1,6 +1,6 @@
 # CM-13 — Mandate 01: publish the maps and statistics on MASTER
 
-**Status: draft. Do not run before Danilo's authorisation is written here.**
+**Status: authorised.** Danilo saw the preview and chose "Publicar com os downloads" on a decision card (2026-12-31, 19:35 BRT).
 
 For **Claude Code on Danilo's Mac**. **Swell is not used: no connection to it.** Rules, access to the web machine, "Do not" list and privacy:
 [CM-12 mandate 01](../CM-12/MANDATE-01.md); last publication: [CM-18 report](../CM-18/PUBLISH_MASTER.md). No host names, users or server paths of
@@ -8,7 +8,8 @@ MASTER in this repository. It must cost nothing.
 
 ## What is published
 
-- **Code:** `main`, with this front's site PR #52. The live commit (`d5ead62` on 2026-12-31) must be its ancestor; if it is not, stop. Say in the
+- **Code:** `main`, with this front's site PRs #52 and the one after it that turns the downloads on (`DOWNLOADS: boolean = true` in
+  `site/src/lib/download.ts`; if it is not there, stop). The live commit (`d5ead62` on 2026-12-31) must be its ancestor; if it is not, stop. Say in the
   report what else enters with it.
 - **Data:** the live folder `2026-12-31-cm18` with **two files replaced**: `sources.json` and `SOURCES.md` of the commit. The file of positions
   (`analysis/`) is part of the code.
