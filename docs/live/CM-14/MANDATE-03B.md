@@ -36,6 +36,12 @@ For **Claude Code on Danilo's Mac**, same session as mandate 03. State before it
    5. **delete the artifact** (`gh api -X DELETE …/actions/artifacts/ID`) and the local copy before the next year. The free storage of the account is 0.5 GB for a month
       (360 GB-hours): never leave a group standing. Keep 10 GB free on the Mac.
    A year that fails is run once more; if it fails again, stop and report.
+   **New order from 2026-12-31 on** (the MASTER session dropped twice, and the slow part does not need it):
+   - **A, without MASTER:** start now, session open or not. Download and check (4.1 to 4.3) all the years still missing, keeping each verified tar on the Mac and deleting only its artifact.
+     About 270 MB per year, some 6 GB for 21 years; if less than 15 GB are free on the Mac, work in smaller lots. A download cut by the network is tried up to 3 times.
+   - **B, with MASTER:** send what is ready (4.4), year by year, while A goes on. If the session drops, only B stops: note the year, go on with A, tell Danilo once, and never try to log in.
+     When he reopens it, B goes on from the first year not verified on MASTER. Send with keep-alive (`ServerAliveInterval 30`) where the shared session lets it.
+   - The local copy of a year is deleted only after its files are verified on MASTER. Steps 5 to 7 follow when all years are there.
 4B. **Reserve, only with `MAC_READY: yes`: the same program on the Mac.** GitHub's machines have not taken the job since 2026-12-30, 18:05 BRT. Catalogue code: branch
    `claude/cm14-cloud-rebuild-1798664380` (in `main` if merged), in a Python environment of its own (`pip install -e ".[era5]"`), never on Swell or MASTER. For one missing year at a time, the "Read and encode"
    and "Count, hash, pack" steps of `.github/workflows/ocean-fields.yml`, with `caffeinate`; then 4.3 and 4.4, and delete only the copy just made. No CDS key is used.
