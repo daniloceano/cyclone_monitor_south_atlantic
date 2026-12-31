@@ -1,7 +1,9 @@
 # CM-14 — Mandate 03B: the missing data from GitHub instead of Swell
 
-**Steps 1 to 3: ready to run now.** **GITHUB_READY: no** (the child conversation changes this word to `yes` on `main` when the workflow has been tested; steps 4 to 7 start only then).
-**MAC_READY: no** (reserve plan, step 4B, if GitHub's queue does not move; it changes to `yes` only with Danilo's choice).
+**GITHUB_READY: yes** (2026-12-30, 21:05 BRT). All steps may run, in order. **MAC_READY: no** (step 4B is not needed).
+
+GitHub's queue moved at 20:48 BRT; the workflow is on `main` and 2019 ran in about 4 minutes with the right number of files (run 52865163697, artifact `ocean_2019`, 18287279613,
+expires 2026-12-31, 20:53 BRT). The child conversation could not open the artifact (its network does not reach that storage), so **the content is still unchecked: step 4 starts with that**.
 
 Danilo chose on 2026-12-30, 18:01 BRT ("Sim, refazer no GitHub"): the fields that are still
 missing on MASTER are made again from the public ERA5 by a GitHub workflow of the catalogue. **No connection to Swell** (the third one is not made). It must
@@ -25,7 +27,8 @@ For **Claude Code on Danilo's Mac**, same session as mandate 03. State before it
    apart before rounding to 0.1 m/s): that is no reason to stop. If `waves/` or `sst/` differ, stop and report.
 3. **From the Mac straight to MASTER** (no FTP): the files of `~/cm14_site_data/2026-12-29-cm14/data/` that are in the list of missing files (four years, `meta.json`,
    the whole `climatology/` of the three stores, the 49 files outside them). Skip what is already there and checked. They are Swell's own files.
-4. **The other years, from GitHub.** List them by what is still missing. In groups of at most 6 years:
+4. **First 2019:** download `ocean_2019` (run it again if it has expired) and compare with the Mac's own 2019, which is Swell's: `waves/` and `sst/` equal byte by byte, wind as in step 5.
+   If that fails, stop before asking for other years. Then **the other years, from GitHub.** List them by what is still missing. In groups of at most 6 years:
    1. `gh workflow run ocean-fields.yml -R daniloceano/south-atlantic-cyclone-catalogue -f years='[1979,1980,…]'` (needs `gh` signed in on the Mac; if it is not, ask Danilo to sign in);
    2. when the run ends, `gh run download` one year at a time to a temporary folder; check it against its own `sha256_YYYY.txt`;
    3. compare with Swell's manifest: `waves/` and `sst/` **must be equal**; for `wind025/` note how many are;
