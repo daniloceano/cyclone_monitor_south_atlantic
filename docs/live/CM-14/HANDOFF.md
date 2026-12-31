@@ -86,3 +86,27 @@ All 61,392 times are there and pass the checks. 1,510 of 25,508 cyclones have no
 
 ERA5 underestimates the strongest winds and has no gusts, so a place below a limit on the map may have
 passed it. Durations count in steps of 6 h.
+
+## For the next front (CM-18: period, energy and origin of the waves)
+
+The mother conversation asked for this on 2026-12-30. **Tell the mother as soon as Danilo accepts CM-14 on the live site: CM-18 opens then.**
+
+### Making ERA5 fields on GitHub
+
+- Workflow `ocean-fields.yml` of the catalogue repository, started by hand with a list of years; it reads the public ARCO-ERA5 copy (no key, no Swell).
+- **Time:** about 4 minutes for 2019 (wind, three wave fields, SST; 6,205 files, 272 MB); a group of 6 years took 4 to 7 minutes, up to 6 jobs at once.
+- **Cost:** none. Standard machines are free in public repositories. Artifacts have a free allowance (0.5 GB for a month, 360 GB-hours): keep them 1 day and delete them after the download.
+- **What limits it:** the download from GitHub to the Mac (1.4 MB/s reported on 2026-12-30, so some 3 h for 39 years), cut twice by the network; the session to MASTER,
+  which dropped once; and GitHub's queue, which stood still from 18:05 to 20:48 BRT on 2026-12-30.
+- **Same bytes as Swell** for waves and SST in every year checked, once byte 9 of the gzip header is fixed at 3 (it changes with the Python version). Wind differs in 0.19 % of the points by
+  one step, because Swell made it from other files.
+- Cloud conversations cannot open the artifacts (storage host not allowed), so somebody else has to check their content. They cannot create releases either.
+- A new field needs an entry in `STORES` (`src/sacatalogue/era5/ocean.py`) and in the workflow's count. A percentile of a new field needs all years together: not made on GitHub so far.
+
+### Origin of the waves: what exists and what was tested
+
+- Rule in use, and its limits: catalogue `docs/ocean-fields.md`, section on `passage/`. Same rule in the site (`lib/passage.ts`), equal at every point checked.
+- Compared on 8 cyclones of 2009 (TASKS, F7): same time within 1000 km, up to 48 h later, and traced back. Tracing finds from 1.1 to 3.8 times the points of "same time".
+- Seen: for 20090910 a patch near South Africa may be another system's. "Nearest cyclone wins" changed no point and at most 11 point-times in the eight.
+- **Not tested:** wind sea and swell apart, land in the way, groups of waves followed in space and time, other limits of distance or hours, buoys, wave models.
+- Stored now: height, **peak** period and mean direction, 0.5°, every 6 h. No energy period and no separate swell.
