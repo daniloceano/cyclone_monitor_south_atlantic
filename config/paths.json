@@ -1,7 +1,8 @@
 {
   "about": "The one place of this repository that says where the project's data are on Swell. Read by scripts/data_status.py and by scripts/build_site_data_from_catalogue.py --from-config. The catalogue repository has its own config/paths.yaml. Never list web server paths here: this repository is public.",
-  "catalogue": "/home/danilocs/south-atlantic-cyclone-catalogue/data",
+  "catalogue": "/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue",
   "lec": "/p1-swell/danilocs/lec_catalogue_v1",
   "ocean": "/p1-sto-swell/danilocs/south-atlantic-cyclone-catalogue/processed",
-  "site_builds": "/home/danilocs/cyclone_monitor_site_data"
+  "archive": "/p1-sto-swell/danilocs/cyclone_monitor_archive",
+  "site_builds": "/p1-sto-swell/danilocs/cyclone_monitor_site_data"
 }

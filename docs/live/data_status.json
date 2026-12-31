@@ -161,6 +161,18 @@
       "read_gb": 1600,
       "expected_gb": 0.5,
       "reported_in": "docs/live/CM-07/MANDATE-01.md"
+    },
+    {
+      "id": "archive",
+      "name": "Cópias de segurança (Mac, arquivos recebidos, vento a 10 m antigo)",
+      "front": "CM-15",
+      "state": "done",
+      "expected_gb": 2.8,
+      "reported_gb": 2.79,
+      "paths": [
+        "{archive}"
+      ],
+      "reported_in": "docs/live/CM-15/RUN_02_REPORT.md"
     }
   ],
   "measured": null
