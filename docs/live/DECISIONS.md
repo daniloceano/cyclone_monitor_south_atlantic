@@ -11,6 +11,12 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 | _(none at the moment)_ | | |
 
 
+## 2026-12-31
+
+| Decision | Rationale |
+|---|---|
+| **CM-17 opened: a promotional video of the tool, in English**, showing all its uses, made from the local site. LEC and CPS are shown on cyclones that have them, as if finished; the statistics scene is edited in when ready. Skills for video and marketing are to be searched for. | Danilo, in the project chat. He refines the video with the child while the other fronts finish. |
+
 ## 2026-12-30
 
 | Decision | Rationale |
