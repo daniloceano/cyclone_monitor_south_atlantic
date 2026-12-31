@@ -512,8 +512,8 @@
       "title": "CM-18 — Período, energia e origem das ondas",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-18",
-      "summary": "Período e fluxo de energia das ondas no mapa e um jeito melhor de saber quais ondas são de cada ciclone. Em avaliação com campos do ERA5 lidos da cópia pública.",
-      "state": "active",
+      "summary": "Período e fluxo de energia das ondas no mapa e um jeito melhor de saber quais ondas são de cada ciclone. No ar no MASTER desde 31/12/2026; aguarda o aceite final do Danilo.",
+      "state": "waiting",
       "since": "2026-12-31",
       "authorization": {
         "status": "granted",
