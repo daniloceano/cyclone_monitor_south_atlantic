@@ -1,0 +1,21 @@
+# Promotional video
+
+Code of the video of front CM-17 ([tasks, licences and assumptions](../docs/live/CM-17/TASKS.md)).
+
+The scripts expect this folder at `/tmp/film` and `capture/` at `/tmp/scripts`.
+
+1. `npm ci` in `/tmp/film`.
+2. `public/` (captures, soundtrack, tracks, logos) is not in the repository. Unpack
+   `capturas-v1.tar.gz`, from the project's files (`frentes/CM-17/`), or make it again:
+   - `capture/serve.mjs` serves a static build of the site (`/tmp/site/site/out`) on port 8767, with the
+     files of `/tmp/work/overlay` over it and the remaining data from the published site.
+   - `capture/shots.cjs <job>` and `capture/shots2.cjs <job>` take the captures with Playwright.
+   - `capture/arco_lec.py` gets ERA5 for the LEC, `capture/overlay_lec.py` puts the
+     result of LorenzCycleToolkit in the overlay, `capture/sst_nodata.py` makes the
+     placeholder climatology.
+   - `python music.py` makes the soundtrack.
+3. `bash still.sh "<frames>" <scale> <columns>x<rows>` makes a sheet of still frames and
+   the bundle in `build/`; run it before rendering.
+4. `bash render.sh` writes `out/raw.mp4`.
+
+Scenes and their lengths, in bars of 2.4 s, are in `PLAN`, in `src/film.tsx`.
