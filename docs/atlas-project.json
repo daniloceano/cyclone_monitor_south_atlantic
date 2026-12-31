@@ -512,8 +512,25 @@
       "title": "CM-18 — Período, energia e origem das ondas",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-18",
-      "summary": "Autorizada, abre depois do aceite da CM-14 no ar: período e fluxo de energia das ondas no mapa e um jeito melhor de saber quais ondas são de cada ciclone.",
-      "state": "not-opened"
+      "summary": "Período e fluxo de energia das ondas no mapa e um jeito melhor de saber quais ondas são de cada ciclone. Em avaliação com campos do ERA5 lidos da cópia pública.",
+      "state": "active",
+      "since": "2026-12-31",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-30",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Camadas de período e fluxo de energia das ondas e avaliação do método de origem das ondas, publicação no MASTER com aceite; fórmula, período usado e método são decisão do responsável"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-18/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-18/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-31"
+        }
+      ]
     },
     {
       "id": "cyclone-monitor/CM-13",
