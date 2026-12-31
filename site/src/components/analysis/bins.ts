@@ -10,7 +10,20 @@ export const BINS = {
   speed: { start: 0, width: 10, bins: 13, decimals: 0, every: 2 },
   vor: { start: 1, width: 1, bins: 14, decimals: 0, every: 2 },
   wind: { start: 2.5, width: 2.5, bins: 14, decimals: 1, every: 2 },
+  /** Metres. */
+  hs: { start: 1, width: 1, bins: 15, decimals: 0, every: 2 },
+  /** Degrees Celsius; the first range also holds what is below it. */
+  sst: { start: -2, width: 2, bins: 16, decimals: 0, every: 2 },
 } as const;
+
+export type Measure = keyof typeof BINS;
+export interface Range { start: number; width: number; bins: number; decimals: number; every: number }
+/** Hours and km of a phase or of a stay near a place vary a lot: twelve ranges of a round width up to `high`. */
+export function rangeFor(what: Measure, part: boolean, high: number): Range {
+  if (!part || (what !== "duration" && what !== "distance")) return BINS[what];
+  const widths = what === "duration" ? [1, 2, 3, 6, 12, 24] : [25, 50, 100, 200, 250, 500, 1000];
+  return { start: 0, width: widths.find((w) => w * 12 >= high) ?? widths.at(-1)!, bins: 13, decimals: 0, every: 2 };
+}
 
 /** Bars of a histogram, labelled with the start of each range. */
 export function binBars(bins: Bin[], decimals: number, f: Formatters, orMore: (v: string) => string): Bar[] {

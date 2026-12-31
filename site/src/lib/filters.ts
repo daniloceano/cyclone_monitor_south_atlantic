@@ -130,6 +130,7 @@ export function hasActiveFilters(f: FilterState): boolean {
     f.cpsClasses.length > 0 ||
     f.warmSeclusionOnly ||
     f.explosiveOnly ||
+    f.sequences.length > 0 ||
     f.intensity.min !== null ||
     f.intensity.max !== null
   );

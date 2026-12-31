@@ -50,6 +50,7 @@ export const methods: MethodsMessages = {
       ["Mapas de densidade", "Ciclones por ano com o centro a até uma distância de cada ponto; cada um conta uma vez", "O número se lê direto, e a área é a mesma em toda latitude"],
       ["Distâncias para escolher", "100, 250, 500 e 1000 km (500 km ao abrir)", "Abaixo de 250 km a contagem fica até uns 8% baixa, por causa do passo de 3 horas"],
       ["Poucos ciclones", "Aviso abaixo de 30", "Um ciclone a mais ou a menos muda muito o resultado"],
+      ["Vento e ondas nas estatísticas", "O maior valor a até 1000 km do centro, de 6 em 6 horas; cada ponto é do ciclone mais próximo", "Artigos usam de 500 a 1500 km. O filtro de vento do mapa usa o do catálogo, a até 6°"],
       ["Vento do ciclone num lugar", "A até 1000 km do centro; onde dois ciclones se cruzam, o mais próximo", "Numa amostra de 1979 a 2020, o excesso de ventos raros quase some perto dessa distância"],
       ["Ondas do ciclone", "Seguidas de volta por até 72 horas, até 1000 km do centro ou até a terra", "Aproximação: a direção e o período são de todo o mar"],
       ["O que é raro", "Valores passados em 10%, 5% e 1% dos horários de 1979 a 2020, no mesmo lugar", "Raro não quer dizer perigoso"],
@@ -66,7 +67,7 @@ export const methods: MethodsMessages = {
             Para cada ponto, de 1° em 1°, de 75°S a 5°S e de 90°O a 40°L, o mapa conta quantos ciclones tiveram o centro
             dentro da distância escolhida e divide pelo número de anos do filtro. Um ciclone conta{" "}
             <strong>uma vez em cada ponto</strong>, mesmo que fique ali por dias ou volte. Entre duas posições, o caminho é
-            uma linha reta. Gênese e lise usam só a primeira e a última posição.
+            uma linha reta. Gênese, pico e lise usam uma só posição: a primeira, a de maior vorticidade e a última.
           </P>
           <P>
             Todos os círculos têm a mesma área, então os valores podem ser comparados entre latitudes. Eles não podem ser
@@ -94,9 +95,29 @@ export const methods: MethodsMessages = {
             <li><strong>Distância:</strong> comprimento da trajetória horária. Com posições de 6 em 6 horas, seria uns 3% menor.</li>
             <li><strong>Velocidade:</strong> distância dividida pela duração.</li>
             <li><strong>Direção:</strong> deslocamento médio da vida toda, em oito direções; é para onde o ciclone vai.</li>
-            <li><strong>Pico de vorticidade e vento mais forte:</strong> o maior entre todas as horas. O vento é explicado no cartão dele.</li>
+            <li><strong>Pico de vorticidade:</strong> o maior entre todas as horas.</li>
+            <li>
+              <strong>Vento mais forte e ondas mais altas:</strong> o maior valor do ERA5 de 6 em 6 horas, a até 1000 km do
+              centro. Cada ponto conta só para o ciclone mais próximo. Quando esse círculo passa da borda leste ou oeste dos
+              dados (40°L e 100°O), a hora fica sem valor. Aqui as ondas não são seguidas de volta como no mapa: ondas que
+              vieram de longe podem entrar, e as que já saíram do círculo não contam.
+            </li>
+            <li><strong>Temperatura do mar:</strong> a do ponto do ERA5 sob o centro, em média, só com o centro sobre o mar.</li>
             <li><strong>Posição de um ciclone:</strong> a parcela dos ciclones dos filtros com valor menor.</li>
           </ul>
+          <P>
+            <strong>Fase e lugar.</strong> Com uma fase ou um lugar escolhido, tempo, distância, velocidade e intensidade são só
+            dessas horas, com posições de 3 em 3 horas ligadas por linhas retas. Direção e ordem das fases continuam sendo da
+            vida toda.
+          </P>
+          <P>
+            <strong>Dois grupos.</strong> As barras mostram a porcentagem dos ciclones de cada grupo. Um mesmo ciclone pode
+            estar nos dois. Nenhum teste estatístico é feito: uma diferença pequena pode ser acaso.
+          </P>
+          <P>
+            <strong>Tipo (CPS).</strong> Só os ciclones do catálogo anterior têm tipo. Com esse filtro, o número de ciclones por
+            ano é menor que o real.
+          </P>
           <P>
             <strong>Nenhuma tendência é mostrada.</strong> De 1979 a 2020, os satélites e as outras observações que alimentam
             o ERA5 mudaram muito. Só isso já pode mudar quantos ciclones são encontrados, então uma subida ou queda no gráfico

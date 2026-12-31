@@ -6,10 +6,13 @@
  *   passage   a cyclone passes a place when its centre comes within the chosen distance of it. It
  *             counts ONCE per place, however long it stays or however often it comes back. The map
  *             asks this at every grid point, so the value of the map and of a click agree;
- *   genesis   first position within the distance; lysis: last position within it;
+ *   genesis   first position within the distance; lysis: last position within it; peak: position of the
+ *             highest vorticity (the first one, if equal) within it;
  *   rate      cyclones divided by the number of genesis years in the filter. Circles have the same
  *             area at every latitude, so no other normalisation is needed;
- *   phase     with a phase chosen, only the positions in that phase count.
+ *   phase     with a phase chosen, only the positions in that phase count;
+ *   scope     hours of a cyclone that enter the statistics: the whole life, one phase, the hours near a
+ *             place, or a phase near a place. Highest and mean values are taken inside it.
  * Positions are kept every 3 h; between them the centre moves on a straight line, hour by hour, and
  * takes the phase of the nearest stored position (accuracy: docs/live/CM-13/TASKS.md, F1).
  *
@@ -23,6 +26,7 @@ export const CLASSIC_SEQUENCE = "IGMD";
 
 interface Meta {
   format: string;
+  sha256: string;
   data_generated: string;
   bytes: number;
   step_hours: number;
@@ -59,6 +63,41 @@ export interface Tracks {
   /** Highest 10 m wind within 6° of the centre, m/s. */
   wind: Float32Array;
   phase: Uint8Array;
+}
+
+/**
+ * Values around the centre at each stored position (scripts/build_analysis_fields.py), NaN without data:
+ * highest 10 m wind (m/s) and significant wave height (m) within `km`, and sea temperature under the centre (°C).
+ */
+export interface Fields {
+  km: number;
+  wind: Float32Array;
+  hs: Float32Array;
+  sst: Float32Array;
+}
+
+interface FieldsMeta {
+  format: string;
+  tracks_sha256: string;
+  radius_km: number;
+  nodata: number;
+  fields: { name: "wind" | "hs" | "sst"; offset: number; step: number }[];
+}
+
+export function decodeFields(bytes: Uint8Array, meta: FieldsMeta, tracksSha: string, positions: number): Fields {
+  if (meta.format !== "cm13-fields/1") throw new Error(`unknown format ${meta.format}`);
+  if (meta.tracks_sha256 !== tracksSha || bytes.length !== positions * meta.fields.length)
+    throw new Error("the fields belong to other tracks");
+  const out: Record<string, Float32Array> = {};
+  meta.fields.forEach(({ name, offset, step }, j) => {
+    const v = (out[name] = new Float32Array(positions));
+    let code = 0;
+    for (let i = 0; i < positions; i++) {
+      code = (code + bytes[j * positions + i]) & 255;
+      v[i] = code === meta.nodata ? NaN : offset + step * code;
+    }
+  });
+  return { km: meta.radius_km, wind: out.wind, hs: out.hs, sst: out.sst };
 }
 
 const SIZE = { uint32: 4, uint16: 2, int16: 2, int8: 1 };
@@ -117,29 +156,38 @@ export function decodeTracks(bytes: Uint8Array, meta: Meta): Tracks {
   };
 }
 
+const BASE = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/analysis`;
+async function get(name: string): Promise<Response> {
+  const r = await fetch(`${BASE}/${name}`);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r;
+}
+/** A gzip file; a server that sends Content-Encoding: gzip has already inflated it. */
+async function inflated(name: string): Promise<Uint8Array> {
+  const bytes = new Uint8Array(await (await get(name)).arrayBuffer());
+  if (bytes[0] !== 0x1f || bytes[1] !== 0x8b || bytes[2] !== 8) return bytes;
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+let metaCache: Promise<Meta> | null = null;
+const loadMeta = () => (metaCache ??= get("meta.json").then((r) => r.json() as Promise<Meta>));
 let cache: Promise<Tracks> | null = null;
 export function loadTracks(): Promise<Tracks> {
-  const base = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/analysis`;
-  const get = async (name: string) => {
-    const r = await fetch(`${base}/${name}`);
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return r;
-  };
-  cache ??= (async () => {
-    const [meta, packed] = await Promise.all([
-      get("meta.json").then((r) => r.json() as Promise<Meta>),
-      get("tracks.bin.gz").then((r) => r.arrayBuffer()),
-    ]);
-    let bytes = new Uint8Array(packed);
-    // A server that sends Content-Encoding: gzip has already inflated it.
-    if (bytes[0] === 0x1f && bytes[1] === 0x8b && bytes.length !== meta.bytes) {
-      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-      bytes = new Uint8Array(await new Response(stream).arrayBuffer());
-    }
-    return decodeTracks(bytes, meta);
-  })();
-  cache.catch(() => (cache = null)); // try again next time
+  cache ??= Promise.all([loadMeta(), inflated("tracks.bin.gz")]).then(([meta, bytes]) => decodeTracks(bytes, meta));
+  cache.catch(() => (cache = metaCache = null)); // try again next time
   return cache;
+}
+
+let fieldsCache: Promise<Fields | null> | null = null;
+/** Null when the files are absent or belong to other tracks: the page then leaves their charts out. */
+export function loadFields(): Promise<Fields | null> {
+  fieldsCache ??= Promise.all([
+    loadMeta(), loadTracks(), get("fields.json").then((r) => r.json() as Promise<FieldsMeta>), inflated("fields.bin.gz"),
+  ])
+    .then(([meta, tracks, info, bytes]) => decodeFields(bytes, info, meta.sha256, tracks.lon.length))
+    .catch(() => null);
+  return fieldsCache;
 }
 
 // ─── Geometry ─────────────────────────────────────────────────────────────────
@@ -175,8 +223,20 @@ function eachHour(
 
 // ─── Density maps ─────────────────────────────────────────────────────────────
 
-export type DensityKind = "track" | "genesis" | "lysis";
-export const DENSITY_KINDS: DensityKind[] = ["track", "genesis", "lysis"];
+export type DensityKind = "track" | "genesis" | "peak" | "lysis";
+export const DENSITY_KINDS: DensityKind[] = ["track", "genesis", "peak", "lysis"];
+/** Stored position of a genesis, of the highest vorticity or of a lysis. */
+function eventAt(t: Tracks, k: number, kind: Exclude<DensityKind, "track">): number {
+  const a = t.first[k];
+  const b = t.first[k + 1] - 1;
+  if (kind !== "peak") return kind === "genesis" ? a : b;
+  let best = a;
+  for (let i = a + 1; i <= b; i++) if (t.vor[i] > t.vor[best]) best = i;
+  return best;
+}
+/** Hours from the genesis to stored position i of cyclone k. */
+const hourOf = (t: Tracks, k: number, i: number) => Math.min(t.duration[k], (i - t.first[k]) * t.stepHours);
+
 /** Distances offered, km. */
 export const DISTANCES = [100, 250, 500, 1000];
 export const DEFAULT_KM = 500;
@@ -235,8 +295,10 @@ function counter(t: Tracks, kind: DensityKind, km: number, phase: number | null)
   // is lost between them), so the hours in between are skipped, except the last of a stretch.
   const skip = km / 5;
   const add = (k: number) => {
-    if (kind === "genesis") return mark(k, t.lat[t.first[k]], t.lon[t.first[k]]);
-    if (kind === "lysis") return mark(k, t.lat[t.first[k + 1] - 1], t.lon[t.first[k + 1] - 1]);
+    if (kind !== "track") {
+      const i = eventAt(t, k, kind);
+      return mark(k, t.lat[i], t.lon[i]);
+    }
     let done: [number, number] | null = null;
     let waiting: [number, number] | null = null;
     eachHour(t, k, (lat, lon, _h, i) => {
@@ -286,7 +348,7 @@ export function bandEdges(max: number, bands = 9): number[] {
   const raw = max / bands;
   const p = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 4, 5, 10].map((m) => m * p).find((s) => s * bands >= max * 0.999) ?? 10 * p;
-  return Array.from({ length: bands }, (_, i) => Number((step * (i || 0.25)).toPrecision(6))).filter((e) => e <= max || e === step * 0.25);
+  return Array.from({ length: bands }, (_, i) => Number((step * (i || 0.2)).toPrecision(6))).filter((e, i) => e <= max || i === 0);
 }
 
 // ─── A place ──────────────────────────────────────────────────────────────────
@@ -323,10 +385,103 @@ export function passagesAt(
     };
     if (kind === "track") eachHour(t, k, test);
     else {
-      const i = kind === "genesis" ? t.first[k] : t.first[k + 1] - 1;
-      test(t.lat[i], t.lon[i], kind === "genesis" ? 0 : t.duration[k], i);
+      const i = eventAt(t, k, kind);
+      test(t.lat[i], t.lon[i], hourOf(t, k, i), i);
     }
     if (p) out.push(p);
+  }
+  return out;
+}
+
+// ─── Scope of the statistics ──────────────────────────────────────────────────
+
+export interface Near {
+  lat: number;
+  lon: number;
+  km: number;
+  kind: DensityKind;
+}
+
+/** What a cyclone did inside a scope. */
+export interface Scoped {
+  k: number;
+  hours: number;
+  /** Length of the path inside the scope, km. */
+  distance: number;
+  /** km/h; NaN when the scope has no whole hour of path. */
+  speed: number;
+  /** Highest values. The wind is that of `Fields`; without them, that of the catalogue (within 6°). */
+  vor: number;
+  wind: number;
+  hs: number;
+  /** Mean of the positions over the sea. */
+  sst: number;
+}
+
+/**
+ * The cyclones of `chosen` that have at least one hour inside the scope, and their values there.
+ * `near` with kind "track" keeps the hours within the distance; with "genesis", "peak" or "lysis" it only
+ * chooses the cyclones (born, strongest or ended there) and the hours are those of the phase or the whole life.
+ * Without phase and place, duration, distance and speed come from the hourly track; otherwise from the
+ * positions every 3 h joined by straight lines.
+ */
+export function scoped(
+  t: Tracks, fields: Fields | null, chosen: ArrayLike<number>, phase: number | null, near: Near | null
+): Scoped[] {
+  const out: Scoped[] = [];
+  const reach = near ? near.km / EARTH_KM / RAD + 0.01 : 0;
+  const inside = (lat: number, lon: number) =>
+    Math.abs(lat - near!.lat) <= reach && distanceKm(near!.lat, near!.lon, lat, lon) <= near!.km;
+  const byHour = phase !== null || near?.kind === "track";
+  for (let j = 0; j < chosen.length; j++) {
+    const k = chosen[j];
+    if (near && near.kind !== "track") {
+      const i = eventAt(t, k, near.kind);
+      if (!inside(t.lat[i], t.lon[i])) continue;
+    }
+    const s: Scoped = { k, hours: 0, distance: 0, speed: NaN, vor: 0, wind: NaN, hs: NaN, sst: NaN };
+    let sum = 0;
+    let n = 0;
+    let last = -1;
+    const take = (i: number) => {
+      if (i === last) return;
+      last = i;
+      if (t.vor[i] > s.vor) s.vor = t.vor[i];
+      const wind = (fields ?? t).wind[i];
+      if (wind > s.wind || Number.isNaN(s.wind)) s.wind = wind;
+      if (!fields) return;
+      if (fields.hs[i] > s.hs || Number.isNaN(s.hs)) s.hs = fields.hs[i];
+      if (!Number.isNaN(fields.sst[i])) {
+        sum += fields.sst[i];
+        n++;
+      }
+    };
+    if (byHour) {
+      let steps = 0;
+      let before: [number, number] | null = null;
+      eachHour(t, k, (lat, lon, _h, i) => {
+        if ((phase !== null && t.phase[i] !== phase) || (near?.kind === "track" && !inside(lat, lon))) {
+          before = null;
+          return;
+        }
+        s.hours++;
+        take(i);
+        if (before) {
+          s.distance += distanceKm(before[0], before[1], lat, lon);
+          steps++;
+        }
+        before = [lat, lon];
+      });
+      if (!s.hours) continue;
+      if (steps) s.speed = s.distance / steps;
+    } else {
+      for (let i = t.first[k]; i < t.first[k + 1]; i++) take(i);
+      s.hours = t.duration[k];
+      s.distance = t.distance[k];
+      s.speed = speedOf(t, k);
+    }
+    if (n) s.sst = sum / n;
+    out.push(s);
   }
   return out;
 }

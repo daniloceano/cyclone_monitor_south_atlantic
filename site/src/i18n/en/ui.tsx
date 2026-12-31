@@ -106,6 +106,8 @@ export const ui = {
     explosive: "Explosive cyclones",
     explosiveOnly: "Explosive only",
     explosiveNote: "Cyclones whose pressure fell very fast within 24 hours. It can happen to any type.",
+    sequence: "Phases of life",
+    sequenceNote: "Which phases the cyclone went through, in order. Choose one or more.",
     basin: "Sedimentary Basin",
     filterBy: "Filter by:",
     basinMode: { center: "Cyclone center", wind_max: "Maximum wind", any: "Center or wind" },

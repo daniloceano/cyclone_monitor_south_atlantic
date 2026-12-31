@@ -17,7 +17,18 @@ Danilo decides the scientific definitions (how to count, normalise, season, regi
 | T5 — Download of one cyclone and of the filtered list, with citation and licence | made, waiting for preview | |
 | T6 — About split into Data and Methods (I-34) | made, waiting for preview | |
 | T7 — Waves of a cyclone stop at land (I-46) | made, waiting for preview | |
-| T8 — Preview, publication, acceptance | published 2026-12-31, 20:00 BRT: [PUBLISH_MASTER.md](PUBLISH_MASTER.md); waiting for acceptance | Comparison map cut the second cyclone: fixed in the code (F3), enters with the next site change |
+| T8 — Preview, publication, acceptance | published 2026-12-31, 20:00 BRT: [PUBLISH_MASTER.md](PUBLISH_MASTER.md); waiting for acceptance | Not accepted yet: adjustments below. Comparison map cut the second cyclone: fixed in the code (F3), enters with the next site change |
+
+### Adjustments asked by Danilo (2026-12-31, 20:26 BRT)
+
+| Task | State | Notes |
+|---|---|---|
+| T9 — Statistics of wind, waves and sea temperature; LEC and CPS later | in progress | F4, F5. Pressure waits for I-40 |
+| T10 — Filters that combine: order of the phases, type, explosive, region, and statistics of one phase only or near one place | code made | CPS exists for 6,059 cyclones only: the page says so |
+| T11 — Cyclones per year as a line | code made | |
+| T12 — Compare the statistics of two groups of filters | code made | Address holds both (`vs`) |
+| T13 — Articles on cyclones worldwide: what is missing here | done | F6; ideas I-47 to I-51 |
+| T14 — Tests, preview, publication together with F3 | to do | |
 
 ## Findings
 
@@ -48,13 +59,42 @@ Peninsula. The numbers of CM-18's F4 (20091007 and others) are not site IDs. Lim
 Found at the publication and reproduced on the live site. The second cyclone's data arrive while the map is still moving to the first, and the
 second framing was lost. Fixed by framing without animation; both orders checked in the browser. Enters with the next change of the site.
 
+### F4 — Distance for the wind and the waves of a cyclone (2026-12-31)
+
+Danilo: 1000 km for both. The child had proposed 667 km (6°, the wind of the track database), overlooking the rule already approved for the map
+(CM-14, F3: 1000 km holds about 98 % of the excess of rare wind, 667 km about 74 %). Articles do not agree: 500 km for altimeter waves
+(Ponce de León and Bettencourt 2021, as cited by doi 10.1080/21664250.2023.2301181), 6° for the maximum wind (Gramcianinov et al. 2023),
+1110 km for wind and rain (Owen et al. 2021, after Hawcroft et al. 2012), 1500 km for regions of extreme waves (NOAA repository 52231). Highest wave
+of the 3,574 cyclones of the first six years, median: 5.5 m (500 km), 5.6 m (667 km), 6.0 m (1000 km); one in five gains 0.5 m or more from 667 to 1000 km.
+
+### F5 — Cyclones at the edge of the fields (2026-12-31)
+
+The fields end at 100° W and 40° E. Near these edges the circle is cut and the highest value may be outside, so hours whose circle crosses them
+have no wind or wave. The waves here are those of the same time; they are not traced back as on the map (CM-14).
+
+### F6 — What articles on cyclones show and this page does not (2026-12-31)
+
+| Topic | Article | Here |
+|---|---|---|
+| Density of centres, life time, speed, intensity, years; results depend on the method | Neu et al. 2013 (IMILAST) | have |
+| Where they are strongest | Gramcianinov et al. 2023 (place of the highest wind) | added: map of the peak |
+| Groups in sequence (clustering) | Priestley et al. 2018; Weijenborg and Spengler 2026 | I-47, positions are enough |
+| Area of strong wind, severity index | Cornér et al. 2025 | I-48, fields of the site |
+| Rain | Owen et al. 2021; Voigt et al. 2026 | I-49, needs new data |
+| Relation with large-scale patterns | Sasaki et al. 2021 | I-50, needs an index with source |
+| Evolution along the life | Besson et al. 2026 | I-51; today one phase at a time |
+
+Read through a tool that summarises, not in full.
+
 ## Small decisions of the child (reversible)
 
 - Positions every 3 h with straight lines; warning below 30 cyclones; grid of 1°; distances 100, 250, 500 (default) and 1000 km.
 - The page opens with every cyclone, not only those born over South America as the map does; coming from the map, it keeps the map's filters.
 - Month, year and season are those of the genesis in the filters; the panel of a place uses the month of the passage.
 - Distance and speed from the hourly track; direction is the mean displacement of the whole life.
-- CPS and explosive filters are hidden on this page until the second step.
+- CPS and explosive filters are on this page since the adjustments (they already were on the map); their own statistics stay in the second step.
+- Pressure is left out of the statistics: how to read it at the centre is one of the open decisions of I-40.
+- Two groups are compared as percentages, without a statistical test.
 - Sedimentary basins are used as places by the centre of their largest part.
 - One switch turns every download off, if it is ever needed: `DOWNLOADS` in `site/src/lib/download.ts`.
 - Licences of three sources added to the registry, because the downloaded files quote them.

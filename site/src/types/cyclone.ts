@@ -348,6 +348,11 @@ export interface FilterState {
   explosiveOnly: boolean;
   /** Intensity constraint on the active display variable. */
   intensity: IntensityFilterState;
+  /**
+   * Orders of the phases of life, as in lib/analysis.ts ("IGMD"…). Only the maps and statistics page offers
+   * and applies it; empty array means "all orders".
+   */
+  sequences: string[];
 }
 
 export const EMPTY_INTENSITY: IntensityFilterState = {
@@ -365,6 +370,7 @@ export const EMPTY_FILTERS: FilterState = {
   warmSeclusionOnly: false,
   explosiveOnly: false,
   intensity: EMPTY_INTENSITY,
+  sequences: [],
 };
 
 /**

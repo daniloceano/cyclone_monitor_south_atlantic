@@ -14,12 +14,14 @@ import { getTrackDetail, loadYearDetails } from "@/lib/dataLoader";
 import { downloadCyclone } from "@/lib/download";
 import { unwrapLons } from "@/lib/utils";
 import type { Timestep, TrackSummary } from "@/types/cyclone";
+import { GROUP_COLORS } from "./Bars";
 import CycloneInput from "./CycloneInput";
 import DownloadButton from "./DownloadButton";
 import { Resize } from "./DensityMap";
-import { Sequence, measure } from "./StatsView";
+import Sequence from "@/components/Sequence";
+import { measure } from "./StatsView";
 
-const COLORS = ["#1d4ed8", "#c2410c"] as const;
+const COLORS = GROUP_COLORS;
 const MEASURES = ["duration", "distance", "speed", "vor", "wind"] as const;
 
 function useSteps(track: TrackSummary | undefined): Timestep[] | "failed" | null {

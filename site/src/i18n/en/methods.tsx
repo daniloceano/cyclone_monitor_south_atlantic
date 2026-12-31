@@ -53,6 +53,7 @@ export const methods = {
       ["Density maps", "Cyclones per year with the centre within a distance of each point; each one counts once", "The number is easy to read and the area is the same at every latitude"],
       ["Distances to choose from", "100, 250, 500 and 1000 km (500 km at the start)", "Below 250 km the count is up to about 8% low, because of the 3-hourly step"],
       ["Few cyclones", "Warning below 30", "One cyclone more or less changes the result a lot"],
+      ["Wind and waves in the statistics", "Highest value within 1000 km of the centre, every 6 hours; each point belongs to the nearest cyclone", "Articles use from 500 to 1500 km. The wind filter of the map uses that of the catalogue, within 6°"],
       ["Wind of the cyclone at a place", "Within 1000 km of the centre; where two cyclones overlap, the nearest", "In a sample of 1979 to 2020, the excess of rare wind is almost gone near this distance"],
       ["Waves of the cyclone", "Followed back for up to 72 hours, until 1000 km from the centre or until land", "An approximation: direction and period are of the whole sea"],
       ["What is rare", "Values exceeded in 10%, 5% and 1% of the times from 1979 to 2020, at the same place", "Rare does not mean dangerous"],
@@ -69,7 +70,7 @@ export const methods = {
             For each point, every 1° from 75°S to 5°S and from 90°W to 40°E, the map counts how many cyclones had
             their centre within the chosen distance and divides by the number of years in the filter. A cyclone
             counts <strong>once at each point</strong>, even if it stays for days or comes back. Between two
-            positions, the path is a straight line. Genesis and lysis use only the first and the last position.
+            positions, the path is a straight line. Genesis, peak and lysis use a single position: the first, the one of highest vorticity and the last.
           </P>
           <P>
             All circles have the same area, so the values can be compared between latitudes. They cannot be
@@ -97,9 +98,29 @@ export const methods = {
             <li><strong>Distance:</strong> length of the hourly track. With 6-hourly positions it would be about 3% shorter.</li>
             <li><strong>Speed:</strong> distance divided by duration.</li>
             <li><strong>Direction:</strong> mean displacement of the whole life, in eight directions; it is where the cyclone goes to.</li>
-            <li><strong>Peak vorticity and strongest wind:</strong> the highest of all hours. The wind is explained in its own card.</li>
+            <li><strong>Peak vorticity:</strong> the highest of all hours.</li>
+            <li>
+              <strong>Strongest wind and highest waves:</strong> the highest ERA5 value every 6 hours, within 1000 km of the
+              centre. Each point counts only for the nearest cyclone. When this circle crosses the east or west edge of the
+              data (40°E and 100°W), the hour has no value. Here the waves are not traced back as on the map: waves that came
+              from afar may enter, and those that already left the circle do not count.
+            </li>
+            <li><strong>Sea temperature:</strong> that of the ERA5 point under the centre, on average, only with the centre over the sea.</li>
             <li><strong>Position of a cyclone:</strong> the share of the cyclones in the filters with a lower value.</li>
           </ul>
+          <P>
+            <strong>Phase and place.</strong> With a phase or a place chosen, time, distance, speed and intensity are only those
+            of these hours, with positions every 3 hours joined by straight lines. Direction and order of the phases are still
+            those of the whole life.
+          </P>
+          <P>
+            <strong>Two groups.</strong> The bars show the percentage of the cyclones of each group. The same cyclone may be in
+            both. No statistical test is made: a small difference may be chance.
+          </P>
+          <P>
+            <strong>Type (CPS).</strong> Only the cyclones of the previous catalogue have a type. With this filter, the number
+            of cyclones per year is lower than the real one.
+          </P>
           <P>
             <strong>No trend is shown.</strong> From 1979 to 2020 the satellites and other observations that feed
             ERA5 changed a lot. This alone can change how many cyclones are found, so a rise or fall in the chart

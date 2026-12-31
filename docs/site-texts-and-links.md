@@ -33,7 +33,7 @@ Front CM-13, `site/src/app/analysis/`. The page reads the summary and one compac
 rules are at its top and are tested by `npm run test:analysis`). **The file belongs to one set of site data:** when the
 catalogue or the site data change, run
 
-`python3 scripts/build_analysis.py --data-dir <site data folder>`
+`python3 scripts/build_analysis.py --data-dir <site data folder>`, then `python3 scripts/build_analysis_fields.py` (measure, pack)
 
 CPS and explosive cyclones are left out of its filters until their statistics exist (second step of the front).
 Downloads (`site/src/lib/download.ts`) start with the citations and licences of `sources.json` and fail without them.
