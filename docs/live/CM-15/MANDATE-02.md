@@ -27,6 +27,11 @@ It stops at the first problem and goes on from there if started again. Tested in
 
 ## Second connection, on the next day, when Danilo asks (one ssh call)
 
+**Free since 2026-12-30, 22:03 (Brasília):** CM-14 no longer needs Swell. Its sender (`tmux` `cm14pub`) may still be running and gives up by itself after 48 h: do not touch it, nor
+the folder `2026-12-29-cm14`. On 30 December Swell's network was very slow (about 47 kB/s in at 10:16) and the storage area is a network mount, so the copy
+may be late. Look only at small files and add, read only: is `cm15copy` alive, the last two progress lines of `copy.log` with their times, and the bytes received and sent by
+the network interfaces in 5 seconds (`/proc/net/dev` read twice). If the storage area does not answer, do not insist: report and close.
+
 Expected: about 8 h of copy, 2 to 3 h of build, and the checks, whose time is not known.
 
 Read only: `copy.state`, last 60 lines of `copy.log`, everything in `results/` except `new_manifest.txt` and the two lists `gramcianinov_*.txt`, `build_log.json` of the test and of
