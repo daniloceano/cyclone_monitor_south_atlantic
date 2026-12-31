@@ -26,6 +26,8 @@ _Last updated: 2026-12-31 (CM-14 being published; CM-17 opened)._
 > 6. **CM-18:** period, energy and origin of the waves. Authorised; opens when CM-14 is accepted.
 > 7. **CM-13:** last.
 >
+> **Small, without priority:** whole track line visible after a time is chosen (I-44); goes with the next site change of any open front.
+>
 > **Publishing before CM-14 is live:** `main` shows no cyclone wind over the older data (on purpose, since PR #43). Use a commit up to `e849b04`,
 > or site data built with the new version.
 
