@@ -173,12 +173,13 @@ export default function DensityMap({
 
 /** Value under the cursor, and the click that chooses a place. */
 function Pointer({ onPick, text }: { onPick: (p: MapPlace) => void; text: (lat: number, lon: number) => string | null }) {
-  const [hover, setHover] = useState<{ x: number; y: number; text: string } | null>(null);
+  const [hover, setHover] = useState<{ x: number; y: number; left: boolean; text: string } | null>(null);
   const wrap = (lon: number) => ((((lon + 180) % 360) + 360) % 360) - 180;
   useMapEvents({
     mousemove(e) {
       const s = text(e.latlng.lat, e.latlng.lng);
-      setHover(s ? { x: e.containerPoint.x, y: e.containerPoint.y, text: s } : null);
+      const { x, y } = e.containerPoint;
+      setHover(s ? { x, y, left: x > e.target.getSize().x / 2, text: s } : null);
     },
     mouseout: () => setHover(null),
     click(e) {
@@ -189,7 +190,7 @@ function Pointer({ onPick, text }: { onPick: (p: MapPlace) => void; text: (lat: 
   return (
     <div
       className="absolute z-[900] pointer-events-none bg-white/95 border border-gray-200 rounded shadow-sm px-2 py-1 text-xs text-gray-800 whitespace-nowrap"
-      style={{ left: hover.x + 14, top: hover.y + 14 }}
+      style={{ left: hover.x + (hover.left ? -14 : 14), top: hover.y + 14, transform: hover.left ? "translateX(-100%)" : undefined }}
     >
       {hover.text}
     </div>

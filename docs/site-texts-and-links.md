@@ -3,7 +3,7 @@
 The site is in Portuguese and English (front CM-12).
 
 - **Where texts live:** `site/src/i18n/en/` and `site/src/i18n/pt/`. `ui.tsx` holds the interface,
-  `about.tsx` the About page. Components hold no visible text: they read it with `useI18n()`
+  `about.tsx` the About page, `methods.tsx` its choices and newer methods, `analysis.tsx` the maps and statistics page. Components hold no visible text: they read it with `useI18n()`
   (`t` = interface texts, `m` = every group, `f` = number, date and coordinate formatters).
 - **English defines the shape.** `pt` is typed after `en`, so a missing translation fails the
   type check (`npx tsc --noEmit`, also run by `next build`).
@@ -22,6 +22,21 @@ The address holds what is on screen: cyclone, time, layers, filters, search and 
 are listed at the top of `site/src/lib/viewLink.ts`; defaults are left out. Everything is in the
 query string, so the static export needs no server rule. Changing the meaning of a key breaks links
 already shared: add a new key instead.
+
+The maps and statistics page (`/analysis/`) uses the same keys for the filters, plus its own, listed in
+`site/src/lib/analysisLink.ts`. Without `r` it shows every cyclone.
+
+## Maps and statistics
+
+Front CM-13, `site/src/app/analysis/`. The page reads the summary and one compact file, `site/public/analysis/tracks.bin.gz`
+(every cyclone, one position every 3 h), and computes everything in the browser (`site/src/lib/analysis.ts`; the counting
+rules are at its top and are tested by `npm run test:analysis`). **The file belongs to one set of site data:** when the
+catalogue or the site data change, run
+
+`python3 scripts/build_analysis.py --data-dir <site data folder>`
+
+CPS and explosive cyclones are left out of its filters until their statistics exist (second step of the front).
+Downloads (`site/src/lib/download.ts`) start with the citations and licences of `sources.json` and fail without them.
 
 ## Play of the life cycle
 

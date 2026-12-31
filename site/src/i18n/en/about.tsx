@@ -1,14 +1,19 @@
 /**
- * English texts of the About page ("Data & Methodology"). The page
+ * English texts of the About page ("Data and Methods"). The page
  * (app/about/page.tsx) holds the layout, the registry-driven citations and the
  * bibliography; everything a reader reads as prose is here and in pt/about.tsx.
  */
 import type { ReactNode } from "react";
 
+
+import { methods } from "./methods";
+
 export const about = {
   back: "← Map",
   here: "About",
-  title: "Data & Methodology",
+  title: "Data and Methods",
+  views: { data: "Data", methods: "Methods" },
+  extra: methods,
   intro:
     "This page documents the data sources, preprocessing steps, and scientific methodology underlying the South Atlantic Cyclone Monitor.",
 
@@ -163,7 +168,7 @@ export const about = {
     notShown: "not shown",
   },
 
-  methodTitle: "Scientific Methodology",
+  methodTitle: "Methods, topic by topic",
   methodIntro: "Click a topic to open it.",
   methods: [
     {

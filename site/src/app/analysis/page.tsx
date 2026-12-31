@@ -204,7 +204,7 @@ export default function AnalysisPage() {
           <div className="ui-scale flex border-b border-gray-200 bg-white overflow-x-auto flex-shrink-0" role="tablist">
             {ANALYSIS_TABS.map((x) => (
               <button key={x} role="tab" aria-selected={view.tab === x} onClick={() => set({ tab: x })} data-testid={`tab-${x}`}
-                className={`px-3 md:px-4 py-2.5 text-xs md:text-sm font-medium border-b-2 whitespace-nowrap ${
+                className={`px-2 md:px-4 py-2.5 text-xs md:text-sm font-medium border-b-2 whitespace-nowrap ${
                   view.tab === x ? "border-blue-600 text-blue-700" : "border-transparent text-gray-500 hover:text-gray-800"}`}>
                 {a.tabs[x]}
               </button>

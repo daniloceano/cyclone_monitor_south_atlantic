@@ -84,7 +84,7 @@ export const analysis: typeof en = {
     summary: (median, lo, hi, unit) => `Mediana de ${median} ${unit}; 8 em cada 10 entre ${lo} e ${hi}.`,
     orMore: (v) => `${v} ou mais`,
     numbers: "Ver os números",
-    windNote: "Maior média horária a até uns 670 km do centro, do ERA5. Os picos reais costumam ser mais altos.",
+    windNote: "Maior vento médio (sem rajadas) de todas as horas, a até uns 670 km do centro, do ERA5. Os picos reais costumam ser mais altos.",
     speedNote: "Comprimento da trajetória horária dividido pela duração.",
     position: "Um ciclone entre os outros",
     positionHint: "Digite o número de um ciclone (por exemplo, tirado do mapa) para ver onde ele fica em cada gráfico.",

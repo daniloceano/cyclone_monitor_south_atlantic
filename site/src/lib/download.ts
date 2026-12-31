@@ -28,7 +28,7 @@ function cite(label: string, e: SourceEntry): string {
     e.journal,
     e.version && `version: ${e.version}`,
     e.doi ? `https://doi.org/${e.doi}` : e.url,
-    e.pending && `NOT PUBLISHED YET. ${e.pending_note ?? ""}`,
+    e.pending && "NOT PUBLISHED YET: it will have its own DOI; until then, cite the published version too",
     e.license && `licence: ${e.license}`,
   ];
   return line(`${label}: ${parts.filter(Boolean).join(". ").replace(/\.\. /g, ". ")}`);
@@ -49,7 +49,7 @@ export async function sourceLines(content: string, link: string): Promise<string
     }),
     line("Contains modified Copernicus Climate Change Service information; neither the European Commission nor ECMWF is responsible for any use of it."),
     line("Times in UTC. Vorticity: 850 hPa, T42, magnitude (positive for these Southern Hemisphere cyclones), 1e-5 s-1."),
-    line("Wind: highest ERA5 10 m wind within 6 degrees of the centre, hourly mean without gusts; it tends to be below the real peaks, and it may be too low when the centre is just east of 0 degrees."),
+    line("Wind: highest ERA5 10 m wind within 6 degrees of the centre, mean wind without gusts; it tends to be below the real peaks, and it may be too low when the centre is just east of 0 degrees."),
   ];
 }
 

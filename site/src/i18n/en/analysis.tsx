@@ -82,7 +82,7 @@ export const analysis = {
     summary: (median: string, lo: string, hi: string, unit: string) => `Median ${median} ${unit}; 8 in 10 between ${lo} and ${hi}.`,
     orMore: (v: string) => `${v} or more`,
     numbers: "See the numbers",
-    windNote: "Highest hourly mean within about 670 km of the centre, from ERA5. Real peaks tend to be higher.",
+    windNote: "Highest mean wind (no gusts) of any hour, within about 670 km of the centre, from ERA5. Real peaks tend to be higher.",
     speedNote: "Length of the hourly track divided by the duration.",
     position: "One cyclone among the others",
     positionHint: "Type the number of a cyclone (for example, from the map) to see where it stands in each chart.",

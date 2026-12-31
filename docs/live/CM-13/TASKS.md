@@ -10,14 +10,14 @@ Danilo decides the scientific definitions (how to count, normalise, season, regi
 
 | Task | State | Notes |
 |---|---|---|
-| T1 — Compact file with the positions of every cyclone | in progress | F1 |
+| T1 — Compact file with the positions of every cyclone | made, waiting for preview | F1 |
 | T2 — Way of counting for the density maps | waiting for Danilo | Two ways compared in an image |
-| T3 — New tab: maps, click on a place | in progress | |
-| T4 — New tab: statistics, one cyclone within the distribution, comparison | in progress | |
-| T5 — Download of one cyclone and of the filtered list, with citation and licence | in progress | |
-| T6 — About split into Data and Methods (I-34) | in progress | |
-| T7 — Waves of a cyclone stop at land (I-46) | in progress | |
-| T8 — Preview, publication, acceptance | not started | |
+| T3 — New tab: maps, click on a place | made, waiting for preview | |
+| T4 — New tab: statistics, one cyclone within the distribution, comparison | made, waiting for preview | |
+| T5 — Download of one cyclone and of the filtered list, with citation and licence | made, waiting for preview | |
+| T6 — About split into Data and Methods (I-34) | made, waiting for preview | |
+| T7 — Waves of a cyclone stop at land (I-46) | made, waiting for preview | |
+| T8 — Preview, publication, acceptance | preview | |
 
 ## Findings
 
@@ -33,3 +33,26 @@ distance of 20 test points (23–55° S, 60–20° W), against the hourly data:
 | every 3 h, 0.1°, no line | 2.4 MB | up to 15 % low | up to 24 % low |
 
 Sizes include vorticity, wind and phase. Distance, speed and direction of each cyclone are calculated from the hourly data, not from this file.
+
+The final file has 2.8 MB. In the site's own code the counts are 1 to 3 % low at 500 km, about 1 % at 1000 km and up to about 8 % low at 100 km.
+
+### F2 — Waves that would have crossed land (I-46, 2026-12-31)
+
+Way back sampled every 25 km or less; land is a point without depth in `waves/static/depth`, so sea ice does not end it. Hours of rare waves
+(p95, whole year) that no longer count, in 14 cyclones of 2009 born near the south of the continent: 0 to 5.5 % in eleven, and 9.1 % (20090033),
+13.2 % (20090712) and 13.4 % (20090841). Seen on a map for 20090712: what leaves is east of Patagonia and north-east of the Antarctic
+Peninsula. The numbers of CM-18's F4 (20091007 and others) are not site IDs. Limit: islands smaller than 0.5° are not seen.
+
+## Small decisions of the child (reversible)
+
+- Positions every 3 h with straight lines; warning below 30 cyclones; grid of 1°; distances 100, 250, 500 (default) and 1000 km.
+- The page opens with every cyclone, not only those born over South America as the map does; coming from the map, it keeps the map's filters.
+- Month, year and season are those of the genesis in the filters; the panel of a place uses the month of the passage.
+- Distance and speed from the hourly track; direction is the mean displacement of the whole life.
+- CPS and explosive filters are hidden on this page until the second step.
+- Sedimentary basins are used as places by the centre of their largest part.
+- Licences of three sources added to the registry, because the downloaded files quote them.
+
+## To confirm with Danilo at the preview
+
+- Way of counting (T2). Download of the updated Gramcianinov tracks before their author publishes them.

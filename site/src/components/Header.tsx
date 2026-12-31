@@ -121,7 +121,7 @@ export default function Header({
       </button>
 
       {/* On a phone the pages take a line of their own. */}
-      <nav className="order-last md:order-none w-full md:w-auto flex items-center -ml-2 md:ml-0 text-xs whitespace-nowrap">
+      <nav className="order-last md:order-none basis-2/3 grow md:grow-0 md:basis-auto flex items-center -ml-2 md:ml-0 text-xs whitespace-nowrap">
         {(["map", "analysis"] as const).map((x) => {
           const label = x === "map" ? t.header.map : m.analysis.title;
           return x === page ? (
@@ -139,7 +139,9 @@ export default function Header({
         </Link>
       </nav>
 
-      <LanguageSwitch />
+      <div className="order-last md:order-none">
+        <LanguageSwitch />
+      </div>
       <InstitutionLogos />
     </header>
   );

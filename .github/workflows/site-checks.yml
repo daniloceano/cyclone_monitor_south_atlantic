@@ -29,6 +29,7 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
       - run: npm run lint
+      - run: npm run test:analysis
       - run: npm run build
         env:
           STATIC_EXPORT: "1"
