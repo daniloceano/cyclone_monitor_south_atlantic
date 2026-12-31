@@ -15,6 +15,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **CM-13 opens now with a first step:** density maps, statistics of the tracks, Data and Methods in About, downloads. LEC, CPS and explosive cyclones enter in a second step, after CM-06, CM-07 and the two decisions of I-40. Changes the decision of 2026-12-22 to open it last. | Danilo, decision card "Abrir a primeira etapa agora", 19:00 BRT: the rest of the queue waits for the LEC, and this part does not depend on it nor on Swell. |
 | **Waves of a cyclone: the trace back stops at land**; done with the next site change, not in a publication of its own ([I-46](IDEAS.md)). | "Ok concordo", 18:45 BRT. A wave does not cross land; the effect is small (0 to 2 % in seven of eight cyclones, 13 % in one). |
 | **CM-18 accepted on the live site and closed.** | Decision card "Aceitar", 2026-12-31, 18:31 BRT, after the publication of 16:19. |
 | **CM-18: preview accepted, publication on MASTER authorised** ([mandate 01](CM-18/MANDATE-01.md)); near the coast the energy stays on the map, striped as not reliable. | Decision card "Publicar, costa com listras", 11:30 BRT. Hiding it could look like missing data. |
