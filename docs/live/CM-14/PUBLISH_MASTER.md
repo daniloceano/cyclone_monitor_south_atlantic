@@ -1,6 +1,6 @@
 # CM-14 — Publication on MASTER (mandate 03)
 
-**PUBLISHED on 2026-12-31, 10:38 BRT. This is the live version.** Every check passed. Danilo's look at the live site is pending.
+**PUBLISHED on 2026-12-31, 10:38 BRT. This is the live version.** Every check passed. Accepted by Danilo on the live site, 11:06 BRT.
 By Claude Code on Danilo's Mac. Host names, users and server paths of MASTER are omitted. Times are local (BRT).
 
 ## Final report (mandate 03 with 03B)

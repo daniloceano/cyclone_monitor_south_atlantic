@@ -1,6 +1,18 @@
-# CM-14 — Handoff (draft, front still open)
+# CM-14 — Final handoff
 
-**Published on MASTER on 2026-12-31, 10:38 BRT** ([report](PUBLISH_MASTER.md)); waiting for Danilo's acceptance on the live site.
+**Published on MASTER on 2026-12-31, 10:38 BRT** ([report](PUBLISH_MASTER.md)) and **accepted by Danilo on the live site the same day: the front is closed.**
+
+**Delivered:** wind at 10 m (0.25°), waves (0.5°) and sea temperature around each cyclone, with its difference from normal; extremes of wind and waves by three definitions, at one
+time or as hours of the passage; one window for satellite and ERA5; side menu that hides and widens; wind of the cyclones from the track database, 10 m only.
+**For CM-13:** the `passage` command and the method note ([METHODS.md](METHODS.md)) are ready; the command was not run for the whole catalogue.
+
+**Left, none of it needed by the site:**
+
+- Swell, at the next connection of any front: remove `cm14_tmp/publish/` and the `tmux` session `cm14pub`, both made by this front.
+- MASTER: old data folders are listed in the report, not deleted; deleting them needs Danilo's authorisation. `2026-12-23-cm11` holds the data of the rollback copy.
+- Mac: `~/cm14_site_data/` (5.8 GB) and `~/cm14_publish/`, the same.
+- Ideas: I-38 (which waves belong to the cyclone, now in CM-18), I-42 (wind near Greenwich; the pressure of CM-08 may have the same cut, not checked), I-45 (notice at the edge of the data).
+
 The sections below also serve the [review report](../REVIEW_REPORT.md). State of the tasks: [TASKS.md](TASKS.md).
 
 ## Problems, assumptions, corrections and deviations
@@ -91,8 +103,7 @@ passed it. Durations count in steps of 6 h. The fields end at 40° E and 100° W
 
 ## For the next front (CM-18: period, energy and origin of the waves)
 
-The mother conversation asked for this on 2026-12-30. **Tell the mother as soon as Danilo accepts CM-14 on the live site: CM-18 opens then.** Tell CM-15 too: it waits for that before
-showing Danilo the list of what can be deleted on Swell (its folder `2026-12-29-cm14` stays until then).
+The mother conversation asked for this on 2026-12-30. Accepted on 2026-12-31; the mother and CM-15 were told.
 
 ### Making ERA5 fields on GitHub
 

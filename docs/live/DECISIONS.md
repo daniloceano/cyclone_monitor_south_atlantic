@@ -15,6 +15,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **CM-14 accepted on the live site and closed.** | Decision card, 2026-12-31, 11:06 BRT, after the publication of 10:38. |
 | **CM-17 opened: a promotional video of the tool, in English**, showing all its uses, made from the local site. LEC and CPS are shown on cyclones that have them, as if finished; the statistics scene is edited in when ready. Skills for video and marketing are to be searched for. | Danilo, in the project chat. He refines the video with the child while the other fronts finish. |
 
 ## 2026-12-30
