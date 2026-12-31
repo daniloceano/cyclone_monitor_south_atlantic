@@ -6,7 +6,7 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-31 (CM-14 closed; CM-17 opened)._
+_Last updated: 2026-12-31, evening (CM-18 closed)._
 
 > **Swell:** back since 2026-12-28 ([check](SWELL_CHECK_2026-12-28.md)). Rule: [AGENTS.md § 9](../../AGENTS.md#9-access-to-swell), one front at a
 > time. Danilo's MPAS project also reads logs there every 10 to 15 minutes, for several days: **every connection needs his ok.** On
@@ -14,16 +14,17 @@ _Last updated: 2026-12-31 (CM-14 closed; CM-17 opened)._
 >
 > **What is going on (mother, 2026-12-31):**
 >
-> 1. **CM-14:** done. Live on MASTER since 2026-12-31, 10:38 BRT, and accepted by Danilo ([handoff](CM-14/HANDOFF.md)).
-> 2. **CM-06 (LEC):** 10,241 of 25,510 cyclones on 29 December, failures of the outage back in the queue; projected end between the evening of
->    1 January and the afternoon of 2 January, **from before the slow network of 30 December**. Then: checks, site, and the two decisions of I-40.
-> 3. **CM-15:** copy checked, test build equal, paths switched on GitHub. Nothing deleted: [the list](CM-15/DELETE_LIST.md) waits for CM-14's acceptance and
->    the end of the LEC. The clones on Swell still need a `git pull`.
-> 4. **CM-07:** CPS of the whole catalogue, when the LEC ends and is checked.
-> 5. **CM-17:** promotional video in English, opened on 2026-12-31. Its statistics scene waits for CM-13. It must not go out saying that the
+> 1. **CM-06 (LEC):** running on Swell. Projected end between the evening of 1 January and the afternoon of 2 January, **from before the slow
+>    network of 30 December**. One connection around 2 January, with Danilo's ok ([mandate 04](CM-06/MANDATE-04.md)). Then: checks, site,
+>    and the two decisions of I-40.
+> 2. **CM-15:** copied, tested, paths switched. Nothing deleted: [the list](CM-15/DELETE_LIST.md) and the LEC data wait for the end of the LEC. At the next
+>    connection: `git pull` of the two clones, and the CM-18 data (961 MB, on the Mac in `~/cm18_publish/`, not to be deleted before).
+> 3. **CM-07:** CPS of the whole catalogue, when the LEC ends and is checked.
+> 4. **CM-17:** video, second version accepted; last scenes and release wait for CM-06, CM-07 and CM-13. It must not go out saying that the
 >    LEC and the CPS exist for every cyclone before that is true.
-> 6. **CM-18:** period, energy and origin of the waves. Done: live on MASTER since 2026-12-31, 16:19 BRT, and accepted by Danilo ([handoff](CM-18/HANDOFF.md)).
-> 7. **CM-13:** last.
+> 5. **CM-13:** last. Proposed to Danilo on 2026-12-31: open a first step now with what does not depend on the LEC, the CPS or I-40.
+>
+> Done on 2026-12-31: CM-14 and CM-18, live on MASTER and accepted.
 >
 > **Small, without priority:** I-46 (waves of a cyclone do not cross land, approved by Danilo) goes with the next site change of any open front. I-44 (whole track line) and I-45 (notice where the fields end) went live with CM-18 on 2026-12-31.
 >
