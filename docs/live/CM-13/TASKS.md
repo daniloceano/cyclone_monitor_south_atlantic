@@ -17,7 +17,7 @@ Danilo decides the scientific definitions (how to count, normalise, season, regi
 | T5 — Download of one cyclone and of the filtered list, with citation and licence | made, waiting for preview | |
 | T6 — About split into Data and Methods (I-34) | made, waiting for preview | |
 | T7 — Waves of a cyclone stop at land (I-46) | made, waiting for preview | |
-| T8 — Preview, publication, acceptance | published 2026-12-31, 20:00 BRT: [PUBLISH_MASTER.md](PUBLISH_MASTER.md); waiting for acceptance | Comparison map cuts the second cyclone: fix in the next site change |
+| T8 — Preview, publication, acceptance | published 2026-12-31, 20:00 BRT: [PUBLISH_MASTER.md](PUBLISH_MASTER.md); waiting for acceptance | Comparison map cut the second cyclone: fixed in the code (F3), enters with the next site change |
 
 ## Findings
 
@@ -42,6 +42,11 @@ Way back sampled every 25 km or less; land is a point without depth in `waves/st
 (p95, whole year) that no longer count, in 14 cyclones of 2009 born near the south of the continent: 0 to 5.5 % in eleven, and 9.1 % (20090033),
 13.2 % (20090712) and 13.4 % (20090841). Seen on a map for 20090712: what leaves is east of Patagonia and north-east of the Antarctic
 Peninsula. The numbers of CM-18's F4 (20091007 and others) are not site IDs. Limit: islands smaller than 0.5° are not seen.
+
+### F3 — The comparison map framed only one cyclone (2026-12-31)
+
+Found at the publication and reproduced on the live site. The second cyclone's data arrive while the map is still moving to the first, and the
+second framing was lost. Fixed by framing without animation; both orders checked in the browser. Enters with the next change of the site.
 
 ## Small decisions of the child (reversible)
 
