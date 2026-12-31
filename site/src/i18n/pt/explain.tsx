@@ -73,6 +73,16 @@ export const explain: typeof en = {
       "Ondas viajam por dias. Para saber quais são deste ciclone, cada onda alta é seguida de volta, pela direção e pelo período, por até 72 horas. É uma aproximação.",
       "“Maior valor” e “Horas na passagem” só contam as ondas além do valor escolhido em “Contar”, por isso mudam com a definição.",
     ],
+    period: [
+      "O período é o tempo entre a passagem de duas cristas. Aqui aparece o período de pico: o das ondas com mais energia naquele lugar.",
+      "Quanto maior o período, mais rápido a onda viaja em mar aberto. Períodos longos costumam indicar ondas criadas longe; os curtos, ondas criadas pelo vento dali.",
+      "A cor pode mudar de repente de um lugar para o outro. Isso acontece onde ondas de origens diferentes se misturam e outra passa a ter mais energia.",
+    ],
+    energy: [
+      "É a energia que as ondas carregam, por segundo, através de cada metro de crista. Cresce com o quadrado da altura: com o mesmo período, ondas duas vezes mais altas levam quatro vezes mais energia.",
+      "O cálculo usa a altura significativa (Hs) e o período de energia (Te) do ERA5: P = ρ g² Hs² Te / 64π, com ρ = 1025 kg/m³. O período de energia é uma média do mar todo e costuma ser menor que o período de pico.",
+      "A fórmula só vale em águas profundas. As listras marcam onde a profundidade é menor que metade do comprimento da onda. Além disso, os dados têm um ponto a cada 0,5° (cerca de 55 km) e não veem os detalhes da costa.",
+    ],
     sst: [
       "É a temperatura da água na superfície, um valor por dia. Na costa da Argentina e do sul do Brasil, uma corrente fria e uma quente se encontram, e a temperatura muda muito em poucos quilômetros.",
       "“Diferença do normal” compara o dia com a média da mesma época do ano: vermelho é mais quente que o normal, azul é mais frio. A média é de 1991 a 2020 e o aquecimento do oceano não foi descontado, então anos antigos tendem a parecer mais frios.",

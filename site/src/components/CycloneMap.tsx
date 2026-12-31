@@ -165,7 +165,9 @@ const MAP_ZOOM = 3;
 // Polyline style constants (tuned for light CARTO base layer)
 const STYLE_HOVER        = { color: "#1d4ed8", weight: 2,   opacity: 0.70 };
 const STYLE_SELECTED     = { color: "#ea580c", weight: 2.5, opacity: 1    };
-const STYLE_SELECTED_DIM = { color: "#ea580c", weight: 1.5, opacity: 0.12 }; // timestep-active
+// With a time chosen the whole line stays visible, over the satellite and the fields too (Danilo, I-44).
+const STYLE_SELECTED_TIME = { color: "#f97316", weight: 2.5, opacity: 0.95, interactive: false };
+const STYLE_CASING = { color: "#ffffff", weight: 4.5, opacity: 0.55, interactive: false };
 
 // Default style for unselected tracks (intensity color applied separately)
 const DEFAULT_WEIGHT = 1;
@@ -238,9 +240,16 @@ export default function CycloneMap({
     () => new Set((satEntries ?? []).map((e) => e.t)),
     [satEntries]
   );
-
-  // Dim the polyline further when a specific timestep is focused
-  const selectedTrackStyle = selectedTimestep ? STYLE_SELECTED_DIM : STYLE_SELECTED;
+  // Through every position once they are loaded; until then, the thinned line of the summary.
+  const selectedPath = useMemo<[number, number][]>(
+    () =>
+      timesteps?.length && drawLons
+        ? timesteps.map((s, i) => [s.lat, drawLons[i]])
+        : selectedTrack
+          ? toLeafletPath(selectedTrack.coords)
+          : [],
+    [timesteps, drawLons, selectedTrack]
+  );
 
   // When few tracks are visible (due to filters), increase stroke weight for easier clicking
   const hasFewTracks = !selectedTrack && tracks.length < FEW_TRACKS_THRESHOLD;
@@ -288,8 +297,8 @@ export default function CycloneMap({
             <TrackPolyline
               key={`sel-${selectedTrack.id}`}
               track={selectedTrack}
-              positions={toLeafletPath(selectedTrack.coords)}
-              style={selectedTrackStyle}
+              positions={selectedPath}
+              style={STYLE_SELECTED}
               isSelected={true}
               onSelect={onTrackSelect}
               pane="tracks"
@@ -318,6 +327,17 @@ export default function CycloneMap({
                 />
               );
             })
+          )}
+        </Pane>
+
+        {/* With a time chosen, the line is drawn over the faded dots, which would hide it. The
+            pane takes no clicks, so the dots under it can still be chosen. */}
+        <Pane name="time-track" style={{ zIndex: 655, pointerEvents: "none" }}>
+          {selectedTrack && selectedTimestep && (
+            <>
+              <Polyline positions={selectedPath} pathOptions={STYLE_CASING} pane="time-track" />
+              <Polyline positions={selectedPath} pathOptions={STYLE_SELECTED_TIME} pane="time-track" />
+            </>
           )}
         </Pane>
 

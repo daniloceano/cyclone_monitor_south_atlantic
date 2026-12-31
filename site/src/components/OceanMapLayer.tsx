@@ -1,7 +1,8 @@
 "use client";
 
 /**
- * Wind at 0.25°, waves and sea surface temperature around the open cyclone (front CM-14).
+ * Wind at 0.25°, waves (height, period, energy flux) and sea surface temperature around the open
+ * cyclone (fronts CM-14 and CM-18).
  *
  * Data, scales and definitions of an extreme: lib/ocean.ts. One field is shown at a time on the map, so the
  * selection is shared with the ERA5 fields, in the same section of FieldsWindow. The window, the time shown (nearest to the
@@ -40,11 +41,16 @@ import {
   PERCENTILES,
   RARITY_COLORS,
   Scale,
+  WaveEnergy,
+  hasExtremes,
   isPassage,
+  isSea,
   levelsOf,
+  loadEnergy,
   loadThreshold,
   loadUsual,
   modeFor,
+  offered,
   rarity,
   sampleSea,
   reaches,
@@ -80,8 +86,12 @@ interface Fields {
   usual: Era5Grid[];
   /** Direction something comes FROM (degrees) at a place, or NaN. */
   from: ((lat: number, lon: number) => number) | null;
-  /** Peak period, waves only. */
+  /** Peak period, height layers of the waves only. */
   period: Era5Grid | null;
+  /** Energy layer only; `value` is then its flux. */
+  energy: WaveEnergy | null;
+  /** Height, period layer only. */
+  height: Era5Grid | null;
   /** The whole passage; `value` is then what the colours show. */
   passage: Passage | null;
 }
@@ -99,14 +109,15 @@ async function loadFields(
   const mode = modeFor(layer, view);
   if (isPassage(mode)) {
     const passage = await loadPassage(layer, meta, (at) => loadThreshold(layer, meta, view, at), trackId, track);
-    return { key, layer, mode, value: passage[mode], usual: [], from: null, period: null, passage };
+    return { key, layer, mode, value: passage[mode], usual: [], from: null, period: null, energy: null, height: null, passage };
   }
   const stamp = stampOf(iso);
+  const energy = layer.base === "energy" ? await loadEnergy(meta, stamp) : null;
   const [value, usual, extra] = await Promise.all([
-    loadEra5Grid(layer.store, meta, layer.field, stamp),
+    energy ? energy.flux : loadEra5Grid(layer.store, meta, layer.field, stamp),
     loadUsual(layer, meta, iso, mode),
-    layer.base === "waves"
-      ? Promise.all(["mwd", "tp"].map((f) => loadEra5Grid(layer.store, meta, f, stamp)))
+    isSea(layer.base)
+      ? Promise.all(["mwd", "tp", "hs"].map((f) => loadEra5Grid(layer.store, meta, f, stamp)))
       : layer.base === "wind"
         ? loadEra5Meta("main")
             .then((m) => (m ? Promise.all(["u10", "v10"].map((f) => loadEra5Grid("main", m, f, stamp))) : null))
@@ -114,18 +125,36 @@ async function loadFields(
         : null,
   ]);
   let from: Fields["from"] = null;
-  if (extra && layer.base === "waves") from = (lat, lon) => nearest(extra[0], lat, lon);
+  if (extra && isSea(layer.base)) from = (lat, lon) => nearest(extra[0], lat, lon);
   if (extra && layer.base === "wind") from = (lat, lon) => windFrom(sample(extra[0], lat, lon), sample(extra[1], lat, lon));
-  return { key, layer, mode, value, usual, from, period: layer.base === "waves" && extra ? extra[1] : null, passage: null };
+  const period = layer.base === "waves" && extra ? extra[1] : null;
+  const height = layer.base === "period" && extra ? extra[2] : null;
+  return { key, layer, mode, value, usual, from, period, energy, height, passage: null };
 }
+
+/** The deep-water formula of the energy does not hold at the nearest grid point. */
+function shallowAt(f: Fields, lat: number, lon: number): boolean {
+  const e = f.energy;
+  if (!e) return false;
+  const r = Math.round((lat - e.hs.latFirst) / e.hs.dlat);
+  const c = Math.round(((((lon - e.hs.lonFirst) % 360) + 360) % 360) / e.hs.dlon);
+  return r >= 0 && r < e.hs.rows && c < e.hs.cols && e.shallow[r * e.hs.cols + c] === 1;
+}
+
+/** Stripes over the colours where the formula does not hold (px of the half-size canvas). */
+const striped = (x: number, y: number) => (x + y) % 6 < 2;
+
+/** The peak period jumps where another group of waves takes over: no values in between. */
+const valueAt = (f: Fields, lat: number, lon: number) =>
+  f.layer.base === "period" ? nearest(f.value, lat, lon) : sampleSea(f.value, lat, lon);
 
 /** What the colours show at a place: the colour, or null. */
 function colourAt(f: Fields, lat: number, lon: number): string | null {
-  const v = f.mode === "hours" ? nearest(f.value, lat, lon) : sampleSea(f.value, lat, lon);
+  const v = f.mode === "hours" ? nearest(f.value, lat, lon) : valueAt(f, lat, lon);
   if (Number.isNaN(v)) return null;
   if (f.mode === "hours") return scaleColor(v, HOURS);
   if (f.mode === "value" || f.mode === "max") return scaleColor(v, f.layer.value);
-  if (f.mode === "limits" && f.layer.base !== "sst") return scaleColor(v, LIMITS[f.layer.base]);
+  if (f.mode === "limits" && hasExtremes(f.layer.base)) return scaleColor(v, LIMITS[f.layer.base]);
   if (f.mode === "anomaly") return scaleColor(v - sampleSea(f.usual[0], lat, lon), ANOMALY);
   const n = rarity(v, f.usual, lat, lon);
   return n ? RARITY_COLORS[n - 1] : null;
@@ -153,7 +182,9 @@ async function draw(f: Fields, box: Box, W: number, H: number, arrows: boolean):
   for (let r = 0; r < h; r++) {
     const lat = latAt(((r + 0.5) * H) / h);
     for (let c = 0; c < w; c++) {
-      const colour = colourAt(f, lat, lonAt(((c + 0.5) * W) / w));
+      const lon = lonAt(((c + 0.5) * W) / w);
+      let colour = colourAt(f, lat, lon);
+      if (f.energy && striped(c, r) && !Number.isNaN(sampleSea(f.value, lat, lon)) && shallowAt(f, lat, lon)) colour = "#475569";
       if (!colour) continue;
       let p = rgb.get(colour);
       if (!p) {
@@ -252,11 +283,19 @@ export default function OceanMapLayer({
     };
   }, []);
 
-  const available = OCEAN_LAYERS.filter((l) => metas?.[l.id]);
+  const available = OCEAN_LAYERS.filter((l) => offered(l, metas?.[l.id] ?? null));
   const layer = available.find((l) => l.id === layerId) ?? null;
   const mode: OceanMode = layer ? modeFor(layer, view) : "value";
   const passage = isPassage(mode);
   const meta = layer ? (metas?.[layer.id] ?? null) : null;
+
+  // The cyclone goes where the store has no data (it ends at 100° W and 40° E).
+  const pastEdge = useMemo(() => {
+    if (!meta || !drawLons.length) return false;
+    const g = meta.grid;
+    const east = g.lon_first + (g.cols - 1) * g.dlon;
+    return Math.min(...drawLons) < g.lon_first || Math.max(...drawLons) > east;
+  }, [meta, drawLons]);
 
   // The whole track plus a margin, inside the region the store keeps.
   const box = useMemo<Box | null>(() => {
@@ -302,7 +341,7 @@ export default function OceanMapLayer({
     };
   }, [meta, layer, view, at, key, trackId, timesteps]);
 
-  const words = layer && layer.base !== "sst" ? o.passages[layer.base] : null;
+  const words = layer && hasExtremes(layer.base) ? o.passages[layer.base] : null;
   const levels = layer ? levelsOf(layer.base, view.def) : [];
   const levelIndex = Math.min(view.level, levels.length - 1);
   const limitText = (v: number) => `${fmt.num(v, Number.isInteger(v) ? 0 : 1)} ${layer?.unit}`;
@@ -350,7 +389,7 @@ export default function OceanMapLayer({
   );
 
   const describe = (x: Fields, lat: number, lon: number): string | null => {
-    const v = sampleSea(x.value, lat, lon);
+    const v = valueAt(x, lat, lon);
     if (Number.isNaN(v)) return null;
     if (x.passage) {
       const max = o.upTo(`${fmt.num(sampleSea(x.passage.max, lat, lon), 1)} ${x.layer.unit}`);
@@ -365,10 +404,17 @@ export default function OceanMapLayer({
       const p = sampleSea(x.period, lat, lon);
       if (!Number.isNaN(p)) parts.push(o.period(fmt.num(p, 0)));
     }
-    if (x.layer.base === "sst") {
+    if (x.height) {
+      const h = sampleSea(x.height, lat, lon);
+      if (!Number.isNaN(h)) parts.push(o.height(fmt.num(h, 1)));
+    } else if (x.energy) {
+      parts.push(o.height(fmt.num(sampleSea(x.energy.hs, lat, lon), 1)));
+      parts.push(o.energyPeriod(fmt.num(sampleSea(x.energy.te, lat, lon), 0)));
+      if (shallowAt(x, lat, lon)) parts.push(o.shallowHere);
+    } else if (x.layer.base === "sst") {
       const a = v - sampleSea(x.usual[0], lat, lon);
       if (!Number.isNaN(a)) parts.push(o.anomaly(`${a >= 0 ? "+" : "−"}${fmt.num(Math.abs(a), 1)}`));
-    } else if (x.mode === "limits") {
+    } else if (x.mode === "limits" && hasExtremes(x.layer.base)) {
       const n = LIMITS[x.layer.base].edges.filter((e) => reaches(v, e)).length;
       parts.push(n ? o.limits[x.layer.base][n - 1] : o.belowLimits);
     } else {
@@ -437,7 +483,7 @@ export default function OceanMapLayer({
                   options={layer.shows.map((m) => ({ id: m, label: o.shows[m] }))}
                 />
               )}
-              {layer.extreme && passage && layer.base !== "sst" && (
+              {layer.extreme && passage && hasExtremes(layer.base) && (
                 <OptionSelect
                   label={o.level}
                   testId="ocean-level"
@@ -462,6 +508,9 @@ export default function OceanMapLayer({
                 />
               )}
               <Explain key={layer.id} topic={layer.id === "wind" ? "windField" : layer.id} className="mt-1.5" />
+              {box && pastEdge && (
+                <p className="text-[10px] text-amber-700 mt-1 leading-snug" data-testid="ocean-edge">{o.edge}</p>
+              )}
               {!box && <p className="text-[10px] text-amber-700">{o.outsideRegion}</p>}
               {failed === key && key && <p className="text-[10px] text-amber-700">{t.era5.failed}</p>}
               {busy && passage && <p className="text-[10px] text-slate-500">{t.loading}</p>}
@@ -492,10 +541,20 @@ export default function OceanMapLayer({
                   <p className="text-[10px] text-slate-500">
                     {mode === "hours" ? words?.hoursUnit(beyond) : layer.unit}
                     {mode === "anomaly" && ` · ${o.anomalyNote}`}
+                    {layer.base === "energy" && ` · ${o.perCrest}`}
                   </p>
+                  {layer.base === "energy" && (
+                    <p className="flex items-center gap-1.5 text-[10px] text-slate-600 leading-snug">
+                      <span
+                        className="w-4 h-2.5 shrink-0 border border-slate-300"
+                        style={{ background: "repeating-linear-gradient(135deg, #475569 0 1.5px, #fdd27a 1.5px 5px)" }}
+                      />
+                      {o.shallow}
+                    </p>
+                  )}
                 </div>
               )}
-              {mode === "limits" && layer.base !== "sst" && (
+              {mode === "limits" && hasExtremes(layer.base) && (
                 <div className="mt-1.5 space-y-0.5" data-testid="ocean-legend">
                   {LIMITS[layer.base].edges.map((e, i) => (
                     <p key={e} className="flex items-baseline gap-1.5 text-[10px] text-slate-600 leading-snug">
