@@ -11,7 +11,7 @@ Danilo decides the scientific definitions (how to count, normalise, season, regi
 | Task | State | Notes |
 |---|---|---|
 | T1 — Compact file with the positions of every cyclone | made, waiting for preview | F1 |
-| T2 — Way of counting for the density maps | waiting for Danilo | Two ways compared in an image |
+| T2 — Way of counting for the density maps | decided 2026-12-31 | Danilo: circle around the place |
 | T3 — New tab: maps, click on a place | made, waiting for preview | |
 | T4 — New tab: statistics, one cyclone within the distribution, comparison | made, waiting for preview | |
 | T5 — Download of one cyclone and of the filtered list, with citation and licence | made, waiting for preview | |
@@ -51,8 +51,9 @@ Peninsula. The numbers of CM-18's F4 (20091007 and others) are not site IDs. Lim
 - Distance and speed from the hourly track; direction is the mean displacement of the whole life.
 - CPS and explosive filters are hidden on this page until the second step.
 - Sedimentary basins are used as places by the centre of their largest part.
+- Download buttons are switched off in the code (`DOWNLOADS` in `site/src/lib/download.ts`) until Danilo answers the card about the unpublished tracks.
 - Licences of three sources added to the registry, because the downloaded files quote them.
 
 ## To confirm with Danilo at the preview
 
-- Way of counting (T2). Download of the updated Gramcianinov tracks before their author publishes them.
+- Download of the updated Gramcianinov tracks before their author publishes them.

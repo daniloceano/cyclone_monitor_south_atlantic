@@ -106,6 +106,7 @@ export const methods: MethodsMessages = {
       ),
     },
     {
+      download: true,
       title: "Arquivos para baixar",
       content: (
         <P>

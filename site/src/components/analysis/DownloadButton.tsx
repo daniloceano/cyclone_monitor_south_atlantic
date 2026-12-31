@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { useI18n } from "@/i18n";
+import { DOWNLOADS } from "@/lib/download";
 
-/** Button that prepares a file, says so meanwhile and tells when it fails. */
+/** Button that prepares a file, says so meanwhile and tells when it fails. Nothing while DOWNLOADS is off. */
 export default function DownloadButton({
   label, title, onDownload, disabled = false, testId,
 }: {
@@ -24,6 +25,7 @@ export default function DownloadButton({
       setState("failed");
     }
   };
+  if (!DOWNLOADS) return null;
   return (
     <span className="inline-flex flex-col gap-1">
       <button

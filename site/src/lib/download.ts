@@ -9,6 +9,12 @@ import { Tracks, speedOf } from "@/lib/analysis";
 import { loadSources } from "@/lib/dataLoader";
 import type { SourceEntry, Timestep, TrackSummary } from "@/types/cyclone";
 
+/**
+ * Shows the download buttons. Off until C. B. Gramcianinov agrees or publishes the updated tracks,
+ * which are her data and have no DOI yet (docs/live/CM-13/TASKS.md).
+ */
+export const DOWNLOADS: boolean = false;
+
 const SITE = "https://master.iag.usp.br/monitor/";
 const REGISTRY_KEYS: [string, string][] = [
   ["catalogue", "Tracks, vorticity and 10 m wind"],

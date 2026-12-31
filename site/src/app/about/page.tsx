@@ -8,6 +8,7 @@ import LanguageSwitch from "@/components/LanguageSwitch";
 import { useI18n } from "@/i18n";
 import type { AboutMessages } from "@/i18n/en/about";
 import { loadCatalogueStats, loadSources } from "@/lib/dataLoader";
+import { DOWNLOADS } from "@/lib/download";
 import type { CatalogueStats, SourceEntry, SourcesRegistry } from "@/types/cyclone";
 
 /** Registry keys shown in each group, in order (texts in i18n, about.groups). */
@@ -186,7 +187,7 @@ export default function AboutPage() {
             <SectionTitle className="mb-2">{a.methodTitle}</SectionTitle>
             <p className="text-sm text-gray-500 mb-4">{a.methodIntro}</p>
             <div className="space-y-3">
-              {[...a.extra.cards, ...a.methods].map((card) => (
+              {[...a.extra.cards.filter((c) => DOWNLOADS || !c.download), ...a.methods].map((card) => (
                 <Collapsible key={card.title} title={card.title}>
                   <div className="text-gray-600 text-sm leading-relaxed">{card.content}</div>
                 </Collapsible>

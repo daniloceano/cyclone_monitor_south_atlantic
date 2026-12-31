@@ -109,6 +109,7 @@ export const methods = {
       ),
     },
     {
+      download: true,
       title: "Downloads",
       content: (
         <P>
@@ -175,6 +176,6 @@ export const methods = {
         </>
       ),
     },
-  ] as { title: string; content: ReactNode }[],
+  ] as { title: string; content: ReactNode; /** Only while the site offers downloads. */ download?: boolean }[],
 };
 export type MethodsMessages = typeof methods;

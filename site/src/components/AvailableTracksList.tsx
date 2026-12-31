@@ -20,7 +20,7 @@ import { TrackSummary } from "@/types/cyclone";
 import { useI18n } from "@/i18n";
 import { SearchState, isSearchActive, searchTracks } from "@/lib/search";
 import { loadTracks } from "@/lib/analysis";
-import { downloadList } from "@/lib/download";
+import { DOWNLOADS, downloadList } from "@/lib/download";
 import DownloadButton from "./analysis/DownloadButton";
 import SearchBox from "./SearchBox";
 
@@ -130,7 +130,7 @@ export default function AvailableTracksList({
         )}
       </div>
 
-      {getLink && filteredTracks.length > 0 && (
+      {DOWNLOADS && getLink && filteredTracks.length > 0 && (
         <div className="px-3 py-1.5 flex-shrink-0">
           <DownloadButton
             label={m.analysis.actions.list}
