@@ -89,7 +89,8 @@ passed it. Durations count in steps of 6 h.
 
 ## For the next front (CM-18: period, energy and origin of the waves)
 
-The mother conversation asked for this on 2026-12-30. **Tell the mother as soon as Danilo accepts CM-14 on the live site: CM-18 opens then.**
+The mother conversation asked for this on 2026-12-30. **Tell the mother as soon as Danilo accepts CM-14 on the live site: CM-18 opens then.** Tell CM-15 too: it waits for that before
+showing Danilo the list of what can be deleted on Swell (its folder `2026-12-29-cm14` stays until then).
 
 ### Making ERA5 fields on GitHub
 
