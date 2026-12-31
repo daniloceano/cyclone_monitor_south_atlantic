@@ -1,14 +1,19 @@
 /**
- * Textos da página Sobre em português ("Dados e Metodologia"), na mesma forma de
+ * Textos da página Sobre em português ("Dados e Métodos"), na mesma forma de
  * en/about.tsx. A tradução não muda ciência: qualquer correção de conteúdo entra nas
  * duas línguas ao mesmo tempo.
  */
 import type { AboutMessages } from "../en/about";
 
+
+import { methods } from "./methods";
+
 export const about: AboutMessages = {
   back: "← Mapa",
   here: "Sobre",
-  title: "Dados e Metodologia",
+  title: "Dados e Métodos",
+  views: { data: "Dados", methods: "Métodos" },
+  extra: methods,
   intro:
     "Esta página documenta as fontes de dados, as etapas de processamento e a metodologia científica do Monitor de Ciclones do Atlântico Sul.",
 
@@ -163,7 +168,7 @@ export const about: AboutMessages = {
     notShown: "não mostrada",
   },
 
-  methodTitle: "Metodologia científica",
+  methodTitle: "Métodos, por tema",
   methodIntro: "Clique em um tema para abrir.",
   methods: [
     {

@@ -70,7 +70,7 @@ export const explain: typeof en = {
     ],
     wavesx: [
       "O que é uma onda extrema depende da definição, e aqui você escolhe. “Raro para o lugar” compara cada ponto com ele mesmo: p95 é a altura que só é passada em 5% do tempo ali, no ano todo ou no mesmo mês. “Limites fixos” usa a mesma altura em todos os lugares, como as dos avisos da Marinha.",
-      "Ondas viajam por dias. Para saber quais são deste ciclone, cada onda alta é seguida de volta, pela direção e pelo período, por até 72 horas. É uma aproximação.",
+      "Ondas viajam por dias. Para saber quais são deste ciclone, cada onda alta é seguida de volta, pela direção e pelo período, por até 72 horas, e para onde encontra terra. É uma aproximação.",
       "“Maior valor” e “Horas na passagem” só contam as ondas além do valor escolhido em “Contar”, por isso mudam com a definição.",
     ],
     period: [

@@ -535,7 +535,7 @@ export const ui: UiMessages = {
       waves: {
         none: (beyond) => `Nenhuma onda ${beyond} foi ligada a este ciclone.`,
         hoursUnit: (beyond) => `horas com ondas ${beyond}, em passos de 6 h`,
-        note: "Aproximação: só ondas além da definição escolhida que, pela direção e pelo período, saíram de até 1000 km do centro do ciclone, em até 72 h. Não considera ilhas e costas no caminho e pode incluir ondas de outro sistema.",
+        note: "Aproximação: só ondas além da definição escolhida que, pela direção e pelo período, saíram de até 1000 km do centro do ciclone, em até 72 h. Ondas que teriam atravessado terra não contam. Pode incluir ondas de outro sistema.",
       },
     },
     belowLimits: "abaixo dos limites",

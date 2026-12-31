@@ -9,7 +9,8 @@
     "start": "next start",
     "preprocess": "cd .. && python3 scripts/build_site_data.py",
     "lint": "eslint .",
-    "test:smoke": "node --test tests/smoke.test.mjs"
+    "test:smoke": "node --test tests/smoke.test.mjs",
+    "test:analysis": "node --experimental-strip-types --test tests/analysis.test.mjs tests/passage.test.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

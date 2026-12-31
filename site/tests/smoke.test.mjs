@@ -94,11 +94,20 @@ test("map page loads with its scripts and styles", async () => {
 test("about page loads with logos at the top", async () => {
   const page = await get(`${BASE}/about/`);
   assert.equal(page.status, 200);
-  assert.match(page.body, /Data &amp; Methodology/);
+  assert.match(page.body, /Data and Methods/);
   const banner = page.body.indexOf('aria-label="Institutions"');
   assert.ok(banner > 0, "logo banner missing");
-  assert.ok(banner < page.body.indexOf("Data &amp; Methodology"), "logos are not above the title");
+  assert.ok(banner < page.body.indexOf("Data and Methods"), "logos are not above the title");
   await assertAssetsLoad(page.body);
+});
+
+test("maps and statistics page and its files load", async () => {
+  const page = await get(`${BASE}/analysis/`);
+  assert.equal(page.status, 200);
+  await assertAssetsLoad(page.body);
+  const meta = await get(`${BASE}/analysis/meta.json`);
+  assert.equal(JSON.parse(meta.body).format, "cm13-tracks/1");
+  assert.equal((await get(`${BASE}/analysis/tracks.bin.gz`)).status, 200);
 });
 
 test("logos and Leaflet marker images are self-hosted", async () => {
@@ -116,7 +125,7 @@ test("logos and Leaflet marker images are self-hosted", async () => {
 });
 
 test("no page loads scripts from a CDN", async () => {
-  for (const p of [`${BASE}/`, `${BASE}/about/`]) {
+  for (const p of [`${BASE}/`, `${BASE}/about/`, `${BASE}/analysis/`]) {
     const { body } = await get(p);
     assert.doesNotMatch(body, /cdnjs\.cloudflare\.com|unpkg\.com|jsdelivr\.net/, p);
   }

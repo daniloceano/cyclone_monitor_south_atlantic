@@ -35,8 +35,8 @@ raros em volta dos ciclones quase desaparece perto dela.
 
 **Que ondas são do ciclone (aproximação).** As ondas viajam por dias, então a distância não
 basta. Cada onda rara é seguida de volta, pela direção e pelo período, por até 72 horas. Se
-nesse caminho ela esteve a até 1000 km do centro do ciclone, conta como dele. O cálculo ignora
-ilhas e costas, usa a direção média e o período de pico de todo o mar daquele ponto e pode incluir ondas
+nesse caminho ela esteve a até 1000 km do centro do ciclone, conta como dele. O caminho termina
+onde encontra terra (ilhas menores que 0,5° não são vistas). O cálculo usa a direção média e o período de pico de todo o mar daquele ponto e pode incluir ondas
 de outro sistema. Um método melhor está previsto.
 
 **Duração.** Contada em passos de 6 horas: picos curtos entre dois horários não aparecem.
@@ -79,7 +79,7 @@ of rare wind around cyclones is almost gone near it.
 **Which waves are the cyclone's (an approximation).** Waves travel for days, so distance is not
 enough. Each rare wave is followed back, by its direction and period, for up to 72 hours. If on
 that way it was within 1000 km of the centre of the cyclone, it counts as the cyclone's. The
-calculation ignores islands and coasts, uses the mean direction and the peak period of the whole
+way ends where it meets land (islands smaller than 0.5° are not seen). The calculation uses the mean direction and the peak period of the whole
 sea at that point, and can include waves of another system. A better method is planned.
 
 **Duration.** Counted in steps of 6 hours: short peaks between two times are missed.

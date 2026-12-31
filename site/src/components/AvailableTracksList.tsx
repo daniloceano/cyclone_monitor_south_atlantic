@@ -19,6 +19,9 @@ import { useEffect, useState, useMemo } from "react";
 import { TrackSummary } from "@/types/cyclone";
 import { useI18n } from "@/i18n";
 import { SearchState, isSearchActive, searchTracks } from "@/lib/search";
+import { loadTracks } from "@/lib/analysis";
+import { DOWNLOADS, downloadList } from "@/lib/download";
+import DownloadButton from "./analysis/DownloadButton";
 import SearchBox from "./SearchBox";
 
 interface AvailableTracksListProps {
@@ -31,6 +34,8 @@ interface AvailableTracksListProps {
   onRemoveFilters: () => void;
   dateRange: { start: string; end: string };
   onTrackSelect: (track: TrackSummary) => void;
+  /** Address of this view, written in the downloaded list; null hides the download. */
+  getLink: (() => string) | null;
 }
 
 const ITEMS_PER_PAGE = 10;
@@ -46,8 +51,9 @@ export default function AvailableTracksList({
   onRemoveFilters,
   dateRange,
   onTrackSelect,
+  getLink,
 }: AvailableTracksListProps) {
-  const { t, f } = useI18n();
+  const { t, m, f } = useI18n();
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -123,6 +129,19 @@ export default function AvailableTracksList({
           </p>
         )}
       </div>
+
+      {DOWNLOADS && getLink && filteredTracks.length > 0 && (
+        <div className="px-3 py-1.5 flex-shrink-0">
+          <DownloadButton
+            label={m.analysis.actions.list}
+            onDownload={async () =>
+              downloadList(await loadTracks(), filteredTracks, getLink(), "cyclones_filtered.csv",
+                `Cyclones of the list${query ? ` with "${query}" in the number or year` : ""}, with the filters and the search of the link below`)
+            }
+            testId="download-map-list"
+          />
+        </div>
+      )}
 
       {/* Results info */}
       {filteredTracks.length > 0 && (

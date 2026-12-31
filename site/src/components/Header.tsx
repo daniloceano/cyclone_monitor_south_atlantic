@@ -19,6 +19,9 @@ interface HeaderProps {
   /** Larger text, for a projector. */
   large: boolean;
   onLargeChange: (v: boolean) => void;
+  /** Which page this header is on, and the address of the other one with the same filters. */
+  page: "map" | "analysis";
+  otherHref: string;
 }
 
 /**
@@ -34,12 +37,14 @@ export default function Header({
   getLink,
   large,
   onLargeChange,
+  page,
+  otherHref,
 }: HeaderProps) {
-  const { t } = useI18n();
+  const { t, m } = useI18n();
   return (
     <header className="ui-scale flex-shrink-0 min-h-12 bg-white border-b border-gray-200 flex flex-wrap md:flex-nowrap items-center px-3 md:px-4 gap-x-3 md:gap-x-4 gap-y-1 py-1 md:py-0 z-10 shadow-sm">
       {/* Title */}
-      <div className="flex items-center gap-2 min-w-0 flex-1 md:flex-initial">
+      <div className="flex items-center gap-2 min-w-0 sm:flex-1 md:flex-initial">
         {/* Spiral icon */}
         <svg
           viewBox="0 0 24 24"
@@ -55,13 +60,13 @@ export default function Header({
           />
           <circle cx="12" cy="12" r="1.5" />
         </svg>
-        <span className="text-sm font-semibold text-gray-900 truncate">
+        <span className="hidden sm:inline text-sm font-semibold text-gray-900 truncate">
           {t.siteName}
         </span>
       </div>
 
       {/* ── Display variable ──────────────────────────────────────────────── */}
-      <div className="flex items-center gap-2 min-w-0 order-last md:order-none w-full md:w-auto">
+      <div className="flex items-center gap-2 min-w-0 ">
         <span className="hidden lg:block text-xs text-gray-400 flex-shrink-0">
           {t.header.display}
         </span>
@@ -98,7 +103,7 @@ export default function Header({
         </div>
       </div>
 
-      <div className="hidden md:block flex-1" />
+      <div className="flex-1" />
 
       <ShareButton getLink={getLink} />
 
@@ -115,15 +120,28 @@ export default function Header({
         A+
       </button>
 
-      {/* About link */}
-      <Link
-        href="/about"
-        className="text-xs text-gray-500 hover:text-blue-600 transition px-2 py-1 rounded hover:bg-gray-50"
-      >
-        {t.header.about}
-      </Link>
+      {/* On a phone the pages take a line of their own. */}
+      <nav className="order-last md:order-none basis-2/3 grow md:grow-0 md:basis-auto flex items-center -ml-2 md:ml-0 text-xs whitespace-nowrap">
+        {(["map", "analysis"] as const).map((x) => {
+          const label = x === "map" ? t.header.map : m.analysis.title;
+          return x === page ? (
+            <span key={x} aria-current="page" className="font-medium text-blue-700 px-2 py-1">
+              {label}
+            </span>
+          ) : (
+            <Link key={x} href={otherHref} className="text-gray-600 hover:text-blue-600 transition px-2 py-1 rounded hover:bg-gray-50" data-testid={`go-${x}`}>
+              {label}
+            </Link>
+          );
+        })}
+        <Link href="/about" className="text-gray-600 hover:text-blue-600 transition px-2 py-1 rounded hover:bg-gray-50">
+          {t.header.about}
+        </Link>
+      </nav>
 
-      <LanguageSwitch />
+      <div className="order-last md:order-none">
+        <LanguageSwitch />
+      </div>
       <InstitutionLogos />
     </header>
   );

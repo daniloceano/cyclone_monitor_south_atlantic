@@ -8,12 +8,13 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-31 14:22:07._
+_Generated 2026-12-31 22:24:19._
 
 ## Updated ERA5 extratropical cyclone tracks, South Atlantic (ExSAt), Gramcianinov et al.
 
 **Authors:** Gramcianinov, Carolina B.  
 **Version:** update received 2026-12-16 (no version label given)  
+**Licence:** CC BY 4.0 (licence of the South Atlantic Cyclone Catalogue data, LICENSE-DATA.md in selection_repository)  
 **DOI:** _not minted yet._  
 > Not published yet: the author will publish it on Zenodo. The DOI, the year and the full author list are added here then. The version already published is the Mendeley Data one, listed below.  
 
@@ -104,6 +105,7 @@ The previous monitor catalogue (until front CM-04). Since CM-04 it is used only 
 **Authors:** Gramcianinov, Carolina B.; Campos, Ricardo M.; de Camargo, Ricardo; Hodges, Kevin I.; Guedes Soares, Carlos; Peliz, Alvaro (2020)  
 **Repository:** Mendeley Data  
 **Version:** V4  
+**Licence:** CC BY 4.0  
 **DOI:** [10.17632/kwcvfr52hp.4](https://doi.org/10.17632/kwcvfr52hp.4)  
 
 The published cyclone-tracking dataset and method behind the catalogue: feature tracking of relative vorticity at 850 hPa, spectrally filtered to T42 - which is what 'vor42' means.
@@ -378,6 +380,7 @@ Until front CM-14: Per-quadrant 100 m wind extrema at every timestep: the Wind 1
 **Authors:** Hersbach, Hans; and co-authors (2020)  
 **Published in:** Quarterly Journal of the Royal Meteorological Society, 146(730), 1999-2049  
 **Repository:** Copernicus Climate Data Store  
+**Licence:** Licence to use Copernicus Products, replaced by CC BY 4.0 on 2025-07-02  
 **DOI:** [10.1002/qj.3803](https://doi.org/10.1002/qj.3803)  
 
 The underlying reanalysis from which the tracking, the energetics, the phase-space parameters and both wind datasets are derived. Since CM-11 the site also shows ERA5 fields around the open cyclone (entry era5_fields).

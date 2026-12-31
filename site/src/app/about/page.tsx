@@ -8,6 +8,7 @@ import LanguageSwitch from "@/components/LanguageSwitch";
 import { useI18n } from "@/i18n";
 import type { AboutMessages } from "@/i18n/en/about";
 import { loadCatalogueStats, loadSources } from "@/lib/dataLoader";
+import { DOWNLOADS } from "@/lib/download";
 import type { CatalogueStats, SourceEntry, SourcesRegistry } from "@/types/cyclone";
 
 /** Registry keys shown in each group, in order (texts in i18n, about.groups). */
@@ -32,6 +33,19 @@ export default function AboutPage() {
   useEffect(() => {
     loadSources().then(setSources);
   }, []);
+  // Both parts stay in the page (search, printing, no JavaScript); the address keeps the open one.
+  const [view, setView] = useState<"data" | "methods">("data");
+  useEffect(() => {
+    const read = () => {
+      const h = window.location.hash;
+      if (h === "#methods") setView("methods");
+      else if (h === "#data" || h === "#catalogue") setView("data");
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
+  const part = (v: typeof view) => (view === v ? "space-y-12" : "hidden print:block print:space-y-12");
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
@@ -59,9 +73,12 @@ export default function AboutPage() {
         <nav className="flex items-center gap-4 text-sm">
           <Link
             href="/"
-            className="text-gray-500 hover:text-gray-700 transition"
+            className="text-gray-500 hover:text-gray-700 transition whitespace-nowrap"
           >
             {a.back}
+          </Link>
+          <Link href="/analysis" className="hidden sm:inline text-gray-500 hover:text-gray-700 transition">
+            {m.analysis.title}
           </Link>
           <span className="text-blue-600 font-medium">{a.here}</span>
           <LanguageSwitch />
@@ -80,6 +97,27 @@ export default function AboutPage() {
             <p className="text-gray-600 max-w-2xl mx-auto">{a.intro}</p>
           </section>
 
+          <div className="flex justify-center gap-2 print:hidden" role="tablist">
+            {(["data", "methods"] as const).map((v) => (
+              <button
+                key={v}
+                role="tab"
+                aria-selected={view === v}
+                onClick={() => {
+                  setView(v);
+                  window.history.replaceState(null, "", `#${v}`);
+                }}
+                className={`px-6 py-2 text-sm font-medium rounded-md border transition ${
+                  view === v ? "bg-blue-600 text-white border-blue-600" : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
+                }`}
+                data-testid={`about-${v}`}
+              >
+                {a.views[v]}
+              </button>
+            ))}
+          </div>
+
+          <div className={part("data")}>
           {/* Data Sources */}
           <section>
             <SectionTitle className="mb-2">{a.sourcesTitle}</SectionTitle>
@@ -108,13 +146,48 @@ export default function AboutPage() {
 
           {/* Catalogue and coverage (front CM-04) */}
           <CatalogueCoverage />
+          </div>
+
+          <div className={part("methods")}>
+          <section>
+            <SectionTitle>{a.extra.use.title}</SectionTitle>
+            <div className="bg-amber-50 border border-amber-200 rounded-lg p-5 text-sm text-gray-700 leading-relaxed" data-testid="site-use">
+              {a.extra.use.content}
+            </div>
+          </section>
+
+          <section>
+            <SectionTitle className="mb-2">{a.extra.choices.title}</SectionTitle>
+            <p className="text-sm text-gray-500 mb-4">{a.extra.choices.intro}</p>
+            <div className="bg-white border border-gray-200 rounded-lg overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="hidden sm:table-header-group bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    {a.extra.choices.columns.map((c) => (
+                      <th key={c} className="text-left font-medium text-gray-600 px-4 py-2">{c}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100 text-gray-700">
+                  {/* On a phone the three cells of a choice go one below the other. */}
+                  {a.extra.choices.rows.map(([subject, choice, why]) => (
+                    <tr key={subject} className="block sm:table-row align-top py-2 sm:py-0">
+                      <th className="block sm:table-cell text-left font-medium text-gray-900 px-4 py-0.5 sm:py-2 sm:w-1/5">{subject}</th>
+                      <td className="block sm:table-cell px-4 py-0.5 sm:py-2 sm:w-2/5">{choice}</td>
+                      <td className="block sm:table-cell px-4 py-0.5 sm:py-2 text-gray-500">{why}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
 
           {/* Methodology */}
           <section>
             <SectionTitle className="mb-2">{a.methodTitle}</SectionTitle>
             <p className="text-sm text-gray-500 mb-4">{a.methodIntro}</p>
             <div className="space-y-3">
-              {a.methods.map((card) => (
+              {[...a.extra.cards.filter((c) => DOWNLOADS || !c.download), ...a.methods].map((card) => (
                 <Collapsible key={card.title} title={card.title}>
                   <div className="text-gray-600 text-sm leading-relaxed">{card.content}</div>
                 </Collapsible>
@@ -136,6 +209,7 @@ export default function AboutPage() {
               </ul>
             </div>
           </section>
+          </div>
 
           {/* References. Bibliographic data is not translated. */}
           <section id="references">
