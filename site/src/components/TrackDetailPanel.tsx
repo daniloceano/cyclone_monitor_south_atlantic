@@ -11,6 +11,9 @@ import {
 import { named, useI18n } from "@/i18n";
 import { quantileRank } from "@/lib/colors";
 import dynamic from "next/dynamic";
+import Link from "next/link";
+import { downloadCyclone } from "@/lib/download";
+import DownloadButton from "./analysis/DownloadButton";
 import Explain from "./Explain";
 import type { ExplosiveData } from "@/lib/explosive";
 import { distanceToTrackKm } from "@/lib/search";
@@ -35,6 +38,8 @@ interface TrackDetailPanelProps {
   displayInfo: DisplayVariableInfo | null;
   /** Explosive cyclones; null hides the topic. */
   explosive: ExplosiveData | null;
+  /** Address of the maps and statistics page with this cyclone; null with the previous monitor's data. */
+  analysisHref: ((tab: "stats" | "compare") => string) | null;
 }
 
 export default function TrackDetailPanel({
@@ -48,8 +53,9 @@ export default function TrackDetailPanel({
   displayVariable,
   displayInfo,
   explosive,
+  analysisHref,
 }: TrackDetailPanelProps) {
-  const { t, f } = useI18n();
+  const { t, m, f } = useI18n();
   const trackIdStr = String(track.id);
   const [showLECCharts, setShowLECCharts] = useState(false);
   const [lecTab, setLecTab] = useState<"timeseries" | "boxdiagram">("timeseries");
@@ -128,6 +134,27 @@ export default function TrackDetailPanel({
             </p>
           )}
         </div>
+
+        {/* ── Download and comparison (front CM-13) ─────────────────────── */}
+        {analysisHref && (
+          <div className="bg-gray-50 border border-gray-200 rounded-lg p-2.5" data-testid="cyclone-actions">
+            <p className="text-xs font-semibold text-gray-700 mb-1.5">{m.analysis.actions.title}</p>
+            <div className="flex flex-wrap items-start gap-1.5">
+              <DownloadButton
+                label={m.analysis.actions.csv}
+                title={m.analysis.actions.csvTip}
+                disabled={!timesteps?.length}
+                onDownload={() => downloadCyclone(track, timesteps!)}
+                testId="download-cyclone"
+              />
+              {([["stats", m.analysis.actions.position], ["compare", m.analysis.actions.compare]] as const).map(([tab, label]) => (
+                <Link key={tab} href={analysisHref(tab)} className="px-2 py-1 text-xs rounded border border-gray-200 bg-white text-gray-700 hover:bg-gray-100">
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* ── Explosive deepening (front CM-08) ─────────────────────────── */}
         {deepening && typeof deepening === "object" && (

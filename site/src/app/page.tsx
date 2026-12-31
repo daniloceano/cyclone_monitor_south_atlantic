@@ -29,6 +29,7 @@ import { useExplosive } from "@/lib/explosive";
 import { filterTracks, filterTracksByBasin } from "@/lib/filters";
 import { EMPTY_SEARCH, SearchState, searchPoint, searchTracks } from "@/lib/search";
 import { DEFAULT_SATELLITE, SatelliteView, ViewState, parseViewLink, viewQuery } from "@/lib/viewLink";
+import { AnalysisView, DEFAULT_ANALYSIS, analysisQuery } from "@/lib/analysisLink";
 import type { FieldLayerId } from "@/lib/era5";
 import { DEFAULT_OCEAN, type OceanView } from "@/lib/ocean";
 import { Pace, usePaceStops } from "@/lib/playback";
@@ -413,6 +414,15 @@ export default function HomePage() {
     [gallery, selectedCase, caseIndex, selectedTrack, selectedTimestep, displayVariable, filters, basinFilter, satellite,
       era5Layer, ocean, search, defaultRegions, lang]
   );
+  /** The maps and statistics page with the filters of this one. */
+  const analysisHref = useCallback(
+    (patch: Partial<AnalysisView>) =>
+      analysisQuery(
+        { ...DEFAULT_ANALYSIS, variable: displayVariable, filters: { ...filters, cpsGroups: [], cpsClasses: [], warmSeclusionOnly: false, explosiveOnly: false }, basin: basinFilter, ...patch },
+        lang
+      ),
+    [displayVariable, filters, basinFilter, lang]
+  );
   const getLink = useCallback(
     () => `${window.location.origin}${window.location.pathname}?${linkQuery()}`,
     [linkQuery]
@@ -489,6 +499,8 @@ export default function HomePage() {
         getLink={getLink}
         large={large}
         onLargeChange={setLarge}
+        page="map"
+        otherHref={`/analysis?${analysisHref({ cyclones: [null, null] })}`}
       />
 
       {/* Side by side from tablets up; on phones the map stays on top and the panel
@@ -567,6 +579,7 @@ export default function HomePage() {
               onRemoveFilters={handleRemoveFilters}
               dateRange={summaryData!.date_range}
               onTrackSelect={handleListSelect}
+              getLink={summaryData!.origin_filters && !partialData ? getLink : null}
             />
           )}
 
@@ -582,6 +595,7 @@ export default function HomePage() {
               displayVariable={displayVariable}
               displayInfo={displayInfo}
               explosive={explosive}
+              analysisHref={summaryData!.origin_filters ? (tab) => `/analysis?${analysisHref({ tab, cyclones: [selectedTrack.id, null] })}` : null}
             />
           )}
         </aside>

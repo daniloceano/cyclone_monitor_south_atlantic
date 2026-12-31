@@ -19,6 +19,9 @@ interface HeaderProps {
   /** Larger text, for a projector. */
   large: boolean;
   onLargeChange: (v: boolean) => void;
+  /** Which page this header is on, and the address of the other one with the same filters. */
+  page: "map" | "analysis";
+  otherHref: string;
 }
 
 /**
@@ -34,8 +37,10 @@ export default function Header({
   getLink,
   large,
   onLargeChange,
+  page,
+  otherHref,
 }: HeaderProps) {
-  const { t } = useI18n();
+  const { t, m } = useI18n();
   return (
     <header className="ui-scale flex-shrink-0 min-h-12 bg-white border-b border-gray-200 flex flex-wrap md:flex-nowrap items-center px-3 md:px-4 gap-x-3 md:gap-x-4 gap-y-1 py-1 md:py-0 z-10 shadow-sm">
       {/* Title */}
@@ -115,13 +120,23 @@ export default function Header({
         A+
       </button>
 
-      {/* About link */}
-      <Link
-        href="/about"
-        className="text-xs text-gray-500 hover:text-blue-600 transition px-2 py-1 rounded hover:bg-gray-50"
-      >
-        {t.header.about}
-      </Link>
+      <nav className="flex items-center text-xs whitespace-nowrap">
+        {(["map", "analysis"] as const).map((x) => {
+          const label = x === "map" ? t.header.map : m.analysis.title;
+          return x === page ? (
+            <span key={x} aria-current="page" className="font-medium text-blue-700 px-2 py-1">
+              {label}
+            </span>
+          ) : (
+            <Link key={x} href={otherHref} className="text-gray-600 hover:text-blue-600 transition px-2 py-1 rounded hover:bg-gray-50" data-testid={`go-${x}`}>
+              {label}
+            </Link>
+          );
+        })}
+        <Link href="/about" className="text-gray-600 hover:text-blue-600 transition px-2 py-1 rounded hover:bg-gray-50">
+          {t.header.about}
+        </Link>
+      </nav>
 
       <LanguageSwitch />
       <InstitutionLogos />
