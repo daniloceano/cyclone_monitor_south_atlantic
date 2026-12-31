@@ -1,0 +1,57 @@
+# CM-17 — Promotional video
+
+Opened by Danilo on 2026-12-31 ([decision](../DECISIONS.md)). A video in English
+that shows what the tool does. He refines it with the child conversation.
+
+## Tasks
+
+| Task | State |
+|---|---|
+| T1. Search skills for video and marketing; check cost and licences | done |
+| T2. Script, captures, soundtrack, first version | done, waiting for Danilo's comments |
+| T3. Refine with Danilo | in progress |
+| T4. Replace the LEC of the video by CM-06's official values | waits for CM-06 |
+| T5. Wind scenes again if what CM-14 publishes differs from the captures | waits for CM-14 |
+| T6. Statistics scene (between the named storms and the sharing scene) | waits for CM-13 |
+| T7. Release | waits for CM-06 and CM-07; date to be confirmed by Danilo |
+
+## First version
+
+93.6 s, 1920×1080, 30 fps, no narration, original soundtrack. Video and captures are
+in the project's files (`frentes/CM-17/`), not in the repository. Code: `video/`.
+
+Order: a storm seen from space; "How do you study a storm like this?"; all tracks and
+the name; search by date and place; filters; life cycle; satellite; pressure levels;
+wind, extremes, waves and sea temperature; CPS; LEC; named storms; explanations and
+sharing; address, logos and sources.
+
+Main cyclone: 20200575 (29 June to 2 July 2020). CPS: Catarina, 2004.
+
+## Skills, tools and licences
+
+| Item | Use | Cost and licence |
+|---|---|---|
+| Remotion 4 | Makes the video from code | Free for individuals, companies of up to 3 people and non-profits |
+| HyperFrames' guidance | Story, rhythm, sound; the tool itself was not used | Apache-2.0 |
+| Remotion, Marketing (Anthropic), Motion Reel, video-shotcraft (skills found) | Not installed; pages of some of them were read | Free to add |
+| Soundtrack | Synthesised by `video/music.py` | Ours |
+| Inter font | Texts | OFL |
+| Natural Earth | Base map | Public domain |
+
+No paid service was used.
+
+## Assumptions and limits
+
+- **LEC of 20200575 was computed for the video**, not taken from the site, which hides
+  the old values because of the error in the formula. LorenzCycleToolkit 2.0.0, public
+  ERA5 (0.25°, 37 levels, every 3 hours), interpolated to hours as the site does. Az, Ae, Kz,
+  Ke, Cz, Ce and Ge agree with the old values to rounding; Ca and Ck differ, as expected.
+  Not reviewed by anyone else.
+- The base map is Natural Earth: the site's map tiles could not be reached from the cloud.
+- For sea temperature, the climatology of the day was missing; a file without data took its
+  place. It affects only the text under the cursor, not the map.
+- The video does not say that every cyclone has LEC or CPS. The subtropical count
+  reads "of those classified so far".
+- "The first hurricane recorded in the South Atlantic" (Catarina) and "Tropical storm off
+  southern Brazil" (Akará) were not checked against a paper in this front.
+- The sound was measured (−14.5 LUFS, peak −1.7 dBTP), not listened to.

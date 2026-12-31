@@ -2,7 +2,7 @@
   "format": "atlas-project/1",
   "initiative": "cyclone-monitor",
   "objective": "monitor-ciclones",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "items": [
     {
       "id": "cyclone-monitor/CM-01",
@@ -585,6 +585,31 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-16/HANDOFF.md",
           "summary": "Handoff da frente",
           "at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "cyclone-monitor/CM-17",
+      "title": "CM-17 — Vídeo de divulgação",
+      "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
+      "mission": "CM-17",
+      "summary": "Vídeo institucional em inglês com as utilidades da ferramenta. Primeira versão pronta para o Danilo comentar. A cena de estatística espera a CM-13; a divulgação espera o LEC (CM-06) e o CPS (CM-07).",
+      "state": "active",
+      "since": "2026-12-31",
+      "authorization": {
+        "status": "granted",
+        "by": "Danilo",
+        "on": "2026-12-31",
+        "ref": "docs/live/DECISIONS.md",
+        "scope": "Vídeo de divulgação em inglês, feito com o site local; estatística entra depois"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-17/TASKS.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-17/TASKS.md",
+          "summary": "Tarefas da frente",
+          "at": "2026-12-31"
         }
       ]
     }
