@@ -1,6 +1,6 @@
 # CM-18 — Final handoff
 
-**Published on MASTER on 2026-12-31, 16:19 BRT** ([report](PUBLISH_MASTER.md)). **Final acceptance by Danilo: pending.**
+**Published on MASTER on 2026-12-31, 16:19 BRT** ([report](PUBLISH_MASTER.md)). **Accepted by Danilo on the live site the same day, 18:31 BRT: the front is closed.**
 
 **Delivered:** two more ERA5 layers on the map, peak period and energy flux of the waves (1979–2020, every 6 h, 0.5°), in Portuguese and
 English, with explanation; stripes where the water is too shallow for the formula; the whole track line visible after a time is chosen (I-44);

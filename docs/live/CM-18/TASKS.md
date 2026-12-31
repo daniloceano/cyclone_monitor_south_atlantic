@@ -17,7 +17,7 @@ final acceptance.
 | T5 — Provenance and catalogue code | done 2026-12-31 | Catalogue PR [#27](https://github.com/daniloceano/south-atlantic-cyclone-catalogue/pull/27); registries of both repositories |
 | T6 — Site: period and energy layers, texts, whole track line (I-44), edge of the data (I-45) | done 2026-12-31, live | PR [#51](https://github.com/daniloceano/cyclone_monitor_south_atlantic/pull/51). The period is drawn by the nearest point, because it jumps between groups of waves |
 | T7 — Fields for all years, on GitHub | done 2026-12-31 | Read apart in the cloud on 2026-12-31: 61,392 of 61,392 times, 0.92 GB, `check` passes and 60 random times equal the source within rounding. Checksums: [publish/te_years.txt](publish/te_years.txt) |
-| T8 — Preview, acceptance, publication | done 2026-12-31: published 16:19; final acceptance pending | Preview accepted; [MANDATE-01.md](MANDATE-01.md), report in [PUBLISH_MASTER.md](PUBLISH_MASTER.md); live site checked again by the child. Handoff: [HANDOFF.md](HANDOFF.md) |
+| T8 — Preview, acceptance, publication | done 2026-12-31: published 16:19, accepted by Danilo 18:31 | Preview accepted; [MANDATE-01.md](MANDATE-01.md), report in [PUBLISH_MASTER.md](PUBLISH_MASTER.md); live site checked again by the child. Handoff: [HANDOFF.md](HANDOFF.md) |
 
 ## Findings
 

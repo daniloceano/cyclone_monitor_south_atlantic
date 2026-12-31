@@ -512,8 +512,8 @@
       "title": "CM-18 — Período, energia e origem das ondas",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-18",
-      "summary": "Período e fluxo de energia das ondas no mapa e um jeito melhor de saber quais ondas são de cada ciclone. No ar no MASTER desde 31/12/2026; aguarda o aceite final do Danilo.",
-      "state": "waiting",
+      "summary": "Concluída em 31/12/2026: período e fluxo de energia das ondas no mapa, linha inteira da trajetória e aviso de onde os dados acabam. O método de origem das ondas foi testado e mantido. No ar no MASTER e aceita pelo Danilo.",
+      "state": "done",
       "since": "2026-12-31",
       "authorization": {
         "status": "granted",
@@ -529,8 +529,29 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-18/TASKS.md",
           "summary": "Tarefas da frente",
           "at": "2026-12-31"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-18/PUBLISH_MASTER.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-18/PUBLISH_MASTER.md",
+          "summary": "Publicação no MASTER e conferências",
+          "at": "2026-12-31"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-18/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-18/HANDOFF.md",
+          "summary": "Handoff final",
+          "at": "2026-12-31"
         }
-      ]
+      ],
+      "closedOn": "2026-12-31",
+      "validation": {
+        "status": "validated",
+        "by": "Danilo",
+        "on": "2026-12-31",
+        "ref": "docs/live/DECISIONS.md"
+      }
     },
     {
       "id": "cyclone-monitor/CM-13",

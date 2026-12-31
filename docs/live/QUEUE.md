@@ -22,7 +22,7 @@ _Last updated: 2026-12-31 (CM-14 closed; CM-17 opened)._
 > 4. **CM-07:** CPS of the whole catalogue, when the LEC ends and is checked.
 > 5. **CM-17:** promotional video in English, opened on 2026-12-31. Its statistics scene waits for CM-13. It must not go out saying that the
 >    LEC and the CPS exist for every cyclone before that is true.
-> 6. **CM-18:** period, energy and origin of the waves. Live on MASTER since 2026-12-31; waits for Danilo's final acceptance ([handoff](CM-18/HANDOFF.md)).
+> 6. **CM-18:** period, energy and origin of the waves. Done: live on MASTER since 2026-12-31, 16:19 BRT, and accepted by Danilo ([handoff](CM-18/HANDOFF.md)).
 > 7. **CM-13:** last.
 >
 > **Small, without priority:** none left: I-44 (whole track line) and I-45 (notice where the fields end) went live with CM-18 on 2026-12-31.
@@ -78,7 +78,7 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 | CM-16 | Credit of the catalogue, texts and animation (authorship of the source database; "diagrama de fase"; Methods that open and close; play by the times of the satellite or of ERA5) | `done` (live on MASTER since 2026-12-24, accepted by Danilo 2026-12-28; [handoff](CM-16/HANDOFF.md)) | 2026-12-24 | CM-16/ |
 | CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `waiting` (opened 2026-12-29; copied, tested and paths switched 2026-12-31; waits for CM-14 and CM-06 to delete the originals and move the LEC) | 2026-12-29 | [CM-15/](CM-15/) |
 | CM-17 | Promotional video of the tool, in English | `waiting` (opened 2026-12-31; second version accepted by Danilo 2026-12-31; checked against CM-14 live; waits for CM-06, CM-07 and CM-13 for the last scenes and the release) | 2026-12-31 | [CM-17/](CM-17/) |
-| CM-18 | Period, energy and origin of the waves (I-43, I-38) | `waiting` (live on MASTER; final acceptance by Danilo) | 2026-12-31 | [CM-18/](CM-18/) |
+| CM-18 | Period, energy and origin of the waves (I-43, I-38) | `done` 2026-12-31 (accepted by Danilo; [handoff](CM-18/HANDOFF.md)); live on MASTER | 2026-12-31 | [CM-18/](CM-18/) |
 | CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `not-opened` (last in the queue: after CM-06, CM-07, CM-08, CM-14 and CM-18, and after the two decisions of I-40) | — | — |
 
 ### Review report of the parallel fronts (not a front)
