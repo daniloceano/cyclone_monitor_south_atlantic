@@ -37,7 +37,7 @@ Times: download and check 15:39–15:58, copy to MASTER 16:00–16:03 (about 1 G
 
 ## Deviations
 
-- First attempt stopped at 15:35 with no shared MASTER session on the Mac (record below); resumed when Danilo opened it. It did not drop afterwards.
+- First attempt stopped at 15:33 with no shared MASTER session on the Mac (record below); resumed when Danilo opened it. It did not drop afterwards.
 - `.prev` was made with `cp -al` of the publish folder (the old `.prev` removed after), not with `rsync`, so that it is exactly today's site.
 - Added in the new data folder: `MANIFEST.added.sha256.txt` (61,396 lines: new and changed files). The two other manifests there are links inherited from CM-14 and describe that folder.
 - The Mac was on battery at least at the start.
