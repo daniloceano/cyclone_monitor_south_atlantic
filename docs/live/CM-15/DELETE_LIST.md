@@ -24,7 +24,7 @@ of `/home`, 1,491,602 files, except dates, folder names and link counts ([run 03
 | `cm15_tmp/site_test` | not measured | code used in the test | GitHub | yes |
 
 - **The first three rows go together.** They share files: deleting only one of them frees little.
-- Risk: after this, the only copy on Swell is in the storage area, **whose backup and quota are not known**. The live site keeps its own copy of what it shows.
+- Risk: after this, the only copy on Swell is in the storage area, **whose backup is not known** (no limit of space or files per user, says Danilo, 2026-12-31; IT is on holiday). The live site keeps its own copy of what it shows.
 - In the storage area, CM-14's sample (`processed/ocean_sample`, 0.004 GB) and the previous catalogue build (`processed/update_uncorrected`, 0.17 GB) can go at the same time.
 
 ## Group B — keep in `/home` as a second copy: 3.6 GB

@@ -91,3 +91,6 @@ the speed test may come out slower than normal. **`/home` lost 77 GB in a day** 
 03 adds up the sizes by folder, with Danilo's ok. **Result (31st, 06:01, Brasília): 227 GB free.** The whole project has 75.6 GB there and at least 2.6 GB of it changed since the 28th, so most of the loss comes from
 elsewhere. Danilo has the list of folders in his Claude Code conversation. On the web machine, some wind files of `2026-12-29-cm14` may come from GitHub and differ from Swell's by rounding (CM-14, mandate 03B);
 the comparison here is with Swell's.
+
+**31 December:** Danilo's own folders are about 15 % of what is used in `/home` and barely grew, so the loss seems to come from other users. `/home` (1.3 TB) and `/p1-swell` (182 TB) are
+separate disks: his MPAS output in `/p1-swell` does not fill `/home`. IT is on holiday; whether the storage area has a backup is still to be asked.
