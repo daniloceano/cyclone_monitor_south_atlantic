@@ -15,6 +15,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **Publish the first step of CM-13 on MASTER, with the downloads.** Anyone can download the tracks as a table, with the notice that their author has not published them yet. | Danilo, decision card, 19:35 BRT, after the preview. The child had recommended waiting for the author; Danilo chose to include them. |
 | **Density maps count cyclones in a circle around each place** (CM-13): cyclones per year whose centre passed within a chosen distance, 500 km at the start; each cyclone counts once at each place. Not squares of 2.5°. | Danilo, decision card, 19:27 BRT. The number is read directly, the area is the same at every latitude, and the map and the click on a place always agree. |
 | **CM-13 opens now with a first step:** density maps, statistics of the tracks, Data and Methods in About, downloads. LEC, CPS and explosive cyclones enter in a second step, after CM-06, CM-07 and the two decisions of I-40. Changes the decision of 2026-12-22 to open it last. | Danilo, decision card "Abrir a primeira etapa agora", 19:00 BRT: the rest of the queue waits for the LEC, and this part does not depend on it nor on Swell. |
 | **Waves of a cyclone: the trace back stops at land**; done with the next site change, not in a publication of its own ([I-46](IDEAS.md)). | "Ok concordo", 18:45 BRT. A wave does not cross land; the effect is small (0 to 2 % in seven of eight cyclones, 13 % in one). |

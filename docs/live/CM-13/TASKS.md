@@ -17,7 +17,7 @@ Danilo decides the scientific definitions (how to count, normalise, season, regi
 | T5 — Download of one cyclone and of the filtered list, with citation and licence | made, waiting for preview | |
 | T6 — About split into Data and Methods (I-34) | made, waiting for preview | |
 | T7 — Waves of a cyclone stop at land (I-46) | made, waiting for preview | |
-| T8 — Preview, publication, acceptance | preview | |
+| T8 — Preview, publication, acceptance | publication authorised 2026-12-31, 19:35 BRT: [MANDATE-01.md](MANDATE-01.md) | |
 
 ## Findings
 
@@ -51,9 +51,9 @@ Peninsula. The numbers of CM-18's F4 (20091007 and others) are not site IDs. Lim
 - Distance and speed from the hourly track; direction is the mean displacement of the whole life.
 - CPS and explosive filters are hidden on this page until the second step.
 - Sedimentary basins are used as places by the centre of their largest part.
-- Download buttons are switched off in the code (`DOWNLOADS` in `site/src/lib/download.ts`) until Danilo answers the card about the unpublished tracks.
+- One switch turns every download off, if it is ever needed: `DOWNLOADS` in `site/src/lib/download.ts`.
 - Licences of three sources added to the registry, because the downloaded files quote them.
 
-## To confirm with Danilo at the preview
+## Decided by Danilo at the preview (2026-12-31)
 
-- Download of the updated Gramcianinov tracks before their author publishes them.
+- Publish with the downloads, although the updated Gramcianinov tracks are not published yet; every file says so.
