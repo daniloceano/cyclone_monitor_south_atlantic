@@ -6,7 +6,7 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-31 (CM-14 being published; CM-17 opened)._
+_Last updated: 2026-12-31 (CM-14 closed; CM-17 opened)._
 
 > **Swell:** back since 2026-12-28 ([check](SWELL_CHECK_2026-12-28.md)). Rule: [AGENTS.md § 9](../../AGENTS.md#9-access-to-swell), one front at a
 > time. Danilo's MPAS project also reads logs there every 10 to 15 minutes, for several days: **every connection needs his ok.** On
@@ -14,8 +14,7 @@ _Last updated: 2026-12-31 (CM-14 being published; CM-17 opened)._
 >
 > **What is going on (mother, 2026-12-31):**
 >
-> 1. **CM-14:** preview accepted, publication on MASTER running unattended ([mandates 03 and 03B](CM-14/)); the missing fields are made again
->    on GitHub and pass through Danilo's Mac. It does not need Swell any more. Then: live check and his acceptance.
+> 1. **CM-14:** done. Live on MASTER since 2026-12-31, 10:38 BRT, and accepted by Danilo ([handoff](CM-14/HANDOFF.md)).
 > 2. **CM-06 (LEC):** 10,241 of 25,510 cyclones on 29 December, failures of the outage back in the queue; projected end between the evening of
 >    1 January and the afternoon of 2 January, **from before the slow network of 30 December**. Then: checks, site, and the two decisions of I-40.
 > 3. **CM-15:** copy checked, test build equal, paths switched on GitHub. Nothing deleted: [the list](CM-15/DELETE_LIST.md) waits for CM-14's acceptance and
@@ -23,13 +22,13 @@ _Last updated: 2026-12-31 (CM-14 being published; CM-17 opened)._
 > 4. **CM-07:** CPS of the whole catalogue, when the LEC ends and is checked.
 > 5. **CM-17:** promotional video in English, opened on 2026-12-31. Its statistics scene waits for CM-13. It must not go out saying that the
 >    LEC and the CPS exist for every cyclone before that is true.
-> 6. **CM-18:** period, energy and origin of the waves. Authorised; opens when CM-14 is accepted.
+> 6. **CM-18:** period, energy and origin of the waves. Condition met on 2026-12-31; being opened.
 > 7. **CM-13:** last.
 >
-> **Small, without priority:** whole track line visible after a time is chosen (I-44); goes with the next site change of any open front.
+> **Small, without priority:** whole track line visible after a time is chosen (I-44) and a notice where the fields end (I-45);
+> both go with the next site change of any open front.
 >
-> **Publishing before CM-14 is live:** `main` shows no cyclone wind over the older data (on purpose, since PR #43). Use a commit up to `e849b04`,
-> or site data built with the new version.
+> **Publishing:** `main` can be published again over the data that are live since CM-14.
 
 ## Macro-stage 1 — Put the house in order and leave Vercel
 
@@ -76,11 +75,11 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 | Front | Title | State | Opened | Folder |
 |---|---|---|---|---|
 | CM-12 | Classroom and sharing (I-24, I-25, search of I-27, I-30) | `done` 2026-12-24 (accepted by Danilo; live on MASTER; [handoff](CM-12/HANDOFF.md)) | 2026-12-22 | [CM-12/](CM-12/) |
-| CM-14 | Extreme-wind field, waves and sea surface temperature (I-28, I-29, I-32) | `active` (opened 2026-12-22; preview accepted 2026-12-30, publication on MASTER running) | 2026-12-22 | [CM-14/](CM-14/) |
+| CM-14 | Extreme-wind field, waves and sea surface temperature (I-28, I-29, I-32) | `done` 2026-12-31 (accepted by Danilo; [handoff](CM-14/HANDOFF.md)); live on MASTER | 2026-12-22 | [CM-14/](CM-14/) |
 | CM-16 | Credit of the catalogue, texts and animation (authorship of the source database; "diagrama de fase"; Methods that open and close; play by the times of the satellite or of ERA5) | `done` (live on MASTER since 2026-12-24, accepted by Danilo 2026-12-28; [handoff](CM-16/HANDOFF.md)) | 2026-12-24 | CM-16/ |
 | CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `waiting` (opened 2026-12-29; copied, tested and paths switched 2026-12-31; waits for CM-14 and CM-06 to delete the originals and move the LEC) | 2026-12-29 | [CM-15/](CM-15/) |
-| CM-17 | Promotional video of the tool, in English | `active` (opened 2026-12-31; first version delivered for review; statistics scene waits for CM-13, release waits for CM-06 and CM-07) | 2026-12-31 | [CM-17/](CM-17/) |
-| CM-18 | Period, energy and origin of the waves (I-43, I-38) | `not-opened` (authorised 2026-12-30; opens when CM-14 is accepted on the live site) | — | — |
+| CM-17 | Promotional video of the tool, in English | `waiting` (opened 2026-12-31; second version accepted by Danilo 2026-12-31; waits for CM-14, CM-06, CM-07 and CM-13 for the last scenes and the release) | 2026-12-31 | [CM-17/](CM-17/) |
+| CM-18 | Period, energy and origin of the waves (I-43, I-38) | `not-opened` (authorised 2026-12-30; condition met 2026-12-31, being opened) | — | — |
 | CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `not-opened` (last in the queue: after CM-06, CM-07, CM-08, CM-14 and CM-18, and after the two decisions of I-40) | — | — |
 
 ### Review report of the parallel fronts (not a front)

@@ -8,8 +8,8 @@ that shows what the tool does. He refines it with the child conversation.
 | Task | State |
 |---|---|
 | T1. Search skills for video and marketing; check cost and licences | done |
-| T2. Script, captures, soundtrack, first version | done, waiting for Danilo's comments |
-| T3. Refine with Danilo | in progress |
+| T2. Script, captures, soundtrack, first version | done |
+| T3. Refine with Danilo | done for now: second version accepted on 2026-12-31 ("Está bom assim") |
 | T4. Replace the LEC of the video by CM-06's official values | waits for CM-06 |
 | T5. Wind scenes again if what CM-14 publishes differs from the captures | waits for CM-14 |
 | T6. Statistics scene (between the named storms and the sharing scene) | waits for CM-13 |
@@ -22,7 +22,8 @@ that shows what the tool does. He refines it with the child conversation.
 - **Track line missing over the satellite images.** Not a fault of the captures: the site dims the line
   of the selected cyclone to 12% once a time is selected, and draws the line of the named cases in
   dark grey. In the video, the line is clear in all scenes and goes through the 57 hourly positions
-  (the site's line joins 11 of them). The site was not changed; whether to change it is Danilo's choice.
+  (the site's line joins 11 of them). The site was not changed; Danilo wants
+  the same there, without priority, together with another task on the map (passed on to the mother).
 - **Filters too fast.** From 1.2 s to 2.4 s each, closer to the menu, with a frame around the filter in use.
 
 ## First version

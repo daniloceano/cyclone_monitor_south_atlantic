@@ -1,13 +1,25 @@
-# CM-14 — Handoff (draft, front still open)
+# CM-14 — Final handoff
 
-Only the section below exists so far; it is kept up to date while the front runs, for the
-[review report](../REVIEW_REPORT.md). State of the tasks: [TASKS.md](TASKS.md).
+**Published on MASTER on 2026-12-31, 10:38 BRT** ([report](PUBLISH_MASTER.md)) and **accepted by Danilo on the live site the same day: the front is closed.**
+
+**Delivered:** wind at 10 m (0.25°), waves (0.5°) and sea temperature around each cyclone, with its difference from normal; extremes of wind and waves by three definitions, at one
+time or as hours of the passage; one window for satellite and ERA5; side menu that hides and widens; wind of the cyclones from the track database, 10 m only.
+**For CM-13:** the `passage` command and the method note ([METHODS.md](METHODS.md)) are ready; the command was not run for the whole catalogue.
+
+**Left, none of it needed by the site:**
+
+- Swell, at the next connection of any front: remove `cm14_tmp/publish/` and the `tmux` session `cm14pub`, both made by this front.
+- MASTER: old data folders are listed in the report, not deleted; deleting them needs Danilo's authorisation. `2026-12-23-cm11` holds the data of the rollback copy.
+- Mac: `~/cm14_site_data/` (5.8 GB) and `~/cm14_publish/`, the same.
+- Ideas: I-38 (which waves belong to the cyclone, now in CM-18), I-42 (wind near Greenwich; the pressure of CM-08 may have the same cut, not checked), I-45 (notice at the edge of the data).
+
+The sections below also serve the [review report](../REVIEW_REPORT.md). State of the tasks: [TASKS.md](TASKS.md).
 
 ## Problems, assumptions, corrections and deviations
 
 "Checked" = compared by a second method or read in a report with its numbers; "reported" = said by
 one side only. Runs on Swell were made by Claude Code on Danilo's Mac; the child conversation reads
-its reports and cannot see Swell. Last update: 2026-12-29.
+its reports and cannot see Swell. Last update: 2026-12-31.
 
 ### Problems
 
@@ -21,6 +33,10 @@ its reports and cannot see Swell. Last update: 2026-12-29.
 | Twice, a block for Danilo to paste was sent before the file it needed had reached GitHub | He could have run an old mandate; no sign that it happened | Sent to GitHub right after; since then the push is confirmed first | Reported by the child |
 | Swell lost its network on 2026-12-24 (UTC), during the waves run | The run survived; 5,228 times failed and are to be repeated; preview and publication wait | A script repeats them and tests every file | [Check of 2026-12-28](../SWELL_CHECK_2026-12-28.md). The cause of the failures was not read, only inferred |
 | One test of the catalogue code (CPS, not of this front) fails in the cloud | None on this front's data | Left out of the local runs, not fixed; the automatic checks on GitHub pass | Reported by the child |
+| Swell's network almost stopped on 2026-12-30: the copy to MASTER fell to 30 to 135 KB/s | It would have taken days | With Danilo's choice, the missing fields were made again on GitHub from the public ERA5, at no cost | Checked: waves and SST equal byte by byte; wind differs in 0.19 % of the points of 1996 and 2019, never by more than 0.1 m/s |
+| The first files from GitHub did not match Swell's | The run stopped for some hours | One byte of the file header, with no effect on the values; now always the same | Checked |
+| GitHub's machines did not start for almost 3 hours, and the MASTER session dropped twice in the night | Publication the next morning instead of the same night | The download no longer depended on the MASTER session | [Report](PUBLISH_MASTER.md) |
+| In the change of the extremes, those of the waves used for some minutes the wind's rule | None: found before it was merged | Corrected, then compared again | Checked |
 
 ### Change asked after the scope (2026-12-29)
 
@@ -73,24 +89,21 @@ All 61,392 times are there and pass the checks. 1,510 of 25,508 cyclones have no
 
 ### Not verified yet
 
-- Wave data: run not finished, so no final check, percentiles or passage.
-- The map with the final data and all 25,508 cyclones, and its speed in the browser
-  ([MANDATE-02.md](MANDATE-02.md), steps 5 and 6).
+- Safari, Firefox and real phones.
 - The passage was compared between two programs on 9 cyclones of 2009 only, both written by
   Claude from the same rules: this finds programming errors, not a wrong rule.
 - The wave rule was not compared with a wave model or with buoys, nor the wind with stations.
 - The text of the Navy and safety norms was read by an automatic reader, not in the original.
-- Danilo saw images of the prototype, not the working map.
 
 ### Known limitations on the site
 
 ERA5 underestimates the strongest winds and has no gusts, so a place below a limit on the map may have
-passed it. Durations count in steps of 6 h.
+passed it. Durations count in steps of 6 h. The fields end at 40° E and 100° W: a cyclone that goes further has no colours around it
+(seen on the live site in 20050304); the site does not say so.
 
 ## For the next front (CM-18: period, energy and origin of the waves)
 
-The mother conversation asked for this on 2026-12-30. **Tell the mother as soon as Danilo accepts CM-14 on the live site: CM-18 opens then.** Tell CM-15 too: it waits for that before
-showing Danilo the list of what can be deleted on Swell (its folder `2026-12-29-cm14` stays until then).
+The mother conversation asked for this on 2026-12-30. Accepted on 2026-12-31; the mother and CM-15 were told.
 
 ### Making ERA5 fields on GitHub
 

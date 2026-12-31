@@ -528,8 +528,8 @@
       "title": "CM-14 — Vento extremo, ondas e temperatura do mar",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-14",
-      "summary": "Aberta em 22/12/2026: vento a 10 m em 0,25° com destaque para o que é raro e o que passa de limiares fixos, passagem do ciclone, ondas, temperatura do mar e sua anomalia. Rodada grande na Swell só depois da CM-11, sem atrasar o LEC.",
-      "state": "active",
+      "summary": "Concluída em 31/12/2026: vento a 10 m em 0,25°, ondas e temperatura do mar em volta do ciclone, com extremos por raridade no ano, no mês ou por limites fixos, e horas de passagem; satélite e ERA5 numa só janela. No ar no MASTER e aceita pelo Danilo.",
+      "state": "done",
       "since": "2026-12-22",
       "authorization": {
         "status": "granted",
@@ -545,8 +545,29 @@
           "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-14/TASKS.md",
           "summary": "Tarefas da frente",
           "at": "2026-12-22"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-14/PUBLISH_MASTER.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-14/PUBLISH_MASTER.md",
+          "summary": "Publicação no MASTER e conferências",
+          "at": "2026-12-31"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/live/CM-14/HANDOFF.md",
+          "url": "https://github.com/daniloceano/cyclone_monitor_south_atlantic/blob/main/docs/live/CM-14/HANDOFF.md",
+          "summary": "Handoff final",
+          "at": "2026-12-31"
         }
-      ]
+      ],
+      "closedOn": "2026-12-31",
+      "validation": {
+        "status": "validated",
+        "by": "Danilo",
+        "on": "2026-12-31",
+        "ref": "docs/live/DECISIONS.md"
+      }
     },
     {
       "id": "cyclone-monitor/CM-15",
@@ -618,8 +639,8 @@
       "title": "CM-17 — Vídeo de divulgação",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-17",
-      "summary": "Vídeo institucional em inglês com as utilidades da ferramenta. Primeira versão pronta para o Danilo comentar. A cena de estatística espera a CM-13; a divulgação espera o LEC (CM-06) e o CPS (CM-07).",
-      "state": "active",
+      "summary": "Vídeo institucional em inglês com as utilidades da ferramenta. Segunda versão aceita pelo Danilo em 31/12/2026. A cena de estatística espera a CM-13; a divulgação espera o LEC (CM-06) e o CPS (CM-07).",
+      "state": "waiting",
       "since": "2026-12-31",
       "authorization": {
         "status": "granted",
