@@ -26,6 +26,10 @@ Tested in the cloud with a small imitation of the folders: false alarm accepted,
 
 ## Second connection, when Danilo asks, at least 4 hours later (one ssh call)
 
+**Changed by Danilo on 2026-12-30, 22:43 (Brasília):** the first connection was made at 22:29, and he asked for the second one to be made during the night without him. It is scheduled once, for
+2026-12-31 at 06:00 (Brasília), on the Mac, by the session that holds this mandate. One attempt, and the single repetition of § 9 only if the connection fails. If another session is
+connected (apart from the MPAS project), wait up to 1 hour for it to end, then give up. Then write the report on `main`, without waiting for him. The list of `/home` stays in the conversation.
+
 About 1.49 million hard links at 160 per second are 2 h 40 min; the rest was not measured. Read only: `finish.state`, last 60 lines of `finish.log`, `results/home_sizes.txt`, `compare.json`,
 `sizes.txt`, `verify_processed.json`, the end of `build.log`, `df -h`, last LEC progress. If the last line is not `DONE`, bring the same and start nothing again.
 
