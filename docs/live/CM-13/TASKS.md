@@ -30,7 +30,6 @@ Danilo decides the scientific definitions (how to count, normalise, season, regi
 | T13 — Articles on cyclones worldwide: what is missing here | done | F6; ideas I-47 to I-51 |
 | T14 — El Niño / La Niña (RONI) by strength, and SAM positive / negative (asked 2026-12-31, 21:38 BRT) | done | F7. With a map of the difference between two groups |
 | T15 — Publish the adjustments | published 2026-12-31, 22:12 BRT, checked from outside by the child; **accepted by Danilo 2027-01-01, 08:41 BRT** | The symbol of the download button showed as an empty box: fixed in the code, enters with the next site change |
-| T14 — Tests, preview, publication together with F3 | preview sent 2026-12-31, 21:25 BRT | |
 
 ## Findings
 
