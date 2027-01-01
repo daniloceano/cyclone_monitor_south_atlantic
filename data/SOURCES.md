@@ -8,7 +8,7 @@ Every dataset behind the South Atlantic Cyclone Monitor, where it came
 from, which monitor variables it supplies, and what the pipeline does to
 it locally.
 
-_Generated 2026-12-31 22:24:19._
+_Generated 2027-01-01 00:50:07._
 
 ## Updated ERA5 extratropical cyclone tracks, South Atlantic (ExSAt), Gramcianinov et al.
 
@@ -440,6 +440,7 @@ Extreme wind, waves and sea surface temperature around the cyclone (front CM-14)
 - Climatologies computed from the packed values: percentiles 90, 95 and 99 of ws10 and hs (whole year and each month); daily mean SST of a reference period (docs/ocean-fields.md)
 - Site (CM-14): the browser fetches only the times of the open cyclone, samples the grid bilinearly (nearest point beside the coast) and shades the value, or the value compared with the climatology: percentile bands for wind and waves, difference from the daily mean for the sea temperature (display only, values unchanged)
 - Site (CM-18): peak period shown as stored, by the nearest grid point; energy flux per metre of crest calculated in the browser from hs and te with the deep-water formula of ECMWF's note on wave parameters, P = rho g^2 Hs^2 Te / 64 pi (rho = 1025 kg m-3); places where the depth is less than half the deep-water wavelength g Te^2 / 2 pi are striped as not reliable
+- Site (CM-13): for each cyclone at 00, 06, 12 and 18 UTC, highest ws10 and highest hs within 1000 km of the centre among the points nearer to it than to any other cyclone, and SST at the grid point nearest to the centre; packed in site/public/analysis/fields.bin.gz (steps 0.25 m s-1, 0.1 m, 0.2 degC) by scripts/build_analysis_fields.py, read from the packed fields of the live site
 
 ## Brazilian offshore sedimentary basins
 
@@ -559,6 +560,28 @@ Phase-space class and diagram of each notable case in the gallery, beside the pu
 - 500 km circle around the position; motion from the previous 3-hourly position
 - Centred running mean of 3 times (6 h) before the class is given; times without B in the window are left out
 - data/notable/cps_3hourly.csv -> scripts/build_notable_cps.py -> site/public/notable/cps.json
+
+## Relative Oceanic Nino Index (RONI) and monthly Antarctic Oscillation (AAO) index, which is the Southern Annular Mode
+
+**Authors:** NOAA Climate Prediction Center (2026)  
+**Repository:** NOAA CPC: data/indices/RONI.ascii.txt (Last-Modified 2026-12-03) and products/precip/CWlink/daily_ao_index/aao/monthly.aao.index.b79.current.ascii; sha256 of both in site/public/analysis/modes.json  
+**Version:** As read on 2027-01-01. RONI: ERSST v6, anomalies from 1991-2020; AAO: 700 hPa height, in standard deviations of the monthly index of 1979-2000  
+**Licence:** Product of the US National Weather Service, public domain unless noted; cite NOAA CPC  
+**URL:** <https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni>  
+
+Phase of El Nino / La Nina and of SAM in the month of genesis, for the maps and statistics (front CM-13).
+
+**Monitor variables from this source**
+
+- `RONI (deg C, three-month season centred on the month) -> enso: 0 neutral, 1 weak, 2 moderate, 3 strong, negative for La Nina`
+- `AAO monthly index -> samPhase: 1, 0, -1`
+
+**Local transformations**
+
+- RONI rounded to 0.1 as in NOAA's table; El Nino / La Nina where |RONI| >= 0.5 in at least five overlapping seasons in a row, searched in the series since 1950
+- Strength of each month: 0.5-0.9 weak, 1.0-1.4 moderate, 1.5 or more strong
+- SAM positive at >= 1, negative at <= -1
+- scripts/build_climate_modes.py -> site/public/analysis/modes.json (1979-2020)
 
 ---
 

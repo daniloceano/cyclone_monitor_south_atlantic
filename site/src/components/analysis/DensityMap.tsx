@@ -16,6 +16,7 @@ import { drawCoast } from "@/lib/coast";
 import { loadCoastlines } from "@/lib/dataLoader";
 import BandLegend from "../BandLegend";
 import MapControl from "../MapControl";
+import { GROUP_COLORS } from "./Bars";
 
 const RAD = Math.PI / 180;
 const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * RAD) / 2));
@@ -50,7 +51,20 @@ function sampleGrid(g: Float32Array, lat: number, lon: number): number {
   return (1 - fy) * ((1 - fx) * g[i] + fx * g[i + 1]) + fy * ((1 - fx) * g[i + GRID_COLS] + fx * g[i + GRID_COLS + 1]);
 }
 
-function draw(rate: Float32Array, bands: ColourBand[], coast: number[][] | null): string {
+/** Orange where B has more, blue where A has more (colours of the groups), grey in the middle; lowest band first. */
+const DIFFERENCE = [GROUP_COLORS[1], "#d9632b", "#eb9565", "#f6c9ab", "#e5e7eb", "#c3d0f5", "#8fa8ec", "#5578df", GROUP_COLORS[0]];
+/** Nine bands, the same on both sides of zero, for differences up to `max`; the middle one is "about the same". */
+function differenceBands(max: number): ColourBand[] {
+  if (!(max > 0)) return [];
+  const raw = max / 5;
+  const p = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 1.5, 2, 2.5, 3, 4, 5, 10].map((m) => m * p).find((s) => s >= raw * 0.999) ?? 10 * p;
+  const edges = [-Infinity, ...[-4, -3, -2, -1, 1, 2, 3, 4].map((x) => Number((x * step).toPrecision(6)))];
+  return edges.map((lower, i) => ({ name: String(i), lower, upper: edges[i + 1] ?? null, color: DIFFERENCE[i] }));
+}
+
+/** `clear`: where it is 0 the colour is faint. */
+function draw(rate: Float32Array, bands: ColourBand[], coast: number[][] | null, clear: Uint8Array | null): string {
   const yN = mercY(GRID.north);
   const yS = mercY(GRID.south);
   const H = Math.round((WIDTH * (yN - yS)) / ((GRID.east - GRID.west) * RAD));
@@ -69,7 +83,10 @@ function draw(rate: Float32Array, bands: ColourBand[], coast: number[][] | null)
       if (b < 0) continue;
       const i = 4 * (py * WIDTH + px);
       [img.data[i], img.data[i + 1], img.data[i + 2]] = colours[b];
-      img.data[i + 3] = 215;
+      const middle = clear && b === (bands.length - 1) / 2;
+      const row = Math.min(GRID_ROWS - 1, Math.round((lat - GRID.south) / GRID.step));
+      const col = Math.min(GRID_COLS - 1, Math.round((px + 0.5) / PX_PER_DEGREE / GRID.step));
+      img.data[i + 3] = !clear || (!middle && clear[row * GRID_COLS + col]) ? 215 : 70;
     }
   }
   ctx.putImageData(img, 0, 0);
@@ -83,12 +100,12 @@ export interface MapPlace {
 }
 
 export default function DensityMap({
-  counts, years, kind, km, busy, lock, place, onPick,
+  rate, clear = null, kind, km, busy, lock, place, onPick,
 }: {
-  /** Cyclones per grid point; null until calculated. */
-  counts: Float32Array | null;
-  /** Genesis years in the filter. */
-  years: number;
+  /** Cyclones per year at each grid point, or group A minus group B; null until calculated. */
+  rate: Float32Array | null;
+  /** Only for a difference: 1 where it is larger than chance alone would easily make. */
+  clear?: Uint8Array | null;
   kind: DensityKind;
   km: number;
   busy: boolean;
@@ -104,21 +121,21 @@ export default function DensityMap({
     loadCoastlines().then(setCoast);
   }, []);
 
-  const rate = useMemo(() => counts?.map((n) => n / years) ?? null, [counts, years]);
   const kept = useRef<number[]>([]);
   const edges = useMemo(() => {
-    if (!rate) return [];
+    if (!rate || clear) return [];
     if (lock && kept.current.length) return kept.current;
     let max = 0;
     for (const v of rate) if (v > max) max = v;
     return (kept.current = bandEdges(max));
-  }, [rate, lock]);
+  }, [rate, clear, lock]);
   const bands = useMemo<ColourBand[]>(() => {
+    if (rate && clear) return differenceBands(rate.reduce((m, v, i) => Math.max(m, clear[i] ? Math.abs(v) : 0), 0) || rate.reduce((m, v) => Math.max(m, Math.abs(v)), 0));
     const colours = palette(edges.length);
     return edges.map((lower, i) => ({ name: String(i), lower, upper: edges[i + 1] ?? null, color: colours[i] }));
-  }, [edges]);
-  const url = useMemo(() => (rate && bands.length ? draw(rate, bands, coast) : null), [rate, bands, coast]);
-  const decimals = Math.max(0, ...edges.map((e) => (String(e).split(".")[1] ?? "").length));
+  }, [edges, rate, clear]);
+  const url = useMemo(() => (rate && bands.length ? draw(rate, bands, coast, clear) : null), [rate, bands, coast, clear]);
+  const decimals = Math.max(0, ...bands.filter((b) => Number.isFinite(b.lower)).map((b) => (String(b.lower).split(".")[1] ?? "").length));
 
   return (
     <div className="relative w-full h-full" data-testid="density-map" data-ready={!busy && url !== null}>
@@ -144,18 +161,19 @@ export default function DensityMap({
           onPick={onPick}
           text={(lat, lon) => {
             const v = rate ? sampleGrid(rate, lat, lon) : NaN;
-            return Number.isNaN(v) ? null : a.cursor(f.num(v, v < 10 ? 1 : 0), f.int(km));
+            return Number.isNaN(v) ? null : clear ? a.cursorDifference(f.num(Math.abs(v), 1), v >= 0 ? "A" : "B", f.int(km)) : a.cursor(f.num(v, v < 10 ? 1 : 0), f.int(km));
           }}
         />
         <Resize />
         {bands.length > 0 && (
           <MapControl position="bottomright">
             <BandLegend
-              title={`${a.legend[kind]} ${f.int(km)} km`}
+              title={clear ? a.differenceTitle : `${a.legend[kind]} ${f.int(km)} km`}
               unit={a.unit}
               bands={bands}
               decimals={decimals}
-              below={{ color: "#ffffff", label: a.below(f.num(bands[0].lower, decimals)) }}
+              caption={clear ? a.differenceFaint : undefined}
+              below={clear ? undefined : { color: "#ffffff", label: a.below(f.num(bands[0].lower, decimals)) }}
               swatch={28}
             />
           </MapControl>

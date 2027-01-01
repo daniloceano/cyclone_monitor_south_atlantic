@@ -9,13 +9,13 @@ test("a view with two groups survives the address", () => {
   const f = DEFAULT_ANALYSIS.filters;
   const view = {
     ...DEFAULT_ANALYSIS, tab: "stats", variable: "wind10",
-    filters: { ...f, regions: ["Southeast Brazil"], months: [12, 1, 2], cpsClasses: ["SC_like"], sequences: ["IGMD", "GMD"], explosiveOnly: true },
+    filters: { ...f, regions: ["Southeast Brazil"], months: [12, 1, 2], cpsClasses: ["SC_like"], sequences: ["IGMD", "GMD"], modes: ["e2", "e3", "sm"], explosiveOnly: true },
     phase: "M", place: "santos", km: 1000, kind: "genesis",
     other: {
       filters: { ...f, months: [6, 7, 8], cpsGroups: ["Not sustained (<36 h)"], intensity: { mode: "range", min: 20, max: 30 } },
       basin: { selectedBasins: ["santos"], mode: DEFAULT_ANALYSIS.basin.mode }, kind: "track", phase: null, km: 250, place: "-30.5,-48",
     },
-    cyclones: [19880123, null],
+    difference: true, cyclones: [19880123, null],
   };
   assert.deepEqual(parseAnalysisLink("?" + analysisQuery(view, "pt")), view);
   const same = { ...view, other: { ...DEFAULT_ANALYSIS, tab: undefined, variable: undefined, other: undefined, cyclones: undefined } };

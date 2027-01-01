@@ -19,7 +19,7 @@ import StatsView, { GroupStats } from "@/components/analysis/StatsView";
 import type { MapPlace } from "@/components/analysis/DensityMap";
 import { useI18n } from "@/i18n";
 import {
-  DENSITY_KINDS, DISTANCES, Fields, LETTER_PHASE, Near, PhaseLetter, Tracks, densityInSlices, loadFields, loadTracks, scoped,
+  DENSITY_KINDS, DISTANCES, Fields, LETTER_PHASE, Near, PhaseLetter, Tracks, clearShare, densityInSlices, difference, loadFields, loadTracks, scoped,
 } from "@/lib/analysis";
 import { ANALYSIS_TABS, AnalysisView, DEFAULT_ANALYSIS, Group, analysisQuery, groupOf, mapQuery, parseAnalysisLink } from "@/lib/analysisLink";
 import { loadBasinIntersections, loadBasins, loadSummary } from "@/lib/dataLoader";
@@ -27,6 +27,7 @@ import { GROUP_COLORS } from "@/components/analysis/Bars";
 import { downloadList } from "@/lib/download";
 import { useExplosive } from "@/lib/explosive";
 import { filterTracks, filterTracksByBasin } from "@/lib/filters";
+import { Exposure, ModeCode, Modes, exposureOf, inModes, loadModes } from "@/lib/modes";
 import { PLACES } from "@/lib/search";
 import { BasinCollection, BasinFilterState, BasinIntersections, EMPTY_INTENSITY, FilterState, SummaryData, TrackSummary } from "@/types/cyclone";
 
@@ -50,6 +51,9 @@ function basinCentre(geometry: { type: string; coordinates: unknown }): MapPlace
   return best.area ? { lat: best.y, lon: best.x } : null;
 }
 
+/** Both groups count the same thing, within the same distance. */
+const alike = (v: AnalysisView, { kind, km }: Group): AnalysisView => ({ ...v, kind, km, other: v.other && { ...v.other, kind, km } });
+
 export default function AnalysisPage() {
   const { t, m, f, lang } = useI18n();
   const a = m.analysis;
@@ -64,6 +68,8 @@ export default function AnalysisPage() {
   const [lock, setLock] = useState(false);
   /** Group that the panel and the bar change: 0 = A, 1 = B. */
   const [chosenGroup, setChosenGroup] = useState(0);
+  /** Undefined while loading, null when the file is absent. */
+  const [modes, setModes] = useState<Modes | null | undefined>(undefined);
   const [fields, setFields] = useState<Fields | null>(null);
   const set = useCallback((patch: Partial<AnalysisView>) => setView((v) => ({ ...v, ...patch })), []);
 
@@ -79,6 +85,7 @@ export default function AnalysisPage() {
         setTracks(p);
       })
       .catch(() => setFailed(true));
+    loadModes().then(setModes);
     loadBasins().then(setBasins);
     loadBasinIntersections().then(setIntersections);
   }, []);
@@ -104,18 +111,25 @@ export default function AnalysisPage() {
   const active = view.other ? chosenGroup : 0;
   const group: Group = active && view.other ? view.other : view;
   const setGroup = useCallback(
-    (patch: Partial<Group>) => setView((v) => (active && v.other ? { ...v, other: { ...v.other, ...patch } } : { ...v, ...patch })), [active]
+    (patch: Partial<Group>) =>
+      setView((v) => {
+        const next = active && v.other ? { ...v, other: { ...v.other, ...patch } } : { ...v, ...patch };
+        // A difference only makes sense between maps of the same thing.
+        return v.difference && next.other ? alike(next, active ? next.other : next) : next;
+      }),
+    [active]
   );
   const { filters, basin } = group;
 
   const listOf = useCallback(
     (x: FilterState, b: BasinFilterState): TrackSummary[] | null => {
-      if (!summary || !info || !tracks || oldData || !linkRead) return null;
+      if (!summary || !info || !tracks || oldData || !linkRead || (x.modes.length && modes === undefined)) return null;
       const orders = x.sequences.length ? new Set(x.sequences.map((c) => tracks.sequences.indexOf(c))) : null;
+      const inPhase = modes && x.modes.length ? inModes(modes, x.modes) : null;
       return filterTracksByBasin(filterTracks(summary.tracks, x, info, summary.origin_filters, explosive?.ids ?? null), b, intersections)
-        .filter((s) => tracks.index.has(s.id) && (!orders || orders.has(tracks.sequence[tracks.index.get(s.id)!])));
+        .filter((s) => tracks.index.has(s.id) && (!inPhase || inPhase(s.year, s.month)) && (!orders || orders.has(tracks.sequence[tracks.index.get(s.id)!])));
     },
-    [summary, info, tracks, oldData, linkRead, explosive, intersections]
+    [summary, info, tracks, oldData, linkRead, explosive, intersections, modes]
   );
   const listA = useMemo(() => listOf(view.filters, view.basin), [listOf, view.filters, view.basin]);
   const otherFilters = view.other?.filters;
@@ -128,6 +142,31 @@ export default function AnalysisPage() {
     (x: number[]) => (x.length ? (allYears ?? []).filter((y) => x.includes(y)) : (allYears ?? [])), [allYears]
   );
   const years = useMemo(() => yearsOf(filters.years), [yearsOf, filters.years]);
+  const exposureFor = useCallback(
+    (x: FilterState): Exposure => exposureOf(modes ?? null, x.modes, yearsOf(x.years), x.months), [modes, yearsOf]
+  );
+  const exposures = useMemo(() => [exposureFor(view.filters), ...(otherFilters ? [exposureFor(otherFilters)] : [])], [exposureFor, view.filters, otherFilters]);
+  const exposure = exposures[active] ?? exposures[0];
+  const byModes = [view.filters, ...(otherFilters ? [otherFilters] : [])].some((x) => x.modes.length > 0);
+  const modesControl = useMemo(
+    () =>
+      modes && allYears
+        ? {
+            months: (codes: string[]) => exposureOf(modes, codes, allYears, []).months,
+            onCompare: (x: ModeCode[], y: ModeCode[]) => {
+              setView((v) => {
+                const base = groupOf(v);
+                return {
+                  ...v, filters: { ...base.filters, modes: x }, other: { ...base, filters: { ...base.filters, modes: y } },
+                  difference: true,
+                };
+              });
+              setChosenGroup(0);
+            },
+          }
+        : undefined,
+    [modes, allYears]
+  );
   const orders = useMemo(() => {
     if (!tracks) return undefined;
     const count = new Array<number>(tracks.sequences.length).fill(0);
@@ -136,16 +175,33 @@ export default function AnalysisPage() {
   }, [tracks]);
 
   // ── Density map ────────────────────────────────────────────────────────────
-  const phaseIndex = group.phase && tracks ? tracks.phases.indexOf(LETTER_PHASE[group.phase]) : null;
-  const phase = group.kind === "track" ? phaseIndex : null;
-  const [map, setMap] = useState<{ key: unknown; counts: Float32Array } | null>(null);
-  const key = useMemo(() => ({ chosen, kind: group.kind, km: group.km, phase }), [chosen, group.kind, group.km, phase]);
+  const phaseOf = useCallback((g: Group) => (g.phase && tracks && g.kind === "track" ? tracks.phases.indexOf(LETTER_PHASE[g.phase]) : null), [tracks]);
+  const phase = phaseOf(group);
+  const subtract = view.difference && view.other !== null;
+  const [map, setMap] = useState<{ key: unknown; rate: Float32Array; clear: Uint8Array | null } | null>(null);
+  const phaseA = phaseOf(view);
+  const phaseB = view.other ? phaseOf(view.other) : null;
+  const key = useMemo(() => {
+    const part = (list: TrackSummary[] | null, x: Exposure, at: number | null) => ({ list, weight: x.weight, phase: at });
+    const a = part(listA, exposures[0], phaseA);
+    const b = exposures[1] ? part(listB, exposures[1], phaseB) : a;
+    return { parts: subtract ? [a, b] : [active ? b : a], kind: group.kind, km: group.km };
+  }, [listA, listB, exposures, phaseA, phaseB, subtract, active, group.kind, group.km]);
   useEffect(() => {
-    if (view.tab !== "maps" || !tracks || !key.chosen) return;
+    if (view.tab !== "maps" || !tracks || key.parts.some((x) => !x.list)) return;
     let stop = false;
-    densityInSlices(tracks, key.chosen, key.kind, key.km, key.phase, () => stop).then((counts) => {
-      if (counts) setMap({ key, counts });
-    });
+    (async () => {
+      const done = [];
+      for (const x of key.parts) {
+        const d = await densityInSlices(
+          tracks, x.list!.map((s) => tracks.index.get(s.id)!), key.kind, key.km, x.phase,
+          (k) => x.weight[new Date(tracks.start[k] * 3.6e6).getUTCMonth()], () => stop
+        );
+        if (!d) return;
+        done.push(d);
+      }
+      setMap({ key, ...(done.length > 1 ? difference(done[0], done[1]) : { rate: done[0].rate, clear: null }) });
+    })();
     return () => {
       stop = true;
     };
@@ -199,9 +255,9 @@ export default function AnalysisPage() {
         s.vor = x.max_vor42;
         if (!fields) s.wind = x.max_wind10_6deg ?? NaN;
       }
-      return { rows, part, years: yearsOf(g.filters.years) };
+      return { rows, part, years: yearsOf(g.filters.years), exposure: exposureFor(g.filters) };
     },
-    [tracks, fields, placeOf, byId, yearsOf]
+    [tracks, fields, placeOf, byId, yearsOf, exposureFor]
   );
   const statsA = useMemo(() => (stats ? statsOf(view, listA) : null), [stats, statsOf, view, listA]);
   const statsB = useMemo(() => (stats && view.other ? statsOf(view.other, listB) : null), [stats, statsOf, view.other, listB]);
@@ -231,14 +287,18 @@ export default function AnalysisPage() {
       tracks, list!.filter((x) => row.has(x.id)), link(), "cyclones_filtered.csv",
       `Cyclones of group ${active ? "B" : "A"} of the link below`,
       {
-        sources: fields ? [["era5_ocean", "Columns wind10_counted, wave_height_counted and sea_temperature_counted"]] : [],
-        columns: ["hours_counted", "vorticity_counted_1e-5_s-1", "wind10_counted_m_s-1", ...(fields ? ["wave_height_counted_m", "sea_temperature_counted_degC"] : [])],
+        sources: [
+          ...(fields ? [["era5_ocean", "Columns wind10_counted, wave_height_counted and sea_temperature_counted"] as [string, string]] : []),
+          ...(modes ? [["climate_modes", "Columns enso and sam"] as [string, string]] : []),
+        ],
+        columns: ["hours_counted", "vorticity_counted_1e-5_s-1", "wind10_counted_m_s-1", ...(fields ? ["wave_height_counted_m", "sea_temperature_counted_degC"] : []), ...(modes ? ["enso", "sam"] : [])],
         note:
           "columns ending in _counted: only the hours that the link asks for (a phase, or near a place; the whole life otherwise)." +
-          (fields ? ` wind10_counted and wave_height_counted: highest ERA5 values, every 6 h, within ${fields.km} km of the centre and nearer to this cyclone than to any other; max_wind10 is the hourly one of the catalogue, within 6 degrees. sea_temperature_counted: mean under the centre, ERA5.` : ""),
+          (fields ? ` wind10_counted and wave_height_counted: highest ERA5 values, every 6 h, within ${fields.km} km of the centre and nearer to this cyclone than to any other; max_wind10 is the hourly one of the catalogue, within 6 degrees. sea_temperature_counted: mean under the centre, ERA5.` : "") +
+          (modes ? " enso: month of genesis, 0 neutral, 1 weak, 2 moderate, 3 strong El Nino, negative for La Nina (RONI). sam: 1 positive (index >= 1), -1 negative (index <= -1), 0 between." : ""),
         of: (x) => {
           const v = row.get(x.id)!;
-          return [v.hours, n(v.vor, 1), n(v.wind, 1), ...(fields ? [n(v.hs, 1), n(v.sst, 1)] : [])];
+          return [v.hours, n(v.vor, 1), n(v.wind, 1), ...(fields ? [n(v.hs, 1), n(v.sst, 1)] : []), ...(modes ? [modes.enso[(x.year - modes.first) * 12 + x.month - 1] ?? "", modes.samPhase[(x.year - modes.first) * 12 + x.month - 1] ?? ""] : [])];
         },
       }
     );
@@ -309,7 +369,7 @@ export default function AnalysisPage() {
             {summary && !oldData && (
               <FilterPanel
                 summaryData={summary} filters={filters} onFiltersChange={(x) => setGroup({ filters: x })} filteredCount={list?.length ?? 0}
-                displayVariable={variable} displayInfo={info} explosive={explosive} sequences={orders}
+                displayVariable={variable} displayInfo={info} explosive={explosive} sequences={orders} modes={modesControl}
                 basinCollection={basins} basinIntersections={intersections} basinFilter={basin}
                 onBasinFilterChange={(x) => setGroup({ basin: x })} compact={false}
               />
@@ -351,8 +411,24 @@ export default function AnalysisPage() {
                   set({ other: groupOf(view), tab: "stats" });
                   setChosenGroup(1);
                 }}
-                onRemove={() => set({ other: null })} />
+                onRemove={() => set({ other: null, difference: false })} />
           <div className="ui-scale bg-white border-b border-gray-200 px-3 py-2 grid grid-cols-2 md:flex md:flex-wrap items-end md:items-center gap-x-4 gap-y-2 text-xs text-gray-600">
+            {!stats && view.other && (
+              <label className="flex flex-col md:flex-row md:items-center gap-x-1.5 min-w-0">{a.map.which}
+                <select className={select} value={subtract ? "d" : String(active)} data-testid="which-map"
+                  onChange={(e) => {
+                    if (e.target.value === "d") setView((v) => ({ ...alike(v, active && v.other ? v.other : v), difference: true }));
+                    else {
+                      set({ difference: false });
+                      setChosenGroup(Number(e.target.value));
+                    }
+                  }}>
+                  <option value="0">{a.stats.group("A")}</option>
+                  <option value="1">{a.stats.group("B")}</option>
+                  <option value="d">{a.map.difference}</option>
+                </select>
+              </label>
+            )}
             {!stats && kindSelect}
             {(stats || group.kind === "track") && (
               <label className="flex flex-col md:flex-row md:items-center gap-x-1.5 min-w-0">{a.map.phase}
@@ -376,7 +452,7 @@ export default function AnalysisPage() {
               </select>
             </label>
             {stats && place && <>{kindSelect}{distanceSelect}</>}
-            {!stats && (
+            {!stats && !subtract && (
             <label className="inline-flex items-center gap-1.5" title={a.map.lockTip}>
               <input type="checkbox" checked={lock} onChange={(e) => setLock(e.target.checked)} />
               {a.map.lock}
@@ -384,6 +460,12 @@ export default function AnalysisPage() {
             )}
           </div>
               {byType && <p className="ui-scale bg-amber-50 border-b border-amber-200 text-amber-900 text-xs px-4 py-1.5" role="status" data-testid="type-coverage">{a.typeCoverage(f.int(cpsKnown), f.int(byId.size))}</p>}
+              {byModes && (
+                <p className="ui-scale bg-slate-50 border-b border-gray-200 text-slate-700 text-xs px-4 py-1.5" data-testid="modes-note">
+                  {exposures.map((x, g) => `${view.other ? `${g ? "B" : "A"}: ` : ""}${a.modes.exposure(f.int(x.months), f.int(x.stretches), x.stretches)}${
+                    x.never.length && x.months ? ` ${a.modes.never(x.never.map((v) => f.month(v)).join(", "))}` : ""}`).join(" ")} {a.modes.note}
+                </p>
+              )}
               {counts.slice(0, view.other ? 2 : 1).includes(0) && (
                 <p className="ui-scale bg-amber-50 border-b border-amber-200 text-amber-900 text-xs px-4 py-1.5" role="status">{a.noCyclones}</p>
               )}
@@ -394,11 +476,14 @@ export default function AnalysisPage() {
             <div className="flex-1 flex flex-col lg:flex-row md:overflow-y-auto lg:overflow-hidden">
               <div className="flex flex-col flex-1 min-w-0">
                 <div className="h-[60dvh] lg:h-auto lg:flex-1 relative">
-                  <DensityMap counts={map?.counts ?? null} years={Math.max(1, years.length)} kind={group.kind} km={group.km} busy={mapBusy} lock={lock}
+                  <DensityMap rate={map?.rate ?? null} clear={map?.clear} kind={group.kind} km={group.km} busy={mapBusy} lock={lock}
                     place={place?.at ?? null} onPick={(p) => setGroup({ place: `${p.lat},${p.lon}` })} />
                 </div>
                 <div className="ui-scale bg-white border-t border-gray-200 px-3 py-2 text-xs text-gray-600 space-y-1">
                   {!place && <p className="text-blue-800">{a.map.hint}</p>}
+                  {subtract && map?.clear && (
+                    <p data-testid="difference-note"><strong>{a.map.differenceShare(f.int(Math.round(100 * clearShare(map.clear))))}</strong> {a.map.differenceNote}</p>
+                  )}
                   <p data-testid="bias">{a.map.bias}</p>
                   <HowToRead texts={a.explain.maps} />
                 </div>
@@ -406,7 +491,7 @@ export default function AnalysisPage() {
               {place && (
                 <div className="ui-scale lg:w-80 flex-shrink-0 bg-white border-t lg:border-t-0 lg:border-l border-gray-200 lg:overflow-y-auto">
                   <PlacePanel tracks={tracks} chosen={chosen} summaries={byId} place={place.at} name={place.name} km={group.km} kind={group.kind}
-                    phase={phase} years={years} info={info} link={link} mapHref={mapHref} onClose={() => setGroup({ place: "" })} />
+                    phase={phase} years={years} exposure={exposure} byModes={filters.modes.length > 0} info={info} link={link} mapHref={mapHref} onClose={() => setGroup({ place: "" })} />
                 </div>
               )}
             </div>
@@ -416,7 +501,7 @@ export default function AnalysisPage() {
             <div className="flex-1 md:overflow-y-auto">
               <div className="ui-scale px-4 pt-3"><HowToRead texts={a.explain.stats} /></div>
               {groups && (
-                <StatsView tracks={tracks} fields={fields} groups={groups} scopeOf={scopeOf} cyclone={view.cyclones[0]} find={find}
+                <StatsView tracks={tracks} fields={fields} groups={groups} byModes={byModes} scopeOf={scopeOf} cyclone={view.cyclones[0]} find={find}
                   onCyclone={(id) => set({ cyclones: [id, view.cyclones[1]] })} onDownload={download} />
               )}
             </div>

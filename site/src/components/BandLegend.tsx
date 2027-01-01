@@ -45,7 +45,9 @@ export default function BandLegend({
       color: b.color,
       key: b.name,
       tip:
-        b.upper === null
+        b.lower === -Infinity
+          ? `< ${f.num(b.upper!, decimals)} ${unit}`
+          : b.upper === null
           ? `≥ ${f.num(b.lower, decimals)} ${unit}`
           : `${f.num(b.lower, decimals)} – ${f.num(b.upper, decimals)} ${unit}`,
     })),
@@ -77,7 +79,7 @@ export default function BandLegend({
               className="absolute text-[11px] text-gray-600 leading-none -translate-x-1/2"
               style={{ left: (i + offset) * swatch }}
             >
-              {f.num(b.lower, decimals)}
+              {Number.isFinite(b.lower) && f.num(b.lower, decimals)}
             </span>
           ))}
         </div>

@@ -6,6 +6,7 @@ import { useMemo } from "react";
 import Link from "next/link";
 import { useI18n } from "@/i18n";
 import { DensityKind, Tracks, histogram, isoHour, passagesAt, quantile } from "@/lib/analysis";
+import type { Exposure } from "@/lib/modes";
 import { downloadList } from "@/lib/download";
 import type { DisplayVariableInfo, TrackSummary } from "@/types/cyclone";
 import type { MapPlace } from "./DensityMap";
@@ -17,7 +18,7 @@ import DownloadButton from "./DownloadButton";
 export const SMALL_SAMPLE = 30;
 
 export default function PlacePanel({
-  tracks, chosen, summaries, place, name, km, kind, phase, years, info, link, mapHref, onClose,
+  tracks, chosen, summaries, place, name, km, kind, phase, years, exposure, byModes, info, link, mapHref, onClose,
 }: {
   tracks: Tracks;
   chosen: Int32Array;
@@ -29,6 +30,10 @@ export default function PlacePanel({
   kind: DensityKind;
   phase: number | null;
   years: number[];
+  /** What each cyclone stands for, per year. */
+  exposure: Exposure;
+  /** A climate mode is chosen: the months are then those of the genesis, as the phase is. */
+  byModes: boolean;
   info: DisplayVariableInfo;
   link: () => string;
   mapHref: (cyclone: number) => string;
@@ -42,9 +47,12 @@ export default function PlacePanel({
 
   const months = useMemo(() => {
     const n = new Array(12).fill(0);
-    for (const p of list) n[Number(isoHour(p.time).slice(5, 7)) - 1]++;
-    return n.map((v, i) => ({ label: f.month(i + 1)[0].toUpperCase(), name: f.month(i + 1), value: v / years.length }));
-  }, [list, years, f]);
+    for (const p of list) n[Number(isoHour(byModes ? tracks.start[p.k] : p.time).slice(5, 7)) - 1]++;
+    return n.map((v, i) => ({
+      label: f.month(i + 1)[0].toUpperCase(), name: f.month(i + 1), value: v / Math.max(1, byModes ? exposure.perMonth[i] : years.length),
+    }));
+  }, [list, years, f, tracks, exposure, byModes]);
+  const rate = useMemo(() => list.reduce((n, p) => n + exposure.weight[new Date(tracks.start[p.k] * 3.6e6).getUTCMonth()], 0), [list, tracks, exposure]);
   const values = useMemo(() => Float64Array.from(list, (p) => p[field]).sort(), [list, field]);
   const strongest = useMemo(() => [...list].sort((x, y) => y[field] - x[field]).slice(0, 5), [list, field]);
   const hours = useMemo(() => Float64Array.from(list, (p) => p.hours).sort(), [list]);
@@ -66,17 +74,17 @@ export default function PlacePanel({
         <>
           <div>
             <p className="text-gray-900">
-              <strong className="text-xl font-semibold tabular-nums" data-testid="place-rate">{a.perYear(f.num(list.length / years.length, 1))}</strong>
+              <strong className="text-xl font-semibold tabular-nums" data-testid="place-rate">{a.perYear(f.num(rate, 1))}</strong>
             </p>
             <p>
-              {a.count(list.length, f.int(list.length))} {a.rate[kind]} {f.int(km)} km · {a.everyYear(Math.min(...years), Math.max(...years), f.int(years.length))}
+              {a.count(list.length, f.int(list.length))} {a.rate[kind]} {f.int(km)} km · {byModes ? a.everyMonth(f.int(exposure.months)) : a.everyYear(Math.min(...years), Math.max(...years), f.int(years.length))}
             </p>
           </div>
           {list.length < SMALL_SAMPLE && (
             <p className="bg-amber-50 border border-amber-200 text-amber-900 rounded px-2 py-1">{a.few(list.length, f.int(list.length))}</p>
           )}
           <div>
-            <h3 className="font-semibold text-gray-800">{kind === "track" ? a.months : a.monthsEvent}</h3>
+            <h3 className="font-semibold text-gray-800">{byModes ? a.monthsGenesis : kind === "track" ? a.months : a.monthsEvent}</h3>
             <Bars bars={months} format={(v) => f.num(v, 1)} unit={m.analysis.stats.units.perYear} height={84} testId="place-months" />
           </div>
           <div>

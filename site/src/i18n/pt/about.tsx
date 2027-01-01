@@ -122,6 +122,7 @@ export const about: AboutMessages = {
     era5: "Reanálise",
     era5_fields: "Campos do ERA5 no mapa",
     era5_ocean: "Vento em 0,25°, ondas e temperatura do mar (ERA5)",
+    climate_modes: "Índices de El Niño (RONI) e SAM (NOAA)",
     sedimentary_basins: "Bacias sedimentares",
     notable_navy: "17 casos, do Arani ao Biguá",
     notable_catarina: "Catarina",

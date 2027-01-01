@@ -46,6 +46,14 @@ export const analysis = {
     distance: "Distance",
     lock: "Keep the colour scale",
     lockTip: "Keeps the same colours when you change filters, to compare one map with another",
+    which: "Map of",
+    difference: "Difference, A − B",
+    differenceTitle: "Blue: more in A. Orange: more in B",
+    differenceFaint: "Faint colour: it may be only chance.",
+    differenceShare: (pct: string) => `Clear difference in ${pct}% of the South Atlantic; by chance alone this is almost always below 6%.`,
+    differenceNote:
+      "Difference between the two groups, in cyclones per year. Strong colours: larger than twice the scatter that chance would give. A difference does not prove the cause.",
+    cursorDifference: (v: string, g: string, km: string) => `${v} more per year in ${g}, within ${km} km`,
     legend: { track: "Cyclones passing within", genesis: "Cyclones born within", peak: "Cyclones strongest within", lysis: "Cyclones ending within" },
     unit: "per year",
     below: (v: string) => `less than ${v}`,
@@ -54,6 +62,12 @@ export const analysis = {
     bias:
       "The catalogue only keeps cyclones that cross the South Atlantic or are born over South America. Outside the dashed line, close to it and over the continent there were more cyclones than the map shows.",
     cursor: (v: string, km: string) => `${v} per year within ${km} km`,
+  },
+
+  modes: {
+    exposure: (n: string, s: string, many: number) => `${n} months, in ${s} ${p(many, "period", "periods")}.`,
+    never: (m: string) => `No month in: ${m}.`,
+    note: "Rates are per year as if the phase lasted the whole year (or all the months chosen), with the same weight for each month of the calendar. With few periods, one event can decide the result.",
   },
 
   place: {
@@ -68,6 +82,8 @@ export const analysis = {
     rate: { track: "passed within", genesis: "were born within", peak: "were strongest within", lysis: "ended within" },
     perYear: (v: string) => `${v} per year`,
     everyYear: (first: number, last: number, n: string) => `${n} years of the filter, ${first} to ${last}`,
+    everyMonth: (n: string) => `${n} months of the chosen phases`,
+    monthsGenesis: "Month of genesis (cyclones per year)",
     months: "Month of the passage (cyclones per year)",
     monthsEvent: "Month (cyclones per year)",
     intensity: (v: string) => `${v} of the cyclones while they were there`,
@@ -86,6 +102,8 @@ export const analysis = {
     years: "Cyclones per year",
     yearsNote:
       "Year of genesis. Do not read a trend here: satellites and other observations that feed ERA5 changed a lot from 1979 to 2020, and this alone can change how many cyclones are found.",
+    yearsModes: "Cyclones for each month that counts",
+    yearsModesNote: "Cyclones of each year divided by its months in the chosen phases. A year with few months goes up and down a lot.",
     monthly: "Cycle of the year",
     monthlyNote: "Mean number of cyclones born in each month.",
     duration: "Duration",
@@ -107,7 +125,7 @@ export const analysis = {
       "Order of the phases found by CycloPhaser. The phases are detected by a computer method; cyclones may skip or repeat them.",
     classic: (pct: string) => `${pct}% have exactly the four traditional phases, once each: incipient, intensification, mature and decay.`,
     otherSequences: (n: string) => `Other ${n} orders`,
-    units: { days: "days", hours: "hours", km: "km", kmh: "km/h", vor: "×10⁻⁵ s⁻¹", ms: "m/s", m: "m", celsius: "°C", cyclones: "cyclones", share: "% of the cyclones", perYear: "per year" },
+    units: { days: "days", hours: "hours", km: "km", kmh: "km/h", vor: "×10⁻⁵ s⁻¹", ms: "m/s", m: "m", celsius: "°C", cyclones: "cyclones", share: "% of the cyclones", perYear: "per year", perMonth: "cyclones per month" },
     summary: (median: string, lo: string, hi: string, unit: string) => `Median ${median} ${unit}; 8 in 10 between ${lo} and ${hi}.`,
     orMore: (v: string) => `${v} or more`,
     numbers: "See the numbers",
@@ -164,6 +182,7 @@ export const analysis = {
       "Each colour answers one question: in a normal year, how many cyclones had their centre within the chosen distance of this point? Each cyclone counts once at each place, even if it stays for days.",
       "Because the circles all have the same area, values can be compared at any latitude. They depend on the distance: a larger circle catches more cyclones.",
       "The wind and the rain of a cyclone reach far beyond its centre. A place can feel a cyclone that passed outside the circle.",
+      "With two groups, the map can show the difference between them, A minus B: where one of them has more cyclones. It is the best way to see El Niño or SAM, because they change where cyclones go more than how many there are.",
     ],
     stats: [
       "Each chart shows the cyclones that pass the filters at the left. The bars say how many of them fall in each range.",

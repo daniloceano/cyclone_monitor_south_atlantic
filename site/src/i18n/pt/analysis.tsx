@@ -48,6 +48,14 @@ export const analysis: typeof en = {
     distance: "Distância",
     lock: "Manter a escala de cores",
     lockTip: "Mantém as mesmas cores quando você muda os filtros, para comparar um mapa com outro",
+    which: "Mapa de",
+    difference: "Diferença, A − B",
+    differenceTitle: "Azul: mais em A. Laranja: mais em B",
+    differenceFaint: "Cor apagada: pode ser só acaso.",
+    differenceShare: (pct) => `Diferença clara em ${pct}% do Atlântico Sul; só por acaso, essa parte fica quase sempre abaixo de 6%.`,
+    differenceNote:
+      "Diferença entre os dois grupos, em ciclones por ano. Cores fortes: maior que o dobro da variação esperada por acaso. Uma diferença não prova a causa.",
+    cursorDifference: (v, g, km) => `${v} por ano a mais em ${g}, a até ${km} km`,
     legend: { track: "Ciclones que passam a até", genesis: "Ciclones que nascem a até", peak: "Ciclones no pico a até", lysis: "Ciclones que terminam a até" },
     unit: "por ano",
     below: (v) => `menos de ${v}`,
@@ -56,6 +64,12 @@ export const analysis: typeof en = {
     bias:
       "O catálogo só guarda ciclones que cruzam o Atlântico Sul ou nascem sobre a América do Sul. Fora da linha tracejada, perto dela e sobre o continente houve mais ciclones do que o mapa mostra.",
     cursor: (v, km) => `${v} por ano a até ${km} km`,
+  },
+
+  modes: {
+    exposure: (n, s, many) => `${n} meses, em ${s} ${p(many, "período", "períodos")}.`,
+    never: (m) => `Nenhum mês de: ${m}.`,
+    note: "As taxas são por ano, como se a fase durasse o ano inteiro (ou todos os meses escolhidos), com o mesmo peso para cada mês do calendário. Com poucos períodos, um único evento pode decidir o resultado.",
   },
 
   place: {
@@ -70,6 +84,8 @@ export const analysis: typeof en = {
     rate: { track: "passaram a até", genesis: "nasceram a até", peak: "tiveram o pico a até", lysis: "terminaram a até" },
     perYear: (v) => `${v} por ano`,
     everyYear: (first, last, n) => `${n} anos do filtro, de ${first} a ${last}`,
+    everyMonth: (n) => `${n} meses das fases escolhidas`,
+    monthsGenesis: "Mês da gênese (ciclones por ano)",
     months: "Mês da passagem (ciclones por ano)",
     monthsEvent: "Mês (ciclones por ano)",
     intensity: (v) => `${v} dos ciclones enquanto estavam ali`,
@@ -88,6 +104,8 @@ export const analysis: typeof en = {
     years: "Ciclones por ano",
     yearsNote:
       "Ano da gênese. Não leia uma tendência aqui: os satélites e as outras observações que alimentam o ERA5 mudaram muito de 1979 a 2020, e só isso já pode mudar quantos ciclones são encontrados.",
+    yearsModes: "Ciclones por mês contado",
+    yearsModesNote: "Ciclones de cada ano divididos pelos meses dele nas fases escolhidas. Um ano com poucos meses sobe e desce muito.",
     monthly: "Ciclo do ano",
     monthlyNote: "Número médio de ciclones que nascem em cada mês.",
     duration: "Duração",
@@ -109,7 +127,7 @@ export const analysis: typeof en = {
       "Ordem das fases encontradas pelo CycloPhaser. As fases são detectadas por um método de computador; um ciclone pode pular ou repetir alguma.",
     classic: (pct) => `${pct}% têm exatamente as quatro fases tradicionais, uma vez cada: incipiente, intensificação, maturidade e decaimento.`,
     otherSequences: (n) => `Outras ${n} ordens`,
-    units: { days: "dias", hours: "horas", km: "km", kmh: "km/h", vor: "×10⁻⁵ s⁻¹", ms: "m/s", m: "m", celsius: "°C", cyclones: "ciclones", share: "% dos ciclones", perYear: "por ano" },
+    units: { days: "dias", hours: "horas", km: "km", kmh: "km/h", vor: "×10⁻⁵ s⁻¹", ms: "m/s", m: "m", celsius: "°C", cyclones: "ciclones", share: "% dos ciclones", perYear: "por ano", perMonth: "ciclones por mês" },
     summary: (median, lo, hi, unit) => `Mediana de ${median} ${unit}; 8 em cada 10 entre ${lo} e ${hi}.`,
     orMore: (v) => `${v} ou mais`,
     numbers: "Ver os números",
@@ -166,6 +184,7 @@ export const analysis: typeof en = {
       "Cada cor responde a uma pergunta: em um ano normal, quantos ciclones tiveram o centro a até a distância escolhida deste ponto? Cada ciclone conta uma vez em cada lugar, mesmo que fique ali por dias.",
       "Como todos os círculos têm a mesma área, os valores podem ser comparados em qualquer latitude. Eles dependem da distância: um círculo maior pega mais ciclones.",
       "O vento e a chuva de um ciclone vão muito além do centro. Um lugar pode sentir um ciclone que passou fora do círculo.",
+      "Com dois grupos, o mapa pode mostrar a diferença entre eles, A menos B: onde um deles tem mais ciclones. É a melhor forma de ver o El Niño ou o SAM, porque eles mudam mais por onde os ciclones passam do que quantos são.",
     ],
     stats: [
       "Cada gráfico mostra os ciclones que atendem aos filtros à esquerda. As barras dizem quantos deles caem em cada faixa.",

@@ -250,8 +250,10 @@ export const GRID_COLS = (GRID.east - GRID.west) / GRID.step + 1;
  * Counter of cyclones at each grid point (row 0 = south): `add(k)` counts one cyclone. `phase` is
  * an index in `t.phases`, or null for the whole life; it only matters for passages.
  */
-function counter(t: Tracks, kind: DensityKind, km: number, phase: number | null) {
+function counter(t: Tracks, kind: DensityKind, km: number, phase: number | null, weight?: (k: number) => number) {
   const out = new Float32Array(GRID_ROWS * GRID_COLS);
+  const squares = new Float32Array(weight ? out.length : 0);
+  let w1 = 1;
   const seen = new Int32Array(out.length).fill(-1);
   const reach = km / EARTH_KM / RAD;
   const s2 = Math.sin(km / (2 * EARTH_KM)) ** 2;
@@ -286,7 +288,8 @@ function counter(t: Tracks, kind: DensityKind, km: number, phase: number | null)
       for (let i = r * GRID_COLS + c0; i <= r * GRID_COLS + c1; i++) {
         if (seen[i] !== k) {
           seen[i] = k;
-          out[i]++;
+          out[i] += w1;
+          if (weight) squares[i] += w1 * w1;
         }
       }
     }
@@ -295,6 +298,7 @@ function counter(t: Tracks, kind: DensityKind, km: number, phase: number | null)
   // is lost between them), so the hours in between are skipped, except the last of a stretch.
   const skip = km / 5;
   const add = (k: number) => {
+    if (weight) w1 = weight(k);
     if (kind !== "track") {
       const i = eventAt(t, k, kind);
       return mark(k, t.lat[i], t.lon[i]);
@@ -314,7 +318,7 @@ function counter(t: Tracks, kind: DensityKind, km: number, phase: number | null)
     });
     if (waiting) mark(k, ...(waiting as [number, number]));
   };
-  return { out, add };
+  return { out, squares, add };
 }
 
 export function density(
@@ -325,11 +329,17 @@ export function density(
   return out;
 }
 
-/** The same in short slices, so that the page keeps answering; null when `stop()` says so. */
+/** Sum of the weights of the cyclones at each grid point, and of their squares (the variance of a count). */
+export interface Density {
+  rate: Float32Array;
+  variance: Float32Array;
+}
+
+/** The same with a weight for each cyclone, in short slices, so that the page keeps answering; null when `stop()` says so. */
 export async function densityInSlices(
-  t: Tracks, chosen: ArrayLike<number>, kind: DensityKind, km: number, phase: number | null, stop: () => boolean
-): Promise<Float32Array | null> {
-  const { out, add } = counter(t, kind, km, phase);
+  t: Tracks, chosen: ArrayLike<number>, kind: DensityKind, km: number, phase: number | null, weight: (k: number) => number, stop: () => boolean
+): Promise<Density | null> {
+  const { out, squares, add } = counter(t, kind, km, phase, weight);
   let since = performance.now();
   for (let j = 0; j < chosen.length; j++) {
     add(chosen[j]);
@@ -339,7 +349,36 @@ export async function densityInSlices(
       since = performance.now();
     }
   }
-  return stop() ? null : out;
+  return stop() ? null : { rate: out, variance: squares };
+}
+
+/** Part of the area of the map (0–1) where a difference is clear, inside the region with every cyclone (60–20° S, 65° W–20° E). */
+export function clearShare(clear: Uint8Array): number {
+  let all = 0, n = 0;
+  for (let lat = -60; lat <= -20; lat += GRID.step) {
+    const w = Math.cos(lat * RAD);
+    for (let lon = -65; lon <= 20; lon += GRID.step) {
+      all += w;
+      n += w * clear[((lat - GRID.south) / GRID.step) * GRID_COLS + (lon - GRID.west) / GRID.step];
+    }
+  }
+  return n / all;
+}
+
+/** Below this number of cyclones, both groups together, a difference is never called clear. */
+const MIN_FOR_DIFFERENCE = 10;
+
+/**
+ * A − B, and where it is clear: larger than twice the scatter expected if each cyclone came on its own (Poisson
+ * counts). Cyclones come in spells and years differ, so the real scatter is larger: this is a minimum demand.
+ */
+export function difference(a: Density, b: Density): { rate: Float32Array; clear: Uint8Array } {
+  const rate = a.rate.map((v, i) => v - b.rate[i]);
+  const size = (d: Density, i: number) => (d.variance[i] ? d.rate[i] ** 2 / d.variance[i] : 0);
+  const clear = Uint8Array.from(rate, (v, i) =>
+    Math.abs(v) > 2 * Math.sqrt(a.variance[i] + b.variance[i]) && size(a, i) + size(b, i) >= MIN_FOR_DIFFERENCE ? 1 : 0
+  );
+  return { rate, clear };
 }
 
 /** Edges of nine bands from round steps (1, 2, 2.5, 4 or 5 × 10ⁿ), so that the largest value fits the last ones. */

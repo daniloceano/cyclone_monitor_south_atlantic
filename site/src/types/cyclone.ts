@@ -353,6 +353,8 @@ export interface FilterState {
    * and applies it; empty array means "all orders".
    */
   sequences: string[];
+  /** Phases of El Niño / La Niña and SAM (lib/modes.ts), only on the same page; empty array means "any". */
+  modes: string[];
 }
 
 export const EMPTY_INTENSITY: IntensityFilterState = {
@@ -371,6 +373,7 @@ export const EMPTY_FILTERS: FilterState = {
   explosiveOnly: false,
   intensity: EMPTY_INTENSITY,
   sequences: [],
+  modes: [],
 };
 
 /**

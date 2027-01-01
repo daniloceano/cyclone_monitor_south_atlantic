@@ -18,7 +18,7 @@ const SOURCE_GROUPS: { group: keyof AboutMessages["groups"]; keys: string[] }[] 
   { group: "cps", keys: ["cyclone_phase_space"] },
   {
     group: "phases",
-    keys: ["lifecycle_phases", "explosive_deepening", "goes16_abi", "gridsat_b1", "era5", "era5_fields", "era5_ocean", "sedimentary_basins"],
+    keys: ["lifecycle_phases", "explosive_deepening", "goes16_abi", "gridsat_b1", "era5", "era5_fields", "era5_ocean", "climate_modes", "sedimentary_basins"],
   },
   { group: "notable", keys: ["notable_navy", "notable_catarina", "notable_ibtracs", "cps_notable"] },
 ];

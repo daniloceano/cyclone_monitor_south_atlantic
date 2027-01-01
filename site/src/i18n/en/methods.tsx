@@ -56,6 +56,8 @@ export const methods = {
       ["Wind and waves in the statistics", "Highest value within 1000 km of the centre, every 6 hours; each point belongs to the nearest cyclone", "Articles use from 500 to 1500 km. The wind filter of the map uses that of the catalogue, within 6°"],
       ["Wind of the cyclone at a place", "Within 1000 km of the centre; where two cyclones overlap, the nearest", "In a sample of 1979 to 2020, the excess of rare wind is almost gone near this distance"],
       ["Waves of the cyclone", "Followed back for up to 72 hours, until 1000 km from the centre or until land", "An approximation: direction and period are of the whole sea"],
+      ["El Niño and La Niña", "RONI index of NOAA at ±0.5 °C or beyond for five seasons in a row; weak below 1.0, moderate below 1.5, strong from 1.5. Strength of the month of genesis", "RONI removes the warming of the whole tropics. The strength is of the month, not of the peak of the event"],
+      ["SAM", "Monthly index of NOAA; positive from +1, negative from −1", "As in Reboita et al. (2009). Months between are neither"],
       ["What is rare", "Values exceeded in 10%, 5% and 1% of the times from 1979 to 2020, at the same place", "Rare does not mean dangerous"],
       ["Normal sea temperature", "Mean of the same time of year in 1991–2020", "The warming of the ocean is not removed"],
     ] as [string, string, string][],
@@ -115,7 +117,20 @@ export const methods = {
           </P>
           <P>
             <strong>Two groups.</strong> The bars show the percentage of the cyclones of each group. The same cyclone may be in
-            both. No statistical test is made: a small difference may be chance.
+            both. The charts have no statistical test: a small difference may be chance.
+          </P>
+          <P>
+            <strong>El Niño and SAM.</strong> Each cyclone takes the phase of the month in which it was born. A strong El Niño is
+            mostly in summer, so each month of the calendar is averaged over its own months in the phase, and then the months are
+            added: the seasons weigh the same in both groups. Articles on the region (Reboita et al. 2009 and 2015) find that these
+            modes change little how many cyclones there are and more where they go. The Indian Ocean Dipole, the Pacific–South
+            American pattern and the Madden–Julian Oscillation are not here: the evidence for the cyclones of this region is weaker
+            or there is no simple monthly index.
+          </P>
+          <P>
+            <strong>Difference between two maps.</strong> Strong colours mark differences above twice the scatter of a count in which
+            each cyclone comes on its own, with at least ten cyclones. We moved the phases to other years, eight times: by chance,
+            the strong colours covered from 1 to 6% of the South Atlantic almost always. Differences of this size mean little.
           </P>
           <P>
             <strong>Type (CPS).</strong> Only the cyclones of the previous catalogue have a type. With this filter, the number

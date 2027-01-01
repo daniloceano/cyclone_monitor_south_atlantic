@@ -53,6 +53,8 @@ export const methods: MethodsMessages = {
       ["Vento e ondas nas estatísticas", "O maior valor a até 1000 km do centro, de 6 em 6 horas; cada ponto é do ciclone mais próximo", "Artigos usam de 500 a 1500 km. O filtro de vento do mapa usa o do catálogo, a até 6°"],
       ["Vento do ciclone num lugar", "A até 1000 km do centro; onde dois ciclones se cruzam, o mais próximo", "Numa amostra de 1979 a 2020, o excesso de ventos raros quase some perto dessa distância"],
       ["Ondas do ciclone", "Seguidas de volta por até 72 horas, até 1000 km do centro ou até a terra", "Aproximação: a direção e o período são de todo o mar"],
+      ["El Niño e La Niña", "Índice RONI, da NOAA, em ±0,5 °C ou além por cinco trimestres seguidos; fraco abaixo de 1,0, moderado abaixo de 1,5, forte a partir de 1,5. Vale a força do mês da gênese", "O RONI desconta o aquecimento de todo o trópico. A força é a do mês, não a do pico do evento"],
+      ["SAM", "Índice mensal da NOAA; positivo a partir de +1, negativo a partir de −1", "Como em Reboita et al. (2009). Os meses no meio não são nem um nem outro"],
       ["O que é raro", "Valores passados em 10%, 5% e 1% dos horários de 1979 a 2020, no mesmo lugar", "Raro não quer dizer perigoso"],
       ["Temperatura normal do mar", "Média da mesma época do ano em 1991–2020", "O aquecimento do oceano não é descontado"],
     ],
@@ -112,7 +114,19 @@ export const methods: MethodsMessages = {
           </P>
           <P>
             <strong>Dois grupos.</strong> As barras mostram a porcentagem dos ciclones de cada grupo. Um mesmo ciclone pode
-            estar nos dois. Nenhum teste estatístico é feito: uma diferença pequena pode ser acaso.
+            estar nos dois. Os gráficos não têm teste estatístico: uma diferença pequena pode ser acaso.
+          </P>
+          <P>
+            <strong>El Niño e SAM.</strong> Cada ciclone recebe a fase do mês em que nasceu. Um El Niño forte acontece mais no verão;
+            por isso, cada mês do calendário tem a sua própria média dentro da fase, e só depois os meses são somados: as estações
+            pesam igual nos dois grupos. Artigos sobre a região (Reboita et al. 2009 e 2015) mostram que esses modos mudam pouco
+            quantos ciclones há e mais por onde eles passam. O dipolo do Índico, o padrão Pacífico–América do Sul e a oscilação de
+            Madden–Julian não estão aqui: a evidência para os ciclones daqui é mais fraca ou não há um índice mensal simples.
+          </P>
+          <P>
+            <strong>Diferença entre dois mapas.</strong> Cores fortes marcam diferenças acima do dobro da variação de uma contagem em
+            que cada ciclone vem por conta própria, com pelo menos dez ciclones. Trocamos as fases de ano oito vezes: por acaso, as
+            cores fortes cobriram quase sempre de 1 a 6% do Atlântico Sul. Diferenças desse tamanho dizem pouco.
           </P>
           <P>
             <strong>Tipo (CPS).</strong> Só os ciclones do catálogo anterior têm tipo. Com esse filtro, o número de ciclones por
