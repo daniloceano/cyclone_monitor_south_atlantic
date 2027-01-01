@@ -35,7 +35,11 @@ export default function DownloadButton({
         className="px-2 py-1 text-xs rounded border border-blue-200 text-blue-700 bg-white hover:bg-blue-50 disabled:opacity-50 text-left"
         data-testid={testId}
       >
-        ⭳ {state === "working" ? m.analysis.actions.working : label}
+        {/* Drawn, not a character: some fonts do not have the arrow. */}
+        <svg viewBox="0 0 16 16" className="inline w-3.5 h-3.5 -mt-0.5 mr-1" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
+        </svg>
+        {state === "working" ? m.analysis.actions.working : label}
       </button>
       {state === "failed" && <span role="alert" className="text-xs text-red-700">{m.analysis.actions.failed}</span>}
     </span>
