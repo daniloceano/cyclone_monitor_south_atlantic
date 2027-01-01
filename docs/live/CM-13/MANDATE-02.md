@@ -7,7 +7,7 @@ For **Claude Code on Danilo's Mac**. **Swell is not used: no connection to it.**
 
 ## What is published
 
-- **Code:** `main` with site PRs #54 (comparison map) and #55 (statistics by groups) and the one of the climate modes (title "El Niño (RONI) and SAM"). The live commit, in [PUBLISH_MASTER.md](PUBLISH_MASTER.md), must be its
+- **Code:** `main` with site PRs #54 (comparison map) and #55 (statistics by groups) and #56 (El Niño and SAM). The live commit, in [PUBLISH_MASTER.md](PUBLISH_MASTER.md), must be its
   ancestor; if it is not, stop. Say in the report what else enters with it.
 - **Data:** new folder `cp -al` of the live `2026-12-31-cm13`, named with the day and `-cm13b`, with **one file replaced**: `sources.json` of the commit (remove the
   link before writing). `analysis/fields.json`, `fields.bin.gz` and `modes.json` are part of the code.
