@@ -10,26 +10,26 @@ Danilo decides the scientific definitions (how to count, normalise, season, regi
 
 | Task | State | Notes |
 |---|---|---|
-| T1 — Compact file with the positions of every cyclone | made | F1 |
+| T1 — Compact file with the positions of every cyclone | done | F1 |
 | T2 — Way of counting for the density maps | decided 2026-12-31 | Danilo: circle around the place |
-| T3 — New tab: maps, click on a place | made | |
-| T4 — New tab: statistics, one cyclone within the distribution, comparison | made | |
-| T5 — Download of one cyclone and of the filtered list, with citation and licence | made | |
-| T6 — About split into Data and Methods (I-34) | made | |
-| T7 — Waves of a cyclone stop at land (I-46) | made | |
-| T8 — Preview, publication, acceptance | published 2026-12-31, 20:00 BRT: [PUBLISH_MASTER.md](PUBLISH_MASTER.md); waiting for acceptance | Not accepted yet: adjustments below. Comparison map cut the second cyclone: fixed in the code (F3), enters with the next site change |
+| T3 — New tab: maps, click on a place | done | |
+| T4 — New tab: statistics, one cyclone within the distribution, comparison | done | |
+| T5 — Download of one cyclone and of the filtered list, with citation and licence | done | |
+| T6 — About split into Data and Methods (I-34) | done | |
+| T7 — Waves of a cyclone stop at land (I-46) | done | |
+| T8 — Preview, publication, acceptance | done: published 2026-12-31, 20:00 BRT ([PUBLISH_MASTER.md](PUBLISH_MASTER.md)); accepted with the adjustments (T15) | |
 
 ### Adjustments asked by Danilo (2026-12-31, 20:26 BRT)
 
 | Task | State | Notes |
 |---|---|---|
-| T9 — Statistics of wind, waves and sea temperature; LEC and CPS later | made | F4, F5. Pressure waits for I-40 |
-| T10 — Filters that combine: order of the phases, type, explosive, region, and statistics of one phase only or near one place | made | CPS exists for 6,047 cyclones only: the page says so (6,059 come from the previous catalogue, 12 of them without CPS data) |
-| T11 — Cyclones per year as a line | made | |
-| T12 — Compare the statistics of two groups of filters | made | Address holds both (`vs`) |
+| T9 — Statistics of wind, waves and sea temperature; LEC and CPS later | done | F4, F5. Pressure waits for I-40 |
+| T10 — Filters that combine: order of the phases, type, explosive, region, and statistics of one phase only or near one place | done | CPS exists for 6,047 cyclones only: the page says so (6,059 come from the previous catalogue, 12 of them without CPS data) |
+| T11 — Cyclones per year as a line | done | |
+| T12 — Compare the statistics of two groups of filters | done | Address holds both (`vs`) |
 | T13 — Articles on cyclones worldwide: what is missing here | done | F6; ideas I-47 to I-51 |
-| T14 — El Niño / La Niña (RONI) by strength, and SAM positive / negative (asked 2026-12-31, 21:38 BRT) | made | F7. With a map of the difference between two groups |
-| T15 — Publish the adjustments | published 2026-12-31, 22:12 BRT, checked from outside by the child; waiting for acceptance | The symbol of the download button showed as an empty box: fixed in the code, enters with the next site change |
+| T14 — El Niño / La Niña (RONI) by strength, and SAM positive / negative (asked 2026-12-31, 21:38 BRT) | done | F7. With a map of the difference between two groups |
+| T15 — Publish the adjustments | published 2026-12-31, 22:12 BRT, checked from outside by the child; **accepted by Danilo 2027-01-01, 08:41 BRT** | The symbol of the download button showed as an empty box: fixed in the code, enters with the next site change |
 | T14 — Tests, preview, publication together with F3 | preview sent 2026-12-31, 21:25 BRT | |
 
 ## Findings

@@ -6,7 +6,7 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2026-12-31, evening (CM-18 closed)._
+_Last updated: 2027-01-01 (first step of CM-13 accepted)._
 
 > **Swell:** back since 2026-12-28 ([check](SWELL_CHECK_2026-12-28.md)). Rule: [AGENTS.md § 9](../../AGENTS.md#9-access-to-swell), one front at a
 > time. Danilo's MPAS project also reads logs there every 10 to 15 minutes, for several days: **every connection needs his ok.** On
@@ -22,11 +22,11 @@ _Last updated: 2026-12-31, evening (CM-18 closed)._
 > 3. **CM-07:** CPS of the whole catalogue, when the LEC ends and is checked.
 > 4. **CM-17:** video, second version accepted; last scenes and release wait for CM-06, CM-07 and CM-13. It must not go out saying that the
 >    LEC and the CPS exist for every cyclone before that is true.
-> 5. **CM-13:** first step live since 2026-12-31, with I-46; adjustments asked by Danilo in progress. Second step (LEC, CPS, explosive cyclones) after 1, 3 and I-40.
+> 5. **CM-13:** first step live and accepted on 2027-01-01, with Danilo's adjustments, El Niño and SAM. Second step (LEC, CPS, explosive cyclones) after 1, 3 and I-40.
 >
 > Done on 2026-12-31: CM-14 and CM-18, live on MASTER and accepted.
 >
-> **Small, without priority:** I-46 (waves of a cyclone do not cross land, approved by Danilo) goes with the next site change of any open front. I-44 (whole track line) and I-45 (notice where the fields end) went live with CM-18 on 2026-12-31.
+> **Small, without priority:** the symbol of the download button (fixed in the code, PR #57) goes with the next site change of any front. I-46 went live with CM-13. I-44 (whole track line) and I-45 (notice where the fields end) went live with CM-18 on 2026-12-31.
 >
 > **Publishing:** `main` can be published again over the data that are live since CM-14.
 
@@ -80,7 +80,7 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 | CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `waiting` (opened 2026-12-29; copied, tested and paths switched 2026-12-31; waits for CM-14 and CM-06 to delete the originals and move the LEC) | 2026-12-29 | [CM-15/](CM-15/) |
 | CM-17 | Promotional video of the tool, in English | `waiting` (opened 2026-12-31; second version accepted by Danilo 2026-12-31; checked against CM-14 live; waits for CM-06, CM-07 and CM-13 for the last scenes and the release) | 2026-12-31 | [CM-17/](CM-17/) |
 | CM-18 | Period, energy and origin of the waves (I-43, I-38) | `done` 2026-12-31 (accepted by Danilo; [handoff](CM-18/HANDOFF.md)); live on MASTER | 2026-12-31 | [CM-18/](CM-18/) |
-| CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `active` (first step live since 2026-12-31; adjustments asked by Danilo in progress; second step after CM-06, CM-07 and the two decisions of I-40) | 2026-12-31 | [CM-13/](CM-13/) |
+| CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `waiting` (first step accepted by Danilo 2027-01-01; second step after CM-06, CM-07 and the two decisions of I-40) | 2026-12-31 | [CM-13/](CM-13/) |
 
 ### Review report of the parallel fronts (not a front)
 

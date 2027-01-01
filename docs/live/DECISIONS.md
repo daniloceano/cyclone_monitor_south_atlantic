@@ -11,6 +11,12 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 | _(none at the moment)_ | | |
 
 
+## 2027-01-01
+
+| Decision | Rationale |
+|---|---|
+| **First step of CM-13 accepted on the live site, with the adjustments.** The second step (LEC, CPS, explosive cyclones) waits for CM-06, CM-07 and the two decisions of I-40. | Danilo, decision card "Aceitar", 08:41 BRT, after the publication of 22:12. |
+
 ## 2026-12-31
 
 | Decision | Rationale |
