@@ -109,7 +109,7 @@ Only the top of the page was looked at. Firefox is not installed. Real phones: n
 ### Seen, not fixed
 
 - The symbol before "Download" (`⭳`, `DownloadButton.tsx`) shows as an empty narrow box in Safari and in the Chrome screenshots. Cosmetic.
-- The notice about the type says CPS is known for 6,047 cyclones; T10 in [TASKS.md](TASKS.md) notes 6,059. Cause not investigated.
+- The notice about the type says CPS is known for 6,047 cyclones; T10 in [TASKS.md](TASKS.md) notes 6,059. Explained by the child, 2027-01-01: 6,059 are the cyclones of the previous catalogue, 12 of them have no CPS data; the page is right and the note was corrected.
 
 ### Clean-up
 
