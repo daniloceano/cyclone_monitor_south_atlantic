@@ -64,3 +64,66 @@ Removed: this mandate's work folder on the web machine. No temporary file on Swe
 | `2026-12-24-cm16` | older | 649 MB |
 | `2026-12-16-b` | older | 544 MB |
 | `2026-12-24-cm07`, `-cm12`, `2026-12-20-cm05` | older | 18 MB each |
+
+## Mandate 02 (2026-12-31): the adjustments
+
+**PUBLISHED on 2026-12-31, 22:12 BRT. This is the live version.** Every check of [MANDATE-02.md](MANDATE-02.md) passed; the site was not rolled back.
+Waiting for Danilo's look. By Claude Code on Danilo's Mac, through the MASTER session Danilo had open. Swell was not contacted.
+
+| Item | Value |
+|---|---|
+| Code | `199f554` (`main`; site files as in the merge of PR #56, `d991e13`); replaces `c857bc8`, its ancestor, checked on the web machine (the live site was its build) |
+| What else entered | only CM-13: PRs #54, #55 and #56 and documents |
+| Data | folder `2026-12-31-cm13b`: `2026-12-31-cm13` as hard links (1,552,995 files, same number), with `sources.json` and `SOURCES.md` of the commit; the previous live folder's files kept their sha256 |
+| Data did not change | live `summary.json`: 25,508 cyclones, IDs 19790001 to 20201216; the digest of the live `details/*.json` = `input_sha256` of `analysis/meta.json` |
+| Build | `npm ci`, lint, static build; `out/data/` all hard links of the new folder |
+| Tests | `test:analysis` **20/20** (on the Mac, Node 25); smoke test **11/11** |
+| Publication | 22:07:44 to 22:13:28; file list identical (1,554,751), `publish/data` the same links as the new folder, sha256 identical for 3,855 files |
+| Rollback copy `.prev` | the `c857bc8` site (mandate 01), 1,554,747 files, all hard links. Command: `rsync -a --delete <PUBLISH_DIR>.prev/ <PUBLISH_DIR>/` |
+| Space | 1.1 TB and 155 million inodes free, before and after |
+| Cost | none |
+
+### Live site (headless Chrome, 1440 x 900 and 390 x 800, Portuguese and English)
+
+**No console, page or HTTP error in any view.**
+
+- `analysis/?a=stats`: **25,508** cyclones, years as a line, nine charts and the phases; median of the highest waves **6.0 m**, of the wind **18.5 m/s**.
+- Two groups: A **324**, B **630**, table of the two; median of the waves **4.9** and **6.6 m**. A season chosen with B active changed only B (410);
+  "Stop comparing" removed it; the list downloads as CSV (410 rows, sources in the first lines).
+- Phase and type: **33** cyclones and the notice about the type.
+- SAM positive (**4,607**) and negative (**3,294**), map of the difference, "clear difference in **29%**"; the button El Niño (A) and La Niña (B) gives
+  **6,913** and **7,026**.
+- `analysis/?k=peak`: map with colours.
+- Two cyclones: **both** tracks inside the map, in both orders, 8 of 8 tries. The defect of mandate 01 is fixed.
+- Santos **583** cyclones, **13.9 per year**; a click elsewhere 114.0 per year; Winter 6,966 cyclones; map filter → "Maps and statistics" → back keeps it (937).
+- About (Data, Methods); 20090712 wave hours; CSV of one cyclone; layers of CM-14 and CM-18: the 36 views give the same 36 values as at the CM-18
+  publication; period and energy, arrows, click on the track and gallery as before.
+- `analysis/fields.bin.gz` by `curl`: 200, sha256 of `fields.json`; `tracks.bin.gz` and `modes.json` identical to the repository; live `sources.json`
+  is the commit's. No `Content-Encoding`.
+- Phone size, seven views: no horizontal overflow.
+- Screenshots: `screens/live2_*.webp`.
+
+**Safari** (on the Mac), second address (two groups): the page opens with A 324 and B 630, the table shows the same numbers and the years line is drawn.
+Only the top of the page was looked at. Firefox is not installed. Real phones: not checked.
+
+### Seen, not fixed
+
+- The symbol before "Download" (`⭳`, `DownloadButton.tsx`) shows as an empty narrow box in Safari and in the Chrome screenshots. Cosmetic.
+- The notice about the type says CPS is known for 6,047 cyclones; T10 in [TASKS.md](TASKS.md) notes 6,059. Cause not investigated.
+
+### Clean-up
+
+Removed: this mandate's work folder on the web machine. Kept on the Mac: `~/cm13b_publish/` (scripts and logs). A Safari tab with the site was left open.
+
+**Listed, not deleted.** Web machine, a file shared by hard links counted once, in the first folder that holds it:
+
+| Folder | What | Size |
+|---|---|---|
+| `2026-12-31-cm13b` | **live** | 65 GB (most of it shared with the older ones) |
+| `2026-12-31-cm13` | data of `.prev` | 73 MB beyond it |
+| `2026-12-31-cm18` | older | 73 MB |
+| `2026-12-29-cm14` | older | 71 MB |
+| `2026-12-23-cm11` | older | 769 MB |
+| `2026-12-24-cm16` | older | 649 MB |
+| `2026-12-16-b` | older | 544 MB |
+| `2026-12-24-cm07`, `-cm12`, `2026-12-20-cm05` | older | 18 MB each |

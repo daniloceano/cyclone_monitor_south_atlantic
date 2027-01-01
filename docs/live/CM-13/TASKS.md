@@ -29,7 +29,7 @@ Danilo decides the scientific definitions (how to count, normalise, season, regi
 | T12 — Compare the statistics of two groups of filters | made | Address holds both (`vs`) |
 | T13 — Articles on cyclones worldwide: what is missing here | done | F6; ideas I-47 to I-51 |
 | T14 — El Niño / La Niña (RONI) by strength, and SAM positive / negative (asked 2026-12-31, 21:38 BRT) | made | F7. With a map of the difference between two groups |
-| T15 — Publish the adjustments | authorised 2026-12-31, 21:55 BRT: [MANDATE-02.md](MANDATE-02.md) | Then Danilo's acceptance |
+| T15 — Publish the adjustments | published 2026-12-31, 22:12 BRT: [PUBLISH_MASTER.md](PUBLISH_MASTER.md), Mandate 02; waiting for acceptance | Comparison map fix (F3) is live |
 | T14 — Tests, preview, publication together with F3 | preview sent 2026-12-31, 21:25 BRT | |
 
 ## Findings
