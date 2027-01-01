@@ -1,7 +1,7 @@
-"""Original soundtrack for the film: 100 BPM, 41 bars of 2.4 s, D minor -> F major lift. No samples; numpy only."""
+"""Original soundtrack for the film: 100 BPM, 46 bars of 2.4 s, D minor -> F major lift. No samples; numpy only."""
 import numpy as np, wave
 from numpy.fft import rfft,irfft
-SR=48000; BAR=2.4; N=41; L=int(SR*(N*BAR+1.5)); rng=np.random.default_rng(17)
+SR=48000; BAR=2.4; N=46; L=int(SR*(N*BAR+1.5)); rng=np.random.default_rng(17)
 mix=np.zeros((L,2)); wet=np.zeros((L,2))
 f=lambda m:440*2**((m-69)/12)
 def add(sig,t,pan=0,g=1,w=0.3):
@@ -33,7 +33,7 @@ for b in range(N):
     if b>=N-1: r,ch=53,[65,69,72,77]
     lvl=.10 if b<4 else .12
     for i,m in enumerate(ch): add(pad(m-12 if b<4 else m,BAR,700 if b<4 else 1500),t0,(-.6,-.2,.2,.6)[i],lvl,.6)
-    full=(6<=b<26) or (32<=b<38)
+    full=(6<=b<26) or (32<=b<43)
     if b>=3 and b<N-2:
         for k in range(8):
             if b<4 and k<4: continue
@@ -47,7 +47,7 @@ for b in range(N):
     elif b<4: add(bass(38,2.4),t0,0,.11,.05)
 # storm bed under the hook, risers into the title and the end card
 add(wind(4.2,True),0,-.3,.20,.5); add(wind(4.2,True),0.3,.3,.16,.5); add(wind(3,False),4.2,0,.2,.5)
-for b in (6,38): add(wind(2.4,True),(b)*BAR-2.4,0,.22,.4); add(kick(),b*BAR,0,.6,.6); add(lp(rng.standard_normal(int(SR*2.5))*np.exp(-np.arange(int(SR*2.5))/SR*2.6),5200),b*BAR,0,.09,.6)
+for b in (6,43): add(wind(2.4,True),(b)*BAR-2.4,0,.22,.4); add(kick(),b*BAR,0,.6,.6); add(lp(rng.standard_normal(int(SR*2.5))*np.exp(-np.arange(int(SR*2.5))/SR*2.6),5200),b*BAR,0,.09,.6)
 # clicks of the cursor (seconds): kept in step with film.tsx
 for s in (20.4,22.2,24.6): add(lp(rng.standard_normal(500)*np.exp(-np.arange(500)/60),4200),s,0,.32,.05)
 ir=rng.standard_normal((int(SR*2.2),2))*np.exp(-np.arange(int(SR*2.2))/SR*2.9)[:,None]; ir/=np.sqrt((ir**2).sum(0))

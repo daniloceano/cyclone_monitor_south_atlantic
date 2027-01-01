@@ -8,8 +8,8 @@ const io=Easing.inOut(Easing.cubic), out=Easing.out(Easing.exp);
 const lerp=(f:number,a:number[],b:number[],e=io)=>interpolate(f,a,b,{extrapolateLeft:"clamp",extrapolateRight:"clamp",easing:e});
 const S=(n:string)=>staticFile(`s/${n}.jpg`); const F="Inter, sans-serif";
 
-// ---- order and length of the scenes, in bars of 2.4 s. The statistics scene goes between "named" and "share".
-const PLAN:[string,number][]=[["hook",3],["ask",1],["tracks",4],["search",3],["filters",4],["life",3],["space",2],["atmos",3],["impact",4],["cps",3],["lec",3],["named",3],["share",2],["end",3]];
+// ---- order and length of the scenes, in bars of 2.4 s.
+const PLAN:[string,number][]=[["hook",3],["ask",1],["tracks",4],["search",3],["filters",4],["life",3],["space",2],["atmos",3],["impact",4],["cps",3],["lec",3],["named",3],["stats",5],["share",2],["end",3]];
 export const FRAMES=PLAN.reduce((a,[,n])=>a+n,0)*BAR;
 
 /** A captured screen (1920×1080 CSS px, 2× pixels) with a camera: [frame, centre x, centre y, zoom]. */
@@ -55,11 +55,12 @@ const Tracks=()=>{const f=useCurrentFrame(); const ref=useRef<HTMLCanvasElement>
   <div style={{position:"absolute",left:0,top:0,bottom:0,width:1190,background:INK,transform:`translateX(${(s-1)*1190}px)`,color:"#fff",fontFamily:F,display:"flex",flexDirection:"column",justifyContent:"center",paddingLeft:96}}>
    <div style={{fontSize:132,fontWeight:800,letterSpacing:"-0.04em",lineHeight:.98}}>South Atlantic Cyclone Monitor</div><div style={{fontSize:40,color:"#c5d3e0",marginTop:36,opacity:lerp(f,[172,182],[0,1])}}>25,508 cyclones, one interactive map</div></div></AbsoluteFill>};
 
-const Search=()=>{const f=useCurrentFrame(); const n=f<36?"S_1":f<90?"S_2":f<144?"S_3":"S_4";
+const Search=()=>{const f=useCurrentFrame(); 
  // clicks at 36 (date), 90 (place), 162 (result) of the scene
- const m=f<36?"S_1":f<90?"S_2":f<162?"S_3":"S_4";
- return <AbsoluteFill><Cam keys={[[0,430,640,2.0],[30,420,690,2.3],[96,420,690,2.3],[126,400,760,2.3],[160,400,760,2.3],[186,960,540,1]]}><Shot n={m}/>
-  <div style={{position:"absolute",transform:"none"}}><Cursor keys={[[0,700,900],[32,110,565],[60,110,565],[86,160,617],[110,160,617],[154,150,835],[170,150,835],[200,700,1200]]} clicks={[36,90,162]}/></div></Cam>
+ const m=f<36?"S_1":f<90?"S_2":"S_3";
+ // after the click, a cut to the whole screen (the notice about the LEC, lower in the panel, stays out)
+ return <AbsoluteFill>{f>=166?<Cam keys={[[166,700,420,1.35],[206,800,450,1.2]]} ease={Easing.out(Easing.cubic)}><Shot n="S_4"/></Cam>:<Cam keys={[[0,430,640,2.0],[30,420,690,2.3],[96,420,690,2.3],[126,400,760,2.3],[160,400,760,2.3]]}><Shot n={m}/>
+  <div style={{position:"absolute",transform:"none"}}><Cursor keys={[[0,700,900],[32,110,565],[60,110,565],[86,160,617],[110,160,617],[154,150,875],[170,150,875],[200,700,1200]]} clicks={[36,90,162]}/></div></Cam>}
   <Title t="Search by date and place" sub="30 June 2020, near Rio Grande, Brazil" at="tr" to={166}/></AbsoluteFill>};
 
 const FI:[string,string,string][]=[["F_lp","Filter by region","Genesis at the La Plata basin: 1,886 cyclones"],["F_win","by season","June, July and August: 6,966"],["F_sub","by type","Subtropical: 132 of those classified so far"],["F_exp","by how fast they grew","Explosive cyclones: 2,570"]];
@@ -68,10 +69,11 @@ const FY=[235,200,305,340];
 const Filters=()=>{const f=useCurrentFrame(); const i=Math.min(3,Math.floor(f/72)), g=f-i*72; const [n,t,s]=FI[i]; return <AbsoluteFill><Cam keys={[[0,960,540,1],[22,711,400,1.35]]}><Shot n={n}/><div style={{position:"absolute",left:3,top:FY[i]-17,width:378,height:34,border:`4px solid ${AMBER}`,boxSizing:"border-box",opacity:lerp(g,[6,14],[0,1])}}/></Cam><Sequence from={i*72} layout="none"><Title t={t} sub={s} from={0} at="tr" key={i}/></Sequence></AbsoluteFill>};
 
 const Panel:React.FC<{n:string;w:number;x:number;y:number;h?:number;top?:number;from?:number;children?:any}>=({n,w,x,y,h,top=0,from=0,children})=>{const f=useCurrentFrame(); const s=lerp(f,[from,from+16],[0,1],out); return <div style={{position:"absolute",left:x,top:y,width:w,height:h,overflow:"hidden",background:"#fff",boxShadow:"0 0 0 1px #c4d0d9",clipPath:`inset(${(1-s)*100}% 0 0 0)`}}><Img src={S(n)} style={{width:w,display:"block",marginTop:-top}}/>{children}</div>};
-const Life=()=>{const f=useCurrentFrame(); const i=Math.round(lerp(f,[10,200],[0,56],Easing.linear)); const W=540; return <AbsoluteFill><Cam keys={[[0,786,473,1.27]]} ease={Easing.linear}>{[Math.max(0,i-1),i].map(k=><Shot key={k} n={`P_${String(k).padStart(2,"0")}`}/>)}</Cam>
-  <Panel n="D_vort" w={W} x={1920-W-64} y={56} from={8}><div style={{position:"absolute",left:`${CH.x0+(CH.x1-CH.x0)*i/56}%`,top:`${CH.y0}%`,height:`${CH.y1-CH.y0}%`,width:5,marginLeft:-2,background:INK}}/></Panel>
-  <Title t="Follow its life, hour by hour" sub="From genesis to decay, with objectively detected phases"/></AbsoluteFill>};
-const CH={x0:15.2,x1:90,y0:21.5,y1:57.5};
+// Plot area of each chart, in % of its capture, for the line of the time.
+const Chart:React.FC<{n:string;y:number;h?:number;from:number;i:number;y0:number;y1:number}>=({n,y,h,from,i,y0,y1})=>{const W=480, H=W*(n==="D_vort"?332:325)/360; return <Panel n={n} w={W} x={1920-W-48} y={y} h={h} from={from}><div style={{position:"absolute",left:W*(.128+.8*i/56),top:H*y0,height:H*(y1-y0),width:5,marginLeft:-2,background:INK}}/></Panel>};
+const Life=()=>{const f=useCurrentFrame(); const i=Math.round(lerp(f,[10,200],[0,56],Easing.linear)); return <AbsoluteFill><Cam keys={[[40,786,473,1.27],[200,905,473,1.27]]} ease={Easing.linear}>{[Math.max(0,i-1),i].map(k=><Shot key={k} n={`P_${String(k).padStart(2,"0")}`}/>)}</Cam>
+  <Chart n="D_vort" y={40} h={284} from={8} i={i} y0={.214} y1={.56}/><Chart n="D_wind" y={336} from={20} i={i} y0={.218} y1={.572}/>
+  <Title t="Follow its life, hour by hour" sub="Phases, vorticity and the strongest wind around it"/></AbsoluteFill>};
 
 const Wipe:React.FC<{a:string;b:string;f0:number;len?:number}>=({a,b,f0,len=16})=>{const f=useCurrentFrame(); const w=lerp(f,[f0,f0+len],[0,100]); return <><Shot n={a}/><Shot n={b} clip={`inset(0 ${100-w}% 0 0)`}/></>};
 const Space=()=>{const f=useCurrentFrame(); return <AbsoluteFill><Cam keys={[[0,970,535,1.45],[143,970,535,1.52]]}>{f<90?<Wipe a="L_ir6" b="L_irc6" f0={42} len={18}/>:<Wipe a="L_irc6" b="L_wv6" f0={96} len={18}/>}</Cam><Title t="See it from space" sub="Infrared and water vapour images, 1980 to 2020"/></AbsoluteFill>};
@@ -92,6 +94,14 @@ const Lec=()=>{const f=useCurrentFrame(); return <AbsoluteFill style={{backgroun
 
 const Named=()=>{const f=useCurrentFrame(); return <AbsoluteFill>{f<72?<><Cam keys={[[0,960,540,1.0],[71,700,520,1.25]]}><Shot n="N_list"/></Cam><Title t="Revisit the storms with names" sub="19 notable cyclones, from published positions" at="br"/></>:f<144?<Sequence from={72} layout="none"><Cam keys={[[0,1330,500,1.55],[71,1330,500,1.62]]}><Shot n="N_cat_0327T12"/></Cam><Title t="Catarina, 2004" sub="The first hurricane recorded in the South Atlantic" from={0}/></Sequence>:<Sequence from={144} layout="none"><Cam keys={[[0,1330,500,1.55],[71,1330,500,1.62]]}><Shot n="N_akara"/></Cam><Title t="Akará, 2024" sub="Tropical storm off southern Brazil" from={0}/></Sequence>}</AbsoluteFill>};
 
+const ST:[string,Key[],string,string,"bl"|"tr"][]=[
+ ["A_dens",[[0,1085,600,1.1],[71,1085,610,1.15]],"Map where they pass","Cyclones per year within 500 km","tr"],
+ ["A_santos",[[0,1085,600,1.15],[30,1300,430,1.55]],"Ask about one place","Santos, Brazil: 13.9 cyclones a year within 500 km","bl"],
+ ["A_one",[[0,1100,600,1.12],[71,1100,615,1.17]],"See where one storm stands","Against all 25,508 cyclones","tr"],
+ ["A_cmp",[[0,960,540,1]],"Put two side by side","Track, duration, speed, vorticity and wind","bl"],
+ ["A_sam",[[0,768,470,1.25]],"Compare climate phases","Blue: more with positive SAM. Orange: with negative","bl"]];
+const Stats=()=>{const f=useCurrentFrame(); const i=Math.min(4,Math.floor(f/72)), [n,k,t,u,at]=ST[i]; return <AbsoluteFill><Sequence key={i} from={i*72} layout="none"><Cam keys={k}><Shot n={n}/></Cam><Title t={t} sub={u} at={at} from={i?0:4}/></Sequence></AbsoluteFill>};
+
 const Share=()=>{const f=useCurrentFrame(); return <AbsoluteFill>{f<72?<><Cam keys={[[0,760,420,1.5],[60,700,420,2.05]]}><Shot n="X_explain"/></Cam><Title t="“What am I seeing?”" sub="Plain explanations beside the maps and charts" at="br"/></>:<Sequence from={72} layout="none"><Cam keys={[[0,1500,270,2.0]]}><Shot n={Math.floor(f/24)%2?"X_pt":"X_en"}/></Cam><Title t="Share any view with a link" sub="In English and Portuguese" from={0} at="br"/></Sequence>}</AbsoluteFill>};
 
 const End=()=>{const f=useCurrentFrame(); const w=lerp(f,[0,20],[0,1],out); return <AbsoluteFill style={{background:INK,overflow:"hidden"}}>
@@ -101,8 +111,8 @@ const End=()=>{const f=useCurrentFrame(); const w=lerp(f,[0,20],[0,1],out); retu
    <div style={{fontSize:40,marginTop:34,color:"#c5d3e0",opacity:lerp(f,[14,22],[0,1])}}>Open to everyone, no login</div>
    <div style={{display:"inline-block",marginTop:40,background:AMBER,color:INK,fontWeight:800,fontSize:50,padding:"20px 34px 22px",letterSpacing:"-0.02em",clipPath:`inset(0 ${100-lerp(f,[24,42],[0,100],out)}% 0 0)`}}>master.iag.usp.br/monitor</div>
    <div style={{display:"flex",gap:30,alignItems:"center",marginTop:54,opacity:lerp(f,[40,52],[0,1])}}><div style={{background:"#fff",padding:"14px 20px",display:"flex",gap:26,alignItems:"center"}}><Img src={staticFile("master.png")} style={{height:104}}/><Img src={staticFile("meteo-oceanografia.png")} style={{height:104}}/></div></div>
-   <div style={{fontSize:23,lineHeight:1.5,marginTop:42,color:"#a9bacb",width:1010,opacity:lerp(f,[40,52],[0,1])}}>Data: cyclone tracks by Gramcianinov et al.; ERA5, Copernicus Climate Change Service / ECMWF; GOES-16 and GridSat-B1, NOAA; named cyclones from the Brazilian Navy, McTaggart-Cowan et al. (2006) and IBTrACS, NOAA. Base map: Natural Earth. Full references on the site.</div></div>
+   <div style={{fontSize:23,lineHeight:1.5,marginTop:42,color:"#a9bacb",width:1010,opacity:lerp(f,[40,52],[0,1])}}>Data: cyclone tracks by Gramcianinov et al.; ERA5, Copernicus Climate Change Service / ECMWF; GOES-16 and GridSat-B1, NOAA; Antarctic Oscillation index, NOAA Climate Prediction Center; named cyclones from the Brazilian Navy, McTaggart-Cowan et al. (2006) and IBTrACS, NOAA. Base map: Natural Earth. Full references on the site.</div></div>
   <AbsoluteFill style={{background:"#000",opacity:lerp(f,[204,216],[0,1])}}/></AbsoluteFill>};
 
-const C:Record<string,React.FC>={hook:Hook,ask:Ask,tracks:Tracks,search:Search,filters:Filters,life:Life,space:Space,atmos:Atmos,impact:Impact,cps:Cps,lec:Lec,named:Named,share:Share,end:End};
+const C:Record<string,React.FC>={hook:Hook,ask:Ask,tracks:Tracks,search:Search,filters:Filters,life:Life,space:Space,atmos:Atmos,impact:Impact,cps:Cps,lec:Lec,named:Named,stats:Stats,share:Share,end:End};
 export const Film=()=>{let at=0; return <AbsoluteFill style={{background:INK}}>{PLAN.map(([k,n])=>{const from=at; at+=n*BAR; const X=C[k]; return <Sequence key={k} name={k} from={from} durationInFrames={n*BAR}><X/></Sequence>})}<Audio src={staticFile("music.wav")} volume={.84}/></AbsoluteFill>};
