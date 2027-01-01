@@ -10,11 +10,33 @@ that shows what the tool does. He refines it with the child conversation.
 | T1. Search skills for video and marketing; check cost and licences | done |
 | T2. Script, captures, soundtrack, first version | done |
 | T3. Refine with Danilo | done for now: second version accepted on 2026-12-31 ("Está bom assim") |
-| T4. Replace the LEC of the video by CM-06's official values | waits for CM-06 |
+| T4. Compare the LEC shown in part 1 with CM-06's official values, and tell Danilo if they differ | waits for CM-06 |
 | T5. Compare the wind, wave and sea scenes with the site published by CM-14 | done 2026-12-31: same fields; nothing to replace |
 | T5b. New with CM-14: chart of the strongest wind beside the vorticity one | done in the third version |
-| T6. Statistics scene (between the named storms and the sharing scene) | done in the third version, waiting for Danilo; LEC, CPS and explosive statistics when CM-13 has them |
-| T7. Release | waits for CM-06 and CM-07; date to be confirmed by Danilo |
+| T6. Statistics scene (between the named storms and the sharing scene) | done; third version accepted on 2027-01-01 |
+| T7. Release | part 1 (third version) released by Danilo on 2027-01-01, before the end of CM-06 and CM-07 |
+| T8. Part 2: how cyclones behave (maps, comparisons, statistics) | first version made on 2027-01-01, waiting for Danilo |
+
+## Part 2, first version (2027-01-01)
+
+98.4 s, in English, with its own soundtrack. Asked for by Danilo, to start from a question about behaviour
+instead of a case. It goes from one cyclone (20200575, the one of part 1) to all 25,508, and asks: "How do cyclones behave?"
+
+| Question | Answer shown | Source |
+|---|---|---|
+| Where are they born? | Above all near Patagonia, more than 50 a year within 500 km | map of genesis; counted again from the tracks: 52.5 at 48° S, 63° W |
+| Where are they strongest? | Over the open ocean | map of the peak |
+| Where do they end? | Farther east and south | map of lysis; median genesis 46.7° S, 45.9° W; median lysis 52.4° S, 5.7° E |
+| Where do they pass? | More than 120 a year at the core | map of passages; 133.2 at 52° S, 0° |
+| Does the season matter? | Summer 139, winter 166 a year; clear difference in 67 % of the South Atlantic | page; counted again from the tracks |
+| What about one place? | Rio Grande 45.5, Santos 13.9 a year | panel of the place |
+| What is a typical cyclone like? | 3.3 days, 4,126 km, 18.5 m/s, 6.0 m; eastward in 2 of every 3 | page of statistics |
+| Do they all live the same life? | 27 % go through the four classic phases; 178 orders | page of statistics |
+| Are winter cyclones stronger? | Wind 19.5 against 17.5 m/s; waves 6.6 against 5.2 m; 3.2 against 3.5 days | page of statistics |
+| And the climate? | SAM: clear difference in 29 % of the South Atlantic | page; El Niño is not shown |
+| Was the June 2020 cyclone unusual? | Short, but wind above 97 % and waves above 96 % of all | page of statistics |
+
+LEC and CPS are not in part 2.
 
 ## Third version (2027-01-01)
 
