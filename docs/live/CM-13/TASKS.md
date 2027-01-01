@@ -23,12 +23,12 @@ Danilo decides the scientific definitions (how to count, normalise, season, regi
 
 | Task | State | Notes |
 |---|---|---|
-| T9 — Statistics of wind, waves and sea temperature; LEC and CPS later | in progress | F4, F5. Pressure waits for I-40 |
-| T10 — Filters that combine: order of the phases, type, explosive, region, and statistics of one phase only or near one place | code made | CPS exists for 6,059 cyclones only: the page says so |
-| T11 — Cyclones per year as a line | code made | |
-| T12 — Compare the statistics of two groups of filters | code made | Address holds both (`vs`) |
+| T9 — Statistics of wind, waves and sea temperature; LEC and CPS later | made, waiting for preview | F4, F5. Pressure waits for I-40 |
+| T10 — Filters that combine: order of the phases, type, explosive, region, and statistics of one phase only or near one place | made, waiting for preview | CPS exists for 6,059 cyclones only: the page says so |
+| T11 — Cyclones per year as a line | made, waiting for preview | |
+| T12 — Compare the statistics of two groups of filters | made, waiting for preview | Address holds both (`vs`) |
 | T13 — Articles on cyclones worldwide: what is missing here | done | F6; ideas I-47 to I-51 |
-| T14 — Tests, preview, publication together with F3 | to do | |
+| T14 — Tests, preview, publication together with F3 | preview sent 2026-12-31, 21:25 BRT | |
 
 ## Findings
 
@@ -71,6 +71,11 @@ of the 3,574 cyclones of the first six years, median: 5.5 m (500 km), 5.6 m (667
 
 The fields end at 100° W and 40° E. Near these edges the circle is cut and the highest value may be outside, so hours whose circle crosses them
 have no wind or wave. The waves here are those of the same time; they are not traced back as on the map (CM-14).
+Positions with a value: wind 72 %, waves 72 %, sea temperature 77 %; most of the others are east of the fields. A cyclone that is strongest there shows
+a lower maximum here than in the catalogue. 27 cyclones have no wind at all.
+
+Check of the wind (2003): within 667 km at the same hours, 97.5 % of the values equal the catalogue's within 0.2 m/s; the rest are mostly points nearer to
+another cyclone. The measured values by year, for 500, 667 and 1000 km, are kept in the project's files (`frentes/CM-13/medidas-vento-ondas-mar`).
 
 ### F6 — What articles on cyclones show and this page does not (2026-12-31)
 

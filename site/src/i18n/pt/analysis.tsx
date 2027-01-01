@@ -119,7 +119,7 @@ export const analysis: typeof en = {
     hsNote: (km) =>
       `Maior altura significativa (a medida usual do estado do mar) de 6 em 6 horas, a até ${km} km do centro e mais perto deste ciclone que de qualquer outro, do ERA5. Parte dessas ondas pode ter sido feita por outros ventos.`,
     sstNote: "Média das horas em que o centro está sobre o mar, do ERA5.",
-    missing: (n) => `${n} ciclones não têm valor (sem mar perto do centro, ou fora da área dos dados).`,
+    missing: (n) => `Ciclones sem valor: ${n} (sem mar perto do centro, ou fora da área dos dados).`,
     speedNote: "Comprimento da trajetória horária dividido pela duração.",
     position: "Um ciclone entre os outros",
     positionHint: "Digite o número de um ciclone (por exemplo, tirado do mapa) para ver onde ele fica em cada gráfico.",

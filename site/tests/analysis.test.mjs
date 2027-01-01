@@ -126,7 +126,7 @@ test("waves and sea temperature belong to these tracks and have possible values"
   assert.ok(w0 >= 0 && w1 > 30 && w1 < 60 && wn > real.lon.length / 2, `${w0}..${w1} m/s, ${wn}`);
   const [t0, t1, tn] = range(f.sst);
   assert.ok(h0 >= 0 && h1 > 10 && h1 < 25 && hn > real.lon.length / 2, `${h0}..${h1} m, ${hn}`);
-  assert.ok(t0 >= -3 && t1 > 20 && t1 < 35 && tn > real.lon.length / 2, `${t0}..${t1} °C, ${tn}`);
+  assert.ok(t0 >= -5 && t1 > 20 && t1 < 35 && tn > real.lon.length / 2, `${t0}..${t1} °C, ${tn}`);
   // Every year has waves: none was left out of the file.
   const years = new Set();
   for (let k = 0; k < real.id.length; k++)

@@ -117,7 +117,7 @@ export const analysis = {
     hsNote: (km: string) =>
       `Highest significant height (the usual measure of the sea state) every 6 hours, within ${km} km of the centre and nearer to this cyclone than to any other, from ERA5. Part of these waves may have been made by other winds.`,
     sstNote: "Mean of the hours when the centre is over the sea, from ERA5.",
-    missing: (n: string) => `${n} cyclones have no value (no sea near the centre, or outside the area of the data).`,
+    missing: (n: string) => `Cyclones without a value: ${n} (no sea near the centre, or outside the area of the data).`,
     speedNote: "Length of the hourly track divided by the duration.",
     position: "One cyclone among the others",
     positionHint: "Type the number of a cyclone (for example, from the map) to see where it stands in each chart.",
