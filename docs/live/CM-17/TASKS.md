@@ -15,7 +15,7 @@ that shows what the tool does. He refines it with the child conversation.
 | T5b. New with CM-14: chart of the strongest wind beside the vorticity one | done in the third version |
 | T6. Statistics scene (between the named storms and the sharing scene) | done; third version accepted on 2027-01-01 |
 | T7. Release | part 1 (third version) released by Danilo on 2027-01-01, before the end of CM-06 and CM-07 |
-| T8. Part 2: how cyclones behave (maps, comparisons, statistics) | first version made on 2027-01-01, waiting for Danilo |
+| T8. Part 2: how cyclones behave (maps, comparisons, statistics) | done; first version accepted on 2027-01-01 ("está ótimo") |
 
 ## Part 2, first version (2027-01-01)
 

@@ -701,8 +701,8 @@
       "title": "CM-17 — Vídeo de divulgação",
       "front": "Macroetapa 4 — Ensino, pesquisa e divulgação",
       "mission": "CM-17",
-      "summary": "Vídeos de divulgação em inglês. Parte 1, sobre um ciclone, aceita e divulgada pelo Danilo em 01/01/2027. Parte 2, sobre mapas, comparações e estatísticas, pronta para ele comentar.",
-      "state": "active",
+      "summary": "Vídeos de divulgação em inglês. Parte 1, sobre um ciclone, aceita e divulgada pelo Danilo em 01/01/2027. Parte 2, sobre mapas, comparações e estatísticas, aceita no mesmo dia. Falta só comparar o LEC mostrado na parte 1 com o oficial, quando a CM-06 terminar.",
+      "state": "waiting",
       "since": "2026-12-31",
       "authorization": {
         "status": "granted",
