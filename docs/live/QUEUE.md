@@ -6,23 +6,28 @@ of their own front. Rules: [AGENTS.md](../../AGENTS.md).
 States: `active` · `waiting` · `done` · `not-opened` (proposed, needs Danilo's
 authorisation to open) · `discontinued` · `cancelled`.
 
-_Last updated: 2027-01-01 (first step of CM-13 accepted)._
+_Last updated: 2027-01-01, 09:20 BRT (checked against every open conversation)._
 
 > **Swell:** back since 2026-12-28 ([check](SWELL_CHECK_2026-12-28.md)). Rule: [AGENTS.md § 9](../../AGENTS.md#9-access-to-swell), one front at a
 > time. Danilo's MPAS project also reads logs there every 10 to 15 minutes, for several days: **every connection needs his ok.** On
 > 2026-12-30 at 10:16 its network was very slow (about 47 kB/s in), cause unknown; the effect on the LEC was not looked at.
 >
-> **What is going on (mother, 2026-12-31):**
+> **What is going on (mother, 2027-01-01):** 13 fronts done, 5 open.
 >
 > 1. **CM-06 (LEC):** running on Swell. Projected end between the evening of 1 January and the afternoon of 2 January, **from before the slow
 >    network of 30 December**. One connection around 2 January, with Danilo's ok ([mandate 04](CM-06/MANDATE-04.md)). Then: checks, site,
 >    and the two decisions of I-40.
 > 2. **CM-15:** copied, tested, paths switched. Nothing deleted: [the list](CM-15/DELETE_LIST.md) and the LEC data wait for the end of the LEC. At the next
 >    connection: `git pull` of the two clones, and the CM-18 data (961 MB, on the Mac in `~/cm18_publish/`, not to be deleted before).
-> 3. **CM-07:** CPS of the whole catalogue, when the LEC ends and is checked.
-> 4. **CM-17:** video, second version accepted; last scenes and release wait for CM-06, CM-07 and CM-13. It must not go out saying that the
+> 3. **CM-07:** CPS of the whole catalogue, when the LEC ends and is checked. With few connections (8, at most 16) it may take 1 to 3 days, a guess of the
+>    child that the sample on Swell will measure.
+> 4. **CM-17:** video, third version (with the statistics scene) delivered on 2027-01-01, waits for Danilo to watch it. Official LEC scene and release wait
+>    for CM-06 and CM-07. It must not go out saying that the
 >    LEC and the CPS exist for every cyclone before that is true.
 > 5. **CM-13:** first step live and accepted on 2027-01-01, with Danilo's adjustments, El Niño and SAM. Second step (LEC, CPS, explosive cyclones) after 1, 3 and I-40. Ideas I-47 to I-51 evaluated: I-51 proposed for the second step, the others later.
+>
+> **Watch:** the disk `/home` of Swell had 227 GB free on 31 December and was falling fast, apparently because of somebody else (reported); at that pace it
+> would be full around 7 January. The LEC writes to another disk. Whether the storage area has a backup is a question for IT, on holiday.
 >
 > **Small, without priority:** the symbol of the download button (fixed in the code, PR #57) goes with the next site change of any front. I-46 went live with CM-13. I-44 (whole track line) and I-45 (notice where the fields end) went live with CM-18 on 2026-12-31.
 >
@@ -75,8 +80,8 @@ Suggestions accepted by Danilo on 2026-12-22 (IDEAS I-24 to I-30).
 | CM-12 | Classroom and sharing (I-24, I-25, search of I-27, I-30) | `done` 2026-12-24 (accepted by Danilo; live on MASTER; [handoff](CM-12/HANDOFF.md)) | 2026-12-22 | [CM-12/](CM-12/) |
 | CM-14 | Extreme-wind field, waves and sea surface temperature (I-28, I-29, I-32) | `done` 2026-12-31 (accepted by Danilo; [handoff](CM-14/HANDOFF.md)); live on MASTER | 2026-12-22 | [CM-14/](CM-14/) |
 | CM-16 | Credit of the catalogue, texts and animation (authorship of the source database; "diagrama de fase"; Methods that open and close; play by the times of the satellite or of ERA5) | `done` (live on MASTER since 2026-12-24, accepted by Danilo 2026-12-28; [handoff](CM-16/HANDOFF.md)) | 2026-12-24 | CM-16/ |
-| CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `waiting` (opened 2026-12-29; copied, tested and paths switched 2026-12-31; waits for CM-14 and CM-06 to delete the originals and move the LEC) | 2026-12-29 | [CM-15/](CM-15/) |
-| CM-17 | Promotional video of the tool, in English | `waiting` (opened 2026-12-31; second version accepted by Danilo 2026-12-31; checked against CM-14 live; waits for CM-06, CM-07 and CM-13 for the last scenes and the release) | 2026-12-31 | [CM-17/](CM-17/) |
+| CM-15 | Data on the storage area `/p1-sto-swell/danilocs` | `waiting` (opened 2026-12-29; copied, tested and paths switched 2026-12-31; waits for the end of CM-06 to move the LEC and to ask Danilo about deleting the originals, about 70 GB) | 2026-12-29 | [CM-15/](CM-15/) |
+| CM-17 | Promotional video of the tool, in English | `waiting` (opened 2026-12-31; third version delivered 2027-01-01, waits for Danilo to watch it; official LEC scene and release after CM-06 and CM-07) | 2026-12-31 | [CM-17/](CM-17/) |
 | CM-18 | Period, energy and origin of the waves (I-43, I-38) | `done` 2026-12-31 (accepted by Danilo; [handoff](CM-18/HANDOFF.md)); live on MASTER | 2026-12-31 | [CM-18/](CM-18/) |
 | CM-13 | Maps and statistics tab, About with Data and Methods, research shortcuts (I-26, rest of I-27, I-34, I-35) | `waiting` (first step accepted by Danilo 2027-01-01; second step after CM-06, CM-07 and the two decisions of I-40) | 2026-12-31 | [CM-13/](CM-13/) |
 
