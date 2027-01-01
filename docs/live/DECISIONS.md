@@ -15,6 +15,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **Part 1 of the video (CM-17) accepted and released**, before the LEC and the CPS end. **Part 2 asked for**: maps, comparisons and statistics, starting from a question about how cyclones behave. | Danilo, in the CM-17 conversation, 09:20 BRT. |
 | **First step of CM-13 accepted on the live site, with the adjustments.** The second step (LEC, CPS, explosive cyclones) waits for CM-06, CM-07 and the two decisions of I-40. | Danilo, decision card "Aceitar", 08:41 BRT, after the publication of 22:12. |
 
 ## 2026-12-31

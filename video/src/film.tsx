@@ -3,10 +3,10 @@ import {AbsoluteFill,Audio,Img,Sequence,staticFile,useCurrentFrame,interpolate,E
 import {geoMercator,geoPath} from "d3-geo"; import {feature} from "topojson-client";
 import "@fontsource/inter/400.css"; import "@fontsource/inter/600.css"; import "@fontsource/inter/800.css";
 
-export const BAR=72; const B=18; const INK="#0d1b2c", SEA="#dfe8ee", AMBER="#f6b73c", RED="#e0524d";
-const io=Easing.inOut(Easing.cubic), out=Easing.out(Easing.exp);
-const lerp=(f:number,a:number[],b:number[],e=io)=>interpolate(f,a,b,{extrapolateLeft:"clamp",extrapolateRight:"clamp",easing:e});
-const S=(n:string)=>staticFile(`s/${n}.jpg`); const F="Inter, sans-serif";
+export const BAR=72; export const INK="#0d1b2c", SEA="#dfe8ee", AMBER="#f6b73c", RED="#e0524d";
+export const io=Easing.inOut(Easing.cubic), out=Easing.out(Easing.exp);
+export const lerp=(f:number,a:number[],b:number[],e=io)=>interpolate(f,a,b,{extrapolateLeft:"clamp",extrapolateRight:"clamp",easing:e});
+export const S=(n:string)=>staticFile(`s/${n}.jpg`); export const F="Inter, sans-serif";
 
 // ---- order and length of the scenes, in bars of 2.4 s.
 const PLAN:[string,number][]=[["hook",3],["ask",1],["tracks",4],["search",3],["filters",4],["life",3],["space",2],["atmos",3],["impact",4],["cps",3],["lec",3],["named",3],["stats",5],["share",2],["end",3]];
@@ -14,14 +14,14 @@ export const FRAMES=PLAN.reduce((a,[,n])=>a+n,0)*BAR;
 
 /** A captured screen (1920×1080 CSS px, 2× pixels) with a camera: [frame, centre x, centre y, zoom]. */
 type Key=[number,number,number,number];
-const Cam:React.FC<{keys:Key[];children:React.ReactNode;ease?:any;free?:boolean}>=({keys,children,ease=io,free})=>{const f=useCurrentFrame(); const k=keys.map(x=>x[0]);
+export const Cam:React.FC<{keys:Key[];children:React.ReactNode;ease?:any;free?:boolean}>=({keys,children,ease=io,free})=>{const f=useCurrentFrame(); const k=keys.map(x=>x[0]);
  const v=(i:number)=>keys.length>1?interpolate(f,k,keys.map(x=>x[i]),{extrapolateLeft:"clamp",extrapolateRight:"clamp",easing:ease}):keys[0][i]; const s=v(3);
  const cx=free?v(1):Math.min(1920-960/s,Math.max(960/s,v(1))), cy=Math.min(1080-540/s,Math.max(540/s,v(2)));
  return <AbsoluteFill style={{overflow:"hidden",background:SEA}}><div style={{position:"absolute",width:1920,height:1080,transformOrigin:"0 0",transform:`translate(${960-cx*s}px,${540-cy*s}px) scale(${s})`}}>{children}</div></AbsoluteFill>};
-const Shot:React.FC<{n:string;o?:number;clip?:string}>=({n,o=1,clip})=><Img src={S(n)} style={{position:"absolute",width:1920,height:1080,opacity:o,clipPath:clip}}/>;
+export const Shot:React.FC<{n:string;o?:number;clip?:string;tall?:boolean}>=({n,o=1,clip,tall})=><Img src={S(n)} style={{position:"absolute",width:1920,height:tall?undefined:1080,opacity:o,clipPath:clip}}/>;
 
 /** Title on an ink plate: words come in one after the other, then stand still. */
-const Title:React.FC<{t:string;sub?:string;at?:"bl"|"br"|"tl"|"tr";from?:number;to?:number;size?:number}>=({t,sub,at="bl",from=4,to=9999,size=66})=>{const f=useCurrentFrame()-from; if(f<0||f+from>=to)return null;
+export const Title:React.FC<{t:string;sub?:string;at?:"bl"|"br"|"tl"|"tr";from?:number;to?:number;size?:number}>=({t,sub,at="bl",from=4,to=9999,size=66})=>{const f=useCurrentFrame()-from; if(f<0||f+from>=to)return null;
  const w=lerp(f,[0,14],[0,100],out), words=t.split(" "); const x=at[1]==="l"?{left:96}:{right:96}, y=at[0]==="b"?{bottom:84}:{top:84}; const off=lerp(f+from,[to-8,to],[1,0]);
  return <div style={{position:"absolute",...x,...y,background:INK,color:"#fff",fontFamily:F,padding:"30px 42px 34px",maxWidth:1240,clipPath:at[1]==="l"?`inset(0 ${100-w}% 0 0)`:`inset(0 0 0 ${100-w}%)`,opacity:off}}>
   <div style={{fontSize:size,fontWeight:800,lineHeight:1.08,letterSpacing:"-0.025em"}}>{words.map((x,i)=><span key={i} style={{opacity:lerp(f,[5+i*2,9+i*2],[0,1])}}>{x}{" "}</span>)}</div>
@@ -40,7 +40,7 @@ const Hook=()=>{const f=useCurrentFrame(); const n=["H_0630T00","H_0630T12","H_0
 
 const Ask=()=>{const f=useCurrentFrame(); const w="How do you study a storm like this?".split(" "); return <AbsoluteFill style={{background:INK,justifyContent:"center",paddingLeft:96}}><div style={{fontFamily:F,fontWeight:800,fontSize:124,color:"#fff",letterSpacing:"-0.035em",lineHeight:1.04,width:1500}}>{w.map((x,i)=><span key={i} style={{opacity:lerp(f,[i*4,i*4+5],[.0,1])}}>{x} </span>)}</div></AbsoluteFill>};
 
-const LAPAZ=["#9ca3af","#e5cba2","#9bae83","#57a09c","#307da1","#264b8b","#1f0b57"];
+export const LAPAZ=["#9ca3af","#e5cba2","#9bae83","#57a09c","#307da1","#264b8b","#1f0b57"];
 let cache:any=null;
 const Tracks=()=>{const f=useCurrentFrame(); const ref=useRef<HTMLCanvasElement>(null); const [d,setD]=useState<any>(cache); const [h]=useState(()=>cache?null:delayRender("tracks",{timeoutInMilliseconds:60000}));
  useEffect(()=>{if(cache)return; Promise.all([fetch(staticFile("tracks.json")).then(r=>r.json()),fetch(staticFile("land-50m.json")).then(r=>r.json())]).then(([t,w])=>{cache={t:t.tracks,n:t.n,land:feature(w,w.objects.land)}; setD(cache); if(h!==null)continueRender(h)})},[]);
@@ -68,7 +68,7 @@ const FI:[string,string,string][]=[["F_lp","Filter by region","Genesis at the La
 const FY=[235,200,305,340];
 const Filters=()=>{const f=useCurrentFrame(); const i=Math.min(3,Math.floor(f/72)), g=f-i*72; const [n,t,s]=FI[i]; return <AbsoluteFill><Cam keys={[[0,960,540,1],[22,711,400,1.35]]}><Shot n={n}/><div style={{position:"absolute",left:3,top:FY[i]-17,width:378,height:34,border:`4px solid ${AMBER}`,boxSizing:"border-box",opacity:lerp(g,[6,14],[0,1])}}/></Cam><Sequence from={i*72} layout="none"><Title t={t} sub={s} from={0} at="tr" key={i}/></Sequence></AbsoluteFill>};
 
-const Panel:React.FC<{n:string;w:number;x:number;y:number;h?:number;top?:number;from?:number;children?:any}>=({n,w,x,y,h,top=0,from=0,children})=>{const f=useCurrentFrame(); const s=lerp(f,[from,from+16],[0,1],out); return <div style={{position:"absolute",left:x,top:y,width:w,height:h,overflow:"hidden",background:"#fff",boxShadow:"0 0 0 1px #c4d0d9",clipPath:`inset(${(1-s)*100}% 0 0 0)`}}><Img src={S(n)} style={{width:w,display:"block",marginTop:-top}}/>{children}</div>};
+export const Panel:React.FC<{n:string;w:number;x:number;y:number;h?:number;top?:number;from?:number;children?:any}>=({n,w,x,y,h,top=0,from=0,children})=>{const f=useCurrentFrame(); const s=lerp(f,[from,from+16],[0,1],out); return <div style={{position:"absolute",left:x,top:y,width:w,height:h,overflow:"hidden",background:"#fff",boxShadow:"0 0 0 1px #c4d0d9",clipPath:`inset(${(1-s)*100}% 0 0 0)`}}><Img src={S(n)} style={{width:w,display:"block",marginTop:-top}}/>{children}</div>};
 // Plot area of each chart, in % of its capture, for the line of the time.
 const Chart:React.FC<{n:string;y:number;h?:number;from:number;i:number;y0:number;y1:number}>=({n,y,h,from,i,y0,y1})=>{const W=480, H=W*(n==="D_vort"?332:325)/360; return <Panel n={n} w={W} x={1920-W-48} y={y} h={h} from={from}><div style={{position:"absolute",left:W*(.128+.8*i/56),top:H*y0,height:H*(y1-y0),width:5,marginLeft:-2,background:INK}}/></Panel>};
 const Life=()=>{const f=useCurrentFrame(); const i=Math.round(lerp(f,[10,200],[0,56],Easing.linear)); return <AbsoluteFill><Cam keys={[[40,786,473,1.27],[200,905,473,1.27]]} ease={Easing.linear}>{[Math.max(0,i-1),i].map(k=><Shot key={k} n={`P_${String(k).padStart(2,"0")}`}/>)}</Cam>
@@ -104,7 +104,7 @@ const Stats=()=>{const f=useCurrentFrame(); const i=Math.min(4,Math.floor(f/72))
 
 const Share=()=>{const f=useCurrentFrame(); return <AbsoluteFill>{f<72?<><Cam keys={[[0,760,420,1.5],[60,700,420,2.05]]}><Shot n="X_explain"/></Cam><Title t="“What am I seeing?”" sub="Plain explanations beside the maps and charts" at="br"/></>:<Sequence from={72} layout="none"><Cam keys={[[0,1500,270,2.0]]}><Shot n={Math.floor(f/24)%2?"X_pt":"X_en"}/></Cam><Title t="Share any view with a link" sub="In English and Portuguese" from={0} at="br"/></Sequence>}</AbsoluteFill>};
 
-const End=()=>{const f=useCurrentFrame(); const w=lerp(f,[0,20],[0,1],out); return <AbsoluteFill style={{background:INK,overflow:"hidden"}}>
+export const End=()=>{const f=useCurrentFrame(); const w=lerp(f,[0,20],[0,1],out); return <AbsoluteFill style={{background:INK,overflow:"hidden"}}>
   <div style={{position:"absolute",right:0,top:0,width:760,height:1080,overflow:"hidden"}}><Img src={S("H_0701T12")} style={{position:"absolute",width:1920*1.6,left:-1230,top:-330,opacity:lerp(f,[4,30],[0,.9])}}/></div>
   <div style={{position:"absolute",left:0,top:0,bottom:0,width:1160*w,background:INK}}/>
   <div style={{position:"absolute",left:96,top:120,width:1040,color:"#fff",fontFamily:F}}><div style={{fontSize:104,fontWeight:800,letterSpacing:"-0.04em",lineHeight:1}}>South Atlantic Cyclone Monitor</div>
