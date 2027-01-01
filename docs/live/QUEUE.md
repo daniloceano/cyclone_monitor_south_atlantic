@@ -22,9 +22,7 @@ _Last updated: 2027-01-01 (first step of CM-13 accepted)._
 > 3. **CM-07:** CPS of the whole catalogue, when the LEC ends and is checked.
 > 4. **CM-17:** video, second version accepted; last scenes and release wait for CM-06, CM-07 and CM-13. It must not go out saying that the
 >    LEC and the CPS exist for every cyclone before that is true.
-> 5. **CM-13:** first step live and accepted on 2027-01-01, with Danilo's adjustments, El Niño and SAM. Second step (LEC, CPS, explosive cyclones) after 1, 3 and I-40.
->
-> Done on 2026-12-31: CM-14 and CM-18, live on MASTER and accepted.
+> 5. **CM-13:** first step live and accepted on 2027-01-01, with Danilo's adjustments, El Niño and SAM. Second step (LEC, CPS, explosive cyclones) after 1, 3 and I-40. Ideas I-47 to I-51 evaluated: I-51 proposed for the second step, the others later.
 >
 > **Small, without priority:** the symbol of the download button (fixed in the code, PR #57) goes with the next site change of any front. I-46 went live with CM-13. I-44 (whole track line) and I-45 (notice where the fields end) went live with CM-18 on 2026-12-31.
 >
