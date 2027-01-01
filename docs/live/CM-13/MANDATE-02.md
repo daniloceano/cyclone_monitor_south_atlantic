@@ -1,6 +1,6 @@
 # CM-13 — Mandate 02: publish the adjustments on MASTER
 
-**Status: not authorised yet.** Waits for Danilo's answer to the preview. Do not run it while this line stands.
+**Status: authorised.** Danilo saw the previews and chose "Publicar" on a decision card (2026-12-31, 21:55 BRT).
 
 For **Claude Code on Danilo's Mac**. **Swell is not used: no connection to it.** Same rules, access, steps and "if anything is wrong" of
 [mandate 01](MANDATE-01.md); only what differs is here. It must cost nothing.
@@ -9,8 +9,8 @@ For **Claude Code on Danilo's Mac**. **Swell is not used: no connection to it.**
 
 - **Code:** `main` with site PRs #54 (comparison map) and #55 (statistics by groups) and #56 (El Niño and SAM). The live commit, in [PUBLISH_MASTER.md](PUBLISH_MASTER.md), must be its
   ancestor; if it is not, stop. Say in the report what else enters with it.
-- **Data:** new folder `cp -al` of the live `2026-12-31-cm13`, named with the day and `-cm13b`, with **one file replaced**: `sources.json` of the commit (remove the
-  link before writing). `analysis/fields.json`, `fields.bin.gz` and `modes.json` are part of the code.
+- **Data:** new folder `cp -al` of the live `2026-12-31-cm13`, named with the day and `-cm13b`, with **two files replaced**: `sources.json` and `SOURCES.md` of the commit (remove the
+  links before writing). `analysis/fields.json`, `fields.bin.gz` and `modes.json` are part of the code.
 
 ## Checks
 

@@ -10,25 +10,26 @@ Danilo decides the scientific definitions (how to count, normalise, season, regi
 
 | Task | State | Notes |
 |---|---|---|
-| T1 — Compact file with the positions of every cyclone | made, waiting for preview | F1 |
+| T1 — Compact file with the positions of every cyclone | made | F1 |
 | T2 — Way of counting for the density maps | decided 2026-12-31 | Danilo: circle around the place |
-| T3 — New tab: maps, click on a place | made, waiting for preview | |
-| T4 — New tab: statistics, one cyclone within the distribution, comparison | made, waiting for preview | |
-| T5 — Download of one cyclone and of the filtered list, with citation and licence | made, waiting for preview | |
-| T6 — About split into Data and Methods (I-34) | made, waiting for preview | |
-| T7 — Waves of a cyclone stop at land (I-46) | made, waiting for preview | |
+| T3 — New tab: maps, click on a place | made | |
+| T4 — New tab: statistics, one cyclone within the distribution, comparison | made | |
+| T5 — Download of one cyclone and of the filtered list, with citation and licence | made | |
+| T6 — About split into Data and Methods (I-34) | made | |
+| T7 — Waves of a cyclone stop at land (I-46) | made | |
 | T8 — Preview, publication, acceptance | published 2026-12-31, 20:00 BRT: [PUBLISH_MASTER.md](PUBLISH_MASTER.md); waiting for acceptance | Not accepted yet: adjustments below. Comparison map cut the second cyclone: fixed in the code (F3), enters with the next site change |
 
 ### Adjustments asked by Danilo (2026-12-31, 20:26 BRT)
 
 | Task | State | Notes |
 |---|---|---|
-| T9 — Statistics of wind, waves and sea temperature; LEC and CPS later | made, waiting for preview | F4, F5. Pressure waits for I-40 |
-| T10 — Filters that combine: order of the phases, type, explosive, region, and statistics of one phase only or near one place | made, waiting for preview | CPS exists for 6,059 cyclones only: the page says so |
-| T11 — Cyclones per year as a line | made, waiting for preview | |
-| T12 — Compare the statistics of two groups of filters | made, waiting for preview | Address holds both (`vs`) |
+| T9 — Statistics of wind, waves and sea temperature; LEC and CPS later | made | F4, F5. Pressure waits for I-40 |
+| T10 — Filters that combine: order of the phases, type, explosive, region, and statistics of one phase only or near one place | made | CPS exists for 6,059 cyclones only: the page says so |
+| T11 — Cyclones per year as a line | made | |
+| T12 — Compare the statistics of two groups of filters | made | Address holds both (`vs`) |
 | T13 — Articles on cyclones worldwide: what is missing here | done | F6; ideas I-47 to I-51 |
-| T14 — El Niño / La Niña (RONI) by strength, and SAM positive / negative (asked 2026-12-31, 21:38 BRT) | made, waiting for preview | F7. With a map of the difference between two groups |
+| T14 — El Niño / La Niña (RONI) by strength, and SAM positive / negative (asked 2026-12-31, 21:38 BRT) | made | F7. With a map of the difference between two groups |
+| T15 — Publish the adjustments | authorised 2026-12-31, 21:55 BRT: [MANDATE-02.md](MANDATE-02.md) | Then Danilo's acceptance |
 | T14 — Tests, preview, publication together with F3 | preview sent 2026-12-31, 21:25 BRT | |
 
 ## Findings
@@ -103,7 +104,7 @@ Read through a tool that summarises, not in full.
 | Indian Ocean Dipole | Reboita et al. 2015: the two methods they used do not agree | left out |
 | PSA, MJO | Sasaki et al. 2021 find PSA relevant for waves of some days; no simple monthly index; MJO is daily and no article on cyclones here was found | idea I-50 |
 
-**Choices of the child, to confirm with Danilo:** the cyclone takes the phase of its month of genesis; El Niño and La Niña need five seasons in a row at
+**Choices of the child, shown to Danilo before he chose to publish:** the cyclone takes the phase of its month of genesis; El Niño and La Niña need five seasons in a row at
 ±0.5 °C; strength is that of the month (weak below 1.0, moderate below 1.5, strong from 1.5), not of the peak of the event; SAM from ±1.
 
 **Rates.** Cyclones are about 17 % more frequent in winter than in summer and a strong El Niño is mostly in summer, so each month of the calendar is averaged

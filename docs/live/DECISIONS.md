@@ -15,6 +15,7 @@ reconstructed from commit messages and docs, not confirmed again in conversation
 
 | Decision | Rationale |
 |---|---|
+| **Publish the adjustments of CM-13 on MASTER**, with El Niño / La Niña by strength (RONI) and SAM positive / negative. Phase of the month of genesis; strength of that month (1.0 and 1.5 °C as limits); SAM from ±1. | Danilo asked for both modes at 21:38 BRT and chose "Publicar" on a decision card at 21:55 BRT, with the criteria listed beside it. |
 | **Wind and waves of a cyclone in the statistics (CM-13): highest value within 1000 km of the centre**, the same distance as on the map. | Danilo, 20:40 BRT: "tanto vento quanto onda seria 1000km, não?", against the child's proposal of 667 km. Articles use from 500 to 1500 km (CM-13 F4). |
 | **CM-13 not accepted yet; adjustments first:** statistics of the variables available (wind, waves…; LEC and CPS later), filters that combine (order of phases, type, explosive, region) with statistics of one phase only, years as a line, comparison of two groups of filters, and a look at articles worldwide. | Danilo, 20:21 and 20:26 BRT, after seeing the first step live. |
 | **Publish the first step of CM-13 on MASTER, with the downloads.** Anyone can download the tracks as a table, with the notice that their author has not published them yet. | Danilo, decision card, 19:35 BRT, after the preview. The child had recommended waiting for the author; Danilo chose to include them. |
