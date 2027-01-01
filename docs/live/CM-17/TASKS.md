@@ -12,9 +12,22 @@ that shows what the tool does. He refines it with the child conversation.
 | T3. Refine with Danilo | done for now: second version accepted on 2026-12-31 ("Está bom assim") |
 | T4. Replace the LEC of the video by CM-06's official values | waits for CM-06 |
 | T5. Compare the wind, wave and sea scenes with the site published by CM-14 | done 2026-12-31: same fields; nothing to replace |
-| T5b. New with CM-14: chart of the strongest wind beside the vorticity one, and "Wind 10 m" in the header | in the next version, with T4 |
-| T6. Statistics scene (between the named storms and the sharing scene) | waits for CM-13 |
+| T5b. New with CM-14: chart of the strongest wind beside the vorticity one | done in the third version |
+| T6. Statistics scene (between the named storms and the sharing scene) | done in the third version, waiting for Danilo; LEC, CPS and explosive statistics when CM-13 has them |
 | T7. Release | waits for CM-06 and CM-07; date to be confirmed by Danilo |
+
+## Third version (2027-01-01)
+
+110.4 s. All screens of the map captured again from the published site (new menu, whole track line); LEC and CPS panels are the
+same as before. New:
+
+- **Statistics scene**, 12 s: passages within 500 km; Santos (13.9 cyclones a year); cyclone 20200575 among
+  the 25,508; 20200575 beside 20190612; positive against negative SAM. El Niño is not shown, because over the whole
+  year its difference is about what chance gives ([CM-13](../CM-13/HANDOFF.md)).
+- **Chart of the strongest wind** in the life-cycle scene.
+
+The page of a cyclone on the site still says that the LEC is hidden while it is recomputed; the video keeps that
+notice out of the picture and shows the LEC computed for it (T4).
 
 ## Check against the published site (2026-12-31)
 
