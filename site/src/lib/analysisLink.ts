@@ -3,12 +3,14 @@
  * lib/viewLink.ts; a missing `r` means no region filter here (the map opens on South America, this
  * page on every cyclone). Own keys:
  *   a   tab: "stats" or "compare" (missing = maps)
- *   k   "genesis" or "lysis" (missing = passage)      ph  phase, one letter of LETTER_PHASE
- *   p   place key, "lat,lon" or "b:" + basin id       km  distance
+ *   k   "genesis", "peak" or "lysis" (missing = passage)      ph  phase, one letter of LETTER_PHASE
+ *   p   place key, "lat,lon" or "b:" + basin id               km  distance
+ *   s   orders of the phases, "IGMD~GMD"
+ *   vs  second group of cyclones: a whole address of the keys of a group, encoded
  *   c   cyclone, c2 second cyclone to compare
  */
 
-import { DEFAULT_KM, DISTANCES, DensityKind, LETTER_PHASE, PhaseLetter } from "@/lib/analysis";
+import { DEFAULT_KM, DENSITY_KINDS, DISTANCES, DensityKind, LETTER_PHASE, PhaseLetter } from "@/lib/analysis";
 import { DEFAULT_OCEAN } from "@/lib/ocean";
 import { EMPTY_SEARCH, PLACES } from "@/lib/search";
 import { DEFAULT_SATELLITE, ViewState, parseViewLink, viewQuery } from "@/lib/viewLink";
@@ -17,9 +19,8 @@ import { BasinFilterState, DisplayVariable, EMPTY_BASIN_FILTER, EMPTY_FILTERS, F
 export type AnalysisTab = "maps" | "stats" | "compare";
 export const ANALYSIS_TABS: AnalysisTab[] = ["maps", "stats", "compare"];
 
-export interface AnalysisView {
-  tab: AnalysisTab;
-  variable: DisplayVariable;
+/** A choice of cyclones and of the hours that count: what the left panel and the bar above the map say. */
+export interface Group {
   filters: FilterState;
   basin: BasinFilterState;
   kind: DensityKind;
@@ -27,56 +28,85 @@ export interface AnalysisView {
   km: number;
   /** Place key, "lat,lon", "b:" + basin id, or "". */
   place: string;
+}
+
+export interface AnalysisView extends Group {
+  tab: AnalysisTab;
+  variable: DisplayVariable;
+  /** Second group, to compare with the one above. */
+  other: Group | null;
   cyclones: [number | null, number | null];
 }
 
 export const DEFAULT_ANALYSIS: AnalysisView = {
   tab: "maps", variable: "vor42", filters: EMPTY_FILTERS, basin: EMPTY_BASIN_FILTER,
-  kind: "track", phase: null, km: DEFAULT_KM, place: "", cyclones: [null, null],
+  kind: "track", phase: null, km: DEFAULT_KM, place: "", other: null, cyclones: [null, null],
 };
 
-/** Filters this page offers: CPS and explosive cyclones enter with their statistics (second step). */
-const offered = (f: FilterState): FilterState => ({
-  ...f, cpsGroups: [], cpsClasses: [], warmSeclusionOnly: false, explosiveOnly: false,
-});
+export const groupOf = ({ filters, basin, kind, phase, km, place }: Group): Group => ({ filters, basin, kind, phase, km, place });
 
 const id = (v: string | null) => (v && /^\d{8}$/.test(v) ? Number(v) : null);
 
-export function parseAnalysisLink(search: string): AnalysisView {
+function parseGroup(search: string): Group {
   const q = new URLSearchParams(search);
   const view = parseViewLink(search);
   const place = q.get("p") ?? "";
   const km = Number(q.get("km"));
   return {
-    tab: ANALYSIS_TABS.find((x) => x === q.get("a")) ?? "maps",
-    variable: view.variable,
-    filters: offered({ ...view.filters, regions: view.filters.regions ?? [] }),
+    filters: {
+      ...view.filters,
+      regions: view.filters.regions ?? [],
+      sequences: (q.get("s") ?? "").split("~").filter((x) => /^[IGMDR]+$/.test(x)),
+    },
     basin: view.basin,
-    kind: (["genesis", "lysis"] as const).find((x) => x === q.get("k")) ?? "track",
+    kind: DENSITY_KINDS.find((x) => x === q.get("k")) ?? "track",
     phase: (q.get("ph") ?? "") in LETTER_PHASE ? (q.get("ph") as PhaseLetter) : null,
     km: DISTANCES.includes(km) ? km : DEFAULT_KM,
     place: place in PLACES || /^(-?[\d.]+,-?[\d.]+|b:.+)$/.test(place) ? place : "",
+  };
+}
+
+export function parseAnalysisLink(search: string): AnalysisView {
+  const q = new URLSearchParams(search);
+  const other = q.get("vs");
+  return {
+    ...parseGroup(search),
+    tab: ANALYSIS_TABS.find((x) => x === q.get("a")) ?? "maps",
+    variable: parseViewLink(search).variable,
+    other: other === null ? null : parseGroup(other),
     cyclones: [id(q.get("c")), id(q.get("c2"))],
   };
 }
 
-const plain = (v: AnalysisView): ViewState => ({
-  cyclone: null, time: null, variable: v.variable, filters: v.filters, basin: v.basin,
+const plain = (g: Group, variable: DisplayVariable): ViewState => ({
+  cyclone: null, time: null, variable, filters: g.filters, basin: g.basin,
   satellite: DEFAULT_SATELLITE, era5: "off", ocean: DEFAULT_OCEAN, search: EMPTY_SEARCH, gallery: null,
 });
 
+function groupQuery(g: Group, variable: DisplayVariable, lang: string): URLSearchParams {
+  const q = new URLSearchParams(viewQuery(plain(g, variable), [], lang));
+  if (g.filters.sequences.length) q.set("s", g.filters.sequences.join("~"));
+  if (g.kind !== "track") q.set("k", g.kind);
+  if (g.phase) q.set("ph", g.phase);
+  if (g.place) q.set("p", g.place);
+  if (g.km !== DEFAULT_KM) q.set("km", String(g.km));
+  return q;
+}
+
 export function analysisQuery(v: AnalysisView, lang: string): string {
-  const q = new URLSearchParams(viewQuery(plain(v), [], lang));
+  const q = groupQuery(v, v.variable, lang);
   if (v.tab !== "maps") q.set("a", v.tab);
-  if (v.kind !== "track") q.set("k", v.kind);
-  if (v.phase) q.set("ph", v.phase);
-  if (v.place) q.set("p", v.place);
-  if (v.km !== DEFAULT_KM) q.set("km", String(v.km));
+  if (v.other) {
+    const o = groupQuery(v.other, v.variable, lang);
+    o.delete("v"); // one variable and one language for both
+    o.delete("lang");
+    q.set("vs", o.toString());
+  }
   if (v.cyclones[0]) q.set("c", String(v.cyclones[0]));
   if (v.cyclones[1]) q.set("c2", String(v.cyclones[1]));
   return q.toString();
 }
 
-/** The map with the filters of this page, or with one cyclone open. */
-export const mapQuery = (v: AnalysisView, defaultRegions: string[], lang: string, cyclone: number | null = null) =>
-  viewQuery({ ...plain(v), cyclone }, defaultRegions, lang);
+/** The map with the filters of a group (the map has no filter by order of the phases), or with one cyclone open. */
+export const mapQuery = (g: Group, variable: DisplayVariable, defaultRegions: string[], lang: string, cyclone: number | null = null) =>
+  viewQuery({ ...plain(g, variable), cyclone }, defaultRegions, lang);

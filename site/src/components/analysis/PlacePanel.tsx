@@ -108,7 +108,7 @@ export default function PlacePanel({
               const by = new Map(list.map((p) => [tracks.id[p.k], p]));
               return downloadList(
                 tracks, list.map((p) => summaries.get(tracks.id[p.k])!), link(), "cyclones_near_place.csv",
-                `Cyclones of the filters whose ${{ track: "centre passed", genesis: "genesis was", lysis: "lysis was" }[kind]} within ${km} km of latitude ${place.lat}, longitude ${place.lon}${phase === null || kind !== "track" ? "" : ` during the phase ${tracks.phases[phase]}`}`,
+                `Cyclones of the filters whose ${{ track: "centre passed", genesis: "genesis was", peak: "highest vorticity was", lysis: "lysis was" }[kind]} within ${km} km of latitude ${place.lat}, longitude ${place.lon}${phase === null || kind !== "track" ? "" : ` during the phase ${tracks.phases[phase]}`}`,
                 {
                   columns: ["near_first_utc", "near_hours", "near_closest_km", "near_max_vorticity_1e-5_s-1", "near_max_wind10_m_s-1"],
                   note: "near_*: while the centre was within the distance, from positions every 3 h with a straight line between them. near_max_wind10 is around the cyclone, not at the place.",

@@ -40,7 +40,7 @@ function cite(label: string, e: SourceEntry): string {
   return line(`${label}: ${parts.filter(Boolean).join(". ").replace(/\.\. /g, ". ")}`);
 }
 
-export async function sourceLines(content: string, link: string): Promise<string[]> {
+export async function sourceLines(content: string, link: string, more: [string, string][] = []): Promise<string[]> {
   const registry = await loadSources();
   // Never a file without its sources.
   if (!registry) throw new Error("sources.json did not load");
@@ -49,7 +49,7 @@ export async function sourceLines(content: string, link: string): Promise<string
     line(content),
     line(`Downloaded ${new Date().toISOString().slice(0, 10)} from ${link}`),
     line(`Please cite the sources below and the monitor (${SITE}).`),
-    ...REGISTRY_KEYS.flatMap(([key, label]) => {
+    ...[...REGISTRY_KEYS, ...more].flatMap(([key, label]) => {
       const e = registry.sources[key] ?? registry.additional_references?.[key];
       return e ? [cite(label, e)] : [];
     }),
@@ -100,9 +100,9 @@ const LIST_NOTES = [
 /** `extra` adds columns, such as the passage by a place, to each cyclone. */
 export async function downloadList(
   t: Tracks, tracks: TrackSummary[], link: string, name: string, content: string,
-  extra?: { columns: string[]; note: string; of: (track: TrackSummary) => (string | number)[] }
+  extra?: { sources?: [string, string][]; columns: string[]; note: string; of: (track: TrackSummary) => (string | number)[] }
 ) {
-  const head = await sourceLines(content, link);
+  const head = await sourceLines(content, link, extra?.sources);
   save(
     name,
     csv(

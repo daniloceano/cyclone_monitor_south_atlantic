@@ -22,6 +22,7 @@ import { named, useI18n } from "@/i18n";
 import type { ExplosiveData } from "@/lib/explosive";
 import Explain from "./Explain";
 import IntensityFilter from "./IntensityFilter";
+import Sequence from "./Sequence";
 
 interface FilterPanelProps {
   summaryData: SummaryData;
@@ -33,6 +34,8 @@ interface FilterPanelProps {
   displayInfo: DisplayVariableInfo | null;
   /** Explosive cyclones; null hides the section. */
   explosive: ExplosiveData | null;
+  /** Orders of the phases of life found in the data, most common first; missing hides the section. */
+  sequences?: { code: string; count: number }[];
   // Basin filter props
   basinCollection: BasinCollection | null;
   basinIntersections: BasinIntersections | null;
@@ -50,6 +53,7 @@ export default function FilterPanel({
   displayVariable,
   displayInfo,
   explosive,
+  sequences,
   basinCollection,
   basinIntersections,
   basinFilter,
@@ -59,7 +63,7 @@ export default function FilterPanel({
   const { t, f } = useI18n();
   type SectionKey =
     | "year" | "month" | "region" | "basin"
-    | "intensity" | "type" | "explosive";
+    | "intensity" | "type" | "explosive" | "sequence";
   const [expanded, setExpanded] = useState<SectionKey | null>(null);
   const [openWhileCompact, setOpenWhileCompact] = useState(false);
   const showSections = !compact || openWhileCompact;
@@ -391,6 +395,38 @@ export default function FilterPanel({
             </span>
           </label>
           <Explain topic="explosive" className="mt-2" />
+        </FilterSection>
+      )}
+
+      {sequences && (
+        <FilterSection
+          title={t.filters.sequence}
+          active={filters.sequences.length > 0}
+          expanded={expanded === "sequence"}
+          onToggle={() => setExpanded(expanded === "sequence" ? null : "sequence")}
+          badgeCount={filters.sequences.length}
+          maxHeightClass="max-h-80"
+        >
+          <p className="text-[12px] text-gray-400 leading-tight mb-1.5">{t.filters.sequenceNote}</p>
+          <div className="flex flex-col gap-1">
+            {sequences.map(({ code, count }) => {
+              const on = filters.sequences.includes(code);
+              return (
+                <button
+                  key={code}
+                  aria-pressed={on}
+                  data-testid={`sequence-${code}`}
+                  onClick={() => onFiltersChange({ ...filters, sequences: toggleValue(filters.sequences, code) })}
+                  className={`text-xs px-2 py-1 rounded transition flex items-center justify-between gap-2 ${
+                    on ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                  }`}
+                >
+                  <Sequence code={code} wrap />
+                  <span className={on ? "text-white/80" : "text-gray-400"}>{f.int(count)}</span>
+                </button>
+              );
+            })}
+          </div>
         </FilterSection>
       )}
 

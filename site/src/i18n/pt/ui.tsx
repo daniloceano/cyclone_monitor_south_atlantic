@@ -135,6 +135,8 @@ export const ui: UiMessages = {
     explosive: "Ciclones explosivos",
     explosiveOnly: "Só os explosivos",
     explosiveNote: "Ciclones em que a pressão caiu muito depressa em 24 horas. Pode acontecer com qualquer tipo.",
+    sequence: "Fases da vida",
+    sequenceNote: "Por quais fases o ciclone passou, em ordem. Escolha uma ou mais.",
     basin: "Bacia sedimentar",
     filterBy: "Filtrar por:",
     basinMode: { center: "Centro do ciclone", wind_max: "Vento máximo", any: "Centro ou vento" },
