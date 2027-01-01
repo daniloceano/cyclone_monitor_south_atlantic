@@ -718,6 +718,34 @@
         "data/notable/cps_3hourly.csv -> scripts/build_notable_cps.py -> site/public/notable/cps.json"
       ],
       "swell_path": null
+    },
+    "climate_modes": {
+      "kind": "data",
+      "name": "Relative Oceanic Nino Index (RONI) and monthly Antarctic Oscillation (AAO) index, which is the Southern Annular Mode",
+      "authors": [
+        "NOAA Climate Prediction Center"
+      ],
+      "year": 2026,
+      "doi": null,
+      "doi_note": "No DOI. Use of the SAM phases beyond one standard deviation with cyclones: Reboita, M. S., Ambrizzi, T., da Rocha, R. P. (2009), Rev. Bras. Meteorol. 24(1). ENSO and SAM with Southern Hemisphere cyclones: Reboita, M. S. et al. (2015), Clim. Dyn. 45, 1929-1944, doi 10.1007/s00382-014-2447-3.",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni",
+      "repository": "NOAA CPC: data/indices/RONI.ascii.txt (Last-Modified 2026-12-03) and products/precip/CWlink/daily_ao_index/aao/monthly.aao.index.b79.current.ascii; sha256 of both in site/public/analysis/modes.json",
+      "version": "As read on 2027-01-01. RONI: ERSST v6, anomalies from 1991-2020; AAO: 700 hPa height, in standard deviations of the monthly index of 1979-2000",
+      "license": "Product of the US National Weather Service, public domain unless noted; cite NOAA CPC",
+      "access_date": "2027-01-01",
+      "pending": false,
+      "role": "Phase of El Nino / La Nina and of SAM in the month of genesis, for the maps and statistics (front CM-13).",
+      "variables": [
+        "RONI (deg C, three-month season centred on the month) -> enso: 0 neutral, 1 weak, 2 moderate, 3 strong, negative for La Nina",
+        "AAO monthly index -> samPhase: 1, 0, -1"
+      ],
+      "transforms": [
+        "RONI rounded to 0.1 as in NOAA's table; El Nino / La Nina where |RONI| >= 0.5 in at least five overlapping seasons in a row, searched in the series since 1950",
+        "Strength of each month: 0.5-0.9 weak, 1.0-1.4 moderate, 1.5 or more strong",
+        "SAM positive at >= 1, negative at <= -1",
+        "scripts/build_climate_modes.py -> site/public/analysis/modes.json (1979-2020)"
+      ],
+      "swell_path": null
     }
   },
   "additional_references": {

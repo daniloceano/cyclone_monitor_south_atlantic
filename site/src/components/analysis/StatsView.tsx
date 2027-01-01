@@ -12,6 +12,7 @@ import {
   CLASSIC_SEQUENCE, Fields, LETTER_PHASE, SECTORS, Scoped, Tracks, histogram, quantile, sectorOf, shareBelow, speedOf,
 } from "@/lib/analysis";
 import { PHASE_COLORS, TrackSummary } from "@/types/cyclone";
+import type { Exposure } from "@/lib/modes";
 import Bars, { BAR_COLOR, GROUP_COLORS } from "./Bars";
 import { Measure, binBars, binOf, rangeFor } from "./bins";
 import CycloneInput from "./CycloneInput";
@@ -42,15 +43,18 @@ export interface GroupStats {
   years: number[];
   /** Only some hours count: a phase, or near a place. */
   part: boolean;
+  exposure: Exposure;
 }
 
 export default function StatsView({
-  tracks, fields, groups, scopeOf, cyclone, onCyclone, find, onDownload,
+  tracks, fields, groups, byModes, scopeOf, cyclone, onCyclone, find, onDownload,
 }: {
   tracks: Tracks;
   fields: Fields | null;
   /** Group A, and B when two are compared. */
   groups: GroupStats[];
+  /** Some group has a climate mode chosen: years have different numbers of months that count. */
+  byModes: boolean;
   /** One cyclone inside the scope of group A; null when it has no hour there. */
   scopeOf: (id: number) => Scoped | null;
   cyclone: number | null;
@@ -77,16 +81,20 @@ export default function StatsView({
       groups.map((g) => {
         const count = new Map<number, number>(g.years.map((y) => [y, 0]));
         for (const s of g.rows) count.set(yearOf(tracks, s.k), (count.get(yearOf(tracks, s.k)) ?? 0) + 1);
-        return years.map((y) => count.get(y) ?? null);
+        // Cyclones for each month that counts, when the years do not have the same months.
+        return years.map((y) => {
+          const months = g.exposure.perYear.get(y) ?? 0;
+          return !months ? null : (count.get(y) ?? 0) / (byModes ? months : 1);
+        });
       }),
-    [groups, years, tracks]
+    [groups, years, tracks, byModes]
   );
   const perMonth = useMemo(
     () =>
       groups.map((g) => {
         const count = new Array<number>(12).fill(0);
         for (const s of g.rows) count[new Date(tracks.start[s.k] * 3.6e6).getUTCMonth()]++;
-        return count.map((v) => v / Math.max(1, g.years.length));
+        return count.map((v, i) => v / Math.max(1, g.exposure.perMonth[i]));
       }),
     [groups, tracks]
   );
@@ -181,7 +189,7 @@ export default function StatsView({
                   <tbody>
                     <tr className="border-b border-gray-100">
                       <th className="py-1 pr-2 text-left font-medium text-gray-500">{a.years}</th>
-                      {groups.map((g, i) => <td key={i} className="py-1 px-2"><strong>{f.num(g.rows.length / Math.max(1, g.years.length), 1)}</strong></td>)}
+                      {groups.map((g, i) => <td key={i} className="py-1 px-2"><strong>{f.num(g.rows.reduce((n, s) => n + g.exposure.weight[born(s.k).getUTCMonth()], 0), 1)}</strong></td>)}
                     </tr>
                     {charts.map(({ what, sorted }) => (
                       <tr key={what} className="border-b border-gray-100">
@@ -199,8 +207,8 @@ export default function StatsView({
               </div>
             </Card>
           )}
-          <Card title={a.years} note={a.yearsNote} className="xl:col-span-2 2xl:col-span-2" legend={two}>
-            <YearLines years={years} series={perYear} mark={one ? one.year : null} />
+          <Card title={byModes ? a.yearsModes : a.years} note={byModes ? `${a.yearsModesNote} ${a.yearsNote}` : a.yearsNote} className="xl:col-span-2 2xl:col-span-2" legend={two}>
+            <YearLines years={years} series={perYear} unit={byModes ? a.units.perMonth : a.units.cyclones} decimals={byModes ? 1 : 0} mark={one ? one.year : null} />
           </Card>
           <Card title={a.monthly} note={a.monthlyNote} legend={two}>
             <Bars bars={bar(months, perMonth[0])} other={perMonth[1]} format={(v) => f.num(v, 1)} unit={a.units.perYear}

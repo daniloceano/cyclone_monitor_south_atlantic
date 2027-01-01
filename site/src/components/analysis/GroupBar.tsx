@@ -5,6 +5,7 @@
 import { useMemo } from "react";
 import { named, useI18n } from "@/i18n";
 import { LETTER_PHASE } from "@/lib/analysis";
+import { EL_NINO, LA_NINA, ModeCode, SAM_CODES } from "@/lib/modes";
 import { Group } from "@/lib/analysisLink";
 import type { DisplayVariableInfo } from "@/types/cyclone";
 import { GROUP_COLORS } from "./Bars";
@@ -35,6 +36,10 @@ export function useDescribe(info: DisplayVariableInfo | null, placeName: (key: s
       const season = (Object.keys(SEASONS) as Season[]).find((s) => sameMonths(x.months, SEASONS[s]));
       const { min, max, mode } = x.intensity;
       const phases = (code: string) => [...code].map((l) => t.phases[LETTER_PHASE[l as keyof typeof LETTER_PHASE]].toLowerCase()).join(" → ");
+      const phasesOf = (codes: readonly ModeCode[], whole: string) => {
+        const on = codes.filter((c) => x.modes.includes(c));
+        return on.length === codes.length ? whole : on.map((c) => t.filters.modes.long[c]).join(" + ");
+      };
       return [
         x.regions.length ? some(x.regions.map((r) => named(t.data.regions, r))) : "",
         season ? a.seasonNames[season] : some(x.months.map((v) => f.month(v))),
@@ -44,6 +49,8 @@ export function useDescribe(info: DisplayVariableInfo | null, placeName: (key: s
         x.warmSeclusionOnly ? t.filters.warmOnly : "",
         x.explosiveOnly ? t.filters.explosiveOnly : "",
         x.sequences.length === 1 ? phases(x.sequences[0]) : x.sequences.length ? a.groups.orders(f.int(x.sequences.length)) : "",
+        [phasesOf(EL_NINO, t.filters.modes.nino), x.modes.includes("en") ? t.filters.modes.long.en : "", phasesOf(LA_NINA, t.filters.modes.nina)].filter(Boolean).join(" + "),
+        phasesOf(SAM_CODES, ""),
         some(g.basin.selectedBasins.map(basinName)),
         (min !== null || (max !== null && mode === "range")) && info
           ? `${t.vars[info.field].short} ${mode === "range" && max !== null ? `${min ?? 0}–${max}` : `≥ ${min}`}` : "",

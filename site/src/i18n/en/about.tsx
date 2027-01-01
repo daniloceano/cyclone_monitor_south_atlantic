@@ -119,6 +119,7 @@ export const about = {
     era5: "Reanalysis",
     era5_fields: "ERA5 fields on the map",
     era5_ocean: "Wind at 0.25°, waves and sea temperature (ERA5)",
+    climate_modes: "El Niño (RONI) and SAM indices (NOAA)",
     sedimentary_basins: "Sedimentary basins",
     notable_navy: "17 cases, from Arani to Biguá",
     notable_catarina: "Catarina",

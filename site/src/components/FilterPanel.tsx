@@ -22,6 +22,7 @@ import { named, useI18n } from "@/i18n";
 import type { ExplosiveData } from "@/lib/explosive";
 import Explain from "./Explain";
 import IntensityFilter from "./IntensityFilter";
+import ModesFilter, { ModesControl } from "./analysis/ModesFilter";
 import Sequence from "./Sequence";
 
 interface FilterPanelProps {
@@ -36,6 +37,8 @@ interface FilterPanelProps {
   explosive: ExplosiveData | null;
   /** Orders of the phases of life found in the data, most common first; missing hides the section. */
   sequences?: { code: string; count: number }[];
+  /** El Niño / La Niña and SAM; missing hides the section. */
+  modes?: ModesControl;
   // Basin filter props
   basinCollection: BasinCollection | null;
   basinIntersections: BasinIntersections | null;
@@ -54,6 +57,7 @@ export default function FilterPanel({
   displayInfo,
   explosive,
   sequences,
+  modes,
   basinCollection,
   basinIntersections,
   basinFilter,
@@ -63,7 +67,7 @@ export default function FilterPanel({
   const { t, f } = useI18n();
   type SectionKey =
     | "year" | "month" | "region" | "basin"
-    | "intensity" | "type" | "explosive" | "sequence";
+    | "intensity" | "type" | "explosive" | "sequence" | "modes";
   const [expanded, setExpanded] = useState<SectionKey | null>(null);
   const [openWhileCompact, setOpenWhileCompact] = useState(false);
   const showSections = !compact || openWhileCompact;
@@ -427,6 +431,19 @@ export default function FilterPanel({
               );
             })}
           </div>
+        </FilterSection>
+      )}
+
+      {modes && (
+        <FilterSection
+          title={t.filters.modes.title}
+          active={filters.modes.length > 0}
+          expanded={expanded === "modes"}
+          onToggle={() => setExpanded(expanded === "modes" ? null : "modes")}
+          badgeCount={filters.modes.length}
+          maxHeightClass="max-h-none"
+        >
+          <ModesFilter value={filters.modes} onChange={(x) => onFiltersChange({ ...filters, modes: x })} control={modes} />
         </FilterSection>
       )}
 

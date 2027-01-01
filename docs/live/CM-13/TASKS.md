@@ -28,6 +28,7 @@ Danilo decides the scientific definitions (how to count, normalise, season, regi
 | T11 — Cyclones per year as a line | made, waiting for preview | |
 | T12 — Compare the statistics of two groups of filters | made, waiting for preview | Address holds both (`vs`) |
 | T13 — Articles on cyclones worldwide: what is missing here | done | F6; ideas I-47 to I-51 |
+| T14 — El Niño / La Niña (RONI) by strength, and SAM positive / negative (asked 2026-12-31, 21:38 BRT) | made, waiting for preview | F7. With a map of the difference between two groups |
 | T14 — Tests, preview, publication together with F3 | preview sent 2026-12-31, 21:25 BRT | |
 
 ## Findings
@@ -86,10 +87,39 @@ another cyclone. The measured values by year, for 500, 667 and 1000 km, are kept
 | Groups in sequence (clustering) | Priestley et al. 2018; Weijenborg and Spengler 2026 | I-47, positions are enough |
 | Area of strong wind, severity index | Cornér et al. 2025 | I-48, fields of the site |
 | Rain | Owen et al. 2021; Voigt et al. 2026 | I-49, needs new data |
-| Relation with large-scale patterns | Sasaki et al. 2021 | I-50, needs an index with source |
+| Relation with large-scale patterns | Sasaki et al. 2021 | made: F7 |
 | Evolution along the life | Besson et al. 2026 | I-51; today one phase at a time |
 
 Read through a tool that summarises, not in full.
+
+### F7 — Climate modes (2026-12-31)
+
+**What articles say about the cyclones of this region** (read through a tool that summarises, not in full):
+
+| Mode | Evidence | Here |
+|---|---|---|
+| ENSO | Reboita et al. 2015 (doi 10.1007/s00382-014-2447-3): little change in number, more in place. Machado et al. 2020 (doi 10.1002/joc.6651): in summer, El Niño brings storm tracks to lower latitudes; little in winter | RONI of NOAA, by strength |
+| SAM | Reboita et al. 2009 (Rev. Bras. Meteorol.): same, with the index beyond one standard deviation; negative, cyclones more to the north | AAO of NOAA, ±1 |
+| Indian Ocean Dipole | Reboita et al. 2015: the two methods they used do not agree | left out |
+| PSA, MJO | Sasaki et al. 2021 find PSA relevant for waves of some days; no simple monthly index; MJO is daily and no article on cyclones here was found | idea I-50 |
+
+**Choices of the child, to confirm with Danilo:** the cyclone takes the phase of its month of genesis; El Niño and La Niña need five seasons in a row at
+±0.5 °C; strength is that of the month (weak below 1.0, moderate below 1.5, strong from 1.5), not of the peak of the event; SAM from ±1.
+
+**Rates.** Cyclones are about 17 % more frequent in winter than in summer and a strong El Niño is mostly in summer, so each month of the calendar is averaged
+over its own months in the phase and then the months are added. Without a mode the result is the same as before.
+
+**What the data show** (passage, 500 km, 60–20° S, 65° W–20° E; "clear" is above twice the scatter of Poisson counts). The phases were also moved to other years,
+eight times, to see what chance gives:
+
+| Comparison | Cyclones per year, A / B | Clear area | Same, phases in other years |
+|---|---|---|---|
+| El Niño / La Niña, whole year | 612 / 615 | 3.5 % | 0.6 to 4.2 % |
+| El Niño / La Niña, summer | | 8.7 % | 0.5 to 5.6 % |
+| Strong El Niño / strong La Niña | 620 / 587 | 3.2 % | 1.3 to 10.0 % |
+| SAM positive / negative | 609 / 593 | 28.8 % | 1.6 to 4.0 % |
+
+So SAM has a clear signature (positive: cyclones nearer to Antarctica), as in the articles; El Niño has one only in summer, and the strong events alone are too few.
 
 ## Small decisions of the child (reversible)
 
